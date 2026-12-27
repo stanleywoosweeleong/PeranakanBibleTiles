@@ -1,0 +1,284 @@
+"use strict";
+(function () {
+var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
+var store = { get: function (k) { try { return localStorage.getItem("versetiles." + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem("versetiles." + k, v); } catch (e) { } } };
+
+/* ---------- state ---------- */
+var LAYS = ["square", "row", "wall"];
+var S = { b: 43, c: 3, v: 16, value: null, layout: "square" };    /* value null = the app chooses */
+var lang = store.get("lang"), size = +store.get("size") || 0, page = "make", t = T.en, names = BOOKS.en;
+var READ = { b: "", c: "", e: "" }, part = "b";
+
+/* starting verses, checked against the King James text; the first verse fits the drawing on the tile where one does */
+var READY = {
+  love: [[62, 4, 19], [43, 3, 16], [46, 13, 13], [24, 31, 3]], peace: [[43, 14, 27], [50, 4, 7], [23, 26, 3], [1, 8, 11]],
+  hope: [[58, 6, 19], [45, 15, 13], [24, 29, 11], [66, 22, 16]], healing: [[66, 22, 2], [19, 147, 3], [23, 53, 5], [28, 14, 5]],
+  joy: [[23, 35, 1], [16, 8, 10], [50, 4, 4], [42, 2, 10]], faith: [[58, 11, 1], [20, 3, 5], [49, 2, 8], [46, 16, 13]],
+  light: [[20, 6, 23], [43, 8, 12], [40, 5, 14], [43, 1, 5]], word: [[43, 1, 1], [6, 1, 8], [23, 40, 8], [55, 3, 16]]
+};
+var SUGGEST = {}; Object.keys(READY).forEach(function (k) { READY[k].forEach(function (r) { SUGGEST[r.join("-")] = k; }); });
+
+/* ---------- verse text ---------- */
+var START = [], n0 = 0; COUNTS.forEach(function (bk) { START.push(bk.map(function (n) { var a = n0; n0 += n; return a; })); });
+var TEXT = { kjv: null, cuv: null }, failed = {};
+function index(b, c, v) { return START[b - 1][c - 1] + v - 1; }
+function valid(b, c, v) { return !!(COUNTS[b - 1] && COUNTS[b - 1][c - 1] && v >= 1 && v <= COUNTS[b - 1][c - 1]); }
+function load(id) {
+  if (TEXT[id]) return Promise.resolve();
+  return fetch("text/" + id + "-1.txt").then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (s) {
+    var a = s.replace(/\n$/, "").split("\n");
+    if (a.length !== 31102) throw new Error("text is incomplete: " + a.length);     /* never show a shifted verse */
+    TEXT[id] = a; failed[id] = false;
+  }).catch(function (e) { failed[id] = true; console.warn("verse text", id, e); });
+}
+/* Chinese: "<" means the words sit in the verse before, ">" in the verse after */
+function verseText(b, c, v) {
+  var id = lang === "zh" ? "cuv" : "kjv", a = TEXT[id];
+  if (!a) return { state: failed[id] ? "failed" : "loading" };
+  var i = index(b, c, v), merged = false, s = a[i];
+  if (s === ">") { merged = true; s = a[i + 1]; }
+  while (s === "<") { merged = true; s = a[--i]; }
+  if (a[index(b, c, v) + 1] === "<" && !merged && v < COUNTS[b - 1][c - 1]) merged = true;
+  return { state: "ok", text: s, merged: merged };
+}
+/* Which value does a verse name? Read from the King James words. "Held his peace" (kept silent) and "peace offering" do not count. */
+var WORDS = {
+  love: /\b(love[ds]?|loveth|lovest|lovingkindness(?:es)?|charity|beloved)\b/gi, peace: /\b(peace|peaceable|peacemakers)\b/gi, hope: /\b(hope[ds]?|hopeth)\b/gi,
+  healing: /\b(heal(?:ed|eth|ing|s)?|made whole)\b/gi, joy: /\b(joy|joyful|joyfully|joyous|rejoice[ds]?|rejoiceth|rejoicing|gladness)\b/gi,
+  faith: /\b(faith|faithful|faithfully|faithfulness|believe[ds]?|believeth|believing|trust|trusted|trusteth)\b/gi,
+  light: /\b(light|lights|lamp|lamps|shine|shined|shineth)\b/gi, word: /\b(word of (?:the LORD|God)|thy words?|scriptures?)\b/gi
+};
+function autoValue(b, c, v) {
+  var set = SUGGEST[[b, c, v].join("-")]; if (set) return { value: set, why: t.whySet };
+  if (!TEXT.kjv) return { value: "word", why: "" };
+  var s = TEXT.kjv[index(b, c, v)].replace(/\b(hold|held|holdeth|holdest|holding)\b[^.;:]{0,20}\bpeace\b/gi, "").replace(/\bpeace offerings?\b/gi, ""), best = null;
+  VT.VALUES.forEach(function (k) { var m = s.match(WORDS[k]); if (m && (!best || m.length > best.n)) best = { value: k, n: m.length, word: m[0].toLowerCase() }; });
+  return best ? { value: best.value, why: fill(t.whyWord, { w: best.word }) } : { value: "word", why: t.whyNone };
+}
+function current() { var a = autoValue(S.b, S.c, S.v); return S.value ? { value: S.value, why: t.whyPick } : a; }
+function refName(b, c, v) { return (t === T.en && b === 19 ? "Psalm" : names[b - 1]) + " " + c + (v ? ":" + v : ""); }
+
+/* ---------- drawing ---------- */
+function mini(id, extra) { if (id[0] === "k" || id[0] === "w") return pic(id); return '<svg viewBox="-100 -100 200 200" aria-hidden="true"' + (extra || "") + '><use href="#t-' + id + '"/></svg>'; }
+/* A book or clothing tile has hundreds of shapes, so on buttons and lists it is a picture, made once and kept. */
+var PICS = {};
+function mini0(id) { return PICS[id] || (PICS[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(VT.tileSVG(id).replace("<svg ", '<svg width="240" height="240" '))); }
+function pic(id) { return '<img class="bt" alt="" decoding="async" src="' + mini0(id) + '">'; }
+function bookPic(n) { return pic(VT.bookId(n)); }
+function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
+/* where a long name may break under its picture */
+function soft(s) { return s.replace(/Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut/, "$&\u00ad"); }
+function bookButtons(from, to, chosen) { var s = '<div class="books">'; for (var n = from; n <= to; n++) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
+function flower(d) { return '<svg viewBox="-66 -66 132 132" aria-hidden="true"><use href="#t-f' + d + '"/></svg>'; }
+function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#7B1831" aria-hidden="true">' + s + "</svg>"; }
+function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v); }
+function sprite() {
+  $("#sprite").innerHTML = VT.DEFS + VT.allIds().filter(function (id) { return id[0] !== "k" && id[0] !== "w"; }).map(function (id) { return '<g id="t-' + id + '">' + VT.art(id) + "</g>"; }).join("") +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<g id="t-f' + d + '">' + VT.flower(d) + "</g>"; }).join("");
+}
+
+function drawMake() {
+  var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
+  $("#valB").textContent = names[S.b - 1]; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? cur.why : t.noVal;
+  $$("#vals button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
+  $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
+  $("#ref").textContent = name;
+  $("#setpic").innerHTML = VT.setSVG(r, { grout: "#FFFAF0", attrs: ' role="img" aria-label="' + esc(name) + '"' });
+  var x = verseText(S.b, S.c, S.v);
+  $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
+  $("#vsrc").textContent = x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "";
+  var bb = (S.b < 10 ? "0" : "") + S.b;
+  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + mini("v-" + v) + "<span>" + esc(fill(t.rVal, { v: t.v[v] })) + "</span></p>" : "");
+  var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
+  var worn = Object.keys(count).filter(function (id) { return id[0] === "w"; });
+  if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
+  $("#orderSum").textContent = fill(t.order, { n: total });
+  $("#order").innerHTML = Object.keys(count).map(function (id) { return '<button type="button" data-tile="' + id + '">' + mini(id) + "× " + count[id] + "</button>"; }).join("");
+  $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(fill(t.sendMsg, { ref: name }) + (x.state === "ok" ? "\n" + x.text : "") + "\n" + APP_URL + "#" + hash());
+  store.set("last", hash());
+}
+function hash() { return "v-" + [S.b, S.c, S.v, S.value || "auto", S.layout].join("-"); }
+function fromHash(h) {
+  var m = /^#?v-(\d+)-(\d+)-(\d+)-([a-z]+)-([a-z]+)$/.exec(h || ""); if (!m || !valid(+m[1], +m[2], +m[3])) return false;
+  S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 ? null : m[4], layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
+}
+function go(b, c, v) { S.b = b; S.c = c; S.v = v; S.value = null; openPick(null); drawMake(); }
+
+/* ---------- pickers ---------- */
+var open = null, tab = null;
+function openPick(k) {
+  open = k; $$("[data-open]").forEach(function (x) { x.setAttribute("aria-expanded", x.dataset.open === k); });
+  var p = $("#picker"); p.hidden = !k; if (!k) { p.innerHTML = ""; return; }
+  if (k === "b") {
+    if (tab === null) tab = S.b > 39 ? 1 : 0;
+    p.innerHTML = '<div class="grid2"><button type="button" class="b" data-tab="0" aria-pressed="' + (tab === 0) + '">' + esc(t.ot) + '</button><button type="button" class="b" data-tab="1" aria-pressed="' + (tab === 1) + '">' + esc(t.nt) + "</button></div>" +
+      (tab ? bookButtons(40, 66, S.b) : bookButtons(1, 39, S.b));
+  } else {
+    var n = k === "c" ? COUNTS[S.b - 1].length : COUNTS[S.b - 1][S.c - 1], s = "";
+    for (var i = 1; i <= n; i++) s += '<button type="button" class="b" data-' + k + '="' + i + '" aria-pressed="' + (i === S[k]) + '">' + i + "</button>";
+    p.innerHTML = '<div class="nums">' + s + "</div>";
+  }
+}
+$$("[data-open]").forEach(function (x) { x.onclick = function () { tab = null; openPick(open === x.dataset.open ? null : x.dataset.open); }; });
+$("#picker").onclick = function (e) {
+  var x = e.target.closest("button"); if (!x) return; var d = x.dataset;
+  if (d.tab) { tab = +d.tab; openPick("b"); return; }
+  S.value = null;
+  if (d.b) { S.b = +d.b; S.c = 1; S.v = 1; openPick(COUNTS[S.b - 1].length > 1 ? "c" : "v"); }
+  else if (d.c) { S.c = +d.c; S.v = 1; openPick("v"); }
+  else if (d.v) { S.v = +d.v; openPick(null); $("#ref").scrollIntoView({ block: "start" }); }
+  drawMake();
+};
+
+/* ---------- words on the page ---------- */
+function buildStatic() {
+  t = T[lang || "en"]; names = BOOKS[lang || "en"];
+  document.documentElement.lang = t.html; document.title = t.app;
+  $$("[data-t]").forEach(function (x) { x.textContent = t[x.dataset.t]; });
+  $$("[data-label]").forEach(function (x) { x.setAttribute("aria-label", t[x.dataset.label]); });
+  $("#langBtn").textContent = t.code;
+  $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
+  $("#vals").innerHTML = VT.VALUES.map(function (k) { return '<button type="button" data-v="' + k + '">' + mini("v-" + k) + esc(t.v[k]) + "</button>"; }).join("");
+  $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
+  $("#readyList").innerHTML = VT.VALUES.map(function (k) { return '<div class="fam">' + mini("v-" + k) + "<div>" + READY[k].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div></div>"; }).join("");
+  $("#keys").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '" aria-label="' + d + '">' + flower(d) + "</button>"; }).join("");
+  $("#ks1").innerHTML = '<use href="#t-b1"/><use href="#t-c1" x="212"/><use href="#t-e1" x="424"/>';
+  $("#ks3").innerHTML = '<use href="#t-b4"/><g transform="translate(212 0)">' + VT.art("k43") + '</g><use href="#t-b3" x="424"/>'; $("#k43").textContent = "43 = " + names[42];
+  $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + flower(d) + d + morse(d) + "</div>"; }).join("");
+  $("#blist").innerHTML = ""; $("#bookGrid").innerHTML = ""; lists();
+  $("#vlist").innerHTML = VT.VALUES.map(function (k) { var r = READY[k][0]; return "<div>" + mini("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k]) + "<br>" + esc(refName(r[0], r[1], r[2])) + "</p></div>"; }).join("");
+  $("#wlist").innerHTML = ["kebaya", "kerosang", "pending", "sarong", "manek"].map(function (k) { return "<div>" + pic("w-" + k) + "<p><b>" + esc(t.w[k]) + "</b>" + esc(t.wd[k]) + "</p></div>"; }).join("");
+  $("#skips").innerHTML = VT.WEAR.map(function (k) { return pic("w-" + k); }).join("");
+  $("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(t.shareMsg + " " + APP_URL);
+}
+/* the two long lists of book tiles are drawn only when they are looked at */
+function lists() {
+  if (page === "key" && !$("#blist").firstChild) $("#blist").innerHTML = names.map(function (n, i) { return "<li>" + bookPic(i + 1) + "<p><b>" + (i + 1) + ". " + esc(n) + "</b>" + esc(meaning(i + 1)) + "</p></li>"; }).join("");
+  if ($("#bookPick").open && !$("#bookGrid").firstChild) $("#bookGrid").innerHTML = bookButtons(1, 66, +READ.b);
+}
+$("#bookPick").addEventListener("toggle", lists);
+$("#bookGrid").onclick = function (e) { var x = e.target.closest("[data-b]"); if (!x) return; READ.b = VT.bookId(+x.dataset.b).slice(1); part = "c"; $("#bookPick").open = false; drawRead(); $("#slots").scrollIntoView({ block: "center" }); };
+function redraw() { buildStatic(); if (open) openPick(open); drawMake(); drawRead(); }
+function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); }); }
+function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
+$$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
+$("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
+$("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
+$("#readyList").onclick = function (e) { var x = e.target.closest("[data-go]"); if (x) { var r = x.dataset.go.split("-"); $("#ready").open = false; go(+r[0], +r[1], +r[2]); $("#ref").scrollIntoView({ block: "start" }); } };
+
+/* ---------- reading tiles back ---------- */
+var LIMIT = { b: 2, c: 3, e: 3 };
+function drawRead() {
+  var known = READ.b.length === 2 && +READ.b >= 1 && +READ.b <= 66;
+  $$("#bookGrid [data-b]").forEach(function (x) { x.setAttribute("aria-pressed", +x.dataset.b === +READ.b); });
+  $("#slots").innerHTML = ["b", "c", "e"].map(function (p) {
+    var s = ""; for (var i = 0; i < LIMIT[p]; i++) s += (p === "b" && i === 1 ? (known ? bookPic(+READ.b) : "<em></em>") : "") + (READ[p][i] ? mini(p + READ[p][i]) : "<em></em>");
+    return '<button type="button" class="slot" data-part="' + p + '" aria-pressed="' + (p === part) + '"><span>' + esc(p === "b" ? t.gold : p === "c" ? t.maroon : t.blue) + "<br>" + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + "</span>" + s + "</button>";
+  }).join("");
+  var a = $("#answer"), b = +READ.b, c = +READ.c, v = +READ.e, msg;
+  if (READ.b.length < 2) msg = t.need2;
+  else if (b < 1 || b > 66) msg = fill(t.noBook, { n: b });
+  else if (READ.c[0] === "0" || READ.e[0] === "0") msg = t.zero;
+  else if (READ.c && c > COUNTS[b - 1].length) msg = fill(t.noCh, { name: names[b - 1], m: COUNTS[b - 1].length });
+  else if (!READ.c) msg = names[b - 1] + (lang === "zh" ? "。" : ". ") + t.needC;
+  else if (!READ.e) msg = refName(b, c) + (lang === "zh" ? "。" : ". ") + t.needV;
+  else if (v > COUNTS[b - 1][c - 1]) msg = fill(t.noVs, { ref: refName(b, c), m: COUNTS[b - 1][c - 1] });
+  if (msg) { a.innerHTML = "<p></p>"; a.firstChild.textContent = msg; return; }
+  var x = verseText(b, c, v);
+  a.innerHTML = '<h2></h2><p class="vtext"></p><button type="button" class="go"></button>';
+  a.children[0].textContent = refName(b, c, v); a.children[1].textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
+  a.children[2].textContent = t.openSet; a.children[2].onclick = function () { go(b, c, v); show("make"); };
+}
+$("#slots").onclick = function (e) { var x = e.target.closest("[data-part]"); if (x) { part = x.dataset.part; drawRead(); } };
+$("#keys").onclick = function (e) {
+  var x = e.target.closest("[data-d]"); if (!x) return;
+  if (READ[part].length >= LIMIT[part]) { if (part === "b") part = "c"; else return; }
+  READ[part] += x.dataset.d; if (part === "b" && READ.b.length === 2) part = "c"; drawRead();
+};
+$("#undo").onclick = function () { if (!READ[part]) part = part === "e" ? "c" : "b"; READ[part] = READ[part].slice(0, -1); drawRead(); };
+$("#clear").onclick = function () { READ = { b: "", c: "", e: "" }; part = "b"; drawRead(); };
+
+/* ---------- pages, text size, dialogs ---------- */
+function show(p) { page = p; lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+$$("[data-page]").forEach(function (x) { x.onclick = function () { show(x.dataset.page); }; });
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
+$("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
+var back = null;
+function openD(d, from) { back = from || null; d.hidden = false; d.querySelector(".sheet-x").focus(); }
+function closeAll() { $$(".sheet").forEach(function (x) { x.hidden = true; }); if (back) back.focus(); back = null; }
+$$("[data-close]").forEach(function (x) { x.onclick = closeAll; });
+$$(".sheet").forEach(function (x) { x.addEventListener("click", function (e) { if (e.target === x) closeAll(); }); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+$("#langBtn").onclick = function () { openD($("#langDlg"), this); };
+
+/* share box (Woo Brothers standard) */
+$("#shareUrl").textContent = APP_URL; $("#previewNote").hidden = !PREVIEW;
+$("#shareBtn").onclick = function () { var n = false; try { n = !!navigator.share && window.top === window; } catch (e) { } $("#shareMore").hidden = !n; $("#shareStatus").textContent = ""; openD($("#shareDlg"), this); };
+$("#shareCopy").onclick = function () {
+  function bad() { $("#shareStatus").textContent = t.copyFail; }
+  try { navigator.clipboard.writeText(APP_URL).then(function () { $("#shareStatus").textContent = t.copied; }, bad); } catch (e) { bad(); }
+};
+$("#shareMore").onclick = function () { navigator.share({ title: t.app, text: t.shareMsg, url: APP_URL }).catch(function () { }); };
+
+/* ---------- saving ---------- */
+var job = null;
+function toPNG(svg, w, h) {
+  return new Promise(function (ok, no) {
+    var im = new Image();
+    im.onload = function () { try { var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); g.fillStyle = "#FFFAF0"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/png"); } catch (e) { no(e); } };
+    im.onerror = function () { no(new Error("svg")); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+}
+function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), h = Math.round(w * m[4] / m[3]); return { svg: svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '), w: w, h: h }; }
+/* kind "png": save the picture.  kind "svg": save the line drawing, show it as a picture. */
+function save(svg, w, name, kind, from) {
+  var q = sized(svg, w); job = null;
+  $("#saveStatus").textContent = kind === "png" ? t.making : ""; $("#saveHint").textContent = kind === "png" ? t.saveHint : t.printHint;
+  $("#saveImg").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(q.svg); $("#saveImg").alt = name;
+  $("#saveGo").disabled = true; $("#saveShare").hidden = true; openD($("#saveDlg"), from);
+  var mine = {}; job = mine;
+  (kind === "svg" ? Promise.resolve(new Blob([svg], { type: "image/svg+xml" })) : toPNG(q.svg, q.w, q.h)).then(function (blob) {
+    if (job !== mine) return;
+    mine.blob = blob; mine.name = name + "." + kind; $("#saveGo").disabled = false; $("#saveStatus").textContent = "";
+    if (kind === "png") { var fr = new FileReader(); fr.onload = function () { if (job === mine) $("#saveImg").src = fr.result; }; fr.readAsDataURL(blob); }
+    try { mine.file = new File([blob], mine.name, { type: blob.type }); $("#saveShare").hidden = !(navigator.canShare && navigator.canShare({ files: [mine.file] })); } catch (e) { }
+  }).catch(function (e) { console.warn(e); if (job === mine) $("#saveStatus").textContent = t.saveFail; });
+}
+var host = null;                                  /* the private preview page saves through its host */
+if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { host = d; }, function () { });
+$("#saveGo").onclick = function () {
+  if (!job || !job.blob) return; var st = $("#saveStatus");
+  if (window.claude && window.claude.use) { if (!host) { st.textContent = t.saveFail; return; } host.save({ filename: job.name, data: job.blob }).then(function () { st.textContent = t.saved; }, function () { st.textContent = t.saveFail; }); return; }
+  try { var u = URL.createObjectURL(job.blob), a = document.createElement("a"); a.href = u; a.download = job.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); } catch (e) { st.textContent = t.saveFail; }
+};
+$("#saveShare").onclick = function () { if (job && job.file) navigator.share({ files: [job.file] }).catch(function () { }); };
+function fileName() { return "verse-tiles-" + BOOKS.en[S.b - 1].toLowerCase().replace(/ /g, "-") + "-" + S.c + "-" + S.v; }
+$("#savePic").onclick = function () { save(VT.setSVG(rows()), S.layout === "row" ? 2700 : 1800, fileName(), "png", this); };
+$("#savePrint").onclick = function () { save(VT.setSVG(rows()), 900, fileName(), "svg", this); };
+$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(VT.tileSVG(x.dataset.tile), 600, "tile-" + VT.fileName(x.dataset.tile), "svg", x); };
+$("#saveKey").onclick = function () { save(KEYPIC(t, names, VT), 1800, "verse-tiles-key-" + (lang || "en"), "png", this); };
+
+/* ---------- start ---------- */
+if (T[lang] === undefined) lang = null;
+setSize(); sprite();
+if (!fromHash(location.hash)) fromHash(store.get("last"));
+redraw(); show("make"); ensureText();
+if (!lang) { $("#firstPic").innerHTML = VT.setSVG(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; }
+window.addEventListener("hashchange", function () { if (fromHash(location.hash)) { openPick(null); drawMake(); show("make"); } });
+
+/* offline use and updates; not in the private preview */
+if (!PREVIEW && "serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").then(function (reg) {
+    var asked = 0, ask = function () { var w = reg.active || navigator.serviceWorker.controller; if (w) { asked = Date.now(); w.postMessage("check"); } };
+    navigator.serviceWorker.ready.then(ask);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && Date.now() - asked >= 36e5) ask(); });
+  }).catch(function (e) { console.warn("Offline use is not available:", e); });
+  navigator.serviceWorker.addEventListener("message", function (e) { if (e.data === "updated") $("#toast").hidden = false; });
+}
+$("#toast").onclick = function () { location.reload(); };
+window.__vt = { state: function () { return S; }, text: verseText, auto: autoValue, valid: valid, counts: COUNTS };
+})();

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verse Tiles</title>
+<meta name="description" content="Turn any Bible verse into a set of nine Peranakan-style tiles, and read the tiles back. Chinese, English and Malay. Works offline. By Woo Brothers.">
+<meta name="theme-color" content="#7B1831">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stanleywoosweeleong.github.io/PeranakanBibleTiles/">
+<meta property="og:site_name" content="Verse Tiles">
+<meta property="og:title" content="Verse Tiles · 经文花砖 · Jubin Ayat">
+<meta property="og:description" content="Every Bible verse as nine Peranakan-style tiles. Free, and works offline.">
+<meta property="og:image" content="https://stanleywoosweeleong.github.io/PeranakanBibleTiles/icons/verse-tiles-og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/verse-tiles-favicon-64.png">
+<link rel="apple-touch-icon" href="icons/verse-tiles-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Verse Tiles">
+</head>
+<body>
+<style>
+:root{--bg:#F6F0E3;--card:#FFFCF5;--ink:#2B1118;--line:#D9C9AE;--maroon:#7B1831;--gold:#EDC234;--navy:#27336A;--green:#1E5541;--sage:#8C9C80;--k:1;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(17px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);touch-action:manipulation;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Georgia,"Songti SC","Noto Serif SC","Times New Roman",serif;line-height:1.25;margin:0;font-weight:700;color:var(--maroon)}
+h2{font-size:1.5rem}h3{font-size:1.15rem}p{margin:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header: sizes in px, so the largest text size never wraps the title */
+.top{position:sticky;top:0;z-index:20;background:var(--maroon);color:#FFFCF5;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;font-size:17px}
+.top svg.logo{width:38px;height:38px;flex:none;border-radius:4px}
+.top b{flex:1;font:700 21px/1.1 Georgia,"Songti SC","Noto Serif SC",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{flex:none;min-width:46px;height:44px;padding:0 8px;border:1.5px solid rgba(255,252,245,.65);border-radius:8px;background:none;color:#FFFCF5;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.top button svg{width:23px;height:23px;display:block}
+
+main{max-width:760px;margin:0 auto;padding:14px 12px 24px}
+section.page{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 12px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.lab{font-weight:700}
+
+/* settings */
+.refs{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:7px 6px 8px;text-align:center;min-height:64px}
+.refs button span{display:block;font-size:.88rem;font-weight:600;line-height:1.3}
+.refs button b{display:block;font-size:1.18rem;line-height:1.2;overflow-wrap:anywhere}
+.refs button:nth-child(1){border-color:var(--gold)}.refs button:nth-child(2){border-color:var(--maroon)}.refs button:nth-child(3){border-color:var(--navy)}
+.refs button[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pick{display:flex;flex-direction:column;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.b{border:1.5px solid var(--line);border-radius:8px;background:#fff;min-height:46px;padding:6px 8px;font-weight:600;line-height:1.25;text-align:center}
+.b[aria-pressed=true],.b[aria-current=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;margin-bottom:12px}
+.books button{border:2.5px solid transparent;border-radius:8px;background:none;padding:2px;font-weight:600;font-size:1rem;line-height:1.25;min-width:0;text-align:center;overflow-wrap:break-word;hyphens:manual}
+.books button img{margin-bottom:4px}
+.books button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
+img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vals button{border:2.5px solid transparent;border-radius:10px;background:none;padding:4px 2px;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:anywhere}
+.vals button svg{display:block;width:100%;height:auto;margin-bottom:5px}
+.vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
+details{border-top:1.5px solid var(--line);padding-top:10px}
+details.card{border-top:1.5px solid var(--line);padding-top:12px}
+summary{font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}
+details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
+.fam{display:grid;grid-template-columns:44px 1fr;gap:8px 10px;align-items:start;padding:8px 0}
+.fam svg{width:44px;height:44px;display:block}
+.fam div{display:flex;flex-wrap:wrap;gap:6px}
+
+/* the set */
+.setpic{margin:0;background:#E9DFCB;border-radius:12px;padding:10px;border:1.5px solid var(--line)}
+.setpic svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
+.how{display:grid;gap:8px}
+.how p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.how img,.how svg{display:block;width:64px;height:64px}.how p.pic{grid-template-columns:64px 1fr;align-items:center}
+.how i{width:20px;height:20px;border-radius:4px;margin-top:.2em}
+.bg-b{background:var(--gold)}.bg-c{background:var(--maroon)}.bg-e{background:var(--navy)}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{min-height:50px;border-radius:10px;border:2px solid var(--maroon);background:var(--maroon);color:#fff;font-weight:700;padding:8px 10px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;line-height:1.25}
+.go.alt{background:#fff;color:var(--maroon)}
+.go.wa{background:#0F7A3D;border-color:#0F7A3D;grid-column:1/-1}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.tl button{border:0;background:none;padding:0;font-weight:700}
+.tl img{margin-bottom:3px}.tl svg{display:block;width:100%;height:auto;margin-bottom:3px}
+
+/* read */
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:5.2em repeat(3,minmax(0,64px));gap:8px;align-items:center;border:2.5px solid var(--line);border-radius:10px;background:#fff;padding:7px;font-weight:700;text-align:left;width:100%}
+.slot[aria-pressed=true]{border-color:var(--ink);background:#FBE9D3}
+.slot svg{display:block;width:100%;height:auto}
+.slot em{display:block;aspect-ratio:1;border:2.5px dashed var(--line);border-radius:6px}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.keys button{border:1.5px solid var(--line);border-radius:8px;background:#F7EEDD;padding:3px}
+.keys svg{display:block;width:100%;height:auto}
+
+/* key */
+.steps{display:grid;gap:14px}
+.steps>div{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
+.steps svg{display:block;width:104px;height:auto}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px}
+.flow div{text-align:center;font-weight:700;font-size:1.25rem;line-height:1.1}
+.flow svg{display:block;width:100%;height:auto;margin-bottom:5px}
+.flow .m{display:block;height:9px;width:100%;margin:5px 0 0}
+.vlist{display:grid;gap:10px}
+.vlist div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.vlist svg{display:block;width:64px;height:64px}
+.vlist b{display:block}#wlist div{grid-template-columns:96px 1fr}
+.skips{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.blist{display:grid;grid-template-columns:1fr;gap:12px;padding:0;margin:0;list-style:none}
+.blist li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;line-height:1.35}
+.blist b{display:block;color:var(--maroon);font-size:1.08rem}
+.two{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}.two svg{display:block;width:64px;height:64px}
+
+/* bottom bar */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));font-size:16px}
+.nav button{border:0;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav svg{width:27px;height:27px;display:block}
+.nav button[aria-current=page]{background:var(--maroon);color:#fff}
+
+/* dialogs */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(43,17,24,.6);display:flex;align-items:center;justify-content:center;padding:14px}
+.sheet-card{position:relative;background:var(--card);border-radius:14px;padding:18px 16px;width:100%;max-width:420px;max-height:92vh;max-height:92dvh;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.sheet-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1}
+.sheet-card h2{font-size:1.3rem;padding:0 44px}
+.sheet-card .go{width:100%}
+.qr-box{background:#fff;padding:10px;border-radius:10px;width:min(220px,60vw);border:1.5px solid var(--line)}
+.qr-box svg{display:block;width:100%;height:auto}
+.wb-link{font-weight:700;color:var(--maroon);white-space:nowrap}
+.share-url{width:100%;padding:8px 10px;border-radius:8px;background:var(--bg);font:600 .88rem/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.savepic{display:block;max-width:100%;max-height:48vh;border-radius:6px;border:1.5px solid var(--line)}
+.first{position:fixed;inset:0;z-index:60;background:var(--maroon);color:#FFFCF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+.first svg{width:min(230px,56vw);height:auto;display:block}
+.first h1{color:#FFFCF5;font-size:1.75rem;line-height:1.4}
+.first .grid3{width:100%;max-width:400px}
+.first .b{min-height:58px;font-size:1.1rem;color:var(--ink);border-color:var(--gold)}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700}
+html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
+@media(max-width:350px){.top svg.logo{display:none}}
+@media(min-width:700px){.vals,html[data-z="2"] .vals{grid-template-columns:repeat(8,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprite"></defs></svg>
+
+<header class="top">
+  <svg class="logo" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#t-v-love"/></svg>
+  <b data-t="app"></b>
+  <button type="button" id="langBtn" aria-haspopup="dialog"></button>
+  <button type="button" id="sizeBtn" data-label="size">Aa</button>
+  <button type="button" id="shareBtn" aria-haspopup="dialog" data-label="share"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+</header>
+
+<main>
+  <section class="page" id="p-make">
+    <div class="card stack">
+      <div class="refs">
+        <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
+        <button type="button" data-open="c" aria-expanded="false"><span data-t="chapter"></span><b id="valC"></b></button>
+        <button type="button" data-open="v" aria-expanded="false"><span data-t="verse"></span><b id="valV"></b></button>
+      </div>
+      <div class="pick" id="picker" hidden></div>
+      <div class="lab" id="lValue" data-t="value"></div>
+      <div class="vals" id="vals" role="group" aria-labelledby="lValue"></div>
+      <p id="why"></p>
+      <div class="lab" id="lLay" data-t="layout"></div>
+      <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
+      <details id="ready"><summary data-t="ready"></summary><div id="readyList"></div></details>
+    </div>
+    <div class="stack">
+      <h2 id="ref"></h2>
+      <figure class="setpic" id="setpic"></figure>
+      <p class="vtext" id="vtext"></p>
+      <p id="vsrc"></p>
+    </div>
+    <div class="act">
+      <button type="button" class="go" id="savePic" data-t="savePic"></button>
+      <button type="button" class="go alt" id="savePrint" data-t="savePrint"></button>
+      <a class="go wa" id="sendSet" href="https://wa.me/" target="_blank" rel="noopener" data-t="sendSet"></a>
+    </div>
+    <div class="card stack"><h3 data-t="reads"></h3><div class="how" id="how"></div>
+      <details><summary id="orderSum"></summary><p data-t="orderHint"></p><div class="tl" id="order"></div></details>
+    </div>
+  </section>
+
+  <section class="page" id="p-read" hidden>
+    <div class="stack"><h2 data-t="readTitle"></h2><p data-t="readHint"></p></div>
+    <div class="slots" id="slots"></div>
+    <div class="keys" id="keys"></div>
+    <div class="stack"><div class="skips" id="skips"></div><p data-t="skip"></p></div>
+    <details class="card" id="bookPick"><summary data-t="pickPic"></summary><div id="bookGrid"></div></details>
+    <div class="act"><button type="button" class="go alt" id="undo" data-t="undo"></button><button type="button" class="go alt" id="clear" data-t="clear"></button></div>
+    <div class="card stack" id="answer" aria-live="polite"></div>
+  </section>
+
+  <section class="page" id="p-key" hidden>
+    <h2 data-t="keyTitle"></h2>
+    <div class="card steps">
+      <div><svg viewBox="-104 -104 632 208" id="ks1"></svg><p data-t="s1"></p></div>
+      <div><svg viewBox="-104 -104 208 208"><use href="#t-c5"/></svg><p data-t="s2"></p></div>
+      <div><svg viewBox="-104 -104 632 208" id="ks3"></svg><p><span data-t="s3"></span> <b id="k43"></b></p></div>
+    </div>
+    <div class="card stack"><h3 data-t="numbers"></h3><div class="flow" id="flow"></div><h3 data-t="morseTitle"></h3><p data-t="morseText"></p></div>
+    <button type="button" class="go" id="saveKey" data-t="saveKey"></button>
+    <div class="card stack"><h3 data-t="books"></h3><p data-t="series"></p><ul class="blist" id="blist"></ul></div>
+    <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><div class="vlist" id="vlist"></div>
+    </div>
+    <div class="card stack"><h3 data-t="clothes"></h3><p data-t="clothesHint"></p><div class="vlist" id="wlist"></div>
+      <div class="two"><svg viewBox="-100 -100 200 200"><use href="#t-ps"/></svg><p data-t="plains"></p></div></div>
+    <details class="card"><summary data-t="whyTitle"></summary><p data-t="whyText"></p></details>
+    <details class="card"><summary data-t="designTitle"></summary><p data-t="designText"></p></details>
+    <details class="card"><summary data-t="srcTitle"></summary><p data-t="srcText"></p></details>
+  </section>
+</main>
+
+<nav class="nav">
+  <button type="button" data-page="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M17 13.5v7M13.5 17h7"/></svg><span data-t="navMake"></span></button>
+  <button type="button" data-page="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3.200"/></svg><span data-t="navRead"></span></button>
+  <button type="button" data-page="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M11.700 11.700L21 21M17 17l2.500-2.500M14 14l2-2"/></svg><span data-t="navKey"></span></button>
+</nav>
+
+<button type="button" class="toast" id="toast" data-t="update" hidden></button>
+
+<div id="langDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle" hidden><div class="sheet-card">
+  <button type="button" class="sheet-x" data-close data-label="close">×</button>
+  <h2 id="langTitle" data-t="app"></h2>
+  <div class="grid3" style="width:100%"><button type="button" class="b" data-lang="zh">中文</button><button type="button" class="b" data-lang="en">English</button><button type="button" class="b" data-lang="ms">Malay</button></div>
+</div></div>
+
+<div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden><div class="sheet-card">
+  <button type="button" class="sheet-x" data-close data-label="close">×</button>
+  <h2 id="shareTitle" data-t="shareTitle"></h2>
+  <div class="qr-box"><!--QR--><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code: https://stanleywoosweeleong.github.io/PeranakanBibleTiles/" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h3v1h-3zM14 2h3v1h-3zM19 2h2v1h-2zM24 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h3v1h-3zM20 4h4v1h-4zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM12 5h2v1h-2zM16 5h1v1h-1zM18 5h2v1h-2zM23 5h1v1h-1zM25 5h2v1h-2zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM14 6h2v1h-2zM17 6h4v1h-4zM23 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM17 7h3v1h-3zM22 7h1v1h-1zM25 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM21 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM5 10h6v1h-6zM16 10h1v1h-1zM18 10h2v1h-2zM21 10h1v1h-1zM26 10h2v1h-2zM30 10h1v1h-1zM32 10h3v1h-3zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h2v1h-2zM17 11h1v1h-1zM19 11h3v1h-3zM25 11h1v1h-1zM30 11h3v1h-3zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h4v1h-4zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h2v1h-2zM23 12h1v1h-1zM25 12h2v1h-2zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h2v1h-2zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM21 13h2v1h-2zM29 13h1v1h-1zM32 13h2v1h-2zM2 14h1v1h-1zM4 14h2v1h-2zM7 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM21 14h2v1h-2zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM34 14h1v1h-1zM2 15h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h5v1h-5zM19 15h2v1h-2zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM5 16h1v1h-1zM7 16h8v1h-8zM17 16h2v1h-2zM21 16h1v1h-1zM23 16h2v1h-2zM26 16h1v1h-1zM28 16h1v1h-1zM3 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM34 17h1v1h-1zM2 18h2v1h-2zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h6v1h-6zM2 19h5v1h-5zM11 19h2v1h-2zM14 19h2v1h-2zM17 19h2v1h-2zM20 19h4v1h-4zM27 19h2v1h-2zM30 19h1v1h-1zM32 19h3v1h-3zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h1v1h-1zM14 20h2v1h-2zM17 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h1v1h-1zM5 21h2v1h-2zM9 21h1v1h-1zM11 21h2v1h-2zM16 21h3v1h-3zM20 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h5v1h-5zM2 22h1v1h-1zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h3v1h-3zM21 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM33 22h2v1h-2zM2 23h3v1h-3zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h5v1h-5zM18 23h1v1h-1zM20 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h2v1h-2zM2 24h1v1h-1zM4 24h2v1h-2zM8 24h1v1h-1zM11 24h1v1h-1zM15 24h5v1h-5zM22 24h1v1h-1zM24 24h2v1h-2zM28 24h1v1h-1zM30 24h2v1h-2zM33 24h2v1h-2zM2 25h1v1h-1zM6 25h2v1h-2zM12 25h2v1h-2zM16 25h2v1h-2zM19 25h1v1h-1zM21 25h1v1h-1zM25 25h5v1h-5zM32 25h1v1h-1zM34 25h1v1h-1zM2 26h4v1h-4zM8 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM21 26h1v1h-1zM25 26h7v1h-7zM33 26h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM17 27h2v1h-2zM20 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h2v1h-2zM2 28h7v1h-7zM10 28h4v1h-4zM16 28h3v1h-3zM21 28h2v1h-2zM24 28h3v1h-3zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM16 29h2v1h-2zM21 29h1v1h-1zM24 29h3v1h-3zM30 29h3v1h-3zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM21 30h2v1h-2zM24 30h7v1h-7zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h2v1h-2zM15 31h4v1h-4zM21 31h7v1h-7zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h2v1h-2zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM11 32h2v1h-2zM14 32h2v1h-2zM17 32h1v1h-1zM21 32h1v1h-1zM26 32h1v1h-1zM29 32h2v1h-2zM32 32h3v1h-3zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM21 33h2v1h-2zM24 33h1v1h-1zM27 33h8v1h-8zM2 34h7v1h-7zM10 34h1v1h-1zM12 34h1v1h-1zM17 34h3v1h-3zM25 34h6v1h-6z" fill="#000"/></svg><!--/QR--></div>
+  <p data-t="shareHint"></p>
+  <p id="previewNote" data-t="preview" hidden></p>
+  <p class="wb-row"><span data-t="moreApps">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
+  <p id="shareUrl" class="share-url" tabindex="0" translate="no"></p>
+  <a id="shareWa" class="go wa" href="https://wa.me/" target="_blank" rel="noopener" data-t="wa">Share on WhatsApp</a>
+  <button type="button" id="shareCopy" class="go alt" data-t="copy">Copy link</button>
+  <button type="button" id="shareMore" class="go alt" data-t="more" hidden>More…</button>
+  <p data-t="install"></p>
+  <p id="shareStatus" role="status" aria-live="polite"></p>
+</div></div>
+
+<div id="saveDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle" hidden><div class="sheet-card">
+  <button type="button" class="sheet-x" data-close data-label="close">×</button>
+  <h2 id="saveTitle" data-t="saveTitle"></h2>
+  <img class="savepic" id="saveImg" alt="">
+  <p id="saveHint"></p>
+  <button type="button" class="go" id="saveGo" data-t="save"></button>
+  <button type="button" class="go alt" id="saveShare" data-t="shareFile" hidden></button>
+  <p id="saveStatus" role="status" aria-live="polite"></p>
+</div></div>
+
+<div id="first" class="first" hidden>
+  <div id="firstPic"></div>
+  <h1><span>经文花砖</span><br><span>Verse Tiles</span><br><span>Jubin Ayat</span></h1>
+  <div class="grid3"><button type="button" class="b" data-lang="zh">中文</button><button type="button" class="b" data-lang="en">English</button><button type="button" class="b" data-lang="ms">Malay</button></div>
+</div>
+<script>
+var APP_URL="https://stanleywoosweeleong.github.io/PeranakanBibleTiles/",PREVIEW=false,COUNTS=[[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26],[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38],[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34],[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13],[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12],[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33],[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25],[22,23,18,22],[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13],[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25],[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53],[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30],[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30],[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23],[11,70,13,24,17,22,28,36,15,44],[11,20,32,23,19,19,73,18,38,39,36,47,31],[22,23,15,17,14,14,10,17,32,3],[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17],[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6],[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31],[18,26,22,16,20,12,29,17,18,20,10,14],[17,17,11,16,16,13,13,14],[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24],[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34],[22,22,66,22,22],[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35],[21,49,30,37,31,28,28,27,27,21,45,13],[11,23,5,19,15,11,16,14,17,15,12,14,16,9],[20,32,21],[15,16,15,13,27,14,17,14,15],[21],[17,10,10,11],[16,13,12,13,15,16,20],[15,13,19],[17,20,19],[18,15,20],[15,23],[21,13,10,14,11,15,14,23,17,12,17,14,9,21],[14,17,18,6],[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20],[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20],[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53],[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25],[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31],[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27],[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24],[24,17,18,18,21,18,16,24,15,18,33,21,14],[24,21,29,31,26,18],[23,22,21,32,33,24],[30,30,21,23],[29,23,25,18],[10,20,13,18,28],[12,17,18],[20,15,16,16,25,21],[18,26,17,22],[16,15,15],[25],[14,18,19,16,14,20,28,13,28,39,40,29,25],[27,26,18,17,20],[25,25,22,19,14],[21,22,18],[10,29,24,21,21],[13],[14],[25],[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]];
+/* All words in the three languages. Keep the same keys in each. */
+var BOOKS = {
+  en: "Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(","),
+  zh: "创世记,出埃及记,利未记,民数记,申命记,约书亚记,士师记,路得记,撒母耳记上,撒母耳记下,列王纪上,列王纪下,历代志上,历代志下,以斯拉记,尼希米记,以斯帖记,约伯记,诗篇,箴言,传道书,雅歌,以赛亚书,耶利米书,耶利米哀歌,以西结书,但以理书,何西阿书,约珥书,阿摩司书,俄巴底亚书,约拿书,弥迦书,那鸿书,哈巴谷书,西番雅书,哈该书,撒迦利亚书,玛拉基书,马太福音,马可福音,路加福音,约翰福音,使徒行传,罗马书,哥林多前书,哥林多后书,加拉太书,以弗所书,腓立比书,歌罗西书,帖撒罗尼迦前书,帖撒罗尼迦后书,提摩太前书,提摩太后书,提多书,腓利门书,希伯来书,雅各书,彼得前书,彼得后书,约翰一书,约翰二书,约翰三书,犹大书,启示录".split(","),
+  ms: "Kejadian,Keluaran,Imamat,Bilangan,Ulangan,Yosua,Hakim-hakim,Rut,1 Samuel,2 Samuel,1 Raja-raja,2 Raja-raja,1 Tawarikh,2 Tawarikh,Ezra,Nehemia,Ester,Ayub,Mazmur,Amsal,Pengkhutbah,Kidung Agung,Yesaya,Yeremia,Ratapan,Yehezkiel,Daniel,Hosea,Yoel,Amos,Obaja,Yunus,Mikha,Nahum,Habakuk,Zefanya,Hagai,Zakharia,Maleakhi,Matius,Markus,Lukas,Yohanes,Kisah Para Rasul,Roma,1 Korintus,2 Korintus,Galatia,Efesus,Filipi,Kolose,1 Tesalonika,2 Tesalonika,1 Timotius,2 Timotius,Titus,Filemon,Ibrani,Yakobus,1 Petrus,2 Petrus,1 Yohanes,2 Yohanes,3 Yohanes,Yudas,Wahyu".split(",")
+};
+var T = {
+en: {
+  html: "en", code: "EN", app: "Verse Tiles", tag: "Every Bible verse as nine tiles",
+  navMake: "Make", navRead: "Read", navKey: "Key", size: "Text size", share: "Share", close: "Close",
+  book: "Book", chapter: "Chapter", verse: "Verse", ot: "Old Testament", nt: "New Testament",
+  value: "Value tile", layout: "Layout", square: "Square", row: "One row", wall: "Wall",
+  ready: "Verses to start from", loading: "Loading the verse…", textFail: "The verse text could not load. Open the app once with internet and it stays on your phone. The tiles are still correct.",
+  whyWord: "Chosen because the verse says “{w}”. Tap another if it fits better.", whyNone: "This verse names none of the other values, so it gets the open book. Tap another if it fits better.", whyPick: "Your choice.", whySet: "Suggested for this verse. Tap another if it fits better.",
+  reads: "How this set reads", rBook: "Gold frames: {d} is book {n}, {name}", rPic: "The tile between them is the sign of {name}: {m}", rVal: "Value tile: {v}", rWear: "Peranakan clothing, not part of the number: {w}", noVal: "Numbers fill all nine places here, so the value tile shows only in the Wall layout.", rCh: "Maroon frames: chapter {n}", rVs: "Blue frames: verse {n}",
+  savePic: "Save picture", savePrint: "Print file", sendSet: "Send on WhatsApp", order: "Tiles in this set ({n})", orderHint: "Tap a tile to save its own print file.",
+  sendMsg: "{ref} in tiles", merged: "The Chinese Union Version joins this verse to another one, so both are shown.", src: "King James Version",
+  saveTitle: "Save", saveHint: "Press and hold the picture to save it, or use the button.", save: "Save file", shareFile: "Share", saved: "Saved.", saveFail: "This browser would not save the file. Press and hold the picture instead.", making: "Drawing…",
+  printHint: "This is a line drawing file (SVG). It stays sharp at any tile size, and a tile printer can open it.",
+  readTitle: "Read a set of tiles", readHint: "Look at the wall. Tap the flower you see on each tile, gold frames first.", skip: "Skip these. They are clothing and have no number.", pickPic: "Or choose the book by its tile", gold: "Gold", maroon: "Maroon", blue: "Blue", undo: "Undo", clear: "Start again",
+  need2: "Tap the two gold flowers.", noBook: "There is no book {n}. The Bible has books 1 to 66, so check the gold tiles.", needC: "Now the maroon tiles.", needV: "Now the blue tiles.", noCh: "{name} has {m} chapters, so check the maroon tiles.", noVs: "{ref} has {m} verses, so check the blue tiles.", zero: "A number never starts with the empty ring here, so check that tile.", openSet: "Show these tiles",
+  keyTitle: "The key", s1: "Look at the frame. Gold is the book, maroon is the chapter, blue is the verse.", s2: "Count the petals. That is the number. The empty ring is 0.", s3: "The two gold flowers give the book number. The tile between them is the book’s own sign.",
+  morseTitle: "It is also real Morse code", morseText: "The beads and bars along each side spell the same number in Morse. Read the top side from left to right. All four sides are the same, so a tile laid any way up still reads correctly. The book tiles carry no Morse.",
+  numbers: "The ten flowers", values: "The eight value tiles", valuesHint: "The value tile sits beside the chapter number. In Psalms 100 to 150 it sits beside the verse number. It gives the heart of the verse and is not part of the number.", clothes: "The five clothing tiles", clothesHint: "They come from traditional Peranakan dress and fill the places the code leaves free. They have no frame and no Morse, so they are not part of the number. Each verse always gets the same piece.", plains: "A plain green tile is a rest. It appears only in the Wall layout.", books: "The 66 book tiles", series: "Books that come in a series share a sign. Count the red roses in each corner: one is the first book, two the second, three the third.", saveKey: "Save the key as a picture",
+  whyTitle: "Why nine tiles", whyText: "Spelling every letter of John 3:16 would take 113 tiles, and the longest verse, Esther 8:9, would take 426. Coding the reference takes nine tiles for every verse in the Bible, and 110 tile designs in all: 66 books, 30 numbers, 8 values, 5 pieces of clothing and 1 plain tile.",
+  designTitle: "About the design", designText: "The tiles follow the church’s Peranakan idea: a square frame, one sign repeated round a flower, corners that join the next tile, and pieces of Peranakan dress in between. All 110 are new drawings, so nobody’s artwork is copied. The signs and their meanings are this app’s own choice, not a statement from the church.",
+  srcTitle: "Bible text", srcText: "English: King James Version. Chinese: Chinese Union Version, 1919. Both are out of copyright. Verse numbers follow the King James Version.",
+  shareTitle: "Share this app", shareHint: "Scan this code with a phone camera to open the app.", moreApps: "More apps:", wa: "Share on WhatsApp", copy: "Copy link", more: "More…", copied: "Link copied.", copyFail: "Press and hold the address to copy it.", shareMsg: "Verse Tiles: turn any Bible verse into nine Peranakan-style tiles. Free, and works offline.", preview: "Private preview. The app itself is at this address.",
+  update: "A new version is ready. Tap to load it.", install: "On iPhone: tap Share in Safari, then Add to Home Screen.",
+  v: { love: "Love", peace: "Peace", hope: "Hope", healing: "Healing", joy: "Joy", faith: "Faith", light: "Light", word: "The Word" },
+  w: { kebaya: "Kebaya", kerosang: "Kerosang", pending: "Silver belt", sarong: "Sarong", manek: "Beaded slippers" },
+  wd: { kebaya: "The lace blouse, over a batik sarong", kerosang: "Brooches on a chain, to close the kebaya", pending: "Linked silver panels and a buckle, over the folds of a skirt", sarong: "Batik flowers and butterflies, with an orange panel", manek: "The beadwork on the slippers, one bead at a time" },
+  vd: { love: "Four hearts", peace: "Two doves and an olive branch", hope: "Four anchors", healing: "The tree of life, with twelve fruits", joy: "The desert rose", faith: "A cross", light: "A lamp flame", word: "An open Bible" }
+},
+zh: {
+  html: "zh-Hans", code: "中文", app: "经文花砖", tag: "每节经文，九块花砖",
+  navMake: "做花砖", navRead: "读花砖", navKey: "对照表", size: "字体大小", share: "分享", close: "关闭",
+  book: "书卷", chapter: "章", verse: "节", ot: "旧约", nt: "新约",
+  value: "主题砖", layout: "排法", square: "方形", row: "一行", wall: "整面墙",
+  ready: "可以先试这些经文", loading: "正在载入经文……", textFail: "经文载入不了。请先连网打开一次，之后就会留在手机里。花砖本身没有错。",
+  whyWord: "因为英文经文里有“{w}”这个字。觉得别的更合适，点一下就能换。", whyNone: "这节经文没有直接提到其他主题，所以用打开的圣经。觉得别的更合适，点一下就能换。", whyPick: "这是您选的。", whySet: "这是为这节经文建议的。觉得别的更合适，点一下就能换。",
+  reads: "这组花砖怎么读", rBook: "金框：{d}，第{n}卷，{name}", rPic: "中间那块是{name}的记号：{m}", rVal: "主题砖：{v}", rWear: "娘惹服饰，不算在数字里：{w}", noVal: "这一节的九个位置都放了数字，所以主题砖只出现在“整面墙”的排法里。", rCh: "红框：第{n}章", rVs: "蓝框：第{n}节",
+  savePic: "保存图片", savePrint: "印刷文件", sendSet: "用 WhatsApp 发送", order: "这组用到的花砖（{n}块）", orderHint: "点一块花砖，可以单独保存它的印刷文件。",
+  sendMsg: "花砖经文：{ref}", merged: "和合本把这一节和相邻的一节合在一起，所以两节一起显示。", src: "和合本",
+  saveTitle: "保存", saveHint: "长按图片就能保存，也可以按下面的按钮。", save: "保存文件", shareFile: "分享", saved: "已保存。", saveFail: "这个浏览器保存不了文件，请长按图片保存。", making: "正在画……",
+  printHint: "这是线条图文件（SVG），印多大都清楚，印花砖的厂家可以直接打开。",
+  readTitle: "读一组花砖", readHint: "看着墙上的花砖，看到哪朵花就点哪朵，先点金框的。", skip: "这些跳过。它们是服饰，没有数字。", pickPic: "也可以直接点书卷花砖", gold: "金框", maroon: "红框", blue: "蓝框", undo: "退一步", clear: "重新开始",
+  need2: "先点两朵金框的花。", noBook: "没有第{n}卷。圣经只有第1到第66卷，请再看一次金框花砖。", needC: "再点红框花砖。", needV: "再点蓝框花砖。", noCh: "{name}共有{m}章，请再看一次红框花砖。", noVs: "{ref}共有{m}节，请再看一次蓝框花砖。", zero: "这里的数字不会用空圆圈开头，请再看一次那块花砖。", openSet: "显示这组花砖",
+  keyTitle: "对照表", s1: "看边框。金框是书卷，红框是章，蓝框是节。", s2: "数花瓣。有几片花瓣就是几。空圆圈是0。", s3: "两朵金框的花是书卷的号码，中间那块是这卷书自己的记号。",
+  morseTitle: "它也是真的摩斯密码", morseText: "四边的圆点和长条，用摩斯密码写出同一个数字。请从左到右读最上面的一边。四边都一样，所以花砖怎么转，读出来都对。书卷花砖没有摩斯密码。",
+  numbers: "十朵花", values: "八块主题砖", valuesHint: "主题砖放在章的数字旁边；诗篇100到150篇，就放在节的数字旁边。它表达经文的重点，不算在数字里。", clothes: "五块服饰花砖", clothesHint: "图案取自传统的娘惹服饰，用来补密码留下的空位。它们没有边框，也没有摩斯密码，所以不算在数字里。同一节经文，每次都是同一款。", plains: "纯绿的花砖是停顿，只出现在“整面墙”的排法里。", books: "66卷书的花砖", series: "同一系列的书卷用同一个记号。数一数每个角的红玫瑰：一朵是第一本，两朵是第二本，三朵是第三本。", saveKey: "把对照表存成图片",
+  whyTitle: "为什么是九块", whyText: "如果用英文把约翰福音3:16一个字母一个字母拼出来，要113块花砖；最长的以斯帖记8:9要426块。只写出处的话，圣经里每一节都是九块，总共110款花砖：66款书卷、30款数字、8款主题、5款服饰、1款纯色砖。",
+  designTitle: "关于设计", designText: "花砖沿用教会的娘惹花砖概念：方形边框，同一个记号围着中间的花重复排列，四角和旁边的花砖相连，中间穿插娘惹服饰的图案。110款都是重新画的，没有照抄别人的作品。记号和它们的意思是本软件自己选的，不代表教会的说法。",
+  srcTitle: "圣经译本", srcText: "英文：英王钦定本（King James Version）。中文：1919年和合本。两个译本都已过版权期。节数按照英王钦定本。",
+  shareTitle: "分享这个软件", shareHint: "用手机相机扫这个码，就能打开软件。", moreApps: "更多软件：", wa: "用 WhatsApp 分享", copy: "复制链接", more: "更多……", copied: "链接已复制。", copyFail: "请长按网址复制。", shareMsg: "经文花砖：把任何一节圣经变成九块娘惹风格花砖。免费，离线也能用。", preview: "私人预览。正式的软件在这个网址。",
+  update: "新版本已就绪，点此更新。", install: "iPhone：在 Safari 点“分享”，再点“添加到主屏幕”。",
+  v: { love: "爱", peace: "平安", hope: "盼望", healing: "医治", joy: "喜乐", faith: "信心", light: "光", word: "神的话" },
+  w: { kebaya: "可巴雅", kerosang: "胸针", pending: "银腰带", sarong: "纱笼", manek: "珠鞋" },
+  wd: { kebaya: "蕾丝上衣，下面是峇迪纱笼", kerosang: "用链子连起来的胸针，用来扣住可巴雅", pending: "一节一节相连的银片和带扣，后面是裙子的褶", sarong: "峇迪花卉和蝴蝶，中间一幅橙色", manek: "珠鞋上的珠绣，一颗一颗绣上去" },
+  vd: { love: "四颗心", peace: "两只鸽子和橄榄枝", hope: "四个锚", healing: "生命树，结十二样果子", joy: "沙漠里的玫瑰", faith: "十字架", light: "灯火", word: "打开的圣经" }
+},
+ms: {
+  html: "ms", code: "BM", app: "Jubin Ayat", tag: "Setiap ayat Alkitab, sembilan jubin",
+  navMake: "Buat", navRead: "Baca", navKey: "Kunci", size: "Saiz teks", share: "Kongsi", close: "Tutup",
+  book: "Kitab", chapter: "Bab", verse: "Ayat", ot: "Perjanjian Lama", nt: "Perjanjian Baru",
+  value: "Jubin nilai", layout: "Susunan", square: "Segi empat", row: "Satu baris", wall: "Dinding",
+  ready: "Ayat untuk bermula", loading: "Memuatkan ayat…", textFail: "Teks ayat tidak dapat dimuatkan. Buka aplikasi ini sekali dengan internet dan teks akan kekal dalam telefon. Jubinnya tetap betul.",
+  whyWord: "Dipilih kerana ayat bahasa Inggeris menyebut “{w}”. Ketik jubin lain jika lebih sesuai.", whyNone: "Ayat ini tidak menyebut nilai yang lain, jadi ia mendapat Alkitab terbuka. Ketik jubin lain jika lebih sesuai.", whyPick: "Pilihan anda.", whySet: "Dicadangkan untuk ayat ini. Ketik jubin lain jika lebih sesuai.",
+  reads: "Cara membaca set ini", rBook: "Bingkai emas: {d} ialah kitab {n}, {name}", rPic: "Jubin di antaranya ialah lambang {name}: {m}", rVal: "Jubin nilai: {v}", rWear: "Pakaian Peranakan, bukan sebahagian daripada nombor: {w}", noVal: "Nombor mengisi kesembilan-sembilan tempat di sini, jadi jubin nilai hanya muncul dalam susunan Dinding.", rCh: "Bingkai merah: bab {n}", rVs: "Bingkai biru: ayat {n}",
+  savePic: "Simpan gambar", savePrint: "Fail cetak", sendSet: "Hantar di WhatsApp", order: "Jubin dalam set ini ({n})", orderHint: "Ketik satu jubin untuk menyimpan fail cetaknya.",
+  sendMsg: "{ref} dalam jubin", merged: "Versi Cina menggabungkan ayat ini dengan ayat bersebelahan, jadi kedua-duanya ditunjukkan.", src: "King James Version. Kami tidak menemui Alkitab Melayu lengkap yang bebas dicetak semula, jadi sila baca ayat ini dalam Alkitab anda.",
+  saveTitle: "Simpan", saveHint: "Tekan lama pada gambar untuk menyimpannya, atau guna butang di bawah.", save: "Simpan fail", shareFile: "Kongsi", saved: "Disimpan.", saveFail: "Pelayar ini tidak dapat menyimpan fail. Tekan lama pada gambar.", making: "Sedang melukis…",
+  printHint: "Ini fail lukisan garis (SVG). Ia kekal tajam pada semua saiz, dan pencetak jubin boleh membukanya.",
+  readTitle: "Baca satu set jubin", readHint: "Lihat dinding. Ketik bunga yang anda nampak pada setiap jubin, bermula dengan bingkai emas.", skip: "Langkau yang ini. Ia pakaian dan tiada nombor.", pickPic: "Atau pilih kitab melalui jubinnya", gold: "Emas", maroon: "Merah", blue: "Biru", undo: "Undur", clear: "Mula semula",
+  need2: "Ketik dua bunga berbingkai emas.", noBook: "Tiada kitab {n}. Alkitab ada kitab 1 hingga 66, jadi semak jubin emas.", needC: "Sekarang jubin merah.", needV: "Sekarang jubin biru.", noCh: "{name} ada {m} bab, jadi semak jubin merah.", noVs: "{ref} ada {m} ayat, jadi semak jubin biru.", zero: "Nombor di sini tidak bermula dengan gelang kosong, jadi semak jubin itu.", openSet: "Tunjukkan jubin ini",
+  keyTitle: "Kunci", s1: "Lihat bingkai. Emas ialah kitab, merah ialah bab, biru ialah ayat.", s2: "Kira kelopak bunga. Itulah nombornya. Gelang kosong ialah 0.", s3: "Dua bunga berbingkai emas memberi nombor kitab. Jubin di antaranya ialah lambang kitab itu.",
+  morseTitle: "Ia juga kod Morse sebenar", morseText: "Manik dan bar di setiap sisi mengeja nombor yang sama dalam kod Morse. Baca sisi atas dari kiri ke kanan. Keempat-empat sisi sama, jadi jubin yang dipusing tetap dibaca dengan betul. Jubin kitab tiada kod Morse.",
+  numbers: "Sepuluh bunga", values: "Lapan jubin nilai", valuesHint: "Jubin nilai terletak di sebelah nombor bab. Dalam Mazmur 100 hingga 150, ia terletak di sebelah nombor ayat. Ia menunjukkan inti ayat dan bukan sebahagian daripada nombor.", clothes: "Lima jubin pakaian", clothesHint: "Coraknya daripada pakaian tradisional Peranakan dan mengisi tempat yang dibiarkan kosong oleh kod. Ia tiada bingkai dan tiada kod Morse, jadi ia bukan sebahagian daripada nombor. Setiap ayat sentiasa mendapat jubin yang sama.", plains: "Jubin hijau kosong ialah tanda berhenti. Ia hanya muncul dalam susunan Dinding.", books: "Jubin 66 kitab", series: "Kitab yang bersiri berkongsi satu lambang. Kira bunga ros merah di setiap sudut: satu ialah kitab pertama, dua kitab kedua, tiga kitab ketiga.", saveKey: "Simpan kunci sebagai gambar",
+  whyTitle: "Mengapa sembilan jubin", whyText: "Mengeja setiap huruf Yohanes 3:16 dalam bahasa Inggeris memerlukan 113 jubin, dan ayat terpanjang, Ester 8:9, memerlukan 426. Dengan kod rujukan, setiap ayat Alkitab hanya memerlukan sembilan jubin, dengan 110 reka bentuk semuanya: 66 kitab, 30 nombor, 8 nilai, 5 pakaian dan 1 jubin kosong.",
+  designTitle: "Tentang reka bentuk", designText: "Jubin ini mengikut idea Peranakan gereja: bingkai segi empat, satu lambang yang berulang di sekeliling bunga, sudut yang bersambung dengan jubin sebelah, dan corak pakaian Peranakan di antaranya. Kesemua 110 ialah lukisan baharu, jadi karya orang lain tidak ditiru. Lambang dan maknanya ialah pilihan aplikasi ini sendiri, bukan kenyataan gereja.",
+  srcTitle: "Teks Alkitab", srcText: "Bahasa Inggeris: King James Version. Bahasa Cina: Chinese Union Version, 1919. Tempoh hak cipta kedua-duanya sudah tamat. Nombor ayat mengikut King James Version.",
+  shareTitle: "Kongsi aplikasi ini", shareHint: "Imbas kod ini dengan kamera telefon untuk membuka aplikasi.", moreApps: "Lagi aplikasi:", wa: "Kongsi di WhatsApp", copy: "Salin pautan", more: "Lagi…", copied: "Pautan disalin.", copyFail: "Tekan lama pada alamat untuk menyalinnya.", shareMsg: "Jubin Ayat: tukar mana-mana ayat Alkitab kepada sembilan jubin gaya Peranakan. Percuma, dan boleh digunakan tanpa internet.", preview: "Pratonton peribadi. Aplikasi sebenar ada di alamat ini.",
+  update: "Versi baharu sudah sedia. Ketik untuk memuatkannya.", install: "iPhone: ketik Share dalam Safari, kemudian Add to Home Screen.",
+  v: { love: "Kasih", peace: "Damai", hope: "Harapan", healing: "Sembuh", joy: "Sukacita", faith: "Iman", light: "Terang", word: "Firman" },
+  w: { kebaya: "Kebaya", kerosang: "Kerosang", pending: "Tali pinggang perak", sarong: "Sarung", manek: "Kasut manek" },
+  wd: { kebaya: "Baju renda di atas sarung batik", kerosang: "Kerosang berantai untuk mengancing kebaya", pending: "Kepingan perak bersambung dengan kepala tali pinggang, di atas lipatan kain", sarong: "Bunga dan rama-rama batik, dengan panel jingga", manek: "Sulaman manik pada kasut, sebutir demi sebutir" },
+  vd: { love: "Empat hati", peace: "Dua merpati dan ranting zaitun", hope: "Empat sauh", healing: "Pohon kehidupan, dua belas buah", joy: "Mawar gurun", faith: "Salib", light: "Nyala pelita", word: "Alkitab terbuka" }
+}};
+if (typeof module !== "undefined" && module.exports) module.exports = { T: T, BOOKS: BOOKS };
+
+/* What the picture on each book tile stands for, in the three languages, with the verse it comes from.
+   REFS: [chapter, verse] in the book itself, or [book, chapter, verse] when the picture comes from another book. */
+var REFS = [[2,9],[14,22],[6,13],[21,9],[5,22],[6,20],[16,29],[2,17],[16,13],[5,3],[2,12],[11,12],[28,11],[3,17],[7,10],[4,17],[5,2],[38,1],[33,2],[6,6],[3,1],[4,3],
+  [40,31],[18,3],[1,16],[1,16],[6,22],[2,19],[1,4],[7,8],[1,4],[1,17],[6,8],[1,7],[3,19],[1,12],[1,8],[4,2],[4,2],[2,9],[4,39],[2,7],[15,5],[2,3],
+  [5,8],[13,12],[3,18],[5,22],[6,16],[3,14],[3,14],[4,16],[2,1],[4,12],[4,2],[3,5],[1,16],[4,14],[5,7],[40,16,19],[40,16,19],[1,7],[1,4],[1,4],[1,13],[1,8]];
+var MEAN = (function () {
+  /* one phrase per picture; a series repeats its phrase */
+  var FIRST = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 54, 56, 57, 58, 59, 60, 62, 65, 66];
+  var P = {
+    en: ["The tree of life", "The sea divided", "The altar fire that never goes out", "The brass serpent on a pole", "The two tables of stone", "Trumpets, and Jericho’s wall falling", "Samson’s two pillars", "Ruth’s sheaves of grain", "The horn of oil for David", "The king’s crown", "Solomon’s temple", "The scroll of the law", "Building the wall, sword at hand", "The golden sceptre", "The whirlwind", "The harp", "The ant", "A time for everything", "The pomegranate", "Wings as eagles", "The potter’s wheel", "The weeping eye", "A wheel inside a wheel", "The lion with its mouth shut", "Promised in marriage", "The locust", "The plumbline", "A nest among the stars", "The great fish", "Justice and mercy", "The strong hold", "Feet like a deer’s", "Searching with candles", "Wood to build the house", "The gold lampstand and olive trees", "The sun with healing wings", "The star of Bethlehem", "The boat on the calmed sea", "The baby in the manger", "The vine", "Tongues of fire", "The road to the cross", "The mirror", "The fruit of the Spirit", "The shield and sword", "The prize", "Putting on love", "The Lord coming, with a trumpet", "The young pastor’s staff", "Washed clean", "From servant to brother", "The high priest’s breastplate", "The farmer waiting for rain", "Peter’s keys", "Walking in light and truth", "Wandering stars and wild waves", "Alpha and Omega"],
+    zh: ["生命树", "海水分开", "坛上不灭的火", "杆子上的铜蛇", "两块石版", "吹角，耶利哥城墙塌陷", "参孙抱住的两根柱子", "路得的麦捆", "膏大卫的油角", "王的冠冕", "所罗门的圣殿", "律法书", "一手做工，一手拿兵器", "金杖", "旋风", "琴", "蚂蚁", "凡事都有定期", "石榴", "如鹰展翅上腾", "窑匠的转轮", "流泪的眼睛", "轮中套轮", "被封住口的狮子", "聘你永远归我", "蝗虫", "准绳", "在星宿之间搭窝", "大鱼", "行公义，好怜悯", "患难日子的保障", "脚快如母鹿的蹄", "用灯巡查", "取木料建造殿", "金灯台和橄榄树", "公义的日头", "伯利恒的星", "风平浪静的船", "马槽里的婴孩", "葡萄树", "舌头如火焰", "通往十字架的路", "镜子", "圣灵所结的果子", "盾牌和宝剑", "得奖赏", "穿上爱心", "主再来，神的号吹响", "年轻牧者的杖", "重生的洗", "不再是奴仆，是兄弟", "大祭司的胸牌", "农夫等候雨水", "彼得的钥匙", "在光明和真理中行", "流荡的星，海里的狂浪", "阿拉法和俄梅戛"],
+    ms: ["Pokok kehidupan", "Laut terbelah", "Api mazbah yang tidak padam", "Ular tembaga di atas tiang", "Dua loh batu", "Sangkakala, dan tembok Yerikho runtuh", "Dua tiang Simson", "Berkas gandum Rut", "Tanduk minyak untuk Daud", "Mahkota raja", "Bait Salomo", "Gulungan hukum Taurat", "Membina tembok, pedang di sisi", "Tongkat emas raja", "Angin puting beliung", "Kecapi", "Semut", "Segala sesuatu ada masanya", "Buah delima", "Sayap seperti rajawali", "Roda tukang periuk", "Mata yang menangis", "Roda di dalam roda", "Singa yang ditutup mulutnya", "Janji perkahwinan", "Belalang", "Tali unting-unting", "Sarang di antara bintang", "Ikan besar", "Keadilan dan belas kasihan", "Kubu yang kuat", "Kaki seperti rusa", "Mencari dengan pelita", "Kayu untuk membina rumah Tuhan", "Kaki pelita emas dan pokok zaitun", "Matahari dengan sayap penyembuh", "Bintang Betlehem", "Perahu di laut yang tenang", "Bayi di dalam palungan", "Pokok anggur", "Lidah api", "Jalan ke salib", "Cermin", "Buah Roh", "Perisai dan pedang", "Hadiah kemenangan", "Mengenakan kasih", "Tuhan datang dengan sangkakala", "Tongkat gembala muda", "Dibasuh bersih", "Daripada hamba menjadi saudara", "Tutup dada imam besar", "Petani menunggu hujan", "Kunci Petrus", "Berjalan dalam terang dan kebenaran", "Bintang mengembara dan ombak ganas", "Alfa dan Omega"]
+  }, out = {};
+  Object.keys(P).forEach(function (l) { out[l] = []; for (var n = 1; n <= 66; n++) { var i = 0; while (i + 1 < FIRST.length && FIRST[i + 1] <= n) i++; out[l].push(P[l][i]); } if (P[l].length !== FIRST.length) throw new Error("meanings " + l + " " + P[l].length); });
+  return out;
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = { REFS: REFS, MEAN: MEAN };
+
+/* The 66 book tiles, and near the end the five clothing tiles. Each book tile repeats one sign of the book round a flower, in the manner of a Peranakan tile.
+   EM[n] draws book n on the 200 x 200 grid; a motif is drawn pointing up and turned round the centre. */
+var BOOKART = (function () {
+"use strict";
+const C = { cream: "#F7EEDD", pale: "#FFFAF0", maroon: "#7B1831", wine: "#560E22", red: "#BE2533", gold: "#EDC234", ochre: "#B97F14", forest: "#1E5541", sage: "#8C9C80", navy: "#27336A", peri: "#8A93D0", teal: "#3E9FA8", aqua: "#9ED6D6", rose: "#E88F9C", orange: "#DE6B35" };
+const f = n => String(Math.round(n * 100) / 100), el = (d, c, x = "") => `<path d="${d}" fill="${c}" ${x}/>`, circ = (x, y, r, c, e = "") => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}" ${e}/>`;
+const line = (c, w) => `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const ring = (n, b, o = 0) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${f(o + i * 360 / n)})">${b}</g>`).join("");
+const fan = (n, b, mid, st) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${f(mid + (i - (n - 1) / 2) * st)})">${b}</g>`).join("");
+const at = (x, y, b, r = 0, s = 1) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(r)}) scale(${s})">${b}</g>`, flip = b => `<g transform="scale(-1 1)">${b}</g>`, both = b => b + flip(b);
+const pt = (a, b, w) => { const L = b - a; return `M0 ${f(-a)}C${f(w * 1.25)} ${f(-a - L * .3)} ${f(w * 1.1)} ${f(-a - L * .72)} 0 ${f(-b)}C${f(-w * 1.1)} ${f(-a - L * .72)} ${f(-w * 1.25)} ${f(-a - L * .3)} 0 ${f(-a)}Z`; };
+const rd = (a, b, w) => { const L = b - a; return `M0 ${f(-a)}C${f(w * .7)} ${f(-a - L * .25)} ${f(w * 1.5)} ${f(-b)} 0 ${f(-b)}C${f(-w * 1.5)} ${f(-b)} ${f(-w * .7)} ${f(-a - L * .25)} 0 ${f(-a)}Z`; };
+const ball = (id, a, b) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const pool = (id, a, b, r = 95) => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${r}"><stop offset=".15" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const scoop = (o, r) => `M${-o + r} ${-o}H${o - r}A${r} ${r} 0 0 0 ${o} ${-o + r}V${o - r}A${r} ${r} 0 0 0 ${o - r} ${o}H${-o + r}A${r} ${r} 0 0 0 ${-o} ${o - r}V${-o + r}A${r} ${r} 0 0 0 ${-o + r} ${-o}Z`;
+const DEFS = ball("e-grape", "#D7A3C4", "#64204F") + ball("e-fruit", "#F08B86", "#A5182C") + ball("e-crown", "#7FB394", "#1E5541") + pool("e-crown2", "#3F8468", "#1A4A39") + pool("e-sea", "#8FD0D0", "#1F7480") + pool("e-cobalt", "#4556A8", "#1D2759") + pool("e-mar", "#A02A48", "#5F1026") + pool("e-sand", "#F9E59A", "#E3B23C") + pool("e-brick", "#E08A5E", "#B04A2C") + pool("e-turq", "#CFEAE2", "#6FBDB9") + pool("e-honey", "#F6D79A", "#D9963F") + pool("e-pink", "#F6C3CB", "#D9758C") + pool("e-fuch", "#D9688A", "#96304F") + pool("e-peri", "#C9CDEE", "#8089C9") + pool("e-sage", "#DDE4D0", "#A3B495") + pool("e-creamg", "#FFFAF0", "#F0E2C6") + pool("e-dusk", "#5B4A8A", "#2C2350") + pool("e-stone", "#F3ECDD", "#C5B99F") + ball("e-pearl", "#FFFFFF", "#DCCFB4") + ball("e-ruby", "#F27C86", "#9C1230") + ball("e-saph", "#8FA2EA", "#25357F") + ball("e-emer", "#8ED1AC", "#17614A") + ball("e-amber", "#FBE08A", "#CF8A1B") + ball("e-pch", "#FCE3C8", "#E07A86") + ball("e-drop", "#E4F7F6", "#3E9FA8") + '<clipPath id="e-clip"><path d="M-100 -100H100V100H-100Z"/></clipPath><clipPath id="e-in"><path d="' + scoop(89.500, 37) + '"/></clipPath><linearGradient id="e-horn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A3D"/><stop offset="1" stop-color="#5E3212"/></linearGradient><clipPath id="e-jon"><path d="M-30 -47C-22 -66 -2 -76 18 -66C25 -62 30 -56 33 -49C27 -47 22 -45 17 -44C2 -41 -14 -40 -26 -44Z"/></clipPath><linearGradient id="e-fin" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F6B25A"/><stop offset="1" stop-color="#DE6B35"/></linearGradient>';
+
+/* the frame every book tile shares: gold ground, scooped corners, and a quarter flower that joins its neighbours */
+const CORNER = ["url(#vt-green)", "url(#vt-teal)", "url(#vt-red)", "url(#vt-navy)", "url(#vt-rose)"];
+const frame = (ground, edge, body, bare, cc = 0) => `<g clip-path="url(#e-clip)"><path d="M-100 -100H100V100H-100Z" fill="${C.gold}"/>` + el(scoop(91, 36), ground, line(edge, 3)) + `<g clip-path="url(#e-in)">${body}</g>` +
+  ring(4, at(-100, -100, ring(8, el(rd(9, 36, 9.5), CORNER[cc], line(C.pale, 1.8)) , 0) + ring(8, el(pt(8, 25, 3.4), C.gold), 22.5) + circ(0, 0, 11, cc === 2 ? C.forest : C.maroon, line(C.pale, 1.8)))) + (bare ? "" : el(scoop(85.500, 38.500), "none", line(C.gold, 1.6))) + "</g>";
+const heart8 = (c1, c2, mid) => ring(8, el(rd(4, 20, 7.200), c1, line(C.pale, 1.5))) + circ(0, 0, 6.5, c2, line(C.pale, 1.5)) + circ(0, 0, 2.6, mid);
+/* a wave curl, the scroll on the church's dove tile family: tail at the origin, curling right */
+const curl = (c, l = C.pale) => el("M0 0C-9 -14 -4 -31 12 -32C25 -32 31 -20 24 -12C19 -6 10 -9 12 -16C14 -20 19 -19 19 -16C22 -22 15 -27 9 -24C1 -20 3 -8 13 0Z", c, line(l, 1.6));
+const quatre = (r, o) => { let d = `M${-o} ${-o}`; const a = [[o, -o], [o, o], [-o, o], [-o, -o]]; a.forEach(p => d += `A${r} ${r} 0 0 1 ${p[0]} ${p[1]}`); return d + "Z"; };
+
+const P = line(C.pale, 1.7), p1 = line(C.pale, 1.3), GR = "url(#vt-green)", GO = "url(#vt-gold)", RE = "url(#vt-red)", RO = "url(#vt-rose)", TE = "url(#vt-teal)", NA = "url(#vt-navy)", MA = "url(#vt-maroon)", WH = "url(#vt-white)", OR = "url(#vt-orange)", BR = "url(#e-brick)", ST = "url(#e-stone)";
+const A = b => ring(4, b), D = b => ring(4, b, 45), sc = (s, b) => `<g transform="scale(${s})">${b}</g>`;
+const leaf = (a, b, w, c = GR) => el(pt(a, b, w), c, p1) + el(`M0 ${f(-a - (b - a) * .15)}V${f(-a - (b - a) * .75)}`, "none", line("#BFD9C4", 1.2));
+const bloom = (n, r, c, mid = C.gold) => ring(n, el(rd(r * .12, r, r * .52 * 5 / n), c, line(C.pale, Math.max(1, r * .1)))) + circ(0, 0, r * .28, mid);
+const rose = r => bloom(5, r, RE) + ring(5, el(rd(r * .1, r * .55, r * .3), RO), 36) + circ(0, 0, r * .2, C.gold);
+/* books in a series: count the roses on each spray, one, two or three */
+const count = k => D(leaf(26, 46, 5) + both(at(0, -34, leaf(0, 20, 4.500), 62)) + el("M0 -26V-52", "none", line(C.forest, 2.200)) + (k === 1 ? at(0, -62, rose(11.500)) : k === 2 ? both(at(9.500, -61, rose(9.500))) : both(at(12.500, -56, rose(8.600))) + at(0, -70, rose(8.600))));
+/* other hearts for the centre */
+const hub6 = (c1, c2) => ring(6, el(pt(3, 20, 6.800), c1, P)) + circ(0, 0, 6, c2, P), hub12 = (c1, c2, r = 19) => ring(12, el(rd(6, r, 4), c1, p1)) + circ(0, 0, 8, c2, P) + ring(6, circ(0, -4.300, 1.300, C.pale));
+const lotus = (c1, c2) => ring(8, el(pt(4, 23, 6), c1, p1), 22.5) + ring(8, el(pt(3, 16, 5), c2, p1)) + circ(0, 0, 4.500, C.gold, p1);
+const lobes = (n, r, d) => { const a = Math.PI / n, R = r * Math.sin(a) * d; let s = ""; for (let i = 0; i <= n; i++) { const t = (2 * i - 1) * a, x = r * Math.sin(t), y = -r * Math.cos(t); s += i ? `A${f(R)} ${f(R)} 0 0 1 ${f(x)} ${f(y)}` : `M${f(x)} ${f(y)}`; } return s + "Z"; };
+const flame = el("M0 0C-13 -3 -17 -17 -10 -28C-9 -22 -6 -20 -4 -23C-7 -34 -1 -43 7 -49C5 -40 15 -33 15 -18C15 -7 9 -1 0 0Z", OR, P) + el("M0 -3C-7 -5 -8 -13 -4 -19C-3 -15 -1 -14 0 -17C0 -24 3 -28 5 -31C5 -25 9 -20 9 -14C9 -8 6 -4 0 -3Z", C.gold);
+const drop = (h, c = "url(#e-drop)") => el(`M0 ${-h}C${f(h * .1)} ${f(-h * .62)} ${f(h * .38)} ${f(-h * .5)} ${f(h * .38)} ${f(-h * .3)}A${f(h * .38)} ${f(h * .36)} 0 0 1 ${f(-h * .38)} ${f(-h * .3)}C${f(-h * .38)} ${f(-h * .5)} ${f(-h * .1)} ${f(-h * .62)} 0 ${-h}Z`, c, p1);
+const star = (n, R, r, c, l = p1) => { let d = ""; for (let i = 0; i < 2 * n; i++) { const t = i * Math.PI / n, q = i % 2 ? r : R; d += (i ? "L" : "M") + f(q * Math.sin(t)) + " " + f(-q * Math.cos(t)); } return el(d + "Z", c, l); };
+const ear = (h, c = GO, n = 4) => { let s = el(`M0 0V${-h + 8}`, "none", line(C.ochre, 1.800)); for (let i = 0; i < n; i++) s += both(at(0, -h + 10 + i * 7.500, el(pt(0, 12, 3.400), c, line(C.pale, .9)), 32)); return s + at(0, -h + 10, el(pt(0, 12, 3.400), c, line(C.pale, .9))); };
+
+const EM = {
+  1: () => { /* Genesis: the tree of life, Genesis 2:9 */
+    const L = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return [17 * Math.sin(a), -58 - 15.500 * Math.cos(a)]; });
+    const tree = el("M-3.600 -44C-3.400 -30 -4 -22 -11 -11H11C4 -22 3.400 -30 3.600 -44Z", "#A8692C", line(C.pale, 1.8)) + L.map(p => circ(p[0], p[1], 10.200, C.pale)).join("") + L.map(p => circ(p[0], p[1], 8.400, "url(#e-crown)")).join("") + circ(0, -58, 16.500, "#2F6E54") +
+      el("M0 -42V-70M0 -49L10 -57M0 -49L-10 -57M0 -58L6.500 -66M0 -58L-6.500 -66", "none", line("#BFD9C4", 2)) + [[0, -75], [16, -65], [-16, -65], [14, -48], [-14, -48]].map(p => circ(p[0], p[1], 4.800, "url(#e-fruit)", line(C.pale, 1.3))).join("");
+    return frame(C.cream, C.forest, ring(4, both(at(2, -30, el(pt(0, 24, 6), "url(#vt-green)", line(C.pale, 1.3)), 40)) + at(0, -56, ring(6, el(rd(1.500, 13, 5), "url(#vt-gold)", line(C.ochre, 1))) + circ(0, 0, 3.200, C.maroon)) + el("M0 -20V-42", "none", line(C.forest, 2.200)), 45) + ring(4, tree) + `<g transform="scale(.74)">${heart8("url(#vt-red)", C.gold, C.maroon)}</g>`); },
+  2: () => { /* Exodus: the sea divided, Exodus 14:22 */
+    const q = el("M14 -14H92V-92H14Z", "url(#e-sea)", line(C.pale, 2));
+    const side = at(17, -33, curl("url(#vt-teal)"), 0, .86) + at(17, -60, curl("url(#vt-teal)"), 0, .86);
+    const quad = q + at(47, -47, fan(5, el(rd(0, 24, 6.500), "#2B8792", line(C.aqua, 1.3)), 45, 27) + circ(0, 0, 5, C.pale)) + side + `<g transform="matrix(0 -1 -1 0 0 0)">${side}</g>`;
+    const path = el("M-10 -12V-88H10V-12Z", "url(#e-sand)") + [-30, -47, -64].map(y => el(`M-5 ${y}L0 ${y - 7}L5 ${y}`, "none", line(C.ochre, 2.4))).join("");
+    return frame(C.gold, C.navy, ring(4, quad) + ring(4, path) + circ(0, 0, 25, C.pale, line(C.ochre, 1.6)) + heart8("url(#vt-red)", C.gold, C.maroon), 1); },
+  16: () => { /* Nehemiah: the wall, with a trowel and a sword, Nehemiah 4:17 */
+    const B = "url(#e-brick)", p = line(C.pale, 1.6), T8 = Math.tan(Math.PI / 8), h = r => r * T8;
+    const side = [-20, 0, 20].map(x => el(`M${x - 5.500} -71V-81H${x + 5.500}V-71Z`, B, p)).join("") + el(`M${f(-h(73))} -73H${f(h(73))}L${f(h(54))} -54H${f(-h(54))}Z`, B) + el(`M${f(-h(66.500))} -66.500H${f(h(66.500))}M${f(-h(60.200))} -60.200H${f(h(60.200))}M-13 -73V-66.500M0 -73V-66.500M13 -73V-66.500M-20 -66.500V-60.200M-7 -66.500V-60.200M7 -66.500V-60.200M20 -66.500V-60.200M-13 -60.200V-54M0 -60.200V-54M13 -60.200V-54`, "none", p) + el(`M${f(-h(73))} -73H${f(h(73))}M${f(-h(54))} -54H${f(h(54))}M${f(h(73))} -73L${f(h(54))} -54`, "none", line(C.pale, 2));
+    const trowel = el("M0 -60C5 -53 11 -46 13 -39C9 -35 4 -34 0 -33.500C-4 -34 -9 -35 -13 -39C-11 -46 -5 -53 0 -60Z", "url(#vt-teal)", line(C.pale, 1.8)) + el("M0 -54V-37", "none", line(C.pale, 1.4)) + el("M0 -34V-28", "none", line(C.navy, 3)) + el("M0 -30C5 -30 4.500 -22 3.500 -15H-3.500C-4.500 -22 -5 -30 0 -30Z", C.maroon, line(C.pale, 1.3));
+    const sword = el("M0 -58L4.200 -50V-30H-4.200V-50Z", "#DDE6EA", line(C.navy, 1.5)) + el("M0 -52V-32", "none", line(C.peri, 1.3)) + el("M-9.500 -31H9.500V-26.500H-9.500Z", C.gold, line(C.ochre, 1)) + el("M-2.300 -26.500H2.300V-18H-2.300Z", C.maroon);
+    return frame("url(#e-crown2)", C.forest, el(`M${f(-h(54))} -54H${f(h(54))}L54 ${f(-h(54))}V${f(h(54))}L${f(h(54))} 54H${f(-h(54))}L-54 ${f(h(54))}V${f(-h(54))}Z`, C.cream) + ring(8, side) + ring(8, el(pt(17, 36, 4.500), "url(#vt-green)", line(C.pale, 1.2)), 22.5) + `<g transform="scale(.86)">${ring(4, trowel) + ring(4, sword, 45)}</g>` + heart8("url(#vt-gold)", C.maroon, C.gold) + ring(4, at(0, -103, ring(5, el(rd(1, 11, 5), "url(#vt-gold)", line(C.pale, 1))) + circ(0, 0, 2.800, C.maroon)), 45), 1); },
+  19: () => { /* Psalms: the harp, Psalm 33:2 */
+    const lyre = el("M-13 -27H13V-32H-13Z", C.ochre) + [-7.500, -2.500, 2.500, 7.500].map(x => el(`M${x} -31V-68`, "none", line(C.pale, 1.5))).join("") + both(el("M0 -21C-20 -21 -27 -33 -24 -46C-22 -56 -14 -60 -15 -70C-15 -76 -21 -79 -25 -75C-29 -71 -24 -66 -21 -69C-22 -62 -31 -58 -32 -45C-33 -27 -20 -15 0 -15Z", "url(#vt-gold)", line(C.pale, 1.4))) + el("M-20 -65H20V-69.500H-20Z", "url(#vt-gold)", line(C.pale, 1.2)) + circ(0, -22, 3.600, C.red, line(C.pale, 1.2));
+    const leaf = el(pt(24, 62, 8), "url(#vt-green)", line(C.pale, 1.5)) + both(at(0, -34, el(pt(0, 24, 5), "url(#vt-green)", line(C.pale, 1.3)), 52)) + at(0, -62, ring(5, el(rd(1, 10, 4.600), "url(#vt-rose)", line(C.pale, 1))) + circ(0, 0, 2.600, C.gold));
+    return frame("url(#e-mar)", C.wine, el(quatre(46, 33), "none", line(C.rose, 1.6)) + ring(4, leaf, 45) + ring(4, at(0, 3, lyre)) + heart8("url(#vt-rose)", C.gold, C.maroon)); },
+  32: () => { /* Jonah: the great fish, Jonah 1:17 */
+    const P = (t, w) => { const a = (-41 + t * 68) * Math.PI / 180, r = 51 + w; return [r * Math.sin(a), -r * Math.cos(a)]; }, hw = t => 15.500 * Math.pow(Math.sin(Math.PI * Math.pow(1 - t, .72) * .985 + .02), .8);
+    const pl = a => a.map((p, i) => (i ? "L" : "M") + f(p[0]) + " " + f(p[1])).join("");
+    const up = [], dn = []; for (let i = 0; i <= 30; i++) { const t = i / 30; up.push(P(t, hw(t))); dn.unshift(P(t, -hw(t))); }
+    const body = pl(up.concat(dn)) + "Z"; let sc = "";
+    for (let i = 0; i < 6; i++) { const t = .15 + i * .098, d = hw(t) * .5; for (let j = -2; j < 2; j++) { const w = (j + (i % 2) * .5) * d, p = P(t, w), q = P(t, w + d), m = P(t - .1, w + d / 2); sc += `M${f(p[0])} ${f(p[1])}Q${f(m[0])} ${f(m[1])} ${f(q[0])} ${f(q[1])}`; } }
+    const tb = P(.03, 0), a0 = -41, tail = at(tb[0], tb[1], el("M4 0C-6 -3 -14 -12 -25 -15C-21 -7 -20 -3 -17 0C-20 3 -21 7 -25 15C-14 12 -6 3 4 0Z", "url(#e-fin)", line(C.pale, 1.6)) + el("M-3 -1L-17 -8M-3 1L-17 8", "none", line(C.pale, 1.2)), a0);
+    const curve = a => `M${f(a[0][0])} ${f(a[0][1])}Q${a.slice(1).map(p => f(p[0]) + " " + f(p[1])).join(" ")}Z`;
+    const fin = el(curve([P(.66, hw(.66) - 2), P(.52, 26), P(.28, 20), P(.36, 15), P(.3, hw(.3) - 2)]).replace(/^(M\S+ \S+Q\S+ \S+ \S+ \S+) (\S+ \S+ \S+ \S+)Z$/, "$1Q$2Z"), "url(#e-fin)", line(C.pale, 1.6)) + el(curve([P(.6, -hw(.6) + 2), P(.46, -24), P(.32, -21), P(.4, -15), P(.38, -hw(.38) + 2)]).replace(/^(M\S+ \S+Q\S+ \S+ \S+ \S+) (\S+ \S+ \S+ \S+)Z$/, "$1Q$2Z"), "url(#e-fin)", line(C.pale, 1.6));
+    const g = [P(.74, 12), P(.69, 0), P(.74, -12)], eye = P(.85, 4), mo = [P(.985, -1), P(.9, -5)];
+    const fish = tail + fin + el(body, "url(#e-fish)", line(C.pale, 2)) + `<clipPath id="e-fb"><path d="${body}"/></clipPath><g clip-path="url(#e-fb)">${el(sc, "none", line(C.orange, 1.5))}</g>` + el(body, "none", line(C.pale, 2)) + el(`M${f(g[0][0])} ${f(g[0][1])}Q${f(g[1][0])} ${f(g[1][1])} ${f(g[2][0])} ${f(g[2][1])}`, "none", line(C.orange, 2.2)) + circ(eye[0], eye[1], 3.400, C.pale, line(C.navy, 1.2)) + circ(eye[0], eye[1], 1.500, C.navy) + el(`M${f(mo[0][0])} ${f(mo[0][1])}L${f(mo[1][0])} ${f(mo[1][1])}`, "none", line(C.orange, 1.8));
+    return frame("url(#e-cobalt)", C.navy, ring(12, at(-8, -73, curl("#2F8C97", C.aqua), 0, .46), 15) + ring(4, fish) + ring(8, at(-4, -17, curl(C.teal, C.aqua), 0, .36)) + heart8("url(#vt-white)", C.gold, C.maroon), 1); },
+  43: () => { /* John: the true vine, John 15:5 */
+    let g = ""; [[-12, 0, 12], [-18, -6, 6, 18], [-12, 0, 12], [-6, 6], [0]].forEach((r, i) => r.forEach(x => g += circ(x, -35 - i * 9.200, 6.300, "url(#e-grape)", line(C.pale, 1.3))));
+    const leaf = el("M0 -32C-3 -27 -10 -25 -16 -28C-20 -31 -20 -35 -18 -38C-25 -38 -31 -43 -31 -49C-30 -54 -25 -57 -19 -56C-23 -61 -22 -68 -17 -70C-12 -72 -8 -69 -6.500 -66C-6 -73 -4 -78 0 -83C4 -78 6 -73 6.500 -66C8 -69 12 -72 17 -70C22 -68 23 -61 19 -56C25 -57 30 -54 31 -49C31 -43 25 -38 18 -38C20 -35 20 -31 16 -28C10 -25 3 -27 0 -32Z", "url(#vt-green)", line(C.pale, 1.8)) + el("M0 -32V-73M0 -36L-23 -48M0 -36L23 -48M0 -44L-13 -63M0 -44L13 -63M0 -33L-11 -31M0 -33L11 -31", "none", line("#BFD9C4", 1.7));
+    const tend = both(el("M4 -28C16 -30 26 -37 29 -48C31 -57 24 -61 21 -56C19 -52 24 -50 25 -53", "none", line(C.ochre, 2.200)));
+    return frame(C.cream, C.maroon, ring(4, at(0, -1, leaf, 0, 1.040), 45) + circ(0, 0, 25, "none", line(C.ochre, 4.200)) + ring(12, el("M0 -27.500C3 -27 5 -25 6 -22.500", "none", line("#E9C46A", 1.4))) + ring(4, at(0, 2, g)) + heart8("url(#vt-gold)", C.maroon, C.gold), 1); }
+};
+EM[3] = () => { /* Leviticus: the altar fire that never goes out, 6:13 */
+  const side = at(0, -31, flame, 0, .98) + both(at(20, -31, flame, 14, .72));
+  const altar = el("M-31 -31H31V31H-31Z", ST, P) + [-1, 1].map(s => el(`M-31 ${s * 21}H31M${s * 21} -31V31`, "none", line("#A89A7C", 1.600))).join("") + D(at(0, -44, el("M-8 6C-9 -3 -4 -9 0 -13C4 -9 9 -3 8 6Z", GO, P)));
+  return frame("url(#e-mar)", C.wine, A(side) + altar + circ(0, 0, 21.500, BR, P) + heart8(GO, C.maroon, C.gold), 1); };
+EM[4] = () => { /* Numbers: the brass serpent on a pole, 21:9 */
+  const S = "M-10 -25C2 -23 13 -27 12 -33C11 -39 -12 -39 -13 -46C-14 -53 13 -52 13 -59C13 -66 -11 -64 -12 -71C-12 -77 -4 -79 3 -80", pole = (a, b) => el(`M-2.800 ${b}V${a}H2.800V${b}`, "#A8692C") + el(`M-2.800 ${b}V${a}M2.800 ${a}V${b}`, "none", p1);
+  const m = pole(-88, -20) + el("M-17 -88H17V-83H-17Z", "#A8692C", p1) + el(S, "none", line(C.pale, 8.600)) + el(S, "none", line(C.gold, 5.600)) + el(S, "none", 'stroke="#B97F14" stroke-width="5.600" stroke-dasharray="1.300 4"') + pole(-56, -49) + pole(-29, -20) + el("M20 -78L25 -76M20 -78L25 -80", "none", line(RE.startsWith("#") ? RE : C.red, 1.400)) + el("M0 -81C5 -87 15 -84 21 -78C15 -73 6 -73 1 -77Z", "#F4D25C", p1) + circ(12, -79.500, 1.400, C.navy);
+  return frame("url(#e-cobalt)", C.navy, circ(0, 0, 52, "none", line(C.peri, 1.6)) + D(leaf(22, 66, 8) + both(at(0, -34, leaf(0, 26, 6), 48)) + at(0, -70, bloom(5, 9, RE))) + A(m) + heart8(OR, C.gold, C.maroon), 0, 3); };
+EM[5] = () => { /* Deuteronomy: the two tables of stone, 5:22 */
+  const t = el("M2 -36V-66C2 -80 27 -80 27 -66V-36Z", ST, line(C.pale, 2)) + el("M5.500 -39.500V-66C5.500 -75.500 23.500 -75.500 23.500 -66V-39.500Z", "none", line("#A5987B", 1.300)) + [-64, -57.500, -51, -44.500].map(y => el(`M9.500 ${y}H19.500`, "none", line("#8B7D60", 2))).join("");
+  return frame("url(#e-sage)", C.forest, el(quatre(44, 34), C.forest, line(C.gold, 2)) + D(leaf(30, 74, 9) + both(at(0, -44, leaf(0, 24, 5.500), 50)) + at(0, -52, bloom(6, 8.500, GO, C.maroon))) + A(both(t)) + lotus(GO, RE), 1); };
+EM[6] = () => { /* Joshua: seven trumpets round Jericho's falling wall, 6:20 */
+  const H = "M-3 -36C-9 -48 -10 -60 -3 -70L-9 -82C0 -88 13 -87 19 -80L9 -68C4 -58 3 -48 4 -36Z", h = el(H, "url(#e-sand)", P) + el("M-9 -82C0 -88 13 -87 19 -80C10 -78 0 -78 -9 -82Z", C.ochre, p1) + el("M-7.500 -53H3.500M-3.800 -43H3.800", "none", line(C.maroon, 2.400));
+  const wall = r => ring(10, el(`M${f(-r * .29)} ${f(-r * .957)}A${r} ${r} 0 0 1 ${f(r * .29)} ${f(-r * .957)}L${f((r - 9) * .27)} ${f(-(r - 9) * .957)}A${r - 9} ${r - 9} 0 0 0 ${f(-(r - 9) * .27)} ${f(-(r - 9) * .957)}Z`, BR, p1));
+  return frame("url(#e-turq)", C.teal, ring(7, at(0, -62, el("M-5 -4L4 -6L6 3L-4 5Z", BR, p1), 20) + "", 360 / 14) + ring(7, at(-3, -78, el("M-4 -4L4 -3L3 4L-5 3Z", BR, p1), -18), 360 / 14) + ring(7, h) + circ(0, 0, 34, C.cream, P) + wall(33) + `<g transform="rotate(18)">${wall(23.500)}</g>` + circ(0, 0, 14, C.maroon, P) + star(8, 11, 5, C.gold, ""), 1, 1); };
+EM[7] = () => { /* Judges: Samson's two pillars, 16:29 */
+  const top = el("M-9 -84H9V-79H-9ZM-7 -79H7L6 -74H-6Z", GO, p1) + el("M-5.500 -74H5.500L5.500 -57L1 -52L-1.500 -59L-5.500 -54Z", ST, P) + el("M-2 -72V-61M2 -72V-58", "none", line("#A5987B", 1.300));
+  const bot = el("M-5.500 -48L-1.500 -53L1 -46L5.500 -51V-29H-5.500Z", ST, P) + el("M-2 -47V-31M2 -45V-31", "none", line("#A5987B", 1.300)) + el("M-8 -29H8V-23.500H-8Z", GO, p1);
+  const col = at(13.500, 0, `<g transform="rotate(5 0 -52)">${top}</g>` + bot);
+  return frame("url(#e-brick)", C.wine, D(ring(1, both(at(3, -34, el("M0 0C2 -12 14 -14 17 -24C22 -14 16 -1 4 2Z", GR, p1)))) + leaf(28, 66, 8) + at(0, -68, bloom(5, 10, GO, C.maroon))) + A(both(col)) + circ(0, 0, 21, C.wine, line(C.gold, 1.800)) + sc(.9, heart8(RO, C.gold, C.maroon)), 1, 4); };
+EM[8] = () => { /* Ruth: gathering grain, 2:17 */
+  const sheaf = [-34, -20, 20, 34, -8, 8].map(a => at(0, -42, ear(41, "#E5AE2B", 4), a)).join("") + at(0, -42, ear(44, "#F3CC55", 4)) + el("M0 -42C-4 -34 -10 -28 -16 -23C-6 -21 6 -21 16 -23C10 -28 4 -34 0 -42Z", GO, P) + el("M0 -38V-23M-4 -34L-9 -24M4 -34L9 -24", "none", line(C.ochre, 1.400)) + el("M-8 -45C-3 -42 3 -42 8 -45L7.500 -38.500C3 -36 -3 -36 -7.500 -38.500Z", C.red, p1);
+  return frame("url(#e-crown2)", C.forest, D(el("M0 -22V-50", "none", line("#9CC3A6", 2)) + both(at(0, -30, leaf(0, 20, 5, "#7FB394"), 44)) + at(0, -60, bloom(6, 13, RE, C.navy) + ring(6, circ(0, -5.500, 1.100, C.gold)))) + A(sheaf) + sc(.86, heart8(RE, C.gold, C.maroon)), 1, 2); };
+/* Samuel: the horn of oil poured out, 1 Samuel 16:13, 2 Samuel 5:3 */
+const samuel = (g, e, k, cc) => { const h = el("M9 -20C-10 -22 -27 -34 -27 -53C-27 -72 -12 -83 5 -83L16 -65C3 -66 -9 -62 -11 -52C-13 -41 -5 -31 9 -20Z", "url(#e-horn)", P) + el("M-24.500 -44L-11 -46M-20.500 -36L-9 -41", "none", line("#FBE8C8", 1.800)) + el("M-14 -78L-4 -62", "none", line(C.gold, 3.400)) + el("M5 -84C10 -88 21 -72 17 -65C11 -62 1 -78 5 -84Z", GO, p1) + el("M8 -80C11 -81 16 -72 15 -68C12 -68 7 -76 8 -80Z", C.wine) + at(22, -53, drop(13, "url(#e-amber)")) + at(24, -38, drop(9, "url(#e-amber)"));
+  return frame(g, e, count(k) + A(h) + lotus(RE, GO), 1, cc); };
+EM[9] = () => samuel("url(#e-creamg)", C.maroon, 1, 0); EM[10] = () => samuel("url(#e-sea)", C.navy, 2, 1);
+/* Kings: the crown, 1 Kings 2:12, 2 Kings 11:12 */
+const kings = (g, e, k, cc) => { const c = el("M-22 -46L-29 -70L-14 -59L0 -82L14 -59L29 -70L22 -46Z", GO, P) + el("M-22 -46C-8 -50 8 -50 22 -46L20 -35C8 -39 -8 -39 -20 -35Z", C.ochre, P) + circ(0, -84, 3.600, "url(#e-pearl)", p1) + both(circ(29, -72, 3.400, "url(#e-pearl)", p1) + circ(12, -42.200, 2.800, "url(#e-saph)", p1)) + circ(0, -43.300, 3.400, "url(#e-ruby)", p1) + el("M0 -72C5 -64 5 -60 0 -54C-5 -60 -5 -64 0 -72Z", "url(#e-ruby)", p1) + el("M0 -36V-20", "none", line(C.gold, 2));
+  return frame(g, e, count(k) + A(c) + hub12(GO, C.maroon), 0, cc); };
+EM[11] = () => kings("url(#e-mar)", C.wine, 1, 0); EM[12] = () => kings("url(#e-cobalt)", C.navy, 2, 3);
+/* Chronicles: Solomon's temple, 1 Chronicles 28:11, 2 Chronicles 3:17 */
+const chron = (g, e, k, cc) => { const t = el("M-24 -27H24V-32H-24ZM-20 -32H20V-37H-20Z", ST, p1) + el("M-18 -37V-68H18V-37Z", ST, P) + el("M-8 -37V-58A8 8 0 0 1 8 -58V-37Z", C.maroon, P) + el("M0 -66V-37M-4.500 -46V-55M4.500 -46V-55", "none", line(C.gold, 1.500)) + el("M-22 -68H22V-74H-22Z", GO, P) + [-14, 0, 14].map(x => at(x, -74, el("M-5.500 0C-6 -6 -3 -8 0 -11C3 -8 6 -6 5.500 0Z", GO, p1))).join("") + both(el("M10.500 -37V-63H16V-37Z", OR, p1) + circ(13.200, -65, 3.200, C.gold, p1));
+  return frame(g, e, count(k) + A(t) + heart8(GO, C.maroon, C.gold), 1, cc); };
+EM[13] = () => chron("url(#e-sage)", C.forest, 1, 0); EM[14] = () => chron("url(#e-pink)", C.maroon, 2, 4);
+EM[15] = () => { /* Ezra: the scroll of the law, 7:10 */
+  const s = el("M-26 -72C-10 -76 10 -68 26 -72V-46C10 -42 -10 -50 -26 -46Z", WH, line(C.ochre, 1.400)) + [-65, -59, -53].map(y => el(`M-17 ${y}C-6 ${y - 2.500} 6 ${y + 2.500} 17 ${y}`, "none", line("#A8794C", 1.900))).join("") + both(el("M24 -76H32V-42H24Z", C.maroon, P) + el("M25.500 -76V-81.500H30.500V-76ZM25.500 -42V-36.500H30.500V-42Z", C.gold, p1));
+  return frame("url(#e-turq)", C.teal, el(lobes(8, 47, 1.250), "#2F8C97", P) + D(leaf(20, 40, 6) + both(at(0, -58, leaf(0, 20, 5), 60)) + leaf(56, 82, 7)) + A(s) + star(8, 27, 13, C.gold, P) + sc(.72, heart8(RE, C.gold, C.maroon)), 1, 2); };
+const heart = (s, c = RE) => sc(s, el("M0 14C-20 0 -18 -16 -9 -16C-4 -16 -1 -13 0 -9C1 -13 4 -16 9 -16C18 -16 20 0 0 14Z", c, line(C.pale, 1.8)));
+const cloud = (c = WH, l = C.pale) => el("M-20 8C-29 8 -30 -4 -21 -5C-22 -15 -9 -18 -5 -11C-1 -20 14 -18 13 -7C24 -9 28 7 17 8Z", c, line(l, 1.8)) + el("M-15 3C-20 3 -20 -2 -16 -2M-3 3C-9 2 -8 -6 -2 -5M12 3C6 3 6 -3 11 -3", "none", line(l === C.pale ? C.peri : l, 1.5));
+EM[17] = () => { /* Esther: the golden sceptre, 5:2 */
+  const s = (L, k) => el(`M-2.300 -20H2.300L1.800 ${-L + 16}H-1.800Z`, GO, p1) + [0, 1].map(i => el(`M-5 ${-30 - i * 9}C-2 ${-33 - i * 9} 2 ${-33 - i * 9} 5 ${-30 - i * 9}C2 ${-27 - i * 9} -2 ${-27 - i * 9} -5 ${-30 - i * 9}Z`, C.ochre, p1)).join("") + at(0, -L + 11, sc(1.250, both(el("M0 6C-4 -2 -12 2 -15 -6C-7 -9 -3 -6 0 0Z", GO, p1)) + el(pt(-2, 15, 5.500), k, p1) + circ(0, 3, 3.600, "url(#e-pearl)", p1)));
+  return frame("url(#e-fuch)", C.wine, circ(0, 0, 47, "none", line(C.gold, 1.600)) + ring(16, circ(0, -47, 2.200, "url(#e-pearl)"), 11.25) + D(s(74, "url(#e-saph)")) + A(s(79, "url(#e-ruby)")) + hub12(RO, C.gold), 0, 2); };
+EM[18] = () => { /* Job: the whirlwind, 38:1 */
+  const w = c => el("M4 -12C24 -18 42 -36 37 -60C34 -75 18 -86 2 -82C-6 -80 -10 -72 -4 -67C1 -63 8 -66 7 -71C13 -72 18 -66 17 -57C15 -42 2 -34 -12 -20Z", c, line(C.pale, 1.900));
+  return frame("url(#e-turq)", C.navy, D(at(-14, -78, el("M0 0C6 -7 14 -7 20 -1C13 4 6 5 0 0Z", GR, p1), -20) + at(18, -74, el("M0 0C5 -5 11 -5 15 0C10 4 4 4 0 0Z", OR, p1), 40)) + ring(8, w("url(#vt-navy)") + "", 0) + ring(8, sc(.62, w("url(#vt-teal)")), 22.5) + circ(0, 0, 13, C.navy, P) + ring(8, el(pt(2, 11, 2.600), C.aqua))); };
+EM[20] = () => { /* Proverbs: the ant, 6:6 */
+  const X = "url(#e-ruby)", leg = both(el("M4 -52L15 -60L20 -70M5 -49L18 -49L25 -55M4 -46L15 -38L17 -28", "none", line(C.wine, 2.300)) + el("M3 -70C5 -76 11 -78 14 -84", "none", line(C.wine, 1.900)));
+  const ant = leg + el("M0 -45C12 -45 13 -22 0 -21C-13 -22 -12 -45 0 -45Z", X, P) + el("M-7.500 -36C-3 -34 3 -34 7.500 -36M-7 -29.500C-3 -27.500 3 -27.500 7 -29.500", "none", line("#F2A0A0", 1.300)) + el("M0 -58C7 -58 7 -44 0 -43C-7 -44 -7 -58 0 -58Z", X, P) + el("M0 -71C9 -71 9 -57 0 -56C-9 -57 -9 -71 0 -71Z", X, P) + at(0, -73, el(pt(0, 13, 4.500), GO, line(C.ochre, 1.200)));
+  return frame("url(#e-honey)", C.maroon, D(at(0, -22, ear(56, "#FFF0B8", 5)) + both(at(0, -26, leaf(0, 22, 5), 40))) + A(ant) + heart8(GO, C.maroon, C.gold), 1, 0); };
+EM[21] = () => { /* Ecclesiastes: a time for everything, 3:1. An hourglass, and the flowers of four seasons as on nyonya porcelain */
+  const g = el("M-13 -77C-13 -62 -3 -58 -2 -52C-3 -46 -13 -42 -13 -27H13C13 -42 3 -46 2 -52C3 -58 13 -62 13 -77Z", "#E8F5F3", P) + el("M-8 -30C-7 -36 -2 -39 0 -42C2 -39 7 -36 8 -30Z", GO) + el("M-9.500 -68C-4 -70 4 -70 9.500 -68C7 -60 1 -57 0 -51C-1 -57 -7 -60 -9.500 -68Z", GO) + el("M0 -52V-40", "none", line(C.ochre, 1.200)) + both(el("M15.500 -78V-26", "none", line(C.ochre, 2.600))) + el("M-19 -83H19V-77H-19ZM-19 -27H19V-21H-19Z", MA, P);
+  const F = [bloom(5, 15, RO, C.maroon) + ring(5, circ(0, -5.500, 1, C.maroon)), sc(.86, lotus(RO, WH)), bloom(12, 15, GO, C.ochre), bloom(8, 15, RE)];
+  return frame("url(#e-peri)", C.navy, F.map((x, i) => `<g transform="rotate(${45 + i * 90})">${both(at(0, -36, leaf(0, 24, 6), 38)) + at(0, -64, x)}</g>`).join("") + A(g) + hub6(WH, C.maroon), 1, 3); };
+EM[22] = () => { /* Song of Solomon: the pomegranate, 4:3 */
+  const m = el("M-7 -71L-10 -84L-3 -79L0 -86L3 -79L10 -84L7 -71Z", OR, p1) + circ(0, -53, 20, "url(#e-ruby)", P) + el("M0 -70C10 -62 11 -46 0 -36C-11 -46 -10 -62 0 -70Z", "#F9E3C5", p1) + [[0, -62.500], [-3.800, -56.500], [3.800, -56.500], [-4.200, -50], [4.200, -50], [0, -53.200], [-3, -44.200], [3, -44.200]].map(p => circ(p[0], p[1], 2.500, C.red)).join("") + el("M0 -33V-22", "none", line(C.forest, 2.600));
+  return frame("url(#e-turq)", C.forest, D(leaf(22, 56, 8) + both(at(0, -30, leaf(0, 34, 7.500), 38)) + at(0, -68, bloom(6, 13, OR, C.gold))) + A(m) + heart8(RO, C.gold, C.maroon), 1, 0); };
+EM[23] = () => { /* Isaiah: wings as eagles, 40:31 */
+  const F = [24, 29, 32, 32, 30, 27].map((L, i) => [L, 78 - i * 14]);
+  const wing = F.map(([L, a], i) => at(-3 - (5 - i) * 2.200, -66 + (5 - i) * -.600, el(pt(0, L + 9, 5.200), i % 2 ? "#B5732F" : "#8A4F22", p1), -180 + a + 4)).join("") + el("M-1 -73C-11 -79 -26 -78 -38 -68C-28 -66 -14 -62 -3 -57Z", "#D69A48", P) + el("M-8 -71L-12 -64M-16 -72.500L-20 -66M-24 -72L-27 -67.500", "none", line(C.pale, 1.200));
+  const eagle = at(0, -48, fan(5, el(pt(0, 21, 3.700), WH, line(C.ochre, 1)), 180, 17)) + both(wing) + el("M0 -79C7 -75 8 -58 5 -47C3 -42 -3 -42 -5 -47C-8 -58 -7 -75 0 -79Z", "#8A4F22", P) + el("M0 -87C5.500 -84 6.500 -76 4.500 -71C2 -68 -2 -68 -4.500 -71C-6.500 -76 -5.500 -84 0 -87Z", WH, p1);
+  return frame("url(#e-peri)", C.navy, ring(16, el("M-1 -15L0 -40L1 -15Z", C.gold, line(C.pale, .8)), 11.25) + D(at(0, -72, sc(.6, cloud(WH, C.pale)))) + A(eagle) + star(16, 21, 13, GO, p1) + circ(0, 0, 10, C.maroon, P) + star(8, 7.500, 3.400, C.gold, ""), 1, 1); };
+EM[24] = () => { /* Jeremiah: the potter's vessels and the wheel, 18:3 */
+  const n = line(C.navy, 1.500), v = el("M-8 -27H8L9 -31C17 -36 20 -44 18 -52C16 -59 7 -62 6 -67L10 -76H-10L-6 -67C-7 -62 -16 -59 -18 -52C-20 -44 -17 -36 -9 -31Z", WH, line(C.navy, 1.800)) + el("M-9 -73H9M-6 -66.500H6M-16 -56C-6 -53 6 -53 16 -56M-14.500 -37.500C-5 -35 5 -35 14.500 -37.500M-9 -31H9", "none", n) + at(0, -46, bloom(6, 7.500, NA, C.gold)) + both(at(6, -46, el(pt(1, 11, 2.800), C.navy), 90));
+  return frame("url(#e-honey)", C.maroon, D(leaf(28, 70, 8.500) + both(at(0, -38, leaf(0, 26, 6), 46) + at(6, -58, curl("url(#vt-navy)"), 30, .36))) + [30, 24.500, 19].map((r, i) => circ(0, 0, r, ["#A8512E", "#C8693C", "#E08A5E"][i], P)).join("") + A(v) + ring(12, el("M0 -17.500L3 -11", "none", line(C.pale, 1.300))) + circ(0, 0, 9, C.navy, P) + star(6, 7, 3, C.gold, ""), 1, 3); };
+EM[25] = () => { /* Lamentations: the weeping eye, 1:16 */
+  const eye = el("M-29 -62C-15 -79 15 -79 29 -62C15 -47 -15 -47 -29 -62Z", WH, line(C.pale, 2)) + el("M-29 -62C-15 -79 15 -79 29 -62", "none", line(C.gold, 3)) + circ(0, -63, 11, C.teal, p1) + ring(1, at(0, -63, ring(8, el(pt(2, 10, 2.600), C.aqua)))) + circ(0, -63, 3.800, C.navy) + fan(7, "", 0, 0) + [-24, -12, 0, 12, 24].map(a => `<g transform="translate(0 -62) rotate(${a * 1.500})">${el(pt(16.500, 24, 1.800), C.gold)}</g>`).join("");
+  return frame("url(#e-cobalt)", C.navy, D([0, 1, 2].map(i => at(0, -32 - i * 17, drop(15 + i * 5))).join("") + both(at(17, -58, drop(12), 8))) + A(eye + at(0, -29, sc(-1, drop(15))) + both(at(11, -36, sc(-1, drop(10))))) + sc(.8, lotus(TE, WH)), 1, 3); };
+EM[26] = () => { /* Ezekiel: a wheel in the middle of a wheel, 1:16 */
+  const rim = (r, w, c, k) => circ(0, 0, r, c, P) + circ(0, 0, r - w, "url(#e-mar)", P), sp = (a, b) => el(`M-1.800 ${-a}L-3.600 ${-(a + b) / 2}L-1.800 ${-b}H1.800L3.600 ${-(a + b) / 2}L1.800 ${-a}Z`, GO, p1);
+  const eye = r => at(0, -r, el("M-7 0C-3.500 -5 3.500 -5 7 0C3.500 5 -3.500 5 -7 0Z", WH, line(C.navy, 1)) + circ(0, 0, 2.800, C.navy));
+  return frame("url(#e-mar)", C.wine, D(at(0, -83, sc(.36, flame))) + rim(83, 17, "url(#vt-teal)") + ring(16, eye(74.500)) + ring(8, sp(41, 65)) + rim(42, 12, GO) + ring(12, circ(0, -36, 2.500, "url(#e-ruby)", line(C.pale, .8))) + ring(8, sp(12, 30), 22.5) + heart8(RE, C.gold, C.maroon), 1, 1); };
+EM[27] = () => { /* Daniel: the lions with their mouths shut, 6:22 */
+  const G = "#F3CC55", lion = el("M-22 -49C-34 -47 -39 -57 -34 -66C-32 -71 -37 -74 -40 -71", "none", line(C.pale, 6.500)) + el("M-22 -49C-34 -47 -39 -57 -34 -66C-32 -71 -37 -74 -40 -71", "none", line(G, 3.600)) + at(-40, -72, el(pt(-3, 11, 4.500), OR, p1), -20) +
+    el("M-24 -56C-20 -65 -4 -61 8 -64L16 -48C15 -42 16 -37 18 -32H10C8 -37 7 -40 5 -43C-2 -41 -8 -42 -12 -43C-12 -39 -10 -36 -8 -32H-16C-18 -36 -20 -39 -21 -42C-25 -45 -26 -51 -24 -56Z", G, P) + at(14, -61, ring(12, el(rd(4, 18.500, 5), OR, p1)) + ring(12, el(pt(5, 13, 2.300), "#B0481C"), 15)) + el("M7 -64C8 -72 19 -74 24 -67C27 -65 31 -62 31 -58C31 -54 27 -52.500 22 -53C15 -51 7 -56 7 -64Z", G, P) + el("M31 -57.500H25", "none", line(C.wine, 1.400)) + circ(20.500, -63.500, 1.500, C.wine) + el("M10 -69C8 -75 14 -77 16 -71Z", G, p1);
+  return frame("url(#e-crown2)", C.forest, circ(0, 0, 28, "none", line(C.gold, 1.600)) + D(leaf(28, 58, 7, "#7FB394") + at(0, -72, bloom(6, 11, RE))) + A(at(2, -2, lion)) + star(8, 22, 12, GO, P) + circ(0, 0, 8, C.maroon, P), 1, 2); };
+EM[28] = () => { /* Hosea: betrothed for ever, 2:19 */
+  const n = 8, R = 55, r = 24.500, col = ["#E0A81F", "#D9688A"], pos = i => [R * Math.sin(i * Math.PI / 4), -R * Math.cos(i * Math.PI / 4)], arc = (i, a0, a1) => { const [x, y] = pos(i), q = a => `${f(x + r * Math.sin(a))} ${f(y - r * Math.cos(a))}`; return `M${q(a0)}A${r} ${r} 0 0 1 ${q(a1)}`; };
+  const draw = (d, c) => el(d, "none", `stroke="${C.pale}" stroke-width="8.600"`) + el(d, "none", `stroke="${c}" stroke-width="5.400"`) + el(d, "none", 'stroke="#FFF1C2" stroke-width="1.200" stroke-opacity=".8"');
+  let s = ""; for (let i = 0; i < n; i++) s += draw(arc(i, 0, 3.1415) + arc(i, 3.1415, 6.283), col[i % 2]);
+  for (let i = 0; i < n; i++) { const dir = i * Math.PI / 4 + Math.PI / 2 + Math.PI / 8, off = Math.acos(R * Math.sin(Math.PI / 8) / r); s += draw(arc(i, dir + off - .3, dir + off + .3), col[i % 2]); if (i === 0) s += draw(arc(0, -Math.PI / 2 - Math.PI / 8 + off - .3, -Math.PI / 2 - Math.PI / 8 + off + .3), col[0]); }
+  return frame("url(#e-creamg)", C.maroon, D(leaf(74, 92, 5)) + s + ring(8, at(0, -56, heart(.62))) + ring(8, leaf(14, 28, 5), 22.5) + sc(.9, heart8(RE, C.gold, C.maroon)), 1, 4); };
+EM[29] = () => { /* Joel: the locust, 1:4 */
+  const G = "#7FA53C", H = "#4E7A2B", l = both(el("M4 -46L23 -56L20 -28", "none", line(C.pale, 4.600)) + el("M4 -46L23 -56L20 -28", "none", line(H, 2.900)) + el("M4 -60L14 -70M4 -56L16 -60", "none", line(H, 2)) + el("M2 -76C6 -82 14 -82 18 -78", "none", line(H, 1.600))) + el("M0 -22C5 -30 6 -50 5 -62H-5C-6 -50 -5 -30 0 -22Z", "#C9A23A", P) + el("M-4.500 -29H4.500M-5 -35H5M-5 -41H5", "none", line(C.ochre, 1.200)) + both(at(2, -62, el("M0 0C10 8 9 28 2 38C-3 28 -4 8 0 0Z", G, p1) + el("M1 5C5 14 5 24 2.500 32", "none", line("#D6E6A8", 1.100)))) + el("M-6.500 -60C-7 -66 -5 -70 0 -70C5 -70 7 -66 6.500 -60C3 -58 -3 -58 -6.500 -60Z", H, P) + el("M0 -79C6 -79 7 -70 0 -69C-7 -70 -6 -79 0 -79Z", G, p1);
+  return frame("url(#e-brick)", C.wine, D(at(0, -22, ear(58, "#F7D979", 5)) + both(at(0, -28, leaf(0, 26, 5.500), 36))) + A(l) + lotus(GO, RE), 1, 0); };
+EM[30] = () => { /* Amos: the plumbline, 7:8 */
+  const b = (L, c) => el(`M0 -18V${-L + 24}`, "none", line(C.maroon, 1.800)) + at(0, -L, el("M-4.500 24H4.500V19H-4.500Z", GO, p1) + el("M-10 19H10C12 10 5 4 0 -9C-5 4 -12 10 -10 19Z", c, P) + el("M-5 16C-6 11 -3 7 -1 5", "none", line("#E4F6F4", 1.600)));
+  let g = ""; for (let i = -5; i <= 5; i++) g += `M${i * 18 - 100} -100L${i * 18 + 100} 100M${i * 18 + 100} -100L${i * 18 - 100} 100`;
+  return frame("url(#e-sage)", C.maroon, el(g, "none", line(C.pale, 1.500)) + el("M0 -89L89 0L0 89L-89 0Z", C.cream, line(C.maroon, 2.400)) + el("M0 -80L80 0L0 80L-80 0Z", "none", line(C.gold, 1.600)) + D(b(57, "url(#vt-red)")) + A(b(76, "url(#vt-teal)")) + circ(0, 0, 21, "none", line(C.gold, 2)) + sc(.9, heart8(GO, C.maroon, C.gold)), 1, 1); };
+EM[31] = () => { /* Obadiah: a nest among the stars, 1:4 */
+  const twig = (r, n, a, c, w) => ring(n, at(0, -r, el(pt(-11, 13, w), c, line("#F4DDB0", .8)), a));
+  return frame("url(#e-dusk)", "#2C2350", A(star(8, 13, 6, GO, p1).replace(/^/, '<g transform="translate(0 -70)">') + "</g>") + D(at(0, -72, star(6, 9.500, 4.200, C.pale, ""))) + ring(8, at(0, -58, star(4, 5.500, 1.800, C.gold, "")), 22.5) + circ(0, 0, 36, "#6B3D1C") + twig(39, 22, 74, "#A8692C", 3) + twig(33, 20, -72, "#C98A3D", 3) + twig(27, 16, 76, "#8A4F22", 3) + circ(0, 0, 22, "#4A2A14") + A(at(0, -11, el("M0 -9C7 -9 7.500 6 0 7.500C-7.500 6 -7 -9 0 -9Z", "url(#e-drop)", p1))) + circ(0, 0, 3.200, C.gold, p1), 0, 3); };
+EM[32] = () => { /* Jonah: the great fish, 1:17 */
+  const F = "M-30 -47C-22 -66 -2 -76 18 -66C25 -62 30 -56 33 -49C27 -47 22 -45 17 -44C2 -41 -14 -40 -26 -44Z", fish = el("M-27 -46C-35 -52 -46 -51 -53 -58C-50 -47 -46 -43 -40 -41C-46 -37 -47 -29 -44 -21C-37 -30 -28 -33 -25 -43Z", "url(#vt-teal)", P) + el("M-32 -46C-38 -49 -43 -51 -47 -53M-32 -43C-38 -38 -41 -33 -42 -28", "none", line(C.aqua, 1.300)) + el("M-14 -66C-10 -78 4 -84 14 -80C9 -76 9 -72 10 -68Z", "url(#vt-teal)", P) + el("M-6 -69L-1 -77M1 -70L6 -77", "none", line(C.aqua, 1.300)) + el("M-4 -42C-6 -34 -13 -29 -19 -29C-18 -34 -17 -38 -16 -42Z", "url(#vt-teal)", P) +
+    el(F, WH, line(C.pale, 2)) + '<g clip-path="url(#e-jon)">' + [0, 1, 2, 3, 4, 5].map(i => [0, 1, 2, 3, 4].map(j => circ(-24 + i * 7, -72 + j * 8 + (i % 2) * 4, 5.600, i % 2 ? "#E6F0F2" : "#CFE3E8", line(C.navy, 1.100))).join("")).join("") + el("M12 -72C6 -62 6 -50 13 -40L40 -40V-75Z", "#EDF4F3", line(C.navy, 1.500)) + el("M33 -49L27 -50.500", "none", line(C.navy, 1.400)) + "</g>" + circ(20, -58, 2.100, C.navy);
+  return frame("url(#e-sea)", C.navy, D(at(-4, -72, curl("#CDEBE8", C.teal), 0, .5) + at(14, -66, curl("#CDEBE8", C.teal), 40, .36)) + A(fish) + ring(8, at(-4, -18, curl(C.pale, C.teal), 0, .36)) + heart8(RO, C.gold, C.maroon), 1, 3); };
+EM[33] = () => { /* Micah: justice and mercy, 6:8 */
+  const m = el("M-2.400 -18H2.400V-80H-2.400Z", GO, p1) + el("M0 -88L5 -80H-5Z", GO, p1) + el("M-31 -68C-20 -78 -8 -72 0 -75C8 -72 20 -78 31 -68L29 -65C18 -72 8 -67 0 -69C-8 -67 -18 -72 -29 -65Z", GO, p1) + both(el("M28 -67L18 -47M28 -67L38 -47", "none", line(C.gold, 1.300)) + el("M15.500 -47H40.500C39 -38 17 -38 15.500 -47Z", GO, p1) + at(28, -52, heart(.36)));
+  return frame("url(#e-mar)", C.wine, D(both(at(0, -20, leaf(0, 22, 5, "#7FB394"), 34)) + at(0, -76, bloom(5, 8, RO))) + A(m) + hub12(WH, C.maroon, 21), 0, 0); };
+EM[34] = () => { /* Nahum: a strong hold, 1:7 */
+  const T = r => circ(0, 0, r, ST, P) + ring(8, el(`M-2 ${-r + .5}H2V${-r + 4}H-2Z`, "#8B7D60")) + circ(0, 0, r * .5, "#A89A7C", p1);
+  return frame("url(#e-cobalt)", C.navy, star(8, 84, 62, "#8B7D60", P) + star(8, 77, 56, ST, P) + star(8, 64, 46.500, "url(#e-crown2)", P) + ring(8, at(0, -76, T(9.500))) + ring(8, at(0, -52, el("M-4 5V-3A4 4 0 0 1 4 -3V5Z", C.maroon, p1)), 22.5) + ring(8, leaf(24, 47, 6, "#7FB394")) + ring(8, at(0, -38, circ(0, 0, 3, C.gold, p1)), 22.5) + circ(0, 0, 25, BR, P) + ring(12, el("M0 -25V-16", "none", p1)) + T(16) + star(8, 9, 4, C.gold, p1), 1, 0); };
+EM[35] = () => { /* Habakkuk: feet like hinds' feet, 3:19 */
+  const X = "#C67A35", d = el("M18 -78C14 -84 16 -88 13 -90M18 -78C22 -84 26 -84 27 -89M16 -83L10 -84M22 -83L28 -82", "none", line(C.pale, 4)) + el("M18 -78C14 -84 16 -88 13 -90M18 -78C22 -84 26 -84 27 -89M16 -83L10 -84M22 -83L28 -82", "none", line("#7A4518", 2)) +
+    el("M-26 -50C-30 -54 -30 -59 -27 -61C-25 -58 -22 -58 -18 -60C-8 -64 0 -60 8 -63C12 -66 13 -73 16 -78L22 -79L31 -72C32 -70 30 -68 27 -68L21 -68C20 -60 17 -54 13 -50C18 -48 25 -49 32 -53L35 -49C27 -43 17 -42 8 -45C2 -46 -4 -46 -9 -45C-14 -40 -22 -38 -30 -30L-34 -33C-29 -40 -23 -43 -21 -47C-23 -48 -25 -49 -26 -50Z", X, P) + el("M8 -46C14 -41 21 -39 29 -40L30 -36C20 -34 10 -37 3 -44ZM-14 -45C-16 -38 -20 -31 -26 -24L-30 -27C-26 -33 -23 -39 -21 -46Z", "#A85F24", p1) + [[-14, -55], [-7, -56], [0, -54], [-10, -50], [-3, -50], [6, -55]].map(p => circ(p[0], p[1], 1.500, "#FBE8C8")).join("");
+  return frame("url(#e-sage)", C.forest, D(at(0, -60, bloom(5, 9, RO, C.maroon) + both(at(4, 4, leaf(0, 18, 5), 70)) + leaf(8, 24, 5))) + ring(8, leaf(17, 34, 5.500), 22.5) + A(at(-1, 3, sc(.98, d))) + sc(.92, heart8(GO, C.maroon, C.gold)), 1, 1); };
+EM[36] = () => { /* Zephaniah: searching with candles, 1:12 */
+  const m = el("M0 -24V-32", "none", line(C.gold, 2)) + el("M-9 -36H9L7 -31H-7Z", GO, p1) + el("M-9 -36L-18 -46V-62L-9 -72H9L18 -62V-46L9 -36Z", "#FBE7A8", P) + el("M-9 -36L-18 -46V-62L-9 -72L-6 -62V-46ZM9 -36L18 -46V-62L9 -72L6 -62V-46Z", RE, p1) + el("M-3 -39H3V-50H-3Z", WH, line(C.ochre, .9)) + at(0, -50, sc(.33, flame)) + el("M-11 -72H11L7 -79H-7Z", GO, p1) + circ(0, -82.500, 3.300, C.gold, p1) + both(el("M18 -46V-38", "none", line(C.gold, 1.400)) + circ(18, -36, 2.200, C.red));
+  return frame("url(#e-dusk)", "#2C2350", ring(24, el(pt(26, 42, 1.700), "#F4D25C")) + D(at(0, -30, el("M-6 0H6V-24H-6Z", WH, P) + el("M-6 -18C-3 -15 -3 -11 0 -12", "none", line(C.peri, 1.300)) + at(0, -24, sc(.48, flame))) + el("M-12 -30H12C11 -24 6 -22 0 -22C-6 -22 -11 -24 -12 -30Z", GO, p1)) + A(m) + star(8, 21, 12, GO, P) + circ(0, 0, 7.500, C.maroon, P), 1, 2); };
+EM[37] = () => { /* Haggai: bring wood, and build the house, 1:8 */
+  const W = "#B5732F", beam = (x) => el(`M${x - 9} -84H${x + 9}V84H${x - 9}Z`, W, P) + el(`M${x - 3.500} -80C${x - 1} -50 ${x - 6} -20 ${x - 3} 10S${x - 5} 60 ${x - 3.500} 80M${x + 4} -80C${x + 2} -40 ${x + 6} 0 ${x + 3} 40S${x + 5} 70 ${x + 4} 80`, "none", line("#E2AE6A", 1.300));
+  const log = circ(0, 0, 14, "#7A4518", P) + circ(0, 0, 11, "#EBC48A") + [8, 5, 2].map(r => circ(0, 0, r, "none", line("#A8692C", 1.300))).join("");
+  const v = beam(-36) + beam(36), over = (x, y) => el(`M${x - 11} ${y - 9}H${x + 11}V${y + 9}H${x - 11}Z`, W) + el(`M${x - 11} ${y - 9}H${x + 11}M${x - 11} ${y + 9}H${x + 11}`, "none", P) + el(`M${x - 11} ${y - 3}H${x + 11}M${x - 11} ${y + 4}H${x + 11}`, "none", line("#E2AE6A", 1.300));
+  return frame("url(#e-sage)", C.forest, `<g transform="rotate(90)">${v}</g>` + v + over(-36, -36) + over(36, 36) + D(at(0, -51, circ(0, 0, 4, C.gold, p1))) + A(at(0, -64, log) + both(at(0, -46, leaf(0, 0, 0) && ""))) + A(both(at(4, -24, leaf(0, 16, 4.500), 60))) + heart8(RE, C.gold, C.maroon), 1, 0); };
+EM[38] = () => { /* Zechariah: the lampstand and the olive trees, 4:2 */
+  const arc = r => `M${-r} -66A${r} ${r} 0 0 0 ${r} -66`, d = [8.500, 17, 25.500].map(arc).join("") + "M0 -66V-20", tip = x => at(x, -66, el("M-3.600 0H3.600L2.600 -4H-2.600Z", GO, line(C.pale, .9)) + at(0, -4, sc(.23, flame)));
+  const m = el(d, "none", line(C.pale, 6.200)) + el(d, "none", line(C.gold, 3.700)) + [-25.500, -17, -8.500, 0, 8.500, 17, 25.500].map(tip).join("") + [-40.500, -49, -57.500].map(y => circ(0, y, 3.200, C.ochre, line(C.pale, .9))).join("");
+  const o = el("M0 -26V-80", "none", line("#9CC3A6", 2)) + [0, 1, 2, 3].map(i => both(at(0, -38 - i * 11, leaf(0, 18 - i, 4.200, i % 2 ? "#7FB394" : GR), 50))).join("") + leaf(76, 92, 4) + [[5, -44], [-5, -55], [5, -66]].map(p => circ(p[0], p[1], 3.600, "url(#e-emer)", line(C.pale, .9))).join("");
+  return frame("url(#e-crown2)", C.forest, D(o) + A(m) + heart8(GO, C.maroon, C.gold), 1, 2); };
+EM[39] = () => { /* Malachi: the Sun of righteousness, with healing in his wings, 4:2 */
+  const w = both([0, 1, 2, 3, 4].map(i => at(2, -36 - i * 1.500, el(pt(0, 42 - i * 4.500, 5), i % 2 ? RO : WH, line(i % 2 ? C.pale : C.rose, 1.200)), 14 + i * 17)).join("")) + el(pt(34, 80, 4.500), WH, line(C.rose, 1.200)) + el("M-16 -34C-8 -46 8 -46 16 -34C8 -38 -8 -38 -16 -34Z", GO, p1);
+  return frame("url(#e-turq)", C.teal, D(w) + ring(4, el("M-9 -30C-7 -48 6 -56 0 -80C14 -62 12 -44 9 -30Z", OR, P)) + ring(8, el(pt(28, 58, 5), GO, p1), 22.5) + circ(0, 0, 34, GO, P) + ring(16, el(pt(22, 32, 2.600), C.ochre)) + circ(0, 0, 21, OR, P) + heart8(GO, C.maroon, C.gold), 1, 1); };
+EM[40] = () => { /* Matthew: the star of Bethlehem, 2:9 */
+  const half = (a, b, L, w) => el(`M0 0L${w} ${-w * 1.15}L0 ${-L}Z`, a) + el(`M0 0L${-w} ${-w * 1.15}L0 ${-L}Z`, b) + el(`M0 0L${w} ${-w * 1.15}L0 ${-L}L${-w} ${-w * 1.15}Z`, "none", P);
+  return frame("url(#e-cobalt)", C.navy, ring(16, el("M-1 -40L0 -80L1 -40Z", C.peri), 11.25) + ring(8, at(0, -72, star(4, 6.500, 2, C.pale, "")), 22.5) + ring(8, half("#D79C1C", "#B97F14", 56, 11), 22.5) + D(half("#F9E07A", "#E0A81F", 72, 14)) + A(half("#FFF3C4", "#EDC234", 87, 15)) + circ(0, 0, 17, C.maroon, P) + sc(.74, heart8(RO, C.gold, C.maroon)), 0, 2); };
+EM[41] = () => { /* Mark: the boat on the calmed sea, 4:39 */
+  const b = el("M-1.300 -44V-84H1.300V-44Z", C.ochre) + el("M2.500 -47V-81C16 -76 21 -62 21 -47Z", WH, line(C.teal, 1.300)) + el("M-2.500 -47V-77C-11 -72 -16 -60 -16 -47Z", RE, p1) + el("M6 -53H19M5.500 -61H17M5 -69H12", "none", line(C.rose, 1.700)) + el("M-25 -44H25C22 -33 14 -28 0 -28C-14 -28 -22 -33 -25 -44Z", "#A8692C", P) + el("M-22 -39.500C-8 -37 8 -37 22 -39.500", "none", line("#F0C98C", 1.500));
+  return frame("url(#e-creamg)", C.navy, D(both(at(4, -62, curl("url(#vt-teal)"), 0, .62)) + leaf(38, 58, 5, "#7FB394") + circ(0, -84, 3, C.gold)) + A(b) + circ(0, 0, 32, "url(#e-sea)", P) + ring(12, at(-4, -23, curl("#CDEBE8", C.teal), 0, .33)) + circ(0, 0, 18, C.pale, line(C.teal, 1.500)) + sc(.8, heart8(NA, C.gold, C.maroon)), 1, 3); };
+EM[42] = () => { /* Luke: the babe lying in a manger, 2:7 */
+  const m = `<g transform="translate(12 -62)">${ring(12, el(pt(10.500, 18, 1.500), C.gold))}</g>` + circ(12, -62, 10.500, "#FFF0B0", line(C.gold, 1.600)) + el("M-25 -50C-14 -57 14 -57 25 -50L20 -44H-20Z", GO, line(C.ochre, 1)) + circ(12, -61, 7, "#D9A06B", p1) + el("M-22 -52C-22 -62 -8 -69 3 -69C9 -67 9 -56 5 -51C-4 -47 -16 -47 -22 -52Z", WH, line(C.peri, 1.400)) + el("M-15 -49.500C-13 -55 -13 -60 -14 -63M-8 -48.500C-5 -55 -5 -61 -7 -66M-1 -49C3 -55 3 -62 1 -68.500", "none", line(C.peri, 1.400)) +
+    el("M-26 -49H26L20 -33H-20Z", "#A8692C", P) + el("M-23.500 -43.500H23.500M-21.500 -38H21.500", "none", line("#F0C98C", 1.300)) + both(el("M12 -33L18 -24", "none", line(C.pale, 5.500)) + el("M12 -33L18 -24", "none", line("#7A4518", 3.200)));
+  return frame("url(#e-peri)", C.navy, D(el("M0 -20V-46", "none", line(C.forest, 2)) + both(at(0, -28, leaf(0, 20, 4.500), 46)) + at(0, -62, star(8, 14, 6, C.gold, P) + circ(0, 0, 3, C.pale))) + A(m) + lotus(RO, WH), 1, 4); };
+EM[44] = () => { /* Acts: tongues like as of fire, 2:3 */
+  return frame("url(#e-fuch)", C.wine, ring(12, at(0, -52, sc(.66, flame))) + ring(12, el(pt(46, 60, 2.600), GO, line(C.pale, .8)), 15) + circ(0, 0, 47, C.cream, line(C.gold, 3)) + ring(8, at(0, -24, sc(.44, flame))) + circ(0, 0, 45, "none", line(C.maroon, 1.200)) + ring(8, el(pt(20, 40, 3), GR, p1), 22.5) + circ(0, 0, 22, C.maroon, P) + sc(.92, heart8(GO, C.red, C.gold)), 1, 4); };
+EM[45] = () => { /* Romans: the road to the cross, 5:8 */
+  const R = "M-10 -91C-13 -76 6 -66 5 -52C4 -40 -7 -36 -6 -16H6C5 -32 19 -38 20 -53C21 -68 8 -76 10 -91Z";
+  return frame("url(#e-crown2)", C.forest, circ(0, 0, 60, "none", line(C.gold, 1.500)) + D(leaf(26, 52, 8, "#7FB394") + both(at(0, -34, leaf(0, 30, 7, "#7FB394"), 44) + at(12, -66, leaf(0, 15, 5, "#7FB394"), 60)) + at(0, -66, bloom(5, 14, RE) + ring(5, circ(0, -6, 1.300, C.gold), 36)) + both(at(23, -50, bloom(5, 6, RO, C.maroon)))) + A(el(R, "url(#e-sand)", P) + el("M0 -86C-1 -73 13 -66 12.500 -52C12 -40 1 -36 0 -24", "none", 'stroke="#B97F14" stroke-width="1.800" stroke-dasharray="4 4.500"')) + circ(0, 0, 25, C.cream, line(C.gold, 2.400)) + el("M-4.500 -19H4.500V-4.500H19V4.500H4.500V19H-4.500V4.500H-19V-4.500H-4.500Z", MA, P) + circ(0, 0, 4, C.gold, p1), 1, 0); };
+/* Corinthians: the glass we see through darkly, 1 Corinthians 13:12, 2 Corinthians 3:18 */
+const corin = (g, e, k, cc) => { const m = el("M-3 -22H3L4 -40H-4Z", GO, p1) + circ(0, -29, 3.600, C.ochre, p1) + `<g transform="translate(0 -61)">${ring(12, el(rd(12, 24, 4.300), GO, p1))}</g>` + circ(0, -61, 16.500, C.maroon, p1) + circ(0, -61, 14, "#D5EEF0", P) + el("M-8 -57L4 -70M-4 -53L9 -66", "none", line(C.pale, 2.600));
+  return frame(g, e, count(k) + A(m) + heart8(RE, C.gold, C.maroon), 1, cc); };
+EM[46] = () => corin("url(#e-peri)", C.navy, 1, 3); EM[47] = () => corin("url(#e-crown2)", C.forest, 2, 0);
+EM[48] = () => { /* Galatians: the fruit of the Spirit, nine in all, 5:22 */
+  const pear = el("M0 -80C5 -80 6 -73 7 -68C13 -62 12 -49 0 -49C-12 -49 -13 -62 -7 -68C-6 -73 -5 -80 0 -80Z", "url(#e-amber)", P), peach = circ(0, -62, 12, "url(#e-pch)", P) + el("M0 -74C-5 -68 -5 -58 0 -51", "none", line("#C65A70", 1.500)), plum = el("M0 -78C11 -76 14 -50 0 -48C-14 -50 -11 -76 0 -78Z", "url(#e-grape)", P);
+  const st = at(0, -76, el("M0 0V-7", "none", line("#7A4518", 2)) + el("M0 -4C5 -12 12 -12 15 -9C11 -3 5 -2 0 -4Z", GR, p1));
+  return frame("url(#e-creamg)", C.forest, ring(9, both(at(0, -44, leaf(0, 34, 6), 27)), 20) + ring(3, pear + st) + ring(3, peach + st, 40) + ring(3, plum + st, 80) + circ(0, 0, 41, "none", line("#7A4518", 3.600)) + circ(0, 0, 41, "none", line("#D69A48", 1.200)) + ring(9, leaf(20, 37, 5)) + hub12(RE, C.gold, 20), 1, 2); };
+EM[49] = () => { /* Ephesians: the shield of faith and the sword of the Spirit, 6:16 */
+  const s = el("M0 -86C8 -81 17 -80 24 -81C27 -60 19 -43 0 -32C-19 -43 -27 -60 -24 -81C-17 -80 -8 -81 0 -86Z", GO, P) + el("M0 -79C6 -75 13 -74 18 -75C20 -60 14 -47 0 -39C-14 -47 -20 -60 -18 -75C-13 -74 -6 -75 0 -79Z", MA, p1) + at(0, -60, bloom(8, 11, WH, C.gold));
+  const w = el("M0 -88L4.500 -79V-42H-4.500V-79Z", "#E6EEF1", line(C.peri, 1.400)) + el("M0 -82V-44", "none", line(C.peri, 1.300)) + el("M-11 -42C-6 -45 6 -45 11 -42L10 -37H-10Z", GO, p1) + el("M-2.500 -37H2.500V-25H-2.500Z", C.maroon, p1);
+  return frame("url(#e-sea)", C.navy, D(w) + A(s) + star(8, 26, 16, GO, P) + sc(.8, heart8(NA, C.gold, C.maroon)), 1, 1); };
+EM[50] = () => { /* Philippians: the prize of the high calling, 3:14 */
+  const n = 18;
+  return frame("url(#e-pink)", C.maroon, circ(0, 0, 62, "none", line(C.forest, 3)) + Array.from({ length: n }, (_, i) => `<g transform="rotate(${f(i * 360 / n)})">${at(0, -62, leaf(0, 24, 6.500), 48) + at(0, -62, leaf(0, 21, 6, "#5E9478"), 130)}</g>`).join("") + D(at(0, -64, el("M-9 -3L-14 14L-6 10L0 17L6 10L14 14L9 -3Z", RE, P) + bloom(8, 11, GO, C.maroon))) + ring(8, at(0, -62, circ(0, 0, 4.200, "url(#e-ruby)", p1)), 22.5) + star(8, 44, 25, GO, P) + ring(8, el("M0 0L0 -42", "none", line(C.ochre, 1.300))) + circ(0, 0, 21, C.maroon, P) + sc(.94, heart8(WH, C.gold, C.maroon)), 1, 0); };
+EM[51] = () => { /* Colossians: put on love, 3:14. The robe is cut like a kebaya */
+  const k = el("M-7 -83C-3 -79 3 -79 7 -83L32 -74L29 -60L14 -63C12 -53 14 -43 19 -34C11 -37 5 -34 0 -28C-5 -34 -11 -37 -19 -34C-14 -43 -12 -53 -14 -63L-29 -60L-32 -74Z", WH, line(C.maroon, 1.800)) + el("M-7 -83C-5 -68 -3 -48 0 -28C3 -48 5 -68 7 -83", RO, line(C.red, 2.200)) + el("M-19 -34C-11 -37 -5 -34 0 -28C5 -34 11 -37 19 -34M31 -74L28.500 -60M-31 -74L-28.500 -60", "none", line(C.red, 3.200)) + [-71, -61, -51].map(y => circ(0, y, 2.200, C.gold, line(C.ochre, .8))).join("") + both(at(11, -69, bloom(5, 4.500, RE)) + at(9.500, -45, bloom(5, 5, RE)) + at(21, -69, bloom(4, 3, NA)) + at(9, -57, leaf(0, 7, 2)));
+  return frame("url(#e-sea)", C.navy, D(leaf(24, 50, 7) + both(at(0, -36, leaf(0, 22, 5), 52)) + at(0, -66, heart(.95))) + A(k) + heart8(GO, C.maroon, C.gold), 1, 4); };
+/* Thessalonians: the Lord descending with the trump of God, and the clouds, 1 Thessalonians 4:16, 2 Thessalonians 2:1 */
+const thess = (g, e, k, cc) => { const t = el("M-2.400 -20H2.400L3 -66C4 -74 9 -80 15 -84C6 -87 -6 -87 -15 -84C-9 -80 -4 -74 -3 -66Z", GO, P) + el("M-15 -84C-6 -87 6 -87 15 -84C6 -81 -6 -81 -15 -84Z", C.ochre, p1) + el("M3 -61H23L18 -51L23 -41H3Z", RE, P) + at(11, -51, star(5, 5, 2.200, C.gold, "")) + circ(0, -34, 3.800, C.ochre, p1) + circ(0, -64, 3.800, C.ochre, p1) + at(-15, -58, sc(.44, cloud(WH, e)));
+  return frame(g, e, count(k) + A(t) + hub6(GO, C.maroon), 1, cc); };
+EM[52] = () => thess("url(#e-turq)", C.teal, 1, 2); EM[53] = () => thess("url(#e-mar)", C.wine, 2, 0);
+/* Timothy: the young pastor's staff, 1 Timothy 4:12, 2 Timothy 4:2 */
+const tim = (g, e, k, cc) => { const S = "M7 -22L4 -56C3 -72 12 -84 21 -80C29 -75 26 -63 18 -64C13 -65 14 -71 18 -71", s = both(el(S, "none", line(C.pale, 8)) + el(S, "none", line("#A8692C", 5)) + el(S, "none", line("#E2AE6A", 1.300))) + el("M-9 -47C-4 -50 4 -50 9 -47L8.500 -40C4 -43 -4 -43 -8.500 -40Z", RE, p1) + at(0, -62, sc(.42, heart(1))) + both(el("M1 -40C5 -36 10 -36 13 -31L9 -30L8 -26C5 -31 2 -35 0 -40Z", RE, p1));
+  return frame(g, e, count(k) + A(s) + lotus(WH, RO), 1, cc); };
+EM[54] = () => tim("url(#e-sage)", C.forest, 1, 0); EM[55] = () => tim("url(#e-honey)", C.maroon, 2, 2);
+EM[56] = () => { /* Titus: the washing of regeneration, 3:5 */
+  const sh = el("M0 -36C-6 -38 -10 -36 -12 -32L-6 -31C-4 -32 4 -32 6 -31L12 -32C10 -36 6 -38 0 -36Z", RO, p1) + at(0, -34, [-52, -35, -17.500, 0, 17.500, 35, 52].map((a, i) => ring(1, el(rd(2, 46 - Math.abs(i - 3) * 3.600, 6.600), i % 2 ? "#F3B3BB" : "#FBE0DC", line("#D9758C", 1.400)), a)).join("")) + at(0, -37, circ(0, 0, 5, "url(#e-pearl)", p1));
+  return frame("url(#e-sea)", C.teal, D(at(0, -38, drop(24)) + at(0, -66, drop(18)) + both(at(9, -56, drop(12), 14))) + A(sh) + circ(0, 0, 23, C.pale, line(C.teal, 1.500)) + hub12(TE, C.gold, 20), 1, 4); };
+EM[57] = () => { /* Philemon: not now as a servant, but a brother beloved, 1:16 */
+  const lk = c => el("M-9 -5A5 5 0 0 1 -9 5H9A5 5 0 0 0 9 -5Z", "none", `stroke="${C.pale}" stroke-width="8"`) + el("M-9 -6.500H9A6.500 6.500 0 0 1 9 6.500H-9A6.500 6.500 0 0 1 -9 -6.500Z", "none", line(C.pale, 7.400)) + el("M-9 -6.500H9A6.500 6.500 0 0 1 9 6.500H-9A6.500 6.500 0 0 1 -9 -6.500Z", "none", line(c, 4.400));
+  const open = both(at(23, -62, lk("#6F7FA0"), 16)) + both(el("M9 -76L14 -83M4 -78L5 -86", "none", line(C.gold, 2.400)));
+  return frame("url(#e-honey)", C.maroon, D(at(0, -63, lk("#4F5F86"), 90) + at(0, -40, "")) + A(open + at(0, -60, heart(.86)) + at(0, -36, both(at(0, 4, leaf(0, 20, 5), 58)))) + star(8, 25, 15, C.maroon, P) + sc(.8, heart8(GO, C.red, C.gold)), 1, 0); };
+EM[58] = () => { /* Hebrews: the great high priest's breastplate, 4:14, its twelve stones from Exodus 28:17 */
+  const G = ["ruby", "amber", "emer", "grape", "saph", "drop"], gem = (c) => el("M-6 -10H6L10 -6V6L6 10H-6L-10 6V-6Z", GO, p1) + el("M-4.500 -7.500H4.500L7.500 -4.500V4.500L4.500 7.500H-4.500L-7.500 4.500V-4.500Z", `url(#e-${c})`, line(C.ochre, .8));
+  const pos = [-37.500, -12.500, 12.500, 37.500], cells = []; pos.forEach((y, j) => pos.forEach((x, i) => { if (i % 3 === 0 || j % 3 === 0) cells.push([x, y]); }));
+  cells.sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+  return frame("url(#e-cobalt)", C.navy, A(at(0, -70, both(el("M0 2C5 -10 18 -10 20 0C16 -4 10 -3 6 4Z", GO, p1)) + circ(0, -5, 4.500, "url(#e-ruby)", p1))) + D(at(0, -80, circ(0, 0, 6, "none", line(C.gold, 3)))) + el("M-55 -55H55V55H-55Z", MA, line(C.gold, 3.500)) + el("M-25 -25H25V25H-25Z", C.cream, line(C.gold, 1.800)) + ring(4, [-44, -22, 0, 22, 44].map(x => circ(x, -51.500, 1.500, C.gold)).join("")) + cells.map((c, i) => at(c[0], c[1], gem(G[i % 6]))).join("") + heart8(RO, C.gold, C.maroon), 0, 3); };
+EM[59] = () => { /* James: the farmer waiting for the rain, 5:7 */
+  const s = el("M0 -24C-1 -34 1 -40 0 -48", "none", line(C.forest, 2.600)) + both(at(0, -34, leaf(0, 18, 5.500), 52)) + at(0, -44, leaf(0, 14, 4.500)) + at(0, -72, sc(.86, cloud("#E6E9F7", C.pale))) + [-16, -6, 5, 15].map((x, i) => at(x, -54 - (i % 2) * 3, sc(-1, drop(9)))).join("");
+  return frame("url(#e-honey)", "#7A4518", D(at(0, -30, ear(48, "#FFF0B8", 4)) + both(at(0, -34, leaf(0, 24, 5.500), 38))) + A(s) + circ(0, 0, 25, "#8A4F22", P) + ring(16, el("M0 -25V-21", "none", line("#E2AE6A", 1.600))) + sc(.95, heart8(GO, C.maroon, C.gold)), 1, 1); };
+/* Peter: the keys, from Matthew 16:19 */
+const pet = (g, e, k, cc) => { const y = el("M-2.300 -20V-60H2.300V-20Z", GO, p1) + el("M2.300 -22H12V-27H8V-30H12V-35H2.300Z", GO, p1) + el("M-5 -60H5V-55H-5Z", C.ochre, p1) + `<g transform="translate(0 -72)">${el("M0 13C-8 11 -7 3 -5 2C-15 5 -17 -8 -7 -8C-8 -17 8 -17 7 -8C17 -8 15 5 5 2C7 3 8 11 0 13Z", GO, P)}${circ(0, -5, 3.300, e, line(C.ochre, 1))}${both(circ(8, -2.500, 2.400, e, line(C.ochre, 1)))}${circ(0, 5, 2.200, e, line(C.ochre, 1))}</g>`;
+  return frame(g, e, count(k) + A(y) + circ(0, 0, 22, "none", line(C.gold, 2.200)) + sc(.95, heart8(RE, C.gold, C.maroon)), 1, cc); };
+EM[60] = () => pet("url(#e-cobalt)", C.navy, 1, 1); EM[61] = () => pet("url(#e-fuch)", C.wine, 2, 0);
+/* John's letters: walking in the light and in truth, 1 John 1:7, 2 John 1:4, 3 John 1:4. The shoes are beaded nyonya slippers */
+const jo = (g, e, k, cc, up) => { const s = at(11.500, -55, el("M1 -28C11 -28 13 -15 10 -3C8.500 6 8.500 12 7.500 19C5 27 -5 27 -7 19C-8 12 -6 5 -8 -3C-11 -16 -8 -28 1 -28Z", "#F3DDB0", line(C.maroon, 2)) + el("M-1 6C2 14 2 17 0 21", "none", line("#C98A3D", 1.200)) + el("M1 -28C11 -28 13 -15 10 -3C9.500 -1 9.300 1 9 3C4 -4 -2 -4 -7 3C-7 1 -7.500 -1 -8 -3C-11 -16 -8 -28 1 -28Z", up, line(C.gold, 1.600)) + at(1, -15, bloom(6, 7, WH, C.gold) + ring(6, circ(0, -9.300, 1.100, C.gold), 30)) + [[-6.500, -4], [-3, -6.300], [1, -7], [5, -6.300], [8, -4]].map(p => circ(p[0], p[1] + 3.200, 1, C.pale)).join(""), 5);
+  return frame(g, e, ring(24, el("M-1.300 -24L0 -52L1.300 -24Z", C.gold)) + count(k) + A(both(s)) + star(8, 24, 15, GO, P) + sc(.76, heart8(RE, C.gold, C.maroon)), 1, cc); };
+EM[62] = () => jo("url(#e-creamg)", C.maroon, 1, 2, RE); EM[63] = () => jo("url(#e-turq)", C.teal, 2, 4, MA); EM[64] = () => jo("url(#e-peri)", C.navy, 3, 3, NA);
+EM[65] = () => { /* Jude: raging waves and wandering stars, 1:13 */
+  const w = at(-30, -52, curl("url(#vt-teal)"), 0, 1.020) + at(2, -52, curl("url(#vt-teal)"), 0, 1.020);
+  const c = el("M-26 5C-14 -6 -4 -8 4 -6L2 4C-6 2 -14 2 -26 5Z", "#F4D25C", line(C.pale, 1.200)) + at(8, -1, star(5, 12, 5, C.gold, P));
+  return frame("url(#e-dusk)", "#2C2350", A(el("M-62 -88H62V-52H-40Z", "none") + w) + ring(8, "") + circ(0, 0, 52.500, "#2F8C97", P) + ring(20, at(-4, -47, el("M0 0C3 -7 9 -7 12 0C9 -3 4 -3 0 0Z", C.aqua))) + circ(0, 0, 42, "url(#e-cobalt)", P) + D(at(0, -74, star(6, 7, 3, C.gold, p1))) + A(at(-2, -29, sc(.76, c))) + sc(.7, heart8(WH, C.gold, C.maroon)), 1, 3); };
+EM[66] = () => { /* Revelation: Alpha and Omega, 1:8 */
+  const g = (d) => el(d, C.gold, line(C.pale, 1.800)), al = g("M-3 -84H3L16 -46H19V-41H4V-46H7.500L4.500 -55H-6L-9 -46H-5V-41H-19V-46H-15.500ZM-4 -61H2.500L-.7 -71.500Z").replace("<path", '<path fill-rule="evenodd"'), om = g("M-20 -41V-50H-16L-15 -46.500H-8.500C-26 -57 -20 -84 0 -84C20 -84 26 -57 8.500 -46.500H15L16 -50H20V-41H2.500V-47C14 -54 13 -77 0 -77C-13 -77 -14 -54 -2.500 -47V-41Z");
+  return frame("url(#e-mar)", C.wine, el(lobes(8, 78, 1.150), "none", line(C.gold, 1.800)) + ring(2, al) + ring(2, om, 90) + D(at(0, -62, star(8, 12, 5.500, WH, "")) + leaf(26, 46, 6, "#7FB394")) + star(16, 31, 21, GO, P) + circ(0, 0, 18, C.navy, P) + sc(.8, heart8(WH, C.gold, C.maroon)), 1, 3); };
+/* ---------- the clothing tiles ---------- */
+/* Peranakan dress as cloth and ornament. They fill the places the code leaves free, so they must never look like a numeral:
+   no frame, no beads along the sides, no single flower in the middle. */
+const cloth = (c, body) => `<g clip-path="url(#e-clip)"><path d="M-100 -100H100V100H-100Z" fill="${c}"/>${body}</g>`;
+const qb = (a, b, c, t) => [0, 1].map(i => (1 - t) * (1 - t) * a[i] + 2 * t * (1 - t) * b[i] + t * t * c[i]);
+const posy = (r, c, m) => ring(5, el(rd(r * .15, r, r * .5), c, line(C.pale, .9))) + circ(0, 0, r * .28, m);
+const WEAR = {
+  kebaya: () => { /* the lace hem of a kebaya falling over a batik sarong, the front closed by three linked brooches */
+    const V = "#A9BC9C", H = "#8FA583", a = [100, 26], b = [46, 28], c = [15, 70], eye = (r = 8.600) => circ(0, 0, r, C.pale) + ring(6, el(pt(r * .28, r * .82, r * .19), H));
+    const front = el("M3 -101C4 -50 6 10 15 70Q46 28 101 26V-101Z", V, line(V, .8));
+    let hem = "", up = ""; for (let i = 0; i < 8; i++) { const p = qb(a, b, c, i / 7); hem += at(p[0], p[1], eye()); }
+    [48, 32, 16, 0, -16, -32, -48, -64, -80, -96].forEach(y => { up += at(8.500 + (y + 100) * .032, y, eye(6.600)); });
+    const w = el("M30 42C22 14 34 -8 56 -22C74 -34 82 -52 78 -74M40 -8C30 -22 30 -36 40 -48M66 -30C82 -28 92 -20 96 -8M44 18C56 20 70 14 78 4", "none", line(C.pale, 2.200));
+    const lv = [[27, 22, -60], [31, 8, 60], [48, -16, -70], [60, -24, 110], [80, -58, -80], [79, -48, 70], [33, -28, 70], [86, -24, 20], [60, 18, 140]].map(([x, y, r]) => at(x, y, el(pt(0, 15, 4.600), C.pale), r)).join("");
+    const fl = (x, y, r, k) => at(x, y, ring(5, el(rd(r * .12, r, r * .5), k || C.pale, line(k ? C.pale : V, 1))) + circ(0, 0, r * .28, k ? C.maroon : "#D9A93A"));
+    const blooms = fl(56, -20, 13, RO) + fl(42, -54, 10) + fl(77, -80, 12, RO) + fl(80, 2, 10) + fl(95, -56, 7) + fl(56, -88, 6.500) + fl(95, -4, 6) + fl(33, -80, 6);
+    let dots = ""; for (let i = -10; i <= 10; i++) for (let j = 2; j <= 10; j++) dots += `M${i * 10 + (j % 2 ? 5 : 0)} ${j * 10}h.1`;
+    const under = el(dots, "none", 'stroke="#A8475C" stroke-width="2.200" stroke-linecap="round"') + both(fl(66, 60, 11, OR) + fl(97, 84, 9, RO) + fl(40, 88, 8, RO) + at(66, 60, leaf(10, 26, 5), 130) + at(66, 60, leaf(10, 24, 5), -140) + at(66, 60, leaf(10, 24, 5), 60) + at(40, 88, leaf(7, 20, 4), 100)) + fl(0, 86, 9, OR);
+    const pin = r => star(8, r, r * .55, GO, line(C.ochre, .9)) + ring(8, circ(0, -r * .62, r * .1, C.pale)) + circ(0, 0, r * .36, "url(#e-ruby)", line(C.pale, .8));
+    const chain = el("M0 -70C-9 -52 -9 -46 0 -30C9 -14 9 -8 0 8", "none", 'stroke="#EDC234" stroke-width="2.600" stroke-linecap="round" stroke-dasharray=".1 3.800"');
+    return cloth("#7B1831", under + both(front + w + lv + blooms + hem + up) + el("M0 -100V60", "none", line("#7B1831", 2)) + chain + at(0, -72, pin(14)) + at(0, -31, pin(12)) + at(0, 8, pin(10.500))); },
+  kerosang: () => { /* brooches of gold leaf and turquoise, linked by their chain */
+    const ch = (d) => el(d, "none", `stroke="${C.ochre}" stroke-width="1.200"`) + el(d, "none", `stroke="${C.gold}" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.100 4.600"`);
+    const net = ring(4, ch("M0 -100C14 -84 30 -66 50 -50C66 -30 84 -14 100 0") + ch("M0 0C14 -16 30 -34 50 -50C66 -66 84 -84 100 -100"));
+    const G = "#E3B63A", l = (a, r, s = 1) => `<g transform="rotate(${a})">${el(pt(5, 25 * s, 6.500 * s), G, line("#FBE7A8", 1)) + el(`M0 -9V${-19 * s}`, "none", line(C.ochre, 1))}</g>`;
+    const spray = [-62, -22, 22, 62].map(a => l(a, 0, 1)).join("") + [140, 180, 220].map(a => l(a, 0, .8)).join("") + star(6, 9, 5, "#F9E07A", line(C.ochre, .9)) + circ(0, 0, 2.400, C.maroon);
+    const T = "#4FB3B5", tq = circ(0, 0, 15.500, G, line("#FBE7A8", 1)) + ring(7, circ(0, -10, 3.900, T, line("#D3F0EE", .9))) + circ(0, 0, 5, T, line("#D3F0EE", 1));
+    return cloth("url(#vt-pm)", net + ring(4, at(0, -71, spray, -45), 45) + tq + ring(4, at(0, -100, tq))); },
+  pending: () => { /* silver belts across the folds of a skirt: linked panels, and the three-part buckle */
+    const S = "#C6CBC4", W = "#F3F4EE", K = "#7E877F", panel = el("M-10 -14H10V14H-10Z", "none", line(K, 4)) + el("M-10 -14H10V14H-10Z", "none", line(W, 2)) + el("M0 -12L9 0L0 12L-9 0Z", S, line(W, 1.400)) + ring(4, el(pt(.8, 6.500, 2.200), K));
+    const buck = el("M-17 -20C-10 -22.500 10 -22.500 17 -20C20.500 -11 20.500 11 17 20C10 22.500 -10 22.500 -17 20C-20.500 11 -20.500 -11 -17 -20Z", S, line(W, 2)) + el("M-12 -14.500H12V14.500H-12Z", "none", line(K, 1.200)) + ring(4, el(pt(1.500, 11.500, 3.800), W, line(K, .9)), 45) + ring(4, el(pt(2, 8, 1.800), K)) + circ(0, 0, 2.200, W) + both(el("M21.500 -19C31 -17 37 -8 40 0C37 8 31 17 21.500 19C23.500 10 23.500 -10 21.500 -19Z", S, line(W, 1.800)) + at(24, 0, fan(3, el(pt(1, 11, 2.600), W, line(K, .8)), 90, 38)));
+    const band = x => el("M-100 -17.500H100M-100 17.500H100", "none", line(W, 1.400)) + [-125, -100, -75, -50, -25, 0, 25, 50, 75, 100, 125].filter(q => Math.abs(q - x) > 37 && Math.abs(q - x + 200) > 37 && Math.abs(q - x - 200) > 37).map(q => at(q, 0, panel)).join("") + at(x, 0, buck);
+    let a = "", b = ""; for (let i = -9; i <= 9; i += 2) { a += `M${i * 10} -100V100`; b += `M${i * 10 + 4} -100V100`; }
+    return cloth("#5B7F6B", el(a, "none", line("#456956", 3)) + el(b, "none", line("#7A9A86", 1.600)) + at(0, -50, band(-50)) + at(0, 50, band(50))); },
+  sarong: () => { /* batik as a sarong is laid out: the orange head panel between scalloped borders, the green body on each side */
+    const curlie = "#B8C4AA", sp = (x, y, r, s = 1) => at(x, y, el("M0 0C-8 -4 -10 -14 -3 -18C3 -20 7 -14 3 -11M0 0C6 -6 14 -6 17 0", "none", line(curlie, 1.500)), r, s);
+    let dots = ""; for (let i = -10; i <= 10; i++) for (let j = -10; j <= 10; j++) dots += `M${i * 10 + (j % 2 ? 5 : 0)} ${j * 10}h.1`;
+    const stem = el("M0 62C-2 40 3 20 -2 0C-6 -20 4 -36 2 -58M-1 30C-14 26 -22 16 -24 6M1 20C14 18 22 8 24 -2M-3 -10C-14 -12 -20 -20 -21 -28M1 -26C10 -28 16 -34 18 -42", "none", line(C.forest, 1.900));
+    const lf = [[-10, 28, -110], [-18, 20, -10], [12, 17, 110], [19, 10, 20], [-12, -11, -120], [9, -29, 115], [0, 44, 60], [0, 48, -60], [-3, 8, 60], [2, -44, -50], [-5, -20, 70]].map(([x, y, a]) => at(x, y, el(pt(0, 13, 4), GR, line("#CFE0C8", .9)), a)).join("");
+    const bq = stem + lf + at(1, -62, posy(9, RE, C.gold)) + at(20, -45, posy(8, NA, C.gold)) + at(-22, -32, posy(9, RO, C.maroon)) + at(25, -5, posy(9.500, "#F3E3C4", C.maroon)) + at(-25, 3, posy(8.500, NA, C.gold)) + at(1, -8, posy(14, RO, C.maroon)) + at(-8, 60, posy(6.500, RE, C.gold)) + at(9, 62, posy(6.500, "#F3E3C4", C.maroon));
+    const E = 47, edge = both([-90, -70, -50, -30, -10, 10, 30, 50, 70, 90].map((y, i) => circ(E, y, 11, "#CF7F4B")).join("") + [-90, -70, -50, -30, -10, 10, 30, 50, 70, 90].map((y, i) => el(`M${E + 3} ${y - 10}A11 11 0 0 1 ${E + 3} ${y + 10}`, "none", line(C.pale, 1.500)) + at(E - 1, y, posy(5.500, i % 2 ? RE : NA, C.gold))).join(""));
+    const fly = both(el("M1 0C6 -14 20 -16 21 -8C21 -2 12 2 1 2Z", "#F1B75A", line(C.pale, 1)) + el("M1 2C10 1 16 6 13 12C9 16 3 10 1 5Z", RO, line(C.pale, 1))) + el(pt(-9, 6, 1.700), C.maroon);
+    const body = s => at(s * 100, 0, sc(.92, bq)) + at(s * 74, -84, fly, s * 20, .7) + at(s * 74, 84, fly, -s * 25, .7);
+    return cloth("url(#vt-ps)", el(dots, "none", 'stroke="#6F8064" stroke-width="2" stroke-linecap="round"') + body(1) + body(-1) + edge + el(`M${-E} -100H${E}V100H${-E}Z`, "#CF7F4B") + el(dots.replace(/M(-?\d+) /g, (m, x) => Math.abs(x) > 40 ? "M-300 " : m), "none", 'stroke="#E5A574" stroke-width="2.200" stroke-linecap="round"') + both([-90, -70, -50, -30, -10, 10, 30, 50, 70, 90].map((y, i) => at(E - 1, y, posy(5.500, i % 2 ? RE : NA, C.gold))).join("")) + bq + at(-30, -78, posy(5, "#F3E3C4", C.maroon)) + at(30, -80, posy(5, "#F3E3C4", C.maroon)) + at(-31, 38, posy(5, "#F3E3C4", C.maroon)) + at(31, 36, posy(5, "#F3E3C4", C.maroon)) + at(-20, 80, fly, 20, .7) + at(23, 86, fly, -20, .7)); },
+  manek: () => { /* beadwork for slippers: every dot is one bead on a square grid, a pink flower with yellow in it */
+    /* the middle is a crossing of the lattice, so no flower stands there; one quarter, the other three mirror it */
+    const Q = ["yt.bbbbb.g", "tb.brrb.g.", "..brpprgb.", "bbrpyyprbb", "brpyrryprb", "brpyrryprb", "bbrpyyprbb", ".gbrpprb..", "b.g.rr..bt", "g.bbbbb.ty"], col = { b: "#5E1428", r: "#D9466A", p: "#F5AFBF", y: "#F2CB47", t: "#5FB9BA", g: "#C98F1E", ".": "#7B1C35" }, B = {};
+    for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) { const c = Q[Math.floor(Math.abs(j - 9.5))][Math.floor(Math.abs(i - 9.5))]; (B[c] = B[c] || []).push(`M${i * 10 - 95} ${j * 10 - 95}h.1`); }
+    return cloth("#40101F", Object.keys(B).map(k => el(B[k].join(""), "none", `stroke="${col[k]}" stroke-width="8.800" stroke-linecap="round"`)).join("")); }
+};
+return { DEFS, art: n => EM[n](), wear: k => WEAR[k](), books: Object.keys(EM).map(Number) };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = BOOKART;
+
+/* Verse Tiles: the code (reference <-> tiles) and the tile artwork.
+   Plain script: works in the page (window.VT) and in Node (module.exports).
+   Every tile is drawn on a 200 x 200 grid. */
+(function (root) {
+"use strict";
+var BOOKART = root.BOOKART || (typeof require === "function" ? require("./books.js") : null);     /* the 66 book tiles and the clothing tiles */
+
+/* ---------- the code ---------- */
+/* International Morse for the ten numerals. "." = bead, "-" = bar. */
+var MORSE = { 0: "-----", 1: ".----", 2: "..---", 3: "...--", 4: "....-", 5: ".....", 6: "-....", 7: "--...", 8: "---..", 9: "----." };
+var VALUES = ["love", "peace", "hope", "healing", "joy", "faith", "light", "word"];
+
+/* A set is always nine tiles, three rows of three.
+   Row 1, gold frames:   book number, two numerals, with the book's own tile between them.
+   Row 2, maroon frames: chapter.   Row 3, blue frames: verse.
+   The value tile takes the free places of the chapter row, or of the verse row when the chapter has three numerals
+   (Psalms 100 to 150). Only Psalm 119:100 to 176 fill all nine places; there the value shows in the wall layout alone.
+   Free places left over take a clothing tile: one piece of Peranakan dress for each verse, always the same one.
+   It is ornament and carries no meaning, so it has no frame and no beads, and reading a set back skips it. */
+var WEAR = ["sarong", "manek", "kebaya", "kerosang", "pending"];
+function wearOf(b, c, v) { return "w-" + WEAR[(b + c + v) % WEAR.length]; }
+function row(kind, n, value, spare) {
+  var d = String(n).split("");
+  if (d.length === 1) { var side = value ? "v-" + value : spare; return [side, kind + d[0], side]; }
+  if (d.length === 2) return [kind + d[0], value ? "v-" + value : spare, kind + d[1]];
+  return [kind + d[0], kind + d[1], kind + d[2]];
+}
+function bookId(b) { return "k" + (b < 10 ? "0" : "") + b; }
+function encode(b, c, v, value) {
+  var k = bookId(b), long = c > 99, w = wearOf(b, c, v);
+  return [["b" + k[1], k, "b" + k[2]], row("c", c, long ? "" : value, w), row("e", v, long ? value : "", w)];
+}
+function hasValue(c, v) { return c < 100 || v < 100; }
+/* Reads a set back from its tiles alone, in any layout: only frame colour, numeral and order count.
+   The book tile says the same as the two gold numerals, so either is enough; if they disagree the set is refused.
+   Returns null when the tiles do not make a complete reference. */
+function decode(tiles) {
+  var s = { b: "", c: "", e: "" }, value = null, order = "", k = 0;
+  tiles.forEach(function (t) {
+    var m = /^([bce])(\d)$/.exec(t);
+    if (m) { s[m[1]] += m[2]; order += m[1]; }
+    else if (/^k\d\d$/.test(t)) k = +t.slice(1);
+    else if (/^v-/.test(t)) value = t.slice(2);
+  });
+  if (!/^(bb)?c{1,3}e{1,3}$/.test(order) || (!s.b && !k) || (s.b && k && +s.b !== k)) return null;
+  if (s.c[0] === "0" || s.e[0] === "0") return null;
+  return { b: k || +s.b, c: +s.c, v: +s.e, value: value };
+}
+
+/* ---------- the artwork ---------- */
+var C = { cream: "#F7EEDD", pale: "#FFFAF0", maroon: "#7B1831", wine: "#560E22", red: "#BE2533", gold: "#EDC234", ochre: "#B97F14",
+  forest: "#1E5541", sage: "#8C9C80", navy: "#27336A", peri: "#8A93D0", teal: "#3E9FA8", aqua: "#9ED6D6", rose: "#E88F9C", orange: "#DE6B35", ink: "#3A1420" };
+
+function f(n) { return String(Math.round(n * 100) / 100); }
+function el(d, fill, extra) { return '<path d="' + d + '" fill="' + fill + '"' + (extra ? " " + extra : "") + "/>"; }
+function circ(x, y, r, fill, extra) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '"' + (extra ? " " + extra : "") + "/>"; }
+function ring(n, body, off) { var s = ""; for (var i = 0; i < n; i++) s += '<g transform="rotate(' + f((off || 0) + i * 360 / n) + ')">' + body + "</g>"; return s; }
+function fan(n, body, mid, step) { var s = ""; for (var i = 0; i < n; i++) s += '<g transform="rotate(' + f(mid + (i - (n - 1) / 2) * step) + ')">' + body + "</g>"; return s; }
+function at(x, y, body, rot, sc) { return '<g transform="translate(' + f(x) + " " + f(y) + ")" + (rot ? " rotate(" + f(rot) + ")" : "") + (sc ? " scale(" + sc + ")" : "") + '">' + body + "</g>"; }
+/* petals point up from the origin: a = inner radius, b = outer radius, w = half width */
+function pPoint(a, b, w) { var L = b - a; return "M0 " + f(-a) + "C" + f(w * 1.25) + " " + f(-a - L * .3) + " " + f(w * 1.1) + " " + f(-a - L * .72) + " 0 " + f(-b) + "C" + f(-w * 1.1) + " " + f(-a - L * .72) + " " + f(-w * 1.25) + " " + f(-a - L * .3) + " 0 " + f(-a) + "Z"; }
+function pRound(a, b, w) { var L = b - a; return "M0 " + f(-a) + "C" + f(w * .7) + " " + f(-a - L * .25) + " " + f(w * 1.5) + " " + f(-b) + " 0 " + f(-b) + "C" + f(-w * 1.5) + " " + f(-b) + " " + f(-w * .7) + " " + f(-a - L * .25) + " 0 " + f(-a) + "Z"; }
+function pHeart(a, b, w) { var L = b - a; return "M0 " + f(-a) + "C" + f(w * .5) + " " + f(-a - L * .3) + " " + f(w * 1.35) + " " + f(-a - L * .55) + " " + f(w) + " " + f(-b + L * .06) + "C" + f(w * .72) + " " + f(-b - L * .06) + " " + f(w * .15) + " " + f(-b + L * .02) + " 0 " + f(-b + L * .2) + "C" + f(-w * .15) + " " + f(-b + L * .02) + " " + f(-w * .72) + " " + f(-b - L * .06) + " " + f(-w) + " " + f(-b + L * .06) + "C" + f(-w * 1.35) + " " + f(-a - L * .55) + " " + f(-w * .5) + " " + f(-a - L * .3) + " 0 " + f(-a) + "Z"; }
+function line(c, w) { return 'stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"'; }
+
+function grad(id, a, b, r) { return '<radialGradient id="' + id + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + r + '"><stop offset="0.12" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></radialGradient>'; }
+var DEFS = grad("vt-red", "#E2505A", "#8E1429", 60) + grad("vt-maroon", "#B23A50", C.wine, 60) + grad("vt-gold", "#F9E07A", "#D79C1C", 60) +
+  grad("vt-rose", "#FBD3D3", "#DB6F83", 60) + grad("vt-navy", "#6F7CC6", C.navy, 60) + grad("vt-green", "#5E9478", C.forest, 60) +
+  grad("vt-teal", "#A6DEDC", "#2F8C97", 60) + grad("vt-orange", "#F4A45C", "#C94F24", 60) + grad("vt-white", "#F3E3C4", "#FFFDF8", 60) +
+  '<radialGradient id="vt-pm" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#8A2140"/><stop offset="1" stop-color="#6A1229"/></radialGradient>' +     /* cloth of the brooch tile */
+  '<radialGradient id="vt-ps" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#9DAB90"/><stop offset="1" stop-color="#7F9073"/></radialGradient>' + BOOKART.DEFS;
+
+/* the ten flowers: the number of petals is the numeral */
+var FLOWER = [
+  function () { return '<circle r="43" fill="none" stroke="' + C.maroon + '" stroke-width="15"/><circle r="43" fill="none" stroke="' + C.cream + '" stroke-width="1.6"/>' + circ(0, 0, 50.5, "none", line(C.gold, 1.6)) + circ(0, 0, 35.5, "none", line(C.gold, 1.6)); },
+  function () {
+    return el("M0 52V6", "none", line(C.forest, 5)) +
+      el("M0 50C-8 26 -30 22 -38 4C-42 30 -26 50 0 50Z", "url(#vt-green)") + el("M0 50C8 26 30 22 38 4C42 30 26 50 0 50Z", "url(#vt-green)") +
+      at(0, 16, el(pPoint(0, 72, 27), "url(#vt-orange)", line(C.pale, 2)) + el("M0 -8V-46", "none", line(C.pale, 2.2)) + el("M-7 -14C-12 -26 -11 -34 -8 -40M7 -14C12 -26 11 -34 8 -40", "none", line(C.pale, 1.8)));
+  },
+  function () { return ring(2, el(pPoint(4, 56, 25), "url(#vt-green)", line(C.pale, 2)) + el("M0 -10V-44M0 -20L9 -28M0 -20L-9 -28M0 -30L7 -37M0 -30L-7 -37", "none", line("#CFE3CF", 2)), 45) + circ(0, 0, 9, C.gold, line(C.pale, 2)) + circ(0, 0, 3.4, C.maroon); },
+  function () { return ring(3, el(pRound(3, 55, 26), "url(#vt-maroon)", line(C.pale, 2)) + el(pPoint(12, 42, 7), C.rose)) + circ(0, 0, 10, C.gold, line(C.pale, 2)) + circ(0, 0, 4, C.maroon); },
+  function () { return ring(4, el(pHeart(3, 55, 24), "url(#vt-gold)", line(C.pale, 2)) + el("M0 -14V-36M0 -22L8 -34M0 -22L-8 -34", "none", line(C.ochre, 2)), 45) + circ(0, 0, 10, C.maroon, line(C.pale, 2)) + circ(0, 0, 4, C.gold); },
+  function () { return ring(5, el(pRound(3, 55, 20.5), "url(#vt-red)", line(C.pale, 2)) + el("M0 -14V-42M0 -20L7 -38M0 -20L-7 -38", "none", line("#F7B9B4", 1.8))) + circ(0, 0, 10, C.gold, line(C.pale, 2)) + ring(5, circ(0, -5.4, 1.7, C.maroon), 36); },
+  function () { return ring(6, el(pPoint(3, 57, 15.5), "url(#vt-white)", line(C.forest, 2.4)) + el("M0 -14V-42", "none", line(C.sage, 2))) + ring(6, el("M0 0V-15", "none", line(C.ochre, 1.8)) + circ(0, -17, 2.7, C.orange), 30) + circ(0, 0, 7, C.gold, line(C.forest, 1.6)); },
+  function () { return ring(7, el(pRound(6, 55, 14.6), "url(#vt-navy)", line(C.pale, 2)) + circ(0, -40, 3.6, C.aqua)) + circ(0, 0, 12, C.gold, line(C.pale, 2)) + ring(7, circ(0, -7, 1.7, C.maroon)); },
+  function () { return ring(8, el(pPoint(5, 57, 14), "url(#vt-rose)", line(C.maroon, 1.8)) + el("M0 -18V-44", "none", line("#C65A70", 1.7))) + circ(0, 0, 12, C.gold, line(C.maroon, 1.8)) + ring(6, circ(0, -6.6, 1.7, C.forest)) + circ(0, 0, 1.9, C.forest); },
+  function () { return ring(9, el(pRound(8, 56, 11.4), "url(#vt-teal)", line(C.pale, 1.8)) + el("M0 -20V-42", "none", line("#E4F6F4", 1.8))) + circ(0, 0, 13, C.maroon, line(C.pale, 2)) + circ(0, 0, 6, C.gold); }
+];
+
+/* frame of each part: ground colour, bead colour, corner figure, spandrel figure */
+var PART = {
+  b: { ground: C.gold, bead: C.wine, line: C.wine, spand: C.forest, spand2: C.gold,
+    corner: ring(4, el(pPoint(1.5, 12, 4.6), C.maroon), 45) + circ(0, 0, 2.6, C.pale) },
+  c: { ground: C.maroon, bead: C.pale, line: C.gold, spand: C.maroon, spand2: C.rose,
+    corner: circ(0, 0, 10.5, "none", line(C.gold, 2.2)) + circ(0, 0, 4.6, C.gold) },
+  e: { ground: C.navy, bead: C.pale, line: C.peri, spand: C.navy, spand2: C.peri,
+    corner: el("M0 -11.5L11.5 0L0 11.5L-11.5 0Z", "none", line(C.aqua, 2.2)) + el("M0 -5L5 0L0 5L-5 0Z", C.aqua) }
+};
+var BAND = 31, PITCH = (200 - 2 * BAND) / 5;
+function bar(c) { return el("M-11.2 0C-9 -5.2 -5 -5.6 0 -5.6C5 -5.6 9 -5.2 11.2 0C9 5.2 5 5.6 0 5.6C-5 5.6 -9 5.2 -11.2 0Z", c); }
+function numeral(part, d) {
+  var P = PART[part], side = "", s;
+  MORSE[d].split("").forEach(function (m, i) { side += at(-100 + BAND + PITCH * (i + .5), -100 + BAND / 2, m === "." ? circ(0, 0, 5.4, P.bead) : bar(P.bead)); });
+  s = '<rect x="-100" y="-100" width="200" height="200" fill="' + P.ground + '"/>';
+  s += ring(4, side + at(-100 + BAND / 2, -100 + BAND / 2, P.corner));
+  s += '<rect x="-68" y="-68" width="136" height="136" fill="' + C.cream + '" ' + line(P.line, 2) + "/>";
+  s += ring(4, el("M-64 -64H-22C-42 -58 -58 -42 -64 -22Z", P.spand) + at(-65, -65, fan(3, el(pPoint(5, 24, 3.8), P.spand2), 135, 30)));
+  s += circ(0, 0, 63, C.cream, line(P.line, 2));
+  return s + FLOWER[d]();
+}
+
+/* the value tiles: no beads, so they are never mistaken for a numeral */
+function hearts(x, y, s, fill, rot) { return at(x, y, el("M0 14C-20 0 -18 -16 -9 -16C-4 -16 -1 -13 0 -9C1 -13 4 -16 9 -16C18 -16 20 0 0 14Z", fill, line(C.pale, 1.8)), rot, s); }
+function frame(ground, inner, edge) { return '<rect x="-100" y="-100" width="200" height="200" fill="' + ground + '"/><rect x="-91" y="-91" width="182" height="182" fill="' + inner + '" ' + line(edge, 2.4) + "/>"; }
+var DOVE = '<g>' +
+  el("M-30 6C-24 -6 -12 -10 0 -7C8 -5 14 -9 17 -15C21 -21 30 -21 33 -14L41 -11L33 -8C31 6 18 18 0 18C-12 18 -20 14 -26 16L-46 24C-44 16 -38 10 -30 6Z", C.pale, line(C.navy, 2)) +
+  el("M-4 -2C-10 -22 -26 -34 -44 -36C-40 -30 -38 -27 -39 -24C-34 -24 -32 -21 -32 -17C-28 -17 -25 -14 -24 -9C-18 2 -8 8 6 5C4 2 -2 2 -4 -2Z", "url(#vt-teal)", line(C.navy, 2)) +
+  circ(27, -14, 1.9, C.navy) + "</g>";
+function sprig(n, len, w) { var s = el("M0 0V" + f(-len), "none", line(C.forest, 2.6)); for (var i = 0; i < n; i++) { var y = -len * (i + .6) / n; s += at(0, y, el(pPoint(0, w * 2.6, w * .62), "url(#vt-green)"), 48) + at(0, y, el(pPoint(0, w * 2.6, w * .62), "url(#vt-green)"), -48); } return s + at(0, -len, el(pPoint(0, w * 2.6, w * .62), "url(#vt-green)")); }
+var VALUE = {
+  love: function () {
+    return frame(C.maroon, C.cream, C.gold) +
+      ring(4, at(-91, -91, el("M0 0H46C40 22 22 40 0 46Z", "url(#vt-rose)") + el("M0 0H24C21 12 12 21 0 24Z", C.maroon))) +
+      ring(4, at(0, -91, fan(3, el(pPoint(2, 24, 5.6), C.forest), 180, 48))) +
+      ring(8, hearts(0, -61, .62, C.rose, 0), 22.5) +
+      ring(4, el(pHeart(4, 54, 25), "url(#vt-red)", line(C.pale, 2.4)) + el(pHeart(16, 40, 10), C.rose), 0) +
+      ring(4, el(pPoint(4, 36, 5), C.forest), 45) + circ(0, 0, 9, C.gold, line(C.pale, 2)) + circ(0, 0, 3.6, C.maroon);
+  },
+  peace: function () {
+    return frame(C.teal, C.cream, C.navy) +
+      ring(4, at(-91, -91, el("M0 0H40L0 40Z", C.navy) + at(13, 13, ring(4, el(pPoint(1, 10, 4), C.aqua))))) +
+      circ(0, 0, 80, "none", line(C.gold, 3)) + ring(24, circ(0, -73, 2.2, C.teal)) +
+      at(0, 66, sprig(5, 84, 8.5)) + at(-35, 4, DOVE, 0, ".84") + '<g transform="translate(35 4) scale(-.84 .84)">' + DOVE + "</g>";
+  },
+  hope: function () {
+    var anchor = circ(0, -14, 6.5, "none", line(C.navy, 4)) + el("M0 -20V-66M-13 -30H13", "none", line(C.navy, 6)) + el("M-27 -47C-24 -66 -10 -73 0 -74C10 -73 24 -66 27 -47L18 -53C15 -60 8 -64 0 -64C-8 -64 -15 -60 -18 -53Z", C.navy) + el("M-32 -44L-27 -58L-16 -49ZM32 -44L27 -58L16 -49Z", C.navy);
+    return frame(C.navy, C.cream, C.gold) +
+      ring(4, at(-60, -60, ring(8, el(pPoint(3, 25, 6), "url(#vt-gold)", line(C.ochre, 1))) + circ(0, 0, 5, C.maroon))) +
+      ring(4, anchor) + ring(4, el(pPoint(4, 34, 5.5), "url(#vt-gold)", line(C.ochre, 1)), 45) + circ(0, 0, 9.5, C.maroon, line(C.gold, 2.4));
+  },
+  healing: function () {
+    return frame(C.forest, C.cream, C.gold) +
+      ring(4, at(-91, -91, el("M0 0H34C34 20 20 34 0 34Z", C.sage) + circ(12, 12, 6, C.gold))) +
+      ring(4, sprig(4, 58, 11)) + ring(4, at(0, -28, sprig(2, 26, 8)), 45) +
+      ring(12, circ(0, -78, 6.2, "url(#vt-red)", line(C.gold, 1.6)) , 15) + circ(0, 0, 10, C.gold, line(C.forest, 2)) + ring(6, circ(0, -5.4, 1.6, C.forest));
+  },
+  joy: function () {
+    return frame(C.rose, C.cream, C.maroon) +
+      ring(4, at(-91, -91, el("M0 0H16C15 9 9 15 0 16Z", C.forest) + fan(3, el(pPoint(4, 46, 9), "url(#vt-green)"), 135, 34))) + ring(4, at(0, -88, el(pRound(0, 14, 11), C.forest), 180)) +
+      ring(8, el(pRound(18, 78, 23), "url(#vt-orange)", line(C.pale, 2.2)), 22.5) + ring(8, el(pRound(12, 60, 18), "url(#vt-red)", line(C.pale, 2))) +
+      ring(8, el(pRound(6, 40, 12), "url(#vt-rose)", line(C.pale, 1.8)), 22.5) + circ(0, 0, 13, C.gold, line(C.maroon, 2)) + ring(8, circ(0, -7.4, 1.8, C.maroon));
+  },
+  faith: function () {
+    return frame(C.sage, C.cream, C.forest) +
+      ring(4, at(-50, -50, ring(4, el(pPoint(2, 30, 9.5), "url(#vt-green)"), 45) + circ(0, 0, 6.5, C.gold, line(C.forest, 1.6)))) +
+      el(ringPath(), "url(#vt-maroon)", line(C.gold, 2.6)) + ring(4, el("M0 -18V-60", "none", line(C.gold, 2.4)) + circ(0, -68, 3.6, C.gold)) +
+      circ(0, 0, 14, C.gold, line(C.pale, 2)) + circ(0, 0, 5, C.maroon);
+  },
+  light: function () {
+    return frame(C.gold, C.navy, C.ochre) +
+      ring(16, el(pPoint(30, 90, 5), "url(#vt-gold)"), 11.25) + ring(4, at(-91, -91, circ(17, 17, 6, C.aqua))) +
+      circ(0, 0, 46, C.navy, line(C.gold, 3)) +
+      ring(8, el("M0 -10C15 -20 12 -32 0 -43C-3 -34 -14 -30 0 -10Z", "url(#vt-orange)", line(C.gold, 1.6))) + circ(0, 0, 11, C.pale, line(C.gold, 2.4));
+  },
+  word: function () {
+    return frame(C.wine, C.cream, C.gold) +
+      ring(4, at(-91, -91, el("M0 0H44L0 44Z", "url(#vt-navy)") + at(14, 14, ring(5, el(pRound(1, 10, 4), C.gold))))) +
+      circ(0, 0, 80, "none", line(C.maroon, 3)) + ring(32, el(pPoint(60, 74, 2.8), C.gold)) +
+      el("M0 38C-16 26 -38 25 -56 31V-24C-38 -30 -16 -29 0 -17C16 -29 38 -30 56 -24V31C38 25 16 26 0 38Z", C.maroon, line(C.gold, 2.4)) +
+      el("M0 29C-14 18 -34 17 -49 22V-28C-34 -33 -14 -32 0 -21C14 -32 34 -33 49 -28V22C34 17 14 18 0 29Z", C.pale, line(C.maroon, 1.8)) +
+      el("M0 -21V29M-40 -18C-30 -21 -18 -19 -9 -13M-40 -7C-30 -10 -18 -8 -9 -2M-40 4C-30 1 -18 3 -9 9", "none", line(C.maroon, 2)) +
+      at(25, -5, el("M-4 -13H4V-6H11V2H4V15H-4V2H-11V-6H-4Z", C.red));
+  }
+};
+function ringPath() { return "M0 -84C10 -84 18 -78 20 -70C14 -50 12 -34 13 -13C34 -12 50 -14 70 -20C78 -18 84 -10 84 0C84 10 78 18 70 20C50 14 34 12 13 13C12 34 14 50 20 70C18 78 10 84 0 84C-10 84 -18 78 -20 70C-14 50 -12 34 -13 13C-34 12 -50 14 -70 20C-78 18 -84 10 -84 0C-84 -10 -78 -18 -70 -20C-50 -14 -34 -12 -13 -13C-12 -34 -14 -50 -20 -70C-18 -78 -10 -84 0 -84Z"; }
+
+function art(id) {
+  if (id === "ps") return '<rect x="-100" y="-100" width="200" height="200" fill="url(#vt-' + id + ')"/>';
+  if (/^v-/.test(id)) return VALUE[id.slice(2)]();
+  if (id[0] === "w") return BOOKART.wear(id.slice(2));
+  if (id[0] === "k") return BOOKART.art(+id.slice(1));
+  return numeral(id[0], +id[1]);
+}
+/* every design there is: 30 numerals, 66 books, 8 values, 5 pieces of clothing, 1 plain */
+function allIds() {
+  var a = []; ["b", "c", "e"].forEach(function (p) { for (var d = 0; d < 10; d++) a.push(p + d); });
+  for (var n = 1; n <= 66; n++) a.push(bookId(n));
+  return a.concat(VALUES.map(function (v) { return "v-" + v; }), WEAR.map(function (w) { return "w-" + w; }), ["ps"]);
+}
+/* one tile as a stand-alone SVG, sized in millimetres for a printer when mm is given */
+function tileSVG(id, mm) {
+  var size = mm ? ' width="' + mm + 'mm" height="' + mm + 'mm"' : "";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"' + size + "><defs>" + DEFS + "</defs>" + art(id) + "</svg>";
+}
+
+/* ---------- laying a set ---------- */
+/* square: 3 x 3.  row: the same nine in one line, for a stair or a shelf.
+   wall: the square inside a ring, 5 x 5. The ring is dressed from top to bottom: kebaya and brooches above, belts at the
+   waist, sarong and beaded slippers below. Four plain tiles stay between them as rests, as on the church's wall. */
+function lay(grid, layout, value) {
+  if (layout === "row") return [grid[0].concat(grid[1], grid[2])];
+  if (layout !== "wall") return grid;
+  var v = "v-" + value, out = [[v, "w-kebaya", "w-kerosang", "w-kebaya", v]];
+  grid.forEach(function (r, i) { var s = i === 1 ? "w-pending" : "ps"; out.push([s].concat(r, [s])); });
+  return out.concat([[v, "w-sarong", "w-manek", "w-sarong", v]]);
+}
+/* o: {grout, pad, px} */
+function setSVG(rows, o) {
+  o = o || {};
+  var T = 200, g = o.gap == null ? 8 : o.gap, p = o.pad == null ? 16 : o.pad, W = rows[0].length * (T + g) - g + 2 * p, H = rows.length * (T + g) - g + 2 * p, used = {}, body = "";
+  rows.forEach(function (r, y) { r.forEach(function (id, x) { used[id] = 1; body += '<use href="#vt-t-' + id + '" x="' + (p + 100 + x * (T + g)) + '" y="' + (p + 100 + y * (T + g)) + '"/>'; }); });
+  var syms = Object.keys(used).map(function (id) { return '<g id="vt-t-' + id + '">' + art(id) + "</g>"; }).join("");
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '"' + (o.px ? ' width="' + o.px + '" height="' + Math.round(o.px * H / W) + '"' : "") + (o.attrs || "") + "><defs>" + DEFS + syms + '</defs><rect width="' + W + '" height="' + H + '" fill="' + (o.grout || C.pale) + '"/>' + body + "</svg>";
+}
+
+var EN = "genesis,exodus,leviticus,numbers,deuteronomy,joshua,judges,ruth,1-samuel,2-samuel,1-kings,2-kings,1-chronicles,2-chronicles,ezra,nehemiah,esther,job,psalms,proverbs,ecclesiastes,song-of-solomon,isaiah,jeremiah,lamentations,ezekiel,daniel,hosea,joel,amos,obadiah,jonah,micah,nahum,habakkuk,zephaniah,haggai,zechariah,malachi,matthew,mark,luke,john,acts,romans,1-corinthians,2-corinthians,galatians,ephesians,philippians,colossians,1-thessalonians,2-thessalonians,1-timothy,2-timothy,titus,philemon,hebrews,james,1-peter,2-peter,1-john,2-john,3-john,jude,revelation".split(",");
+var PARTNAME = { b: "gold-book", c: "maroon-chapter", e: "blue-verse" };
+function fileName(id) { return id === "ps" ? "plain-green" : id[0] === "w" ? "clothing-" + id.slice(2) : id[0] === "k" ? "book-" + id.slice(1) + "-" + EN[+id.slice(1) - 1] : /^v-/.test(id) ? "value-" + id.slice(2) : PARTNAME[id[0]] + "-" + id[1]; }
+var VT = { MORSE: MORSE, VALUES: VALUES, WEAR: WEAR, COLORS: C, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, DEFS: DEFS, allIds: allIds, fileName: fileName, flower: function (d) { return FLOWER[d](); } };
+if (typeof module !== "undefined" && module.exports) module.exports = VT; else root.VT = VT;
+})(typeof self !== "undefined" ? self : this);
+
+/* The key as one upright picture, to print and hang beside the wall. */
+function KEYPIC(t, names, VT) {
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  var SERIF = 'font-family="Georgia,\'Songti SC\',\'Noto Serif SC\',serif"', SANS = 'font-family="system-ui,-apple-system,\'PingFang SC\',\'Noto Sans SC\',\'Microsoft YaHei\',Roboto,sans-serif"';
+  function text(x, y, s, size, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" ' + (o.serif ? SERIF : SANS) + ' font-weight="' + (o.w || 600) + '" fill="' + (o.c || "#2B1118") + '"' + (o.mid ? ' text-anchor="middle"' : "") + ">" + esc(s) + "</text>"; }
+  /* wrap by estimated width: a Chinese character is one em, a Latin letter about half */
+  function wrap(s, max, size) {
+    var out = [], line = "", w = 0;
+    (s.match(/[\u2e80-\uffef][，。：；、？”]*|[^\s\u2e80-\uffef]+\s*|\s+/g) || []).forEach(function (p) {
+      var l = 0; for (var i = 0; i < p.length; i++) l += p.charCodeAt(i) > 0x2e7f ? size : size * .56;
+      if (w + l > max && line) { out.push(line.trim()); line = ""; w = 0; } line += p; w += l;
+    });
+    if (line.trim()) out.push(line.trim()); return out;
+  }
+  function tile(id, x, y, s) { return '<g transform="translate(' + (x + s / 2) + " " + (y + s / 2) + ") scale(" + s / 200 + ')">' + VT.art(id) + "</g>"; }
+  function morse(d, cx, y) { var w = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (w + 5) + '" cy="5" r="4.5"/>' : '<rect x="' + w + '" y="1.5" width="17" height="7" rx="3.5"/>'; w += m === "." ? 14 : 21; }); return '<g fill="#7B1831" transform="translate(' + (cx - (w - 4) * .31) + " " + y + ') scale(.62)">' + s + "</g>"; }
+  var y = 92, b = "";
+  b += text(450, y, t.app, 52, { serif: 1, w: 700, mid: 1, c: "#7B1831" }); y += 40;
+  b += text(450, y, t.tag, 23, { mid: 1 }); y += 38;
+  [[["b1", "c1", "e1"], t.s1], [["c5"], t.s2], [["b4", "k43", "b3"], t.s3 + " 43 = " + names[42]]].forEach(function (q) {
+    q[0].forEach(function (id, i) { b += tile(id, 60 + i * 84, y, 78); });
+    var l = wrap(q[1], 500, 23), y0 = y + 47 - (l.length - 1) * 15; l.forEach(function (s, i) { b += text(330, y0 + i * 30, s, 23); }); y += Math.max(96, l.length * 30 + 12);
+  });
+  y += 14;
+  for (var d = 0; d < 10; d++) { var cx = 60 + 78 * (d + .5); b += '<g transform="translate(' + cx + " " + (y + 36) + ') scale(.58)">' + VT.flower(d) + "</g>" + text(cx, y + 104, d, 30, { mid: 1, w: 700 }) + morse(d, cx, y + 116); }
+  y += 160;
+  b += text(60, y, t.books, 27, { serif: 1, w: 700, c: "#7B1831" }); y += 32;
+  wrap(t.series, 780, 21).forEach(function (s) { b += text(60, y, s, 21); y += 28; }); y -= 8;
+  names.forEach(function (n, i) {
+    var x = 54 + (i % 6) * 132, yy = y + Math.floor(i / 6) * 178, two = /^\D{13,}$/.test(n) && / /.test(n) ? [n.slice(0, n.lastIndexOf(" ")), n.slice(n.lastIndexOf(" ") + 1)] : [n];
+    b += tile(VT.bookId(i + 1), x + 6, yy, 120) + text(x + 66, yy + 139, i + 1, 17, { mid: 1, w: 700, c: "#7B1831" });
+    two.forEach(function (q, j) { b += text(x + 66, yy + 157 + j * 17, q, Math.min(17, 124 / (q.length * (q.charCodeAt(q.length - 1) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });
+  });
+  y += 11 * 178 + 24;
+  b += text(60, y, t.clothes, 27, { serif: 1, w: 700, c: "#7B1831" }); y += 32;
+  wrap(t.skip, 780, 21).forEach(function (s) { b += text(60, y, s, 21); y += 28; }); y -= 8;
+  ["kebaya", "kerosang", "pending", "sarong", "manek"].forEach(function (k, i) { b += tile("w-" + k, 60 + i * 158, y, 140) + text(130 + i * 158, y + 164, t.w[k], Math.min(18, 150 / (t.w[k].length * (t.w[k].charCodeAt(0) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });
+  y += 196;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 ' + y + '"><defs>' + VT.DEFS + '</defs><rect width="900" height="' + y + '" fill="#FFFAF0"/><rect x="16" y="16" width="868" height="' + (y - 32) + '" fill="none" stroke="#7B1831" stroke-width="5"/><rect x="25" y="25" width="850" height="' + (y - 50) + '" fill="none" stroke="#EDC234" stroke-width="3"/>' + b + "</svg>";
+}
+if (typeof module !== "undefined" && module.exports) module.exports = KEYPIC;
+
+"use strict";
+(function () {
+var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
+var store = { get: function (k) { try { return localStorage.getItem("versetiles." + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem("versetiles." + k, v); } catch (e) { } } };
+
+/* ---------- state ---------- */
+var LAYS = ["square", "row", "wall"];
+var S = { b: 43, c: 3, v: 16, value: null, layout: "square" };    /* value null = the app chooses */
+var lang = store.get("lang"), size = +store.get("size") || 0, page = "make", t = T.en, names = BOOKS.en;
+var READ = { b: "", c: "", e: "" }, part = "b";
+
+/* starting verses, checked against the King James text; the first verse fits the drawing on the tile where one does */
+var READY = {
+  love: [[62, 4, 19], [43, 3, 16], [46, 13, 13], [24, 31, 3]], peace: [[43, 14, 27], [50, 4, 7], [23, 26, 3], [1, 8, 11]],
+  hope: [[58, 6, 19], [45, 15, 13], [24, 29, 11], [66, 22, 16]], healing: [[66, 22, 2], [19, 147, 3], [23, 53, 5], [28, 14, 5]],
+  joy: [[23, 35, 1], [16, 8, 10], [50, 4, 4], [42, 2, 10]], faith: [[58, 11, 1], [20, 3, 5], [49, 2, 8], [46, 16, 13]],
+  light: [[20, 6, 23], [43, 8, 12], [40, 5, 14], [43, 1, 5]], word: [[43, 1, 1], [6, 1, 8], [23, 40, 8], [55, 3, 16]]
+};
+var SUGGEST = {}; Object.keys(READY).forEach(function (k) { READY[k].forEach(function (r) { SUGGEST[r.join("-")] = k; }); });
+
+/* ---------- verse text ---------- */
+var START = [], n0 = 0; COUNTS.forEach(function (bk) { START.push(bk.map(function (n) { var a = n0; n0 += n; return a; })); });
+var TEXT = { kjv: null, cuv: null }, failed = {};
+function index(b, c, v) { return START[b - 1][c - 1] + v - 1; }
+function valid(b, c, v) { return !!(COUNTS[b - 1] && COUNTS[b - 1][c - 1] && v >= 1 && v <= COUNTS[b - 1][c - 1]); }
+function load(id) {
+  if (TEXT[id]) return Promise.resolve();
+  return fetch("text/" + id + "-1.txt").then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (s) {
+    var a = s.replace(/\n$/, "").split("\n");
+    if (a.length !== 31102) throw new Error("text is incomplete: " + a.length);     /* never show a shifted verse */
+    TEXT[id] = a; failed[id] = false;
+  }).catch(function (e) { failed[id] = true; console.warn("verse text", id, e); });
+}
+/* Chinese: "<" means the words sit in the verse before, ">" in the verse after */
+function verseText(b, c, v) {
+  var id = lang === "zh" ? "cuv" : "kjv", a = TEXT[id];
+  if (!a) return { state: failed[id] ? "failed" : "loading" };
+  var i = index(b, c, v), merged = false, s = a[i];
+  if (s === ">") { merged = true; s = a[i + 1]; }
+  while (s === "<") { merged = true; s = a[--i]; }
+  if (a[index(b, c, v) + 1] === "<" && !merged && v < COUNTS[b - 1][c - 1]) merged = true;
+  return { state: "ok", text: s, merged: merged };
+}
+/* Which value does a verse name? Read from the King James words. "Held his peace" (kept silent) and "peace offering" do not count. */
+var WORDS = {
+  love: /\b(love[ds]?|loveth|lovest|lovingkindness(?:es)?|charity|beloved)\b/gi, peace: /\b(peace|peaceable|peacemakers)\b/gi, hope: /\b(hope[ds]?|hopeth)\b/gi,
+  healing: /\b(heal(?:ed|eth|ing|s)?|made whole)\b/gi, joy: /\b(joy|joyful|joyfully|joyous|rejoice[ds]?|rejoiceth|rejoicing|gladness)\b/gi,
+  faith: /\b(faith|faithful|faithfully|faithfulness|believe[ds]?|believeth|believing|trust|trusted|trusteth)\b/gi,
+  light: /\b(light|lights|lamp|lamps|shine|shined|shineth)\b/gi, word: /\b(word of (?:the LORD|God)|thy words?|scriptures?)\b/gi
+};
+function autoValue(b, c, v) {
+  var set = SUGGEST[[b, c, v].join("-")]; if (set) return { value: set, why: t.whySet };
+  if (!TEXT.kjv) return { value: "word", why: "" };
+  var s = TEXT.kjv[index(b, c, v)].replace(/\b(hold|held|holdeth|holdest|holding)\b[^.;:]{0,20}\bpeace\b/gi, "").replace(/\bpeace offerings?\b/gi, ""), best = null;
+  VT.VALUES.forEach(function (k) { var m = s.match(WORDS[k]); if (m && (!best || m.length > best.n)) best = { value: k, n: m.length, word: m[0].toLowerCase() }; });
+  return best ? { value: best.value, why: fill(t.whyWord, { w: best.word }) } : { value: "word", why: t.whyNone };
+}
+function current() { var a = autoValue(S.b, S.c, S.v); return S.value ? { value: S.value, why: t.whyPick } : a; }
+function refName(b, c, v) { return (t === T.en && b === 19 ? "Psalm" : names[b - 1]) + " " + c + (v ? ":" + v : ""); }
+
+/* ---------- drawing ---------- */
+function mini(id, extra) { if (id[0] === "k" || id[0] === "w") return pic(id); return '<svg viewBox="-100 -100 200 200" aria-hidden="true"' + (extra || "") + '><use href="#t-' + id + '"/></svg>'; }
+/* A book or clothing tile has hundreds of shapes, so on buttons and lists it is a picture, made once and kept. */
+var PICS = {};
+function mini0(id) { return PICS[id] || (PICS[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(VT.tileSVG(id).replace("<svg ", '<svg width="240" height="240" '))); }
+function pic(id) { return '<img class="bt" alt="" decoding="async" src="' + mini0(id) + '">'; }
+function bookPic(n) { return pic(VT.bookId(n)); }
+function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
+/* where a long name may break under its picture */
+function soft(s) { return s.replace(/Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut/, "$&\u00ad"); }
+function bookButtons(from, to, chosen) { var s = '<div class="books">'; for (var n = from; n <= to; n++) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
+function flower(d) { return '<svg viewBox="-66 -66 132 132" aria-hidden="true"><use href="#t-f' + d + '"/></svg>'; }
+function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#7B1831" aria-hidden="true">' + s + "</svg>"; }
+function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v); }
+function sprite() {
+  $("#sprite").innerHTML = VT.DEFS + VT.allIds().filter(function (id) { return id[0] !== "k" && id[0] !== "w"; }).map(function (id) { return '<g id="t-' + id + '">' + VT.art(id) + "</g>"; }).join("") +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<g id="t-f' + d + '">' + VT.flower(d) + "</g>"; }).join("");
+}
+
+function drawMake() {
+  var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
+  $("#valB").textContent = names[S.b - 1]; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? cur.why : t.noVal;
+  $$("#vals button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
+  $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
+  $("#ref").textContent = name;
+  $("#setpic").innerHTML = VT.setSVG(r, { grout: "#FFFAF0", attrs: ' role="img" aria-label="' + esc(name) + '"' });
+  var x = verseText(S.b, S.c, S.v);
+  $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
+  $("#vsrc").textContent = x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "";
+  var bb = (S.b < 10 ? "0" : "") + S.b;
+  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + mini("v-" + v) + "<span>" + esc(fill(t.rVal, { v: t.v[v] })) + "</span></p>" : "");
+  var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
+  var worn = Object.keys(count).filter(function (id) { return id[0] === "w"; });
+  if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
+  $("#orderSum").textContent = fill(t.order, { n: total });
+  $("#order").innerHTML = Object.keys(count).map(function (id) { return '<button type="button" data-tile="' + id + '">' + mini(id) + "× " + count[id] + "</button>"; }).join("");
+  $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(fill(t.sendMsg, { ref: name }) + (x.state === "ok" ? "\n" + x.text : "") + "\n" + APP_URL + "#" + hash());
+  store.set("last", hash());
+}
+function hash() { return "v-" + [S.b, S.c, S.v, S.value || "auto", S.layout].join("-"); }
+function fromHash(h) {
+  var m = /^#?v-(\d+)-(\d+)-(\d+)-([a-z]+)-([a-z]+)$/.exec(h || ""); if (!m || !valid(+m[1], +m[2], +m[3])) return false;
+  S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 ? null : m[4], layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
+}
+function go(b, c, v) { S.b = b; S.c = c; S.v = v; S.value = null; openPick(null); drawMake(); }
+
+/* ---------- pickers ---------- */
+var open = null, tab = null;
+function openPick(k) {
+  open = k; $$("[data-open]").forEach(function (x) { x.setAttribute("aria-expanded", x.dataset.open === k); });
+  var p = $("#picker"); p.hidden = !k; if (!k) { p.innerHTML = ""; return; }
+  if (k === "b") {
+    if (tab === null) tab = S.b > 39 ? 1 : 0;
+    p.innerHTML = '<div class="grid2"><button type="button" class="b" data-tab="0" aria-pressed="' + (tab === 0) + '">' + esc(t.ot) + '</button><button type="button" class="b" data-tab="1" aria-pressed="' + (tab === 1) + '">' + esc(t.nt) + "</button></div>" +
+      (tab ? bookButtons(40, 66, S.b) : bookButtons(1, 39, S.b));
+  } else {
+    var n = k === "c" ? COUNTS[S.b - 1].length : COUNTS[S.b - 1][S.c - 1], s = "";
+    for (var i = 1; i <= n; i++) s += '<button type="button" class="b" data-' + k + '="' + i + '" aria-pressed="' + (i === S[k]) + '">' + i + "</button>";
+    p.innerHTML = '<div class="nums">' + s + "</div>";
+  }
+}
+$$("[data-open]").forEach(function (x) { x.onclick = function () { tab = null; openPick(open === x.dataset.open ? null : x.dataset.open); }; });
+$("#picker").onclick = function (e) {
+  var x = e.target.closest("button"); if (!x) return; var d = x.dataset;
+  if (d.tab) { tab = +d.tab; openPick("b"); return; }
+  S.value = null;
+  if (d.b) { S.b = +d.b; S.c = 1; S.v = 1; openPick(COUNTS[S.b - 1].length > 1 ? "c" : "v"); }
+  else if (d.c) { S.c = +d.c; S.v = 1; openPick("v"); }
+  else if (d.v) { S.v = +d.v; openPick(null); $("#ref").scrollIntoView({ block: "start" }); }
+  drawMake();
+};
+
+/* ---------- words on the page ---------- */
+function buildStatic() {
+  t = T[lang || "en"]; names = BOOKS[lang || "en"];
+  document.documentElement.lang = t.html; document.title = t.app;
+  $$("[data-t]").forEach(function (x) { x.textContent = t[x.dataset.t]; });
+  $$("[data-label]").forEach(function (x) { x.setAttribute("aria-label", t[x.dataset.label]); });
+  $("#langBtn").textContent = t.code;
+  $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
+  $("#vals").innerHTML = VT.VALUES.map(function (k) { return '<button type="button" data-v="' + k + '">' + mini("v-" + k) + esc(t.v[k]) + "</button>"; }).join("");
+  $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
+  $("#readyList").innerHTML = VT.VALUES.map(function (k) { return '<div class="fam">' + mini("v-" + k) + "<div>" + READY[k].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div></div>"; }).join("");
+  $("#keys").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '" aria-label="' + d + '">' + flower(d) + "</button>"; }).join("");
+  $("#ks1").innerHTML = '<use href="#t-b1"/><use href="#t-c1" x="212"/><use href="#t-e1" x="424"/>';
+  $("#ks3").innerHTML = '<use href="#t-b4"/><g transform="translate(212 0)">' + VT.art("k43") + '</g><use href="#t-b3" x="424"/>'; $("#k43").textContent = "43 = " + names[42];
+  $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + flower(d) + d + morse(d) + "</div>"; }).join("");
+  $("#blist").innerHTML = ""; $("#bookGrid").innerHTML = ""; lists();
+  $("#vlist").innerHTML = VT.VALUES.map(function (k) { var r = READY[k][0]; return "<div>" + mini("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k]) + "<br>" + esc(refName(r[0], r[1], r[2])) + "</p></div>"; }).join("");
+  $("#wlist").innerHTML = ["kebaya", "kerosang", "pending", "sarong", "manek"].map(function (k) { return "<div>" + pic("w-" + k) + "<p><b>" + esc(t.w[k]) + "</b>" + esc(t.wd[k]) + "</p></div>"; }).join("");
+  $("#skips").innerHTML = VT.WEAR.map(function (k) { return pic("w-" + k); }).join("");
+  $("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(t.shareMsg + " " + APP_URL);
+}
+/* the two long lists of book tiles are drawn only when they are looked at */
+function lists() {
+  if (page === "key" && !$("#blist").firstChild) $("#blist").innerHTML = names.map(function (n, i) { return "<li>" + bookPic(i + 1) + "<p><b>" + (i + 1) + ". " + esc(n) + "</b>" + esc(meaning(i + 1)) + "</p></li>"; }).join("");
+  if ($("#bookPick").open && !$("#bookGrid").firstChild) $("#bookGrid").innerHTML = bookButtons(1, 66, +READ.b);
+}
+$("#bookPick").addEventListener("toggle", lists);
+$("#bookGrid").onclick = function (e) { var x = e.target.closest("[data-b]"); if (!x) return; READ.b = VT.bookId(+x.dataset.b).slice(1); part = "c"; $("#bookPick").open = false; drawRead(); $("#slots").scrollIntoView({ block: "center" }); };
+function redraw() { buildStatic(); if (open) openPick(open); drawMake(); drawRead(); }
+function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); }); }
+function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
+$$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
+$("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
+$("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
+$("#readyList").onclick = function (e) { var x = e.target.closest("[data-go]"); if (x) { var r = x.dataset.go.split("-"); $("#ready").open = false; go(+r[0], +r[1], +r[2]); $("#ref").scrollIntoView({ block: "start" }); } };
+
+/* ---------- reading tiles back ---------- */
+var LIMIT = { b: 2, c: 3, e: 3 };
+function drawRead() {
+  var known = READ.b.length === 2 && +READ.b >= 1 && +READ.b <= 66;
+  $$("#bookGrid [data-b]").forEach(function (x) { x.setAttribute("aria-pressed", +x.dataset.b === +READ.b); });
+  $("#slots").innerHTML = ["b", "c", "e"].map(function (p) {
+    var s = ""; for (var i = 0; i < LIMIT[p]; i++) s += (p === "b" && i === 1 ? (known ? bookPic(+READ.b) : "<em></em>") : "") + (READ[p][i] ? mini(p + READ[p][i]) : "<em></em>");
+    return '<button type="button" class="slot" data-part="' + p + '" aria-pressed="' + (p === part) + '"><span>' + esc(p === "b" ? t.gold : p === "c" ? t.maroon : t.blue) + "<br>" + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + "</span>" + s + "</button>";
+  }).join("");
+  var a = $("#answer"), b = +READ.b, c = +READ.c, v = +READ.e, msg;
+  if (READ.b.length < 2) msg = t.need2;
+  else if (b < 1 || b > 66) msg = fill(t.noBook, { n: b });
+  else if (READ.c[0] === "0" || READ.e[0] === "0") msg = t.zero;
+  else if (READ.c && c > COUNTS[b - 1].length) msg = fill(t.noCh, { name: names[b - 1], m: COUNTS[b - 1].length });
+  else if (!READ.c) msg = names[b - 1] + (lang === "zh" ? "。" : ". ") + t.needC;
+  else if (!READ.e) msg = refName(b, c) + (lang === "zh" ? "。" : ". ") + t.needV;
+  else if (v > COUNTS[b - 1][c - 1]) msg = fill(t.noVs, { ref: refName(b, c), m: COUNTS[b - 1][c - 1] });
+  if (msg) { a.innerHTML = "<p></p>"; a.firstChild.textContent = msg; return; }
+  var x = verseText(b, c, v);
+  a.innerHTML = '<h2></h2><p class="vtext"></p><button type="button" class="go"></button>';
+  a.children[0].textContent = refName(b, c, v); a.children[1].textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
+  a.children[2].textContent = t.openSet; a.children[2].onclick = function () { go(b, c, v); show("make"); };
+}
+$("#slots").onclick = function (e) { var x = e.target.closest("[data-part]"); if (x) { part = x.dataset.part; drawRead(); } };
+$("#keys").onclick = function (e) {
+  var x = e.target.closest("[data-d]"); if (!x) return;
+  if (READ[part].length >= LIMIT[part]) { if (part === "b") part = "c"; else return; }
+  READ[part] += x.dataset.d; if (part === "b" && READ.b.length === 2) part = "c"; drawRead();
+};
+$("#undo").onclick = function () { if (!READ[part]) part = part === "e" ? "c" : "b"; READ[part] = READ[part].slice(0, -1); drawRead(); };
+$("#clear").onclick = function () { READ = { b: "", c: "", e: "" }; part = "b"; drawRead(); };
+
+/* ---------- pages, text size, dialogs ---------- */
+function show(p) { page = p; lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+$$("[data-page]").forEach(function (x) { x.onclick = function () { show(x.dataset.page); }; });
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
+$("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
+var back = null;
+function openD(d, from) { back = from || null; d.hidden = false; d.querySelector(".sheet-x").focus(); }
+function closeAll() { $$(".sheet").forEach(function (x) { x.hidden = true; }); if (back) back.focus(); back = null; }
+$$("[data-close]").forEach(function (x) { x.onclick = closeAll; });
+$$(".sheet").forEach(function (x) { x.addEventListener("click", function (e) { if (e.target === x) closeAll(); }); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+$("#langBtn").onclick = function () { openD($("#langDlg"), this); };
+
+/* share box (Woo Brothers standard) */
+$("#shareUrl").textContent = APP_URL; $("#previewNote").hidden = !PREVIEW;
+$("#shareBtn").onclick = function () { var n = false; try { n = !!navigator.share && window.top === window; } catch (e) { } $("#shareMore").hidden = !n; $("#shareStatus").textContent = ""; openD($("#shareDlg"), this); };
+$("#shareCopy").onclick = function () {
+  function bad() { $("#shareStatus").textContent = t.copyFail; }
+  try { navigator.clipboard.writeText(APP_URL).then(function () { $("#shareStatus").textContent = t.copied; }, bad); } catch (e) { bad(); }
+};
+$("#shareMore").onclick = function () { navigator.share({ title: t.app, text: t.shareMsg, url: APP_URL }).catch(function () { }); };
+
+/* ---------- saving ---------- */
+var job = null;
+function toPNG(svg, w, h) {
+  return new Promise(function (ok, no) {
+    var im = new Image();
+    im.onload = function () { try { var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); g.fillStyle = "#FFFAF0"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/png"); } catch (e) { no(e); } };
+    im.onerror = function () { no(new Error("svg")); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+}
+function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), h = Math.round(w * m[4] / m[3]); return { svg: svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '), w: w, h: h }; }
+/* kind "png": save the picture.  kind "svg": save the line drawing, show it as a picture. */
+function save(svg, w, name, kind, from) {
+  var q = sized(svg, w); job = null;
+  $("#saveStatus").textContent = kind === "png" ? t.making : ""; $("#saveHint").textContent = kind === "png" ? t.saveHint : t.printHint;
+  $("#saveImg").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(q.svg); $("#saveImg").alt = name;
+  $("#saveGo").disabled = true; $("#saveShare").hidden = true; openD($("#saveDlg"), from);
+  var mine = {}; job = mine;
+  (kind === "svg" ? Promise.resolve(new Blob([svg], { type: "image/svg+xml" })) : toPNG(q.svg, q.w, q.h)).then(function (blob) {
+    if (job !== mine) return;
+    mine.blob = blob; mine.name = name + "." + kind; $("#saveGo").disabled = false; $("#saveStatus").textContent = "";
+    if (kind === "png") { var fr = new FileReader(); fr.onload = function () { if (job === mine) $("#saveImg").src = fr.result; }; fr.readAsDataURL(blob); }
+    try { mine.file = new File([blob], mine.name, { type: blob.type }); $("#saveShare").hidden = !(navigator.canShare && navigator.canShare({ files: [mine.file] })); } catch (e) { }
+  }).catch(function (e) { console.warn(e); if (job === mine) $("#saveStatus").textContent = t.saveFail; });
+}
+var host = null;                                  /* the private preview page saves through its host */
+if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { host = d; }, function () { });
+$("#saveGo").onclick = function () {
+  if (!job || !job.blob) return; var st = $("#saveStatus");
+  if (window.claude && window.claude.use) { if (!host) { st.textContent = t.saveFail; return; } host.save({ filename: job.name, data: job.blob }).then(function () { st.textContent = t.saved; }, function () { st.textContent = t.saveFail; }); return; }
+  try { var u = URL.createObjectURL(job.blob), a = document.createElement("a"); a.href = u; a.download = job.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); } catch (e) { st.textContent = t.saveFail; }
+};
+$("#saveShare").onclick = function () { if (job && job.file) navigator.share({ files: [job.file] }).catch(function () { }); };
+function fileName() { return "verse-tiles-" + BOOKS.en[S.b - 1].toLowerCase().replace(/ /g, "-") + "-" + S.c + "-" + S.v; }
+$("#savePic").onclick = function () { save(VT.setSVG(rows()), S.layout === "row" ? 2700 : 1800, fileName(), "png", this); };
+$("#savePrint").onclick = function () { save(VT.setSVG(rows()), 900, fileName(), "svg", this); };
+$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(VT.tileSVG(x.dataset.tile), 600, "tile-" + VT.fileName(x.dataset.tile), "svg", x); };
+$("#saveKey").onclick = function () { save(KEYPIC(t, names, VT), 1800, "verse-tiles-key-" + (lang || "en"), "png", this); };
+
+/* ---------- start ---------- */
+if (T[lang] === undefined) lang = null;
+setSize(); sprite();
+if (!fromHash(location.hash)) fromHash(store.get("last"));
+redraw(); show("make"); ensureText();
+if (!lang) { $("#firstPic").innerHTML = VT.setSVG(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; }
+window.addEventListener("hashchange", function () { if (fromHash(location.hash)) { openPick(null); drawMake(); show("make"); } });
+
+/* offline use and updates; not in the private preview */
+if (!PREVIEW && "serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").then(function (reg) {
+    var asked = 0, ask = function () { var w = reg.active || navigator.serviceWorker.controller; if (w) { asked = Date.now(); w.postMessage("check"); } };
+    navigator.serviceWorker.ready.then(ask);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && Date.now() - asked >= 36e5) ask(); });
+  }).catch(function (e) { console.warn("Offline use is not available:", e); });
+  navigator.serviceWorker.addEventListener("message", function (e) { if (e.data === "updated") $("#toast").hidden = false; });
+}
+$("#toast").onclick = function () { location.reload(); };
+window.__vt = { state: function () { return S; }, text: verseText, auto: autoValue, valid: valid, counts: COUNTS };
+})();
+
+</script>
+</body>
+</html>

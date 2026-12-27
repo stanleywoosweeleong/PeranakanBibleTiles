@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Build the Verse Tiles app.  python3 build.py
+
+Inputs:  src/template.html, src/i18n.js, src/meanings.js, src/books.js (the 66 book tiles), src/tiles.js (code + the other artwork), src/keypic.js, src/app.js, src/counts.json
+Outputs: index.html (the app), preview/index.html (same app for a private preview page: no offline worker, says where the real app is)
+The verse text stays in text/*.txt so an app update never downloads it again.
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+
+root = Path(__file__).parent
+APP_URL = "https://stanleywoosweeleong.github.io/PeranakanBibleTiles/"
+src = lambda n: (root / "src" / n).read_text(encoding="utf-8")
+DESC = "Turn any Bible verse into a set of nine Peranakan-style tiles, and read the tiles back. Chinese, English and Malay. Works offline. By Woo Brothers."
+
+
+def page(preview):
+    links = "" if preview else f"""<meta name="theme-color" content="#7B1831">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{APP_URL}">
+<meta property="og:site_name" content="Verse Tiles">
+<meta property="og:title" content="Verse Tiles · 经文花砖 · Jubin Ayat">
+<meta property="og:description" content="Every Bible verse as nine Peranakan-style tiles. Free, and works offline.">
+<meta property="og:image" content="{APP_URL}icons/verse-tiles-og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/verse-tiles-favicon-64.png">
+<link rel="apple-touch-icon" href="icons/verse-tiles-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Verse Tiles">
+"""
+    search = '<meta name="claude:search" content="A tool that turns any Bible verse into a set of nine Peranakan-style tiles, like a picture code, and reads the tiles back to the verse. Pick a book, chapter and verse, choose a value tile and a layout, and save the picture. Also a tile code maker, scripture mosaic, verse cipher.">\n' if preview else ""
+    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("meanings.js"), src("books.js"), src("tiles.js"), src("keypic.js"), src("app.js")])
+    assert "</script" not in js
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1{'' if preview else ', viewport-fit=cover'}">
+<title>Verse Tiles</title>
+{search}<meta name="description" content="{DESC}">
+{links}</head>
+<body>
+{src("template.html").rstrip()}
+<script>
+{js}
+</script>
+</body>
+</html>
+"""
+
+
+# every id the script asks for must be in the page, and every word key in all three languages
+tpl, app = src("template.html"), src("app.js")
+for i in set(re.findall(r'\$\("#([\w-]+)"\)', app)):
+    if f'id="{i}"' not in tpl: sys.exit(f"#{i} is used in app.js but is not in the page")
+check = subprocess.run(["node", "-e", """
+const {T,BOOKS}=require('./src/i18n.js');const {REFS,MEAN}=require('./src/meanings.js'),CN=require('./src/counts.json');if(REFS.length!==66)throw 'refs';REFS.forEach((r,i)=>{const [b,c,v]=r.length===3?r:[i+1,...r];if(!(v<=CN[b-1][c-1]))throw 'no such verse '+(i+1)});for(const l in MEAN)if(MEAN[l].length!==66||MEAN[l].some(x=>!x))throw 'meanings '+l;const k=o=>Object.keys(o).sort().join();
+for(const l of ['zh','ms']){if(k(T[l])!==k(T.en)||k(T[l].v)!==k(T.en.v)||k(T[l].vd)!==k(T.en.vd)||k(T[l].w)!==k(T.en.w)||k(T[l].wd)!==k(T.en.wd))throw 'keys differ '+l;
+for(const q in T.en){const f=s=>(String(s).match(/\\{\\w+\\}/g)||[]).sort().join();if(f(T[l][q])!==f(T.en[q]))throw l+' placeholder '+q}}
+for(const l in BOOKS)if(BOOKS[l].length!==66||new Set(BOOKS[l]).size!==66)throw 'books '+l;console.log(k(T.en))"""], cwd=root, capture_output=True, text=True)
+if check.returncode: sys.exit(check.stderr[-600:])
+have = set(check.stdout.strip().split(","))
+for k in set(re.findall(r'data-(?:t|label)="(\w+)"', tpl)) | set(re.findall(r"\bt\.(\w+)", app + src("keypic.js"))):
+    if k not in have: sys.exit(f"the word '{k}' is missing from i18n.js")
+
+(root / "preview").mkdir(exist_ok=True)
+for out, prev in (("index.html", False), ("preview/index.html", True)):
+    (root / out).write_text(page(prev), encoding="utf-8")
+    subprocess.run([sys.executable, str(root / "tools" / "make_qr.py"), APP_URL, str(root / out), str(root / "qr.svg")], check=True, stdout=subprocess.DEVNULL)
+    print(out, (root / out).stat().st_size // 1024, "KB")

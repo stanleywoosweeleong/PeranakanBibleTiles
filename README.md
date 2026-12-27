@@ -1,0 +1,20 @@
+# Verse Tiles · 经文花砖 · Jubin Ayat
+https://stanleywoosweeleong.github.io/PeranakanBibleTiles/
+
+Turns any Bible verse into nine Peranakan-style tiles, and reads the tiles back.
+
+**The code.** Row 1, gold: the book number (01 to 66), one numeral each side of the book's own tile. Row 2, maroon frames: chapter. Row 3, blue frames: verse. On a numeral tile the number of petals is the numeral, and the beads and bars on every side are the same numeral in International Morse. The value tile (love, peace, hope...) takes the free places of the chapter row; when the chapter has three numerals (Psalms 100 to 150) it takes those of the verse row. Psalm 119:100 to 176 fill all nine places, so there the value shows only in the wall layout, and the app says so. Places still free take a clothing tile. 110 designs (30 numerals, 66 books, 8 values, 5 pieces of clothing, 1 plain) cover all 31,102 verses.
+
+**The book tiles.** `src/books.js` draws them. Each repeats one sign of the book round a flower, as Peranakan tiles do; see `notes/peranakan-research.md` for the sources and `notes/book-symbols.md` for the signs and verses. Books in a series share a sign, and the red roses on each diagonal count first, second, third. The signs are this app's own choice, not the church's.
+
+**The clothing tiles.** Kebaya, kerosang, silver belt, sarong and beaded slippers, drawn at the end of `src/books.js` from museum pieces (see `notes/peranakan-research.md`). They are ornament and carry no meaning: no frame, no beads along the sides, no single flower in the middle, so they are not mistaken for a numeral, and `decode` skips them. Which piece a verse gets is (book + chapter + verse) modulo 5, so a verse always looks the same. Psalms 100 to 150 have no free place in the nine and get none. The wall layout is dressed from top to bottom and keeps four plain green tiles as rests.
+
+**Build:** `python3 build.py` (needs `segno`). `tools/make_text.py` rebuilds `text/`, `tools/make_art.js` the icons and the 110 printer files in `tiles/`, `tools/make_samples.js` the pictures in `samples/`.
+**Test:** `node tests/code-test.js`, `node tests/offline-test.js`, `node tests/app-test.js` (needs `jsdom`).
+**Publish:** push to `main` with GitHub Pages on. The address stands in `build.py` (`APP_URL`), `manifest.webmanifest` (`id`) and nowhere else. `preview/` and `samples/` are made by the build and the tools and are not kept in the repository.
+
+- Bible text: King James Version from github.com/aruljohn/Bible-kjv; Chinese Union Version (1919, simplified) from github.com/seven1m/open-bibles, listed there as public domain. Translators' notes in 〔〕 are left out. Verse numbers follow the King James.
+- Malay: no whole Malay Bible free to reuse was found, so the Malay screens show the King James text and say so.
+- All artwork is newly drawn. Do not trace the church's own tiles.
+- The manifest id, icon names and cache names carry this app's own name; never share them with another app.
+- To correct the Bible text, give the files a new number (see sw.js).

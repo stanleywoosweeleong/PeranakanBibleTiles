@@ -1,0 +1,13 @@
+/* The offline worker, run against a pretend phone cache.  node tests/offline-test.js */
+const fs=require('fs'),path=require('path'),vm=require('vm'),root=path.join(__dirname,'..');let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+const store=new Map(),B='https://x.test/PeranakanBibleTiles/';let net=true,edit='',hits=[];const abs=u=>new URL(typeof u==='string'?u:u.url,B).href;
+class Cache{constructor(){this.m=new Map()}async match(u){const r=this.m.get(abs(u));return r&&r.clone()}async put(u,r){this.m.set(abs(u),r.clone())}async delete(u){return this.m.delete(abs(u))}async keys(){return[...this.m.keys()].map(url=>({url}))}}
+const caches={open:async n=>{if(!store.has(n))store.set(n,new Cache());return store.get(n)},keys:async()=>[...store.keys()],delete:async n=>store.delete(n)};
+const fetch=async u=>{const p=abs(u);hits.push(p);if(!net)throw Error('offline');const f=path.join(root,p.slice(B.length)||'index.html');if(!fs.existsSync(f))return new Response('',{status:404});let b=fs.readFileSync(f);if(/index\.html$/.test(f))b=Buffer.concat([b,Buffer.from(edit)]);const r=new Response(b);Object.defineProperty(r,'type',{value:'basic'});return r};
+const L={},told=[];const self={location:{href:B+'sw.js',origin:'https://x.test'},addEventListener:(k,f)=>L[k]=f,skipWaiting(){},clients:{claim(){},matchAll:async()=>[{postMessage:m=>told.push(m)}]}};
+vm.runInNewContext(fs.readFileSync(path.join(root,'sw.js'),'utf8'),{self,caches,fetch,URL,Response,Promise,Uint8Array,console});
+const ev=async(k,o={})=>{let p;L[k]({waitUntil:x=>p=x,respondWith:x=>p=x,...o});return p};const get=(u,mode)=>ev('fetch',{request:{method:'GET',url:abs(u),mode:mode||'cors'}});
+(async()=>{(await caches.open('wood-vinegar-shell')).put('../woodvinegar/index.html',new Response('other'));
+await ev('install');await ev('activate');await ev('message',{data:'check'});ok(store.has('wood-vinegar-shell'),"another app's cache is left alone");ok((await store.get('verse-tiles-text').keys()).length===2,'both Bible texts are kept');
+net=false;const a=await get('./','navigate');ok(/setpic/.test(await a.text()),'opens with no internet');const t=await get('./text/cuv-1.txt');ok((await t.text()).split('\n').length===31103,'Chinese text with no internet');ok(await get('../woodvinegar/index.html')===undefined,'other folders are not answered');
+net=true;edit='<!-- new -->';hits=[];told.length=0;await ev('message',{data:'check'});ok(told.includes('updated'),'an update is announced');ok(!hits.some(h=>/text\//.test(h)),'an update does not download the Bible text again');process.exit(fails?1:0)})();

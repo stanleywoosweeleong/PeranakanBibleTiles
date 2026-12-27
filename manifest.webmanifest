@@ -1,0 +1,18 @@
+{
+  "id": "/PeranakanBibleTiles/",
+  "name": "Verse Tiles · 经文花砖 · Jubin Ayat",
+  "short_name": "Verse Tiles",
+  "description": "Turn any Bible verse into nine Peranakan-style tiles, and read them back. Chinese, English and Malay. Works offline.",
+  "lang": "zh-Hans",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F0E3",
+  "theme_color": "#7B1831",
+  "icons": [
+    {"src": "icons/verse-tiles-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/verse-tiles-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/verse-tiles-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
