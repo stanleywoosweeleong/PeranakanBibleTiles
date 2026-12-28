@@ -9,7 +9,7 @@ Turns any Bible verse into Peranakan-style tiles, and reads the tiles back.
 
 **The style (28 December 2026).** The owner's rule: no cartoon, magnificent and solemn. Every tile is drawn on the phone by code, with no picture files: `src/glaze.js` lays fields of glaze between raised ivory lines, `src/ornament.js` holds the peony, rose, chrysanthemum, plum blossom, leaves and porcelain panel. One clear sign to a tile, no animals but the church's doves and the great fish's tail, no faces, no household scenes, no shiny bevels. The screen gets a light version (about 70 KB a tile); saved, shared and printed tiles get softer edges (`GLAZE.fine(true)`). No SVG filters, because Safari draws them badly. Every drawing carries its own colours, named after the tile.
 
-**The coming style.** The church's own four tiles are the model from now on, with the best of today's signs kept: `notes/church-design-standard.md`. Until the owner agrees to the samples, the live app keeps the present drawings.
+**The coming style.** Inspired by the Peranakan art deco installation in the church. Its principles are a guide and not a rule, and the best of today's signs are kept: `notes/church-design-standard.md`. Until the owner agrees to the samples, the live app keeps the present drawings.
 
 **The book tiles.** `src/books.js`. A porcelain panel with one sign, on a ground that tells the part of the Bible: jade Law, teal History, rose Poetry, plum Prophets, celadon Gospels and Acts, turquoise Letters, night Revelation. The corner flowers are quarters, so four tiles make a whole flower. Books in a series share a sign; the red stones on the gold bar count first, second, third, and the round ground changes colour. Signs and verses: `notes/book-symbols.md`. They are this app's own choice, not the church's. Signs left out on purpose: spoked wheels (read as a dharma wheel), crescents, a ring of fire, eight-point forts.
 
@@ -38,7 +38,8 @@ Turns any Bible verse into Peranakan-style tiles, and reads the tiles back.
 **Publish:** push to `main` with GitHub Pages on. The address stands in `build.py` (`APP_URL`), `manifest.webmanifest` (`id`) and nowhere else. `preview/` and `samples/` are made by the build and the tools and are not kept in the repository.
 
 - Bible text: King James Version from github.com/aruljohn/Bible-kjv; Chinese Union Version (1919, simplified) from github.com/seven1m/open-bibles, listed there as public domain. Translators' notes in 〔〕 are left out. Verse numbers follow the King James.
-- Malay: no whole Malay Bible free to reuse was found, so the Malay screens show the King James text and say so.
-- All artwork is newly drawn. Do not trace the church's own tiles.
+- Malay: `src/avb.js` holds the most met verses from the Alkitab Versi Borneo, marked AVB. Every other verse shows the King James text on the Malay screens and says that it is English. The words are copied from its own site exactly as printed (Allah, TUHAN); the app's own Malay wording says Tuhan. Its terms allow 1,000 verses and never more than half of a book, and `build.py` stops when a limit is passed. More needs written permission from Borneo Sabda Limited.
+- Alkitab Versi Borneo © 2015 Borneo Sabda Limited. Used by permission. All rights reserved. The AVB text may not be quoted in any publication made available to the public by a Creative Commons license. Users may not copy or download more than 1,000 verses of the AVB Bible or more than one-half of any book of the AVB Bible. So never put this repository under a Creative Commons licence.
+- All artwork is newly drawn, inspired by the Peranakan art deco installation in the church. Never trace its tiles, name the church, or say or hint that the church made or approved the app.
 - The manifest id, icon names and cache names carry this app's own name; never share them with another app.
 - To correct the Bible text, give the files a new number (see sw.js).

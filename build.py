@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Verse Tiles app.  python3 build.py
 
-Inputs:  src/template.html, src/i18n.js, src/i18n-more.js, src/meanings.js, src/glaze.js (how a glazed tile is drawn), src/ornament.js (flowers and borders), src/numbers.js, src/books.js (books and clothing), src/values.js, src/words.js and src/wordlist.js (word tiles, and which words they stand for), src/promises.js, src/tiles.js (the code, and laying a set), src/match.js (which value fits a verse), src/keypic.js, src/app.js, src/counts.json
+Inputs:  src/template.html, src/i18n.js, src/i18n-more.js, src/meanings.js, src/avb.js (Malay verses), src/glaze.js (how a glazed tile is drawn), src/ornament.js (flowers and borders), src/numbers.js, src/books.js (books and clothing), src/values.js, src/words.js and src/wordlist.js (word tiles, and which words they stand for), src/promises.js, src/tiles.js (the code, and laying a set), src/match.js (which value fits a verse), src/keypic.js, src/app.js, src/counts.json
 Outputs: index.html (the app), preview/index.html (same app for a private preview page: no offline worker, says where the real app is)
 The verse text stays in text/*.txt so an app update never downloads it again.
 """
@@ -34,7 +34,7 @@ def page(preview):
 <meta name="apple-mobile-web-app-title" content="Verse Tiles">
 """
     search = '<meta name="claude:search" content="A tool that turns any Bible verse into a set of nine Peranakan-style tiles, like a picture code, and reads the tiles back to the verse. Pick a book, chapter and verse, choose a value tile and a layout, and save the picture. Also a tile code maker, scripture mosaic, verse cipher.">\n' if preview else ""
-    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("i18n-more.js"), src("meanings.js"), src("glaze.js"), src("ornament.js"), src("words.js"), src("wordlist.js"), src("numbers.js"), src("books.js"), src("values.js"), src("promises.js"), src("tiles.js"), src("match.js"), src("keypic.js"), src("app.js")])
+    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("i18n-more.js"), src("meanings.js"), src("avb.js"), src("glaze.js"), src("ornament.js"), src("words.js"), src("wordlist.js"), src("numbers.js"), src("books.js"), src("values.js"), src("promises.js"), src("tiles.js"), src("match.js"), src("keypic.js"), src("app.js")])
     assert "</script" not in js
     return f"""<!DOCTYPE html>
 <html lang="zh-Hans">
@@ -53,6 +53,19 @@ def page(preview):
 </html>
 """
 
+
+# the Malay Bible's own limits: 1,000 verses and half of a book
+avb = json.loads(subprocess.run(["node", "-p", "JSON.stringify(require('./src/avb.js'))"], cwd=root, capture_output=True, text=True, check=True).stdout)
+counts, per = json.loads(src("counts.json")), {}
+for k, words in avb.items():
+    b, c, v = map(int, k.split("-"))
+    if not (1 <= b <= 66 and c <= len(counts[b - 1]) and 1 <= v <= counts[b - 1][c - 1]): sys.exit(f"AVB: there is no verse {k}")
+    if not words.strip() or words != words.strip() or "..." in words: sys.exit(f"AVB: the words of {k} are not whole")
+    per[b] = per.get(b, 0) + 1
+if len(avb) > 1000: sys.exit(f"AVB: {len(avb)} verses, and its owner allows 1,000 without written permission")
+for b, n in per.items():
+    if n * 2 > sum(counts[b - 1]): sys.exit(f"AVB: {n} verses of book {b} is more than half of it")
+print("AVB", len(avb), "verses, within its owner's limits")
 
 # every id the script asks for must be in the page, and every word key in all three languages
 tpl, app = src("template.html"), src("app.js")

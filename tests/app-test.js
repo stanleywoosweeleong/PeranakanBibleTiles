@@ -8,9 +8,10 @@ async function boot(o={}){const errs=[],vc=new VirtualConsole();vc.on('jsdomErro
     for(const k in o.store||{})w.localStorage.setItem('versetiles.'+k,o.store[k])}});
   await wait(o.wait||350);const w=d.window,q=s=>w.document.querySelector(s),qa=s=>[...w.document.querySelectorAll(s)];return{w,q,qa,errs,click:s=>(typeof s==='string'?q(s):s).click(),txt:s=>q(s).textContent.trim()}}
 (async()=>{
-  let a=await boot();ok(!a.q('#first').hidden,'first launch asks the language');ok(/Verse Tiles/.test(a.txt('#first')),'first screen shows the title');a.click('#first [data-lang=ms]');ok(a.q('#first').hidden,'picker closes');ok(a.w.localStorage.getItem('versetiles.lang')==='ms','choice is kept');await wait(200);ok(a.txt('#ref')==='Yohanes 3:16','ms ref '+a.txt('#ref'));ok(/For God so loved/.test(a.txt('#vtext')),'ms shows KJV');
-  const exp={zh:['中文','约翰福音 3:16','神爱世人'],en:['EN','John 3:16','For God so loved'],ms:['BM','Yohanes 3:16','For God so loved']};
-  for(const L of ['zh','en','ms']){
+  let a=await boot();ok(!a.q('#first').hidden,'first launch asks the language');ok(/Verse Tiles/.test(a.txt('#first')),'first screen shows the title');a.click('#first [data-lang=ms]');ok(a.q('#first').hidden,'picker closes');ok(a.w.localStorage.getItem('versetiles.lang')==='ms','choice is kept');await wait(200);ok(a.txt('#ref')==='Yohanes 3:16','ms ref '+a.txt('#ref'));ok(/^Allah begitu mengasihi/.test(a.txt('#vtext')),'ms shows AVB');
+  const exp={zh:['中文','约翰福音 3:16','神爱世人'],en:['EN','John 3:16','For God so loved'],ms:['BM','Yohanes 3:16','Allah begitu mengasihi']};
+  /* one language at a time: ONLY=ms node tests/app-test.js. Run the three side by side to save time. */
+  for(const L of (process.env.ONLY||'zh,en,ms').split(',')){
     const p=await boot({store:{lang:L}});ok(p.q('#first').hidden,L+' no picker second time');ok(p.txt('#langBtn')===exp[L][0],L+' button shows current language');ok(p.txt('#ref')===exp[L][1],L+' ref');ok(p.txt('#vtext').startsWith(exp[L][2]),L+' text '+p.txt('#vtext').slice(0,30));
     ok(p.qa('select,input').length===0,'no dropdowns');ok(p.qa('[data-t]').every(x=>x.textContent.trim()),L+' no empty words');ok(!/undefined|\{\w+\}/.test(p.w.document.body.textContent.replace(/[^]*<\/script>/,'').split('var APP_URL')[0]),L+' no holes in text');
     const vis=[...p.w.document.body.children].filter(x=>x.tagName!=='SCRIPT'&&x.tagName!=='STYLE'&&x.id!=='first').map(x=>x.textContent).join(' ');

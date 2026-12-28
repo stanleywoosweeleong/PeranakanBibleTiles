@@ -1,10 +1,10 @@
-# The church's design: the standard for every tile
+# The design guide for every tile
 
-The owner, 28 December 2026: "the church has endorsed their original designs and even renovated part of the building for this purpose, so we are trying to match it closely and creating new unique tiles."
+The tiles are inspired by the Peranakan art deco installation in the church. The owner, 28 December 2026: "I proposed we design our own tiles close to the design principles. There is no limitations of we must comply to them." So this page is a guide, and the set must read as one family.
 
 He added: "Many of your designs are excellent, hopefully you will be able to get them 'merge' into the new directive." So today's signs stay, with their verses, their raised ivory lines and soft glaze, on a light ground and in the church's clear colours. A sign that works only once (Nehemiah's wall, the cross with the crown of thorns, the lamp) keeps the centre, and the church's frame, scrolls and corners carry the pattern; the others stand four times round a centre.
 
-Read from his photos of the four tiles, the stairs, the wall and the doors, at full size. New tiles should look as if the same designer made them. They are new drawings: never trace or copy the church's four.
+Read from his photos of the four tiles, the stairs, the wall and the doors, at full size. New tiles should sit beside them as one family. They are new drawings: never trace or copy the church's four.
 
 1. **Four times round a centre.** The sign stands four times, on the sides or on the corners, turned a quarter each time, always pointing outward from a small centre. A single flower may take the centre itself. Nothing seems to spin, and no ring of many equal rays.
 2. **White or cream ground.** No dark discs, no gold metal, no black.

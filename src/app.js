@@ -28,6 +28,8 @@ function load(id) {
 }
 /* Chinese: "<" means the words sit in the verse before, ">" in the verse after */
 function verseText(b, c, v) {
+  var avb = lang === "ms" && AVB[[b, c, v].join("-")];
+  if (avb) return { state: "ok", text: avb, merged: false, avb: true };
   var id = lang === "zh" ? "cuv" : "kjv", a = TEXT[id];
   if (!a) return { state: failed[id] ? "failed" : "loading" };
   var i = index(b, c, v), merged = false, s = a[i];
@@ -36,6 +38,9 @@ function verseText(b, c, v) {
   if (a[index(b, c, v) + 1] === "<" && !merged && v < COUNTS[b - 1][c - 1]) merged = true;
   return { state: "ok", text: s, merged: merged };
 }
+/* the words of a verse, marked with their own language, and the line that names the Bible they come from */
+function vLang(x) { return lang === "zh" && x.state === "ok" ? "zh-Hans" : lang === "ms" && x.state === "ok" && !x.avb ? "en" : t.html; }
+function vSrc(x) { return x.state !== "ok" ? "" : x.avb ? t.srcAvb : t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : ""); }
 /* Which value fits a verse? The verses matched by hand come first, then what the King James words point to (src/match.js).
    list holds every value that fits, best first; the first is the one the app uses. */
 function autoValue(b, c, v) {
@@ -92,7 +97,7 @@ function drawMake() {
   $("#setpic").innerHTML = setPic(r, null, name);
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
-  $("#vsrc").textContent = x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "";
+  $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
   var bb = (S.b < 10 ? "0" : "") + S.b;
   $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
@@ -101,7 +106,7 @@ function drawMake() {
   var ww = wordsNow(); if (ww.length) $("#how").innerHTML = '<p class="pic">' + pic("d-" + ww[0]) + "<span>" + esc(fill(t.rWord, { w: ww.map(function (k) { return t.d[k]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>" + $("#how").innerHTML;
   $("#orderSum").textContent = fill(t.order, { n: total });
   $("#order").innerHTML = Object.keys(count).map(function (id) { return '<button type="button" data-tile="' + id + '">' + pic(id) + "× " + count[id] + "</button>"; }).join("");
-  $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(fill(t.sendMsg, { ref: name }) + (x.state === "ok" ? "\n" + x.text : "") + "\n" + APP_URL + "#" + hash(v));
+  $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(fill(t.sendMsg, { ref: name }) + (x.state === "ok" ? "\n" + x.text + (x.avb ? "\n(" + t.srcAvb + ")" : "") : "") + "\n" + APP_URL + "#" + hash(v));
   store.set("last", hash());
 }
 /* a link that is sent names its value, so it shows the same tiles even if the app later suggests another */
@@ -311,7 +316,7 @@ function drawRead() {
   var b = +READ.b, c = +READ.c, v = +READ.e, x = verseText(b, c, v), a = $("#answer");
   a.innerHTML = '<h2></h2><p class="vtext"></p><p></p><button type="button" class="go"></button><p></p>';
   a.children[0].textContent = refName(b, c, v); a.children[1].textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
-  a.children[2].textContent = x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "";
+  a.children[1].lang = vLang(x); a.children[2].textContent = vSrc(x);
   a.children[3].textContent = t.openSet; a.children[3].onclick = function () { go(b, c, v); show("make"); };
   a.children[4].textContent = t.fix;
 }
@@ -412,8 +417,8 @@ function drawPlay() {
       '<div class="opts">' + G.opts.map(function (q, k) { return '<button type="button" data-o="' + k + '"' + (G.wrong.indexOf(k) >= 0 ? " disabled" : "") + "><b>" + esc(refName(q[0], q[1], q[2])) + "</b><span>" + esc(fill(t.pBk, { n: q[0] })) + "</span></button>"; }).join("") + "</div>";
   } else {
     var r = G.r, x = verseText(r[0], r[1], r[2]), all = {}; G.seq.forEach(function (q) { all[q.i] = q.d; });
-    h = head(t.pWon) + art(wall(false, all)) + '<div class="end" role="status"><h3>' + esc(refName(r[0], r[1], r[2])) + '</h3><p class="vtext">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
-      '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div><p class=\"foot\">" + esc(fill(t.pTally, { n: SCORE.all })) + (x.state === "ok" ? "<br>" + esc(t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "")) : "") + "</p>";
+    h = head(t.pWon) + art(wall(false, all)) + '<div class="end" role="status"><h3>' + esc(refName(r[0], r[1], r[2])) + '</h3><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
+      '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div><p class=\"foot\">" + esc(fill(t.pTally, { n: SCORE.all })) + (x.state === "ok" ? "<br>" + esc(vSrc(x)) : "") + "</p>";
   }
   $("#p-play").innerHTML = h; $("#p-play").className = "page play m-" + m + (G.lv === 2 ? " big" : "");
 }
