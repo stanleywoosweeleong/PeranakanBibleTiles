@@ -8,7 +8,7 @@
 <h1 id="sum">Checking…</h1><pre id="out"></pre>
 <script>
 (async function () {
-  var start = Date.now(), q = location.search, W = (/(\d+(?:,\d+)*)/.exec(q) || [0, "300,320,356,375,390,430"])[1].split(",").map(Number), L = /\b(en|zh|ms)\b/.test(q) ? [/\b(en|zh|ms)\b/.exec(q)[1]] : ["en", "zh", "ms"];
+  var start = Date.now(), q = location.search, W = (/(\d+(?:,\d+)*)/.exec(q) || [0, "300,320,352,375,390,440"])[1].split(",").map(Number), L = /\b(en|zh|ms)\b/.test(q) ? [/\b(en|zh|ms)\b/.exec(q)[1]] : ["en", "zh", "ms"];
   var out = document.getElementById("out"), sum = document.getElementById("sum"), n = 0, bad = 0, seen = {}, KEYS = ["lang", "size", "last", "game", "swiped"].map(function (k) { return "versetiles." + k; });
   var old = KEYS.map(function (k) { return localStorage.getItem(k); }), wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   function name(e) { return e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (e.className && e.className.split ? "." + e.className.trim().split(/\s+/).join(".") : ""); }
@@ -18,10 +18,13 @@
     if (card && card.scrollWidth > card.clientWidth) faults.push("the window scrolls sideways by " + (card.scrollWidth - card.clientWidth));
     var box = card && card.getBoundingClientRect(), from = card ? box.left : 0, to = card ? box.left + card.clientWidth : wide;
     (card || d.body).querySelectorAll("*").forEach(function (e) {
-      if (e.closest("svg") || e.closest(".sr") || (!card && e.closest(".sheet,.first"))) return; var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
-      if (r.left < from - .6 || r.right > to + .6) faults.push(name(e) + " stands " + Math.max(from - r.left, r.right - to).toFixed(1) + " outside");
-      var s = w.getComputedStyle(e); if (s.display !== "inline" && e.scrollWidth > e.clientWidth + 1 && !/^p-(creed|find)$/.test(e.id) && e.clientWidth && s.textOverflow !== "ellipsis") faults.push(name(e) + " holds something " + (e.scrollWidth - e.clientWidth) + " too wide");
+      if (e.closest("svg") || (!card && e.closest(".sheet,.first"))) return; var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
+      if (r.left < from - .05 || r.right > to + .05) faults.push(name(e) + " stands " + Math.max(from - r.left, r.right - to).toFixed(1) + " outside");
+      var s = w.getComputedStyle(e); /* the Creed and the list of verses hold a bar that goes 12 past their edge, to the edge of the screen, and no further */
+      if (s.display !== "inline" && !e.matches(".sr") && e.scrollWidth > e.clientWidth + (/^p-(creed|find)$/.test(e.id) ? 12 : 1) && e.clientWidth) faults.push(name(e) + " holds something " + (e.scrollWidth - e.clientWidth) + " too wide");
     });
+    /* what holds every screen still, whatever stands in it: no part that a finger can move sideways, and nothing that can be brought into sight by moving */
+    var loose = Array.from(d.querySelectorAll("body,body *")).filter(function (e) { return w.getComputedStyle(e).touchAction !== "pan-y"; })[0]; if (loose) faults.push(name(loose) + " can be dragged sideways");
     n++; if (faults.length) { bad++; var k = faults.slice(0, 3).join("; "); if (!seen[k]) { seen[k] = 1; out.textContent += at + ": " + k + "\n"; } }
   }
   try { await wait(1500);
@@ -35,6 +38,8 @@
       f.width = W[b] + w.innerWidth - d.documentElement.clientWidth;     /* a computer's scroll bar takes width that a phone's does not */
       sum.textContent = "Checking " + at + "…"; await wait(30);
       check(d, at + "make");
+      for (var where of [$("main"), d.body]) { var x9 = d.createElement("div"); x9.style.cssText = "position:absolute;left:0;width:1500px;height:9px"; where.append(x9); var x8 = x9.cloneNode(); x8.style.position = "static"; where.append(x8); w.scrollTo(200, 40); await wait(20);
+        n++; if (w.scrollX || d.body.scrollLeft || d.scrollingElement.scrollWidth > d.documentElement.clientWidth) { bad++; out.textContent += at + "a part 1500 wide makes the page move sideways\n"; } x9.remove(); x8.remove(); w.scrollTo(0, 0); }
       for (var o of ["#proms", "#great", "#ready"]) { $(o).open = true; await wait(25); check(d, at + o); if (o === "#proms") { tap("#promList [data-prom]"); check(d, at + "one promise"); } if (o === "#great") for (var g of ["palms", "supper", "again"]) { tap("#greatList [data-day=" + g + "]"); check(d, at + g); tap('#greatList [data-day=""]'); } if (o === "#ready") { tap("#readyList [data-fam]"); check(d, at + "one value"); } $(o).open = false; }
       $("#order").closest("details").open = true; check(d, at + "tiles in the set");
       for (var id of ["d-water", "v-courage", "d-temple"]) { d.defaultView.location.hash = "#tile-" + id; await wait(120); check(d, at + "verses of " + id); var y = d.querySelectorAll("#find details"); for (var bi of [0, y.length - 1]) { y[bi].open = true; await wait(20); } check(d, at + "books of " + id); tap("#find [data-verse]"); check(d, at + "verse of " + id); }
