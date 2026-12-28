@@ -38,7 +38,7 @@ function KEYPIC(t, names, VT) {
     y += Math.ceil(q[1].length / 6) * 156 + 28;
   });
   b += text(60, y, t.clothes, 27, { serif: 1, w: 700, c: "#6B1220" }); y += 32;
-  wrap(t.skip, 780, 21).forEach(function (s) { b += text(60, y, s, 21); y += 28; }); y -= 8;
+  wrap(t.wearNote, 780, 21).forEach(function (s) { b += text(60, y, s, 21); y += 28; }); y -= 8;
   ["kebaya", "kerosang", "pending", "sarong", "manek"].forEach(function (k, i) { b += tile("w-" + k, 60 + i * 158, y, 140) + text(130 + i * 158, y + 164, t.w[k], Math.min(18, 150 / (t.w[k].length * (t.w[k].charCodeAt(0) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });
   y += 196;
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 ' + y + '"><rect width="900" height="' + y + '" fill="#FFFAF0"/><rect x="16" y="16" width="868" height="' + (y - 32) + '" fill="none" stroke="#6B1220" stroke-width="5"/><rect x="25" y="25" width="850" height="' + (y - 50) + '" fill="none" stroke="#EDC234" stroke-width="3"/>' + b + "</svg>";

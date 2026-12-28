@@ -88,7 +88,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .go{min-height:50px;border-radius:10px;border:2px solid var(--maroon);background:var(--maroon);color:#fff;font-weight:700;padding:8px 10px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;line-height:1.25}
 .go.alt{background:#fff;color:var(--maroon)}
-.go.wa{background:#0F7A3D;border-color:#0F7A3D;grid-column:1/-1}
+.go.wa{background:#0F7A3D;border-color:#0F7A3D;grid-column:1/-1}#sendNote,#sendAlone{grid-column:1/-1}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .tl button{border:0;background:none;padding:0;font-weight:700}
 .tl img{margin-bottom:3px}
@@ -116,7 +116,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .keys button{border:0;background:none;padding:0;font-weight:700;font-size:min(1.2rem,24px);line-height:1.3}
 .keys button[aria-disabled=true]{opacity:.28}
-.skips{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+.kinds{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
 .go:disabled{opacity:.4}
 #answer{align-items:stretch}
 
@@ -125,10 +125,10 @@ html[data-page=play] body{padding-bottom:calc(76px + env(safe-area-inset-bottom,
 html[data-page=play] main{padding:10px 12px 0}
 .play{gap:10px;max-width:520px;margin:0 auto;min-height:calc(100vh - 148px)}
 @supports(height:100dvh){.play{min-height:calc(100dvh - 148px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
-.play h2{font-size:min(1.35rem,28px);text-align:center;text-wrap:balance}
+.play h2{font-size:min(1.35rem,28px);text-align:center;text-wrap:balance}.play .won h2{text-align:left}
 /* the game has a room of its own, so it never looks like the look-up screen */
 html[data-page=play] body{background:#123A2E}
-.play h2,.play .q b,.play .say,.play .end,.play .end h3,.play .foot{color:#FFF6E2}
+.play h2,.play .q b,.play .say,.play .end,.play .end h3,.play .won p{color:#FFF6E2}
 .play .say.tell{color:var(--ink)}.play .say.yes{color:#F0D588}
 .play .go{background:var(--gold);border-color:var(--gold);color:var(--ink)}.play .go.alt{background:#FFFCF5;border-color:#FFFCF5}
 .play .go{width:100%;min-height:56px;font-size:min(1.15rem,24px)}
@@ -142,13 +142,15 @@ html[data-page=play] body{background:#123A2E}
 .play .s-b{border-color:var(--gold)}.play .s-c{border-color:var(--maroon)}.play .s-e{border-color:var(--navy)}
 .art{flex:1 1 110px;min-height:110px;max-height:430px;display:flex;align-items:center;justify-content:center;container-type:size}
 .art>*{width:min(100%,37vh);width:min(100cqw,100cqh)}
-.m-pick .art{min-height:150px}.big .art{min-height:230px}.m-end .art,.big.m-end .art{min-height:140px}
+.m-pick .art{min-height:150px}.big .art{min-height:230px}
 .one{display:block;border:0;padding:0;background:none}
 .one [data-count]{background:var(--card);border:7px solid;border-radius:8px}
 .f-b [data-count]{border-color:var(--gold)}.f-c [data-count]{border-color:var(--maroon)}.f-e [data-count]{border-color:var(--navy)}
 .hang{display:grid;gap:3px;background:#FFFAF0;border:1.5px solid var(--line);border-radius:8px;padding:5px}
 .hang>*{position:relative;border:0;padding:0;background:none;display:block}
-.hang [data-n]::after{content:attr(data-n);position:absolute;right:0;bottom:0;min-width:36%;padding:0 3px;border-radius:6px 0 0 0;background:var(--ink);color:#fff;font-weight:700;font-size:17px;line-height:1.35;text-align:center}
+.hang>*{container-type:inline-size}
+/* the number stands small in the corner, over the jasmine, clear of the petals and of the marks along the edge */
+.hang [data-n]::after{content:attr(data-n);position:absolute;right:0;bottom:0;width:max(20px,22%);aspect-ratio:1;display:grid;place-items:center;border-radius:6px 0 0 0;background:var(--ink);color:#fff;font-weight:700;font-size:max(15px,16cqw);line-height:1}
 .q{text-align:center;display:grid;gap:3px}
 .q b{font-size:min(1.4rem,29px);line-height:1.25;color:var(--maroon)}
 .say{text-align:center;line-height:1.35;font-weight:600}
@@ -159,7 +161,7 @@ html[data-page=play] body{background:#123A2E}
 .three button:disabled{opacity:.3}
 .three .ok{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .opts{display:grid;gap:8px}
-.opts button{border:2.5px solid var(--maroon);border-radius:12px;background:#fff;padding:6px 14px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.2;text-align:left}
+.opts button{border:2.5px solid var(--maroon);border-radius:12px;background:#fff;padding:6px 14px;min-height:52px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px;line-height:1.2;text-align:left}
 .opts button b{font-size:min(1.3rem,23px)}.opts button span{font-size:min(1rem,19px);font-weight:600;white-space:nowrap}
 .opts button:disabled{opacity:.3}
 /* the names of the three rows stand beside them */
@@ -168,19 +170,20 @@ html[data-page=play] body{background:#123A2E}
 .tags span{display:flex;align-items:center;justify-content:center;width:78px;margin:2px 0;border-radius:8px;color:#fff;font-weight:700;font-size:16px;line-height:1.1;text-align:center}.tags .bg-b{color:var(--ink)}
 .tagged .hang{align-self:center}
 .quiet .deco{opacity:.22}
-.hang [data-n]::after{font-size:max(17px,min(24px,6cqh))}.big .hang [data-n]::after{font-size:17px}
 .art>.join{width:min(100%,520px);grid-template-columns:repeat(3,1fr)}
-.end{display:grid;gap:4px;text-align:center}
-.end h3{font-size:1.45rem}.end .vtext{line-height:1.45}
-.foot{text-align:center;line-height:1.35}
-.act2{display:flex;gap:8px}.act2 .go{flex:1}
+.won{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}.won p{font-weight:600;line-height:1.35}
+.m-end .art{flex:none;display:block;min-height:0;max-height:none;margin:auto 0;container-type:normal}.m-end .art>*{width:var(--set,min(100%,46vh));margin:0 auto}
+.end{display:grid;gap:4px;text-align:center}.end .at{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px;line-height:1.3}
+.end h3{font-size:1.45rem;line-height:1.25}.end .vtext{line-height:1.4}
+.about{display:flex;align-items:center;gap:10px;color:#FFF6E2;border-top:1.5px solid #4C7265;padding-top:8px}.about img{width:50px;height:50px;flex:none;border-radius:4px}.about p{line-height:1.35}.about b{color:#F0D588}
+.m-end .act2{position:sticky;bottom:var(--nav,76px);padding:8px 0 10px;background:#123A2E;box-shadow:0 -10px 10px -4px #123A2E}
+.act2{display:flex;gap:8px}.act2 .go{flex:1;padding:8px 4px}
 @media(prefers-reduced-motion:no-preference){
 .prog .in:last-of-type,.three .ok{animation:pop .35s}
-.pop>*{animation:turn .5s calc(var(--i)*90ms) backwards}
-.m-end .end,.m-end .act2{animation:rise .6s .9s backwards}
+.pop>*{animation:seen .7s calc(var(--i)*50ms) backwards}
+.m-end .end,.m-end .about,.m-end .act2{animation:seen .7s .35s backwards}
 }
 @keyframes pop{50%{transform:scale(1.18)}}
-@keyframes turn{from{transform:rotateY(90deg) scale(.7);opacity:0}}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
 
 /* key */
@@ -275,6 +278,8 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <button type="button" class="go" id="savePic" data-t="savePic"></button>
       <button type="button" class="go alt" id="savePrint" data-t="savePrint"></button>
       <a class="go wa" id="sendSet" href="https://wa.me/" target="_blank" rel="noopener" data-t="sendSet"></a>
+      <p id="sendNote" role="status" hidden></p>
+      <button type="button" class="go alt" id="sendAlone" data-t="waAlone" hidden></button>
     </div>
     <div class="card stack"><h3 data-t="findT"></h3>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
@@ -311,7 +316,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="card stack" id="answer" aria-live="polite" hidden></div>
     <div class="act"><button type="button" class="go alt" id="undo" data-t="undo"></button><button type="button" class="go alt" id="clear" data-t="clear"></button></div>
     <details class="card" id="bookPick"><summary data-t="pickPic"></summary><div id="bookGrid"></div></details>
-    <details class="card" id="skipPick"><summary data-t="skipWhich"></summary><p data-t="skipWhy"></p><p data-t="lineRule"></p><div class="skips" id="skips"></div><p data-t="skipMore"></p><div class="skips" id="skips2"></div></details>
+    <details class="card" id="kindPick"><summary data-t="notNum"></summary><p data-t="notNumWhy"></p><p data-t="lineRule"></p><div class="stack" id="kinds"></div></details>
   </section>
 
   <section class="page play" id="p-play" hidden></section>
