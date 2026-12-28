@@ -1,0 +1,139 @@
+/* Which value tile goes with a verse. Verses are written book.chapter.verse, King James numbering.
+   1. READY and MORE: verses matched by hand. READY holds the key verse of each value first; the app offers these to start from.
+   2. WORDS: every other verse goes by the words of the King James text, after SKIP has taken out words that mean something else.
+   Nothing here touches the code: the tiles read the same whichever value is chosen. */
+var MATCH = (function () {
+"use strict";
+var READY = {
+  trinity: "40.28.19 47.13.14 43.14.26 40.3.16", 
+  love: "62.4.19 43.3.16 46.13.13 24.31.3", joy: "50.4.4 23.35.1 16.8.10 42.2.10", peace: "43.14.27 50.4.7 23.26.3 1.8.11",
+  patience: "42.8.15 59.1.4 45.8.25 19.40.1", kindness: "49.4.32 40.10.42 20.31.26 51.3.12", goodness: "19.34.8 19.23.6 45.12.21 48.6.10",
+  faithful: "5.7.9 1.9.16 46.1.9 52.5.24", gentle: "40.11.29 23.40.11 40.5.5 20.15.1", control: "20.16.32 59.3.2 46.9.25 61.1.6",
+  grace: "49.2.8 47.12.9 43.1.16 66.21.6", mercy: "25.3.22 25.3.23 42.6.36 19.103.8", forgive: "62.1.9 23.1.18 51.3.13 19.103.12",
+  hope: "58.6.19 45.15.13 24.29.11 66.22.16", healing: "66.22.2 19.147.3 23.53.5 28.14.5", light: "43.8.12 20.6.23 40.5.14 43.1.5",
+  truth: "43.8.32 43.14.6 49.4.25 64.1.4", word: "55.3.16 43.1.1 6.1.8 23.40.8",
+  holy: "60.1.16 19.24.3 23.6.3 58.12.14", justice: "30.5.24 33.6.8 23.1.17 40.5.6", humble: "50.2.3 50.2.8 40.18.4 59.4.10",
+  service: "43.13.14 41.10.45 48.5.13 6.24.15", sacrifice: "49.5.2 43.19.2 43.15.13 45.12.1", obey: "43.14.15 1.6.22 9.15.22 40.7.24",
+  courage: "6.1.9 9.17.40 23.41.10 55.1.7", wisdom: "59.1.5 20.3.15 20.9.10 20.2.6",
+  faith: "58.11.1 20.3.5 41.11.22 46.16.13", prayer: "50.4.6 27.6.10 40.7.7 52.5.17", worship: "19.95.6 66.7.9 43.4.24 19.150.6",
+  thanks: "52.5.18 5.26.10 19.100.4 19.107.1", caring: "60.5.7 40.23.37 48.6.2 42.10.34", giving: "47.9.7 43.6.9 42.6.38 44.20.35",
+  unity: "19.133.1 51.2.2 49.4.3 43.17.21", mission: "44.1.8 40.4.19 23.52.7 23.6.8"
+};
+var MORE = {
+  trinity: "41.1.10 42.3.22 43.15.26 45.15.30 48.4.6 49.2.18 60.1.2",
+  love: "43.13.34 43.13.35 43.15.9 43.15.12 45.5.5 45.8.35 45.8.38 45.8.39 46.13.1 46.13.2 46.13.8 46.16.14 48.2.20 49.3.17 49.3.18 51.3.14 5.6.5 40.22.37 40.22.39 41.12.30 41.12.31 42.10.27 62.3.1 62.4.7 62.4.8 62.4.9 62.4.10 62.4.11 62.4.16 62.4.18 60.4.8 36.3.17 22.8.7 22.2.4 19.63.3 8.1.16 48.5.22",
+  joy: "19.16.11 19.30.5 19.51.12 19.118.24 19.126.5 20.17.22 23.55.12 23.61.10 35.3.18 42.15.7 42.15.10 43.15.11 43.16.22 43.16.24 45.12.12 58.12.2 59.1.2 60.1.8",
+  peace: "4.6.26 19.4.8 19.29.11 19.46.10 19.122.6 23.9.6 23.32.17 23.48.18 40.5.9 40.11.28 41.4.39 42.2.14 43.16.33 43.20.21 45.5.1 45.12.18 45.14.19 49.2.14 51.3.15 53.3.16",
+  patience: "19.27.14 19.37.7 23.40.31 41.4.28 45.5.3 45.5.4 48.6.9 58.6.12 58.10.36 58.12.1 59.1.3 59.1.12 59.5.7 59.5.8 59.5.11 61.3.9 66.3.10 21.3.1",
+  kindness: "8.2.8 10.9.7 20.19.22 44.28.2 45.12.10 46.13.4 56.3.4",
+  goodness: "1.1.31 19.27.13 19.107.9 19.145.9 34.1.7 40.7.12 44.10.38 45.8.28 49.2.10 58.13.16 59.1.17",
+  faithful: "1.9.13 4.23.19 19.36.5 19.89.1 19.117.2 42.16.10 40.25.21 40.25.23 46.4.2 46.10.13 47.1.20 50.1.6 53.3.3 55.2.13 58.10.23 66.2.10 6.21.45 6.23.14",
+  gentle: "23.42.3 40.12.20 47.10.1 48.6.1 52.2.7 55.2.24 56.3.2 60.3.4 59.3.17 10.22.36",
+  control: "20.4.23 20.13.3 20.21.23 20.25.28 40.26.41 45.6.12 45.13.14 46.6.19 46.9.27 46.10.31 48.5.16 48.5.23 56.2.12 59.1.19 59.1.26 60.5.8 19.141.3 19.39.1 27.1.8 49.4.26",
+  grace: "43.1.14 44.4.12 44.15.11 45.3.24 45.5.8 45.5.20 45.6.14 45.6.23 45.8.1 45.10.9 45.10.13 45.11.6 46.15.10 47.5.17 47.5.21 47.8.9 49.1.7 49.2.9 56.2.11 58.4.16 23.55.1 23.12.3 66.22.17 66.22.21 40.1.21 42.19.10 49.2.5 56.3.6",
+  mercy: "2.34.6 19.51.1 19.86.5 19.136.1 23.30.18 23.54.10 28.6.6 32.4.2 33.7.18 40.5.7 40.9.13 42.1.50 42.18.13 45.9.16 45.12.8 60.1.3 65.1.21 59.2.13 49.2.4 56.3.5",
+  forgive: "1.50.20 19.32.1 19.32.5 19.51.7 19.51.10 19.130.4 20.28.13 23.43.25 23.55.7 24.31.34 33.7.19 40.6.12 40.6.14 40.18.22 41.11.25 42.15.20 42.23.34 43.8.11 44.2.38 44.3.19 51.1.14 59.5.16",
+  hope: "18.19.25 19.42.5 19.62.5 19.71.5 19.130.5 25.3.24 40.28.6 41.16.6 42.24.6 43.11.25 43.14.1 43.14.2 43.14.3 45.5.2 45.8.18 45.15.4 46.2.9 46.15.20 46.15.55 46.15.57 47.4.17 47.4.18 50.1.21 51.1.27 52.4.14 56.2.13 60.1.4 66.21.4 66.22.20",
+  healing: "2.15.26 19.30.2 19.34.18 19.41.3 19.103.3 20.4.22 20.16.24 23.61.1 24.17.14 24.30.17 39.4.2 40.4.23 41.5.34 44.3.6 60.2.24 59.5.15",
+  light: "1.1.3 4.6.25 19.18.28 19.27.1 19.36.9 20.4.18 23.9.2 23.60.1 40.5.16 43.1.4 43.12.46 47.4.6 49.5.8 60.2.9 62.1.5 62.1.7 66.21.23 50.2.15",
+  truth: "19.15.2 19.25.5 19.51.6 19.119.160 20.12.22 20.23.23 20.3.3 2.20.16 38.8.16 43.1.17 43.16.13 43.17.17 43.18.37 49.4.15 49.6.14 50.4.8 51.3.9 55.2.15 62.3.18",
+  word: "1.1.1 5.6.6 5.8.3 19.1.2 19.19.7 19.33.4 19.119.9 19.119.11 19.119.18 19.119.89 19.119.105 19.119.130 23.55.11 40.4.4 40.24.35 43.20.31 44.17.11 45.10.17 45.15.4 58.4.12 59.1.21 60.1.23 60.1.25 60.2.2 66.1.3",
+  holy: "2.3.5 2.15.11 2.20.8 3.19.2 3.20.26 9.2.2 14.7.16 19.24.4 19.29.2 19.119.9 40.5.8 40.6.9 46.3.16 47.7.1 49.1.4 52.4.7 52.5.23 60.1.15 60.2.9 66.4.8",
+  justice: "1.18.25 5.10.18 5.16.20 5.32.4 19.82.3 19.89.14 19.106.3 20.21.3 20.31.8 20.31.9 23.11.4 23.42.1 23.58.6 23.61.8 24.22.3 24.9.24 38.7.9 40.6.33 42.4.18 42.18.7 43.7.24 45.12.19 45.14.17",
+  humble: "4.12.3 14.7.14 19.25.9 19.131.1 19.138.6 20.3.7 20.11.2 20.15.33 20.16.18 20.22.4 20.27.2 23.57.15 23.66.2 38.9.9 40.5.3 40.20.27 40.21.5 40.23.12 42.14.11 42.18.14 43.3.30 45.12.3 45.12.16 47.12.10 50.2.7 59.4.6 60.5.5 60.5.6",
+  service: "5.10.12 9.12.24 19.100.2 27.3.17 40.4.10 40.6.24 40.20.26 40.20.28 40.25.40 41.9.35 42.10.40 42.22.26 42.22.27 43.12.26 43.13.5 45.12.7 45.12.11 46.15.58 51.3.23 51.3.24 60.4.10 58.6.10",
+  sacrifice: "1.22.8 23.53.3 23.53.4 23.53.6 23.53.7 40.16.24 40.16.25 40.20.28 40.26.28 40.27.35 40.27.46 41.8.34 41.8.35 42.9.23 42.22.19 42.22.20 42.22.42 42.23.33 42.23.46 43.1.29 43.10.11 43.12.24 43.19.17 43.19.18 43.19.30 45.6.6 46.1.18 46.5.7 46.6.20 46.11.26 47.5.15 48.1.4 48.6.14 49.5.25 50.3.8 50.3.10 56.2.14 58.9.22 58.9.28 58.13.12 60.1.19 60.3.18 62.1.7 62.3.16 66.5.9 66.5.12",
+  obey: "1.12.1 1.12.4 1.22.2 2.19.5 2.24.7 5.5.33 5.11.1 6.1.7 19.40.8 19.119.33 19.119.60 21.12.13 32.3.3 40.6.10 40.12.50 40.21.31 40.26.39 40.28.20 41.14.36 42.1.38 42.5.5 42.6.46 42.11.28 43.2.5 43.14.21 43.14.23 43.15.10 43.15.14 44.5.29 49.6.1 51.3.20 58.5.8 58.13.17 59.1.22 62.2.3 62.5.3 63.1.6",
+  courage: "1.15.1 2.14.13 5.31.6 5.31.8 9.17.45 9.17.47 13.28.20 14.20.15 16.4.14 17.4.14 19.3.6 19.18.2 19.23.4 19.28.7 19.31.24 19.46.1 19.46.2 19.56.3 19.112.7 19.118.6 19.121.1 19.121.2 19.138.3 20.18.10 20.28.1 20.29.25 23.12.2 23.35.4 23.43.1 23.43.2 27.3.18 40.10.28 40.14.27 41.4.40 42.1.37 44.4.13 44.4.29 44.18.9 45.8.31 45.8.37 47.4.8 49.6.10 49.6.11 50.4.13 55.4.7 58.13.6",
+  wisdom: "11.3.9 18.28.28 19.90.12 19.111.10 19.119.99 20.1.7 20.3.6 20.3.13 20.4.7 20.6.6 20.8.11 20.11.30 20.14.12 20.16.9 20.16.16 20.19.20 20.22.6 20.27.17 21.7.12 21.12.1 23.55.8 23.55.9 27.12.3 40.7.25 40.10.16 42.2.40 42.2.52 45.11.33 45.12.2 46.1.25 46.1.30 51.3.16 51.2.3 49.5.15 59.3.13",
+  faith: "1.15.6 19.37.5 19.56.4 19.62.8 23.12.2 23.26.4 24.17.7 35.2.4 40.14.31 40.17.20 41.9.23 41.9.24 42.1.45 42.17.6 43.1.12 43.6.35 43.11.26 43.20.29 44.16.31 45.1.16 45.1.17 45.10.10 45.10.11 47.5.7 48.3.26 49.6.16 55.4.7 58.11.3 58.11.6 58.12.2 59.2.17 59.2.26 62.5.4 62.5.5",
+  prayer: "9.1.27 13.4.10 13.16.11 14.7.14 19.5.3 19.17.6 19.34.4 19.55.17 19.55.22 19.66.19 19.91.15 19.119.58 19.141.2 19.143.1 19.145.18 23.55.6 23.65.24 24.29.12 24.33.3 40.6.6 40.6.7 40.6.8 40.6.9 40.6.11 40.6.13 40.7.8 40.7.11 40.18.19 40.18.20 40.21.22 41.1.35 41.11.24 42.6.12 42.11.1 42.11.9 42.18.1 43.14.13 43.14.14 43.15.7 43.17.20 44.1.14 44.12.5 45.8.26 49.6.18 51.4.2 54.2.1 59.5.13 59.5.16 62.5.14 66.3.20 65.1.20",
+  worship: "2.15.2 2.20.3 13.16.29 14.5.13 15.3.11 18.1.21 19.8.1 19.9.1 19.19.1 19.19.14 19.22.3 19.29.2 19.34.1 19.40.3 19.42.1 19.47.1 19.63.4 19.84.1 19.84.2 19.84.10 19.95.1 19.96.1 19.96.9 19.98.1 19.98.4 19.100.1 19.103.1 19.103.2 19.104.33 19.113.3 19.145.1 19.145.3 19.146.1 19.148.1 19.149.1 19.150.1 23.6.1 23.25.1 23.43.21 35.3.17 40.2.11 40.21.9 42.1.46 42.19.38 43.4.23 43.12.13 44.16.25 49.5.19 50.2.10 50.2.11 58.13.15 60.2.9 66.4.11 66.5.13 66.15.4 65.1.25",
+  thanks: "9.7.12 13.16.34 13.29.14 19.9.1 19.50.14 19.92.1 19.95.2 19.116.12 19.116.17 19.118.1 27.2.23 32.2.9 40.15.36 42.17.15 42.17.16 42.22.17 43.6.11 43.11.41 46.11.24 46.15.57 47.2.14 47.9.15 49.5.20 50.1.3 50.4.11 51.2.7 51.3.17 54.4.4 54.6.6 58.12.28",
+  caring: "1.4.9 1.16.13 2.3.7 5.31.6 5.32.11 5.33.27 11.17.6 11.19.5 19.8.4 19.23.1 19.23.2 19.68.5 19.68.6 19.91.4 19.121.3 19.121.4 19.121.7 19.139.13 20.12.10 20.27.10 23.40.1 23.43.2 23.46.4 23.49.15 23.49.16 23.66.13 26.34.11 26.34.16 40.6.26 40.6.30 40.10.30 40.10.31 40.18.12 40.18.14 40.25.35 40.25.36 41.1.41 41.6.34 41.10.14 41.10.16 42.12.7 42.12.24 42.15.4 42.19.10 43.10.11 43.10.14 43.11.35 43.14.18 43.19.27 43.21.15 43.21.17 47.1.3 47.1.4 50.2.4 50.4.19 52.4.18 52.5.11 52.5.14 59.1.27 60.5.2",
+  giving: "2.35.5 3.19.9 3.23.22 5.8.18 5.15.7 5.15.11 5.16.17 13.29.9 13.29.17 19.37.21 19.41.1 19.112.9 20.3.9 20.3.27 20.11.24 20.11.25 20.14.31 20.19.17 20.21.13 20.22.9 20.28.27 23.58.7 23.58.10 39.3.10 40.5.42 40.6.3 40.6.19 40.6.20 40.10.8 40.19.21 41.12.42 41.12.43 41.12.44 42.3.11 42.12.33 42.12.48 42.19.8 42.21.2 42.21.3 42.21.4 44.2.45 44.3.6 44.4.32 44.4.34 45.12.13 47.8.2 47.8.7 47.9.6 47.9.8 54.6.17 54.6.18 58.13.2 62.3.17 50.4.18",
+  unity: "1.2.24 1.13.8 21.4.9 21.4.10 21.4.12 40.18.20 43.10.16 43.17.11 43.17.22 43.17.23 44.1.14 44.2.1 44.2.42 44.2.44 44.2.46 45.12.4 45.12.5 45.12.16 45.15.5 45.15.6 46.1.10 46.10.17 46.12.12 46.12.13 46.12.25 46.12.26 46.12.27 47.13.11 48.3.28 49.2.19 49.2.21 49.4.16 50.1.27 50.2.2 58.10.24 58.10.25 60.3.8 62.1.3 49.4.4",
+  mission: "1.12.3 1.12.2 13.16.24 19.67.2 19.71.18 19.96.3 23.49.6 23.61.1 23.45.22 32.1.2 35.2.14 40.5.13 40.9.37 40.9.38 40.10.7 40.16.18 40.24.14 40.28.18 41.1.17 41.13.10 41.16.15 42.4.18 42.4.43 42.10.2 42.15.7 42.19.10 42.24.47 42.24.48 43.4.35 43.12.32 43.20.21 44.4.12 44.8.4 44.9.15 44.10.34 44.13.47 44.16.9 44.20.24 45.10.14 45.10.15 45.1.16 45.15.20 46.9.16 46.9.22 47.5.20 49.6.15 51.4.3 55.4.2 55.4.5 60.3.15 66.14.6"
+};
+var ORDER = "patience kindness gentle control forgive humble unity sacrifice courage thanks mission giving caring wisdom grace mercy holy truth prayer obey faithful healing hope justice goodness peace joy light faith love worship service word".split(" ");
+var HAND = {};     /* verse -> values, best first */
+[READY, MORE].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
+
+/* words that look like a value but are not one here */
+var SKIP = [
+  /\b(hold|held|holdeth|holdest|holding)\b[^.;:]{0,20}\bpeace\b/gi, /\bpeace offerings?\b/gi, /\b(no|not|taken away my|without) peace\b/gi, /\bPeace, peace\b/g,
+  /\b(thank|praise|sacrifice of) offerings?\b/gi, /\bmercy ?seat\b/gi, /\bno (hope|joy|mercy|pity|faith|truth|light|healing|knowledge|understanding|wisdom|compassion)\b/gi, /\bwithout (hope|mercy|understanding|natural affection)\b/gi,
+  /\b(hope|joy|trust|light|expectation|triumphing)( of| of the)? ?(the )?(wicked|hypocrites?|unjust|ungodly)\b/gi, /\bhope (is|was) (perished|lost|cut off)\b/gi, /\bshall not (rejoice|be healed|be forgiven|pity|have pity|have mercy|spare)\b/gi, /\b(neither|nor) (rejoice|pity|have (pity|mercy|compassion))\b/gi, /\bnot (pity|have (pity|mercy|compassion))\b/gi, /\brejoice not\b/gi,
+  /\b(find|found|findeth) (grace|mercy|favour) in\b/gi, /\bin (no|any) wise\b/gi, /\b(on|in) (this|that|like) wise\b/gi, /\bwise men\b/gi, /\bwise hearted\b/gi,
+  /\b(a )?light thing\b/gi, /\blight (bread|of foot|persons|on|upon)\b/gi, /\b(set|made|makes?) light (by|of)\b/gi, /\bburden is light\b/gi, /\blamps? thereof\b/gi, /\bmorning light\b/gi, /\buntil (the )?light\b/gi,
+  /\blove of money\b/gi, /\bloved (darkness|the praise|cursing|the wages|strangers)\b/gi, /\blove (violence|vanity|simplicity|evil|sleep|death|a lie|lies)\b/gi, /\bloveth (violence|transgression|not|gifts|silver)\b/gi, /\bbeloved wife\b/gi,
+  /\b(believed?|believeth) (it )?not\b/gi, /\bnot (believed?|trust(ed)?|believing)\b/gi, /\btrust(ed|eth|est)? (in|on|upon) (lying|vanity|chariots|oppression|their|his (own|riches)|thy (beauty|wickedness|works)|the (staff|shadow)|Egypt|the abundance|emptiness)\b/gi, /\bno faith\b/gi,
+  /\b(obeyed not|not obey(ed)?|obeyedst not|not obeying|disobedien\w+|disobey\w*)\b/gi, /\b(not|neither|nor) (have ye )?(kept|keep|walked?|obeyed) (in )?(my|his|thy|the)\b/gi,
+  /\b(I|we|let me)\b[^.;:?]{0,12}\bpray (thee|you|ye|him|them)\b/gi, /\bpray (thee|you|tell)\b/gi, /\bprayed (him|them|me|thee)\b/gi,
+  /\b(worship(ped|ping)?|serve[d]?|praised?|sacrificed?)\b[^.;:]{0,16}\b(other gods|strange gods|them|the (golden |graven )?images?|the beast|devils|idols|Baal\w*|the host|the calf|the sun|the moon|the works|it)\b/gi, /\bpraise of men\b/gi, /\bsinging (men|women)\b/gi,
+  /\bholy (place|garments|convocations?|ointment|oil|things?|Ghost|crown|perfume|gifts|flesh|chambers?|portion|oblation|vessels)\b/gi, /\bmost holy\b/gi, /\bHoly (Ones?|Ghost|Spirit)\b/g, /\bpure (gold|incense|frankincense|myrrh|wool|oil|candlestick|river|table)\b/gi,
+  /\bhumbled (her|them|thy|ye her|his)\b/gi, /\brefused? to humble\b/gi, /\b(humbled|humble) not\b|\bnot humbled?\b/gi, /\bof a truth\b/gi, /\btruth is (perished|fallen|not)\b/gi,
+  /\b(own|false) (righteousness|wisdom|understanding)\b/gi, /\brighteousness(es)? (of the wicked|are as filthy)\b/gi, /\bturneth away from his righteousness\b/gi, /\bwise in (his|their|your|thine) own\b/gi, /\b(destroy|perish|taken?|turneth)[^.;:]{0,18}\b(wisdom|wise|understanding)\b/gi,
+  /\b(comforters are ye|not (be )?comforted|no comforters?|none to comfort|refused to be comforted)\b/gi, /\b(strong|mighty) (drink|men|man|hand|holds?|wind)\b/gi, /\bstrengthened (himself|themselves|the hands of (evil|the wicked))\b/gi,
+  /\bgood(ness)? (is as|for nothing)\b/gi, /\b(not|none that|no|nor) (do(eth)?|doing) good\b/gi, /\bnot good\b/gi, /\bgo ye (not|out|away|up|to)\b/gi, /\bbewitched\b/gi, /\bone body with\b|\bbe one flesh with\b|\bone body[^.;:]{0,10}\bharlot\b/gi, /\bburnt sacrifices?\b/gi,
+  /\blove to have it\b/gi, /\bfill of love\b/gi, /\bwith loves\b/gi, /\b(joy|gladness|mirth)\b[^.;:]{0,40}\b(taken|cease|ceased|withered|gone|darkened|cut off)\b/gi, /\brejoice over (her|them|me|thee)\b/gi, /\bmake merry\b/gi, /\bany (peace|resurrection)\b/gi, /\bno resurrection\b/gi,
+  /\b(lie|lay|laid|liers|lieth|lying|layeth|lurk)[^.;:]{0,4} (in )?wait for\b/gi, /\bfaithful city\b/gi, /\bsalvation, but it is far\b/gi, /\bwho shall have pity\b/gi, /\bnot pardon(ed)?\b/gi, /\b(many|two great|great) lights\b/gi, /\blight was against light\b/gi, /\bholy gods\b/gi,
+  /\bsanctif(y|ied) (the|it|them|him|his|her|unto|thee|a|every)\b/gi, /\b(go|stand|stood|standing|went) upright\b/gi, /\bnot (heal|cure)\b/gi, /\bhis blood be on\b/gi, /\b(trust not|trust to his)\b/gi, /\bsay, Peace\b/g, /\bseek peace, and there shall be none\b/gi, /\bbuy the poor\b/gi, /\bworship any\b/gi, /\bknees worshipped\b/gi, /\bpraise (you|not)\b|\bI praise (you )?in this\b/gi, /\b(are|to) be redeemed\b/gi, /\bno murderer hath eternal life\b/gi, /\b(not|nor|no more) (give |cause )?(her |his |their |its |thy )?(light|shine)\b/gi, /\bharlot is one body\b/gi, /\bwe are all one man\b/gi, /\bbe strong[^.;:]{0,40}Philistines\b/gi, /\bin his heart, I shall not be moved\b/gi, /\bfear not God\b/gi, /\bmy strength (is )?(faileth|fail|dried)\b/gi, /\bone mind, and shall give\b/gi, /\b(rushed|ran upon him|made insurrection)[^.;:]{0,20} with one accord\b/gi,
+  /\b(oppress|rob|crush|grind|devour|sell|sold|swallow up|turn aside|despise|mock)\w*[^.;:]{0,24}\b(the )?(poor|needy)\b/gi, /\bin fellowship, or\b/gi, /\bthe LORD exalted him\b/gi
+];
+/* [pattern, weight]: a plain name of the value weighs 1, a looser sign of it less */
+var WORDS = {
+  love: [[/\b(love[ds]?|loveth|lovest|lovedst|lovingkindness(es)?|charity)\b/gi, 1], [/\bbeloved\b/gi, .55]],
+  joy: [[/\b(joy|joyful|joyfully|joyous|rejoice[ds]?|rejoiceth|rejoicing|gladness)\b/gi, 1], [/\b(glad|delight|merry)\b/gi, .75]],
+  peace: [[/\b(peace|peaceable|peaceably|peacemakers)\b/gi, 1], [/\b(reconciled|reconciliation|quietness|be still)\b/gi, .8]],
+  patience: [[/\b(patience|patient|patiently|longsuffering|slow to anger)\b/gi, 1.3], [/\b(wait(ed|eth)?|waiteth) (for|on|upon) (the LORD|him|thee|God)\b/gi, .9], [/\bendure (unto|hardness|afflictions?|temptation|chastening)\b|\bendureth (temptation|to the end)\b/gi, 1]],
+  kindness: [[/\b(kindness|kindly affectioned|be ye kind|is kind|shewed kindness)\b/gi, 1.15]],
+  goodness: [[/\b(goodness)\b/gi, 1.1], [/\b(good works?|do(ing|eth)? good|(the LORD|God) is good|thou art good|well doing|do well)\b/gi, .85]],
+  faithful: [[/\b(faithful|faithfully|faithfulness)\b/gi, 1.1], [/\b(remembered|remember|keep(eth|est)?|establish(ed)?) (his|my|thy) covenant\b/gi, .9]],
+  gentle: [[/\b(meek|meekness|gentle|gentleness|gently)\b/gi, 1.3]],
+  control: [[/\b(temperance|temperate|sober|soberly|sober minded)\b/gi, 1.3], [/\b(ruleth his spirit|bridleth not his tongue|with a bridle|keepeth his (mouth|tongue)|refraineth|refrain (my|thy|his) (tongue|lips|mouth))\b/gi, 1]],
+  grace: [[/\bgrace\b/gi, 1.05], [/\bgracious\b/gi, .85], [/\b(salvation|saviour|redeemed|redeemer|redeemeth|redemption|justified)\b/gi, .75]],
+  mercy: [[/\b(mercy|mercies|merciful|compassions?)\b/gi, 1], [/\b(pity|pitieth|pitied)\b/gi, .8]],
+  forgive: [[/\b(forgive|forgiven|forgiveth|forgiveness|forgiving|forgave|remission of sins|pardon|pardoneth|pardoned)\b/gi, 1.3], [/\b(repent ye|repentance|blot out my|blotteth out|blotted out as)\b/gi, .9]],
+  hope: [[/\b(hope[ds]?|hopeth)\b/gi, 1.05], [/\b(eternal life|everlasting life|resurrection|(Christ|Lord|Jesus|Son of man)[^.;:]{0,16} risen|he is risen|risen with)\b/gi, .85]],
+  healing: [[/\b(heal(ed|eth|ing|s)?|made (thee |him |her )?whole|bindeth up|cured)\b/gi, 1.1], [/\b(restoreth my soul|restore health)\b/gi, .9]],
+  light: [[/\b(light|lights|shine|shined|shineth)\b/gi, .95], [/\b(lamp|lamps|candle)\b/gi, .7]],
+  truth: [[/\b(truth)\b/gi, 1], [/\b(lie not|not lie|speak truth|uprightly|uprightness|integrity)\b/gi, .75]],
+  word: [[/\b(thy (words?|law|testimonies|precepts|statutes|commandments|judgments)|scriptures?|word of God)\b/gi, .85], [/\bword of the LORD\b/g, .6]],
+  holy: [[/\b(holiness|holy)\b/gi, .95], [/\b(sanctify|sanctified|sanctification|pure heart|pure in heart|undefiled|purify)\b/gi, .7]],
+  justice: [[/\b(justice|judgment and righteousness|righteous judgment|the oppressed)\b/gi, 1.1], [/\brighteousness\b/gi, .8], [/\b(just weights?|just balance|do judgment|execute judgment|judge righteously)\b/gi, .9]],
+  humble: [[/\b(humble[ds]?|humbleth|humbleness|humility|lowly|lowliness|contrite)\b/gi, 1.2]],
+  service: [[/\b(serve (the LORD|God|one another)|serving the Lord|ministered unto|minister unto)\b/gi, .85], [/\b(servant of all|be your servant|good and faithful servant)\b/gi, 1.2]],
+  sacrifice: [[/\b(living sacrifice|gave himself|given himself|la(y|id|yeth) down (his|my|our|their) li(fe|ves)|died for|offered (up )?himself|(his own|through his|by his|in his) blood|blood of (Jesus|Christ|the Lamb)|crucified|crucify|take up (his|the) cross|cross of|the Lamb of God|suffered for|made perfect through sufferings)\b/gi, 1.1]],
+  obey: [[/\b(obey|obeyed|obeyeth|obedience|obedient)\b/gi, 1.1], [/\b(keep|kept|do|doeth|keepeth) (all )?(his|my|thy|the) (commandments?|statutes|will|sayings)\b/gi, .85], [/\bwalk(ed|eth)? in (his|my|thy|all his) (ways|statutes|law|commandments)\b/gi, .85]],
+  courage: [[/\b(courage|courageous|boldness|boldly)\b/gi, 1.2], [/\b(fear (thou |ye )?not|(be|being) (thou |ye )?not (afraid|dismayed)|be strong|not (be afraid|fear)|not be (afraid|moved)|whom shall I fear|my strength|strengthen (thee|me|ye))\b/gi, 1]],
+  wisdom: [[/\bwisdom\b/gi, 1.05], [/\b(wise|understanding|prudent|instruction|discretion)\b/gi, .75]],
+  faith: [[/\b(faith|believe[ds]?|believeth|believing)\b/gi, 1], [/\b(trust|trusted|trusteth)\b/gi, .9]],
+  prayer: [[/\b(pray|prayed|prayers?|prayeth|praying|supplications?|intercessions?)\b/gi, 1.1], [/\b(call(ed|eth)? (up)?on (the name|him|me|thee|the LORD|God)|cried unto (the LORD|thee|God)|cry unto thee|hear my (cry|voice))\b/gi, .85]],
+  worship: [[/\b(worship|worshipped|worshippeth|praise[ds]?|praiseth|praising)\b/gi, 1], [/\b(sing|sang|bless(ed)? (be )?the LORD|glorif(y|ied|ying)|magnify the|exalt (thee|the LORD|his name)|alleluia|hosanna)\b/gi, .75]],
+  thanks: [[/\b(thanks|thank|thankful|thanksgivings?|thanked)\b/gi, 1.2]],
+  caring: [[/\b(careth|took care|care for|comforts?|comforted|comforteth|bear ye one another|my shepherd|good shepherd|feed (my|his) (sheep|lambs|flock)|visit(ed)? (me|the fatherless))\b/gi, 1], [/\b(refuge|nourish(ed)?|the poor|needy)\b/gi, .6]],
+  giving: [[/\b(alms|liberal|liberally|bountiful|bountifully|giver|given to hospitality|given? (un)?to the poor|giveth (un)?to the poor|lend(eth)?|willingly offered|freely give)\b/gi, 1.1]],
+  unity: [[/\b(unity|one mind|same mind|one heart|one body|one accord|knit together|fellowship|I and my Father are one|we are one|are all one|may be one|all be one)\b/gi, 1.1]],
+  mission: [[/\b(gospel|good tidings|glad tidings|fishers of men)\b/gi, 1.15], [/\b(preach|preached|preaching|preacheth|witnesses unto|(teach|among|unto) all nations|ends of the earth|publish(ed|eth)? (peace|salvation|the name|good))\b/gi, .8]]
+};
+/* a verse full of killing, idols or shame gets a value only when the verse is plainly about it */
+var DARK = /\b(slay|slain|slew|smite|smote|smitten|kill(ed|eth)?|sword|destroy(ed)?|destruction|curse[ds]?|wrath|fury|abominations?|harlots?|whoredoms?|idols?|graven|plagues?|pestilence|desolat\w+|wicked(ness)?|hate[ds]?|hateth|vengeance|burnt? (it )?with fire|burned|blood|adulter\w+|concubines?|devour(ed)?|perish(ed)?|woe|captiv\w+|bullocks?|rams?|burnt offerings?|lain|lie with|hanged|stoned|spoil(ed)?|perverse|liar|snare|enemies|hypocrites?|damnation|hell|died|die|torment\w*|lovers|bed|false\w*|robbers?)\b/gi;
+/* every value the words of a verse point to, best first: [{value, n, word}] */
+function read(s) {
+  SKIP.forEach(function (x) { s = s.replace(x, " _ "); });
+  var out = [], dark = (s.match(DARK) || []).length;
+  ORDER.forEach(function (k, i) {
+    var n = 0, best = 0, word = "";
+    WORDS[k].forEach(function (p) { var m = s.match(p[0]); if (m) { n += p[1] * (1 + .5 * (m.length - 1)); if (p[1] > best) { best = p[1]; word = m[0].toLowerCase().replace(/\bgod\b/, "God").replace(/\blord\b/, "LORD").replace(/\bjesus\b/, "Jesus").replace(/\bchrist\b/, "Christ").replace(/\blamb\b/, "Lamb").replace(/\bi\b/, "I"); } } });
+    if (n) out.push({ value: k, n: n, word: word, i: i });
+  });
+  var bar = dark > 1 ? 1.4 : dark ? .82 : .54;
+  return out.filter(function (x) { return x.n >= bar; }).sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+}
+/* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
+var SIGN = { peace: "1.8.11", joy: "23.35.1", kindness: "40.10.42", faithful: "1.9.16", gentle: "23.40.11", control: "59.3.2", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", light: "20.6.23", sacrifice: "43.19.2", obey: "1.6.22", courage: "9.17.40", wisdom: "20.3.15", prayer: "27.6.10", worship: "66.7.9", thanks: "5.26.10", caring: "40.23.37", giving: "43.6.9", unity: "51.2.2", mission: "40.4.19" };
+function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
+return { READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = MATCH;

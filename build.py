@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Verse Tiles app.  python3 build.py
 
-Inputs:  src/template.html, src/i18n.js, src/meanings.js, src/books.js (the 66 book tiles), src/tiles.js (code + the other artwork), src/keypic.js, src/app.js, src/counts.json
+Inputs:  src/template.html, src/i18n.js, src/meanings.js, src/books.js (the 66 book tiles), src/values.js (the value tiles), src/tiles.js (code + the other artwork), src/match.js (which value fits a verse), src/keypic.js, src/app.js, src/counts.json
 Outputs: index.html (the app), preview/index.html (same app for a private preview page: no offline worker, says where the real app is)
 The verse text stays in text/*.txt so an app update never downloads it again.
 """
@@ -34,7 +34,7 @@ def page(preview):
 <meta name="apple-mobile-web-app-title" content="Verse Tiles">
 """
     search = '<meta name="claude:search" content="A tool that turns any Bible verse into a set of nine Peranakan-style tiles, like a picture code, and reads the tiles back to the verse. Pick a book, chapter and verse, choose a value tile and a layout, and save the picture. Also a tile code maker, scripture mosaic, verse cipher.">\n' if preview else ""
-    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("meanings.js"), src("books.js"), src("tiles.js"), src("keypic.js"), src("app.js")])
+    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("meanings.js"), src("books.js"), src("values.js"), src("tiles.js"), src("match.js"), src("keypic.js"), src("app.js")])
     assert "</script" not in js
     return f"""<!DOCTYPE html>
 <html lang="zh-Hans">
@@ -60,7 +60,7 @@ for i in set(re.findall(r'\$\("#([\w-]+)"\)', app)):
     if f'id="{i}"' not in tpl: sys.exit(f"#{i} is used in app.js but is not in the page")
 check = subprocess.run(["node", "-e", """
 const {T,BOOKS}=require('./src/i18n.js');const {REFS,MEAN}=require('./src/meanings.js'),CN=require('./src/counts.json');if(REFS.length!==66)throw 'refs';REFS.forEach((r,i)=>{const [b,c,v]=r.length===3?r:[i+1,...r];if(!(v<=CN[b-1][c-1]))throw 'no such verse '+(i+1)});for(const l in MEAN)if(MEAN[l].length!==66||MEAN[l].some(x=>!x))throw 'meanings '+l;const k=o=>Object.keys(o).sort().join();
-for(const l of ['zh','ms']){if(k(T[l])!==k(T.en)||k(T[l].v)!==k(T.en.v)||k(T[l].vd)!==k(T.en.vd)||k(T[l].w)!==k(T.en.w)||k(T[l].wd)!==k(T.en.wd))throw 'keys differ '+l;
+for(const l of ['zh','ms']){if(k(T[l])!==k(T.en)||k(T[l].v)!==k(T.en.v)||k(T[l].vd)!==k(T.en.vd)||T[l].g.length!==T.en.g.length||k(T[l].w)!==k(T.en.w)||k(T[l].wd)!==k(T.en.wd))throw 'keys differ '+l;
 for(const q in T.en){const f=s=>(String(s).match(/\\{\\w+\\}/g)||[]).sort().join();if(f(T[l][q])!==f(T.en[q]))throw l+' placeholder '+q}}
 for(const l in BOOKS)if(BOOKS[l].length!==66||new Set(BOOKS[l]).size!==66)throw 'books '+l;console.log(k(T.en))"""], cwd=root, capture_output=True, text=True)
 if check.returncode: sys.exit(check.stderr[-600:])

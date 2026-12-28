@@ -4,11 +4,18 @@
 (function (root) {
 "use strict";
 var BOOKART = root.BOOKART || (typeof require === "function" ? require("./books.js") : null);     /* the 66 book tiles and the clothing tiles */
+var VALUEART = root.VALUEART || (typeof require === "function" ? require("./values.js") : null);   /* the value tiles that are not drawn below, and the Trinity */
 
 /* ---------- the code ---------- */
 /* International Morse for the ten numerals. "." = bead, "-" = bar. */
 var MORSE = { 0: "-----", 1: ".----", 2: "..---", 3: "...--", 4: "....-", 5: ".....", 6: "-....", 7: "--...", 8: "---..", 9: "----." };
-var VALUES = ["love", "peace", "hope", "healing", "joy", "faith", "light", "word"];
+/* The value tiles, in the groups the app shows them in. The Trinity is not a value: it is who God is, so it stands by itself. */
+var GROUPS = [["trinity"],
+  ["love", "joy", "peace", "patience", "kindness", "goodness", "faithful", "gentle", "control"],     /* the fruit of the Spirit, in the order of Galatians 5:22-23 */
+  ["grace", "mercy", "forgive", "hope", "healing", "light", "truth", "word"],
+  ["holy", "justice", "humble", "service", "sacrifice", "obey", "courage", "wisdom"],
+  ["faith", "prayer", "worship", "thanks", "caring", "giving", "unity", "mission"]];
+var VALUES = [].concat.apply([], GROUPS);
 
 /* A set is always nine tiles, three rows of three.
    Row 1, gold frames:   book number, two numerals, with the book's own tile between them.
@@ -68,7 +75,7 @@ var DEFS = grad("vt-red", "#E2505A", "#8E1429", 60) + grad("vt-maroon", "#B23A50
   grad("vt-rose", "#FBD3D3", "#DB6F83", 60) + grad("vt-navy", "#6F7CC6", C.navy, 60) + grad("vt-green", "#5E9478", C.forest, 60) +
   grad("vt-teal", "#A6DEDC", "#2F8C97", 60) + grad("vt-orange", "#F4A45C", "#C94F24", 60) + grad("vt-white", "#F3E3C4", "#FFFDF8", 60) +
   '<radialGradient id="vt-pm" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#8A2140"/><stop offset="1" stop-color="#6A1229"/></radialGradient>' +     /* cloth of the brooch tile */
-  '<radialGradient id="vt-ps" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#9DAB90"/><stop offset="1" stop-color="#7F9073"/></radialGradient>' + BOOKART.DEFS;
+  '<radialGradient id="vt-ps" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#9DAB90"/><stop offset="1" stop-color="#7F9073"/></radialGradient>' + BOOKART.DEFS + VALUEART.DEFS;
 
 /* the ten flowers: the number of petals is the numeral */
 var FLOWER = [
@@ -177,12 +184,12 @@ function ringPath() { return "M0 -84C10 -84 18 -78 20 -70C14 -50 12 -34 13 -13C3
 
 function art(id) {
   if (id === "ps") return '<rect x="-100" y="-100" width="200" height="200" fill="url(#vt-' + id + ')"/>';
-  if (/^v-/.test(id)) return VALUE[id.slice(2)]();
+  if (/^v-/.test(id)) return VALUE[id.slice(2)] ? VALUE[id.slice(2)]() : VALUEART.art(id.slice(2));
   if (id[0] === "w") return BOOKART.wear(id.slice(2));
   if (id[0] === "k") return BOOKART.art(+id.slice(1));
   return numeral(id[0], +id[1]);
 }
-/* every design there is: 30 numerals, 66 books, 8 values, 5 pieces of clothing, 1 plain */
+/* every design there is: 30 numerals, 66 books, 33 values, the Trinity, 5 pieces of clothing, 1 plain */
 function allIds() {
   var a = []; ["b", "c", "e"].forEach(function (p) { for (var d = 0; d < 10; d++) a.push(p + d); });
   for (var n = 1; n <= 66; n++) a.push(bookId(n));
@@ -224,6 +231,6 @@ function setSVG(rows, o) {
 var EN = "genesis,exodus,leviticus,numbers,deuteronomy,joshua,judges,ruth,1-samuel,2-samuel,1-kings,2-kings,1-chronicles,2-chronicles,ezra,nehemiah,esther,job,psalms,proverbs,ecclesiastes,song-of-solomon,isaiah,jeremiah,lamentations,ezekiel,daniel,hosea,joel,amos,obadiah,jonah,micah,nahum,habakkuk,zephaniah,haggai,zechariah,malachi,matthew,mark,luke,john,acts,romans,1-corinthians,2-corinthians,galatians,ephesians,philippians,colossians,1-thessalonians,2-thessalonians,1-timothy,2-timothy,titus,philemon,hebrews,james,1-peter,2-peter,1-john,2-john,3-john,jude,revelation".split(",");
 var PARTNAME = { b: "gold-book", c: "maroon-chapter", e: "blue-verse" };
 function fileName(id) { return id === "ps" ? "plain-green" : id[0] === "w" ? "clothing-" + id.slice(2) : id[0] === "k" ? "book-" + id.slice(1) + "-" + EN[+id.slice(1) - 1] : /^v-/.test(id) ? "value-" + id.slice(2) : PARTNAME[id[0]] + "-" + id[1]; }
-var VT = { MORSE: MORSE, VALUES: VALUES, WEAR: WEAR, COLORS: C, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, DEFS: DEFS, defs: defs, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: function (d) { return FLOWER[d](); } };
+var VT = { MORSE: MORSE, VALUES: VALUES, GROUPS: GROUPS, WEAR: WEAR, COLORS: C, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, DEFS: DEFS, defs: defs, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: function (d) { return FLOWER[d](); } };
 if (typeof module !== "undefined" && module.exports) module.exports = VT; else root.VT = VT;
 })(typeof self !== "undefined" ? self : this);

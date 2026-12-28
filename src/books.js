@@ -321,6 +321,6 @@ const WEAR = {
     for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) { const c = Q[Math.floor(Math.abs(j - 9.5))][Math.floor(Math.abs(i - 9.5))]; (B[c] = B[c] || []).push(`M${i * 10 - 95} ${j * 10 - 95}h.1`); }
     return cloth("#40101F", Object.keys(B).map(k => el(B[k].join(""), "none", `stroke="${col[k]}" stroke-width="8.800" stroke-linecap="round"`)).join("")); }
 };
-return { DEFS, art: n => EM[n](), wear: k => WEAR[k](), books: Object.keys(EM).map(Number) };
+return { kit: { C, f, el, circ, line, ring, fan, at, flip, both, pt, rd, pool, ball, leaf, bloom, rose, lotus, hub6, hub12, lobes, drop, star, ear, heart, cloud, heart8, posy, curl, quatre }, DEFS, art: n => EM[n](), wear: k => WEAR[k](), books: Object.keys(EM).map(Number) };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = BOOKART;

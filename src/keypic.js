@@ -32,6 +32,11 @@ function KEYPIC(t, names, VT) {
     two.forEach(function (q, j) { b += text(x + 66, yy + 157 + j * 17, q, Math.min(17, 124 / (q.length * (q.charCodeAt(q.length - 1) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });
   });
   y += 11 * 178 + 24;
+  [[t.trinTitle, VT.GROUPS[0]], [t.values, [].concat.apply([], VT.GROUPS.slice(1))]].forEach(function (q) {
+    b += text(60, y, q[0], 27, { serif: 1, w: 700, c: "#7B1831" }); y += 24;
+    q[1].forEach(function (k, i) { var x = 54 + (i % 6) * 132, yy = y + Math.floor(i / 6) * 156, n = t.v[k]; b += tile("v-" + k, x + 6, yy, 120) + text(x + 66, yy + 141, n, Math.min(18, 126 / (n.length * (n.charCodeAt(0) > 0x2e7f ? 1 : 0.67))), { mid: 1, w: 700 }); });
+    y += Math.ceil(q[1].length / 6) * 156 + 28;
+  });
   b += text(60, y, t.clothes, 27, { serif: 1, w: 700, c: "#7B1831" }); y += 32;
   wrap(t.skip, 780, 21).forEach(function (s) { b += text(60, y, s, 21); y += 28; }); y -= 8;
   ["kebaya", "kerosang", "pending", "sarong", "manek"].forEach(function (k, i) { b += tile("w-" + k, 60 + i * 158, y, 140) + text(130 + i * 158, y + 164, t.w[k], Math.min(18, 150 / (t.w[k].length * (t.w[k].charCodeAt(0) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });

@@ -1,7 +1,7 @@
 /* The tile code, checked on every verse in the Bible.  node tests/code-test.js */
 const VT=require('../src/tiles.js'),C=require('../src/counts.json');let n=0,sets=new Set(),used=new Set(),min=9,max=0;
 let hidden=0;const worn={};const die=m=>{console.error('FAIL',m);process.exit(1)};
-C.forEach((bk,b)=>bk.forEach((vs,c)=>{for(let v=1;v<=vs;v++){const val=VT.VALUES[n%8],g=VT.encode(b+1,c+1,v,val);
+C.forEach((bk,b)=>bk.forEach((vs,c)=>{for(let v=1;v<=vs;v++){const val=VT.VALUES[n%VT.VALUES.length],g=VT.encode(b+1,c+1,v,val);
   if(g.length!==3||g.some(r=>r.length!==3))die('not nine tiles');
   const bare=g.flat().filter(t=>!/^[vw]-/.test(t)).join();if(sets.has(bare))die('two verses share a set '+bare);sets.add(bare);
   for(const l of ['square','row','wall']){const t=VT.lay(g,l,val).flat(),d=VT.decode(t);if(!d||d.b!==b+1||d.c!==c+1||d.v!==v||(VT.hasValue(c+1,v)||l==='wall'?d.value!==val:d.value!==null))die(`${b+1} ${c+1}:${v} ${l}`);t.forEach(x=>used.add(x))}
@@ -22,5 +22,5 @@ for(const p of 'bce')for(let d=0;d<10;d++){const s=VT.art(p+d);const sides=s.spl
 if(JSON.stringify(VT.decode(['k43','c3','e1','e6']))!=='{"b":43,"c":3,"v":16,"value":null}')die('book tile alone');
 for(const w of VT.WEAR)if(/<rect/.test(VT.art('w-'+w)))die('clothing must have no frame');
 for(const id of all)if(/NaN|undefined/.test(VT.art(id)))die('drawing '+id);for(const m of new Set(all.map(VT.art).join('').match(/url\(#[^)]+\)/g)))if(!VT.DEFS.includes('id="'+m.slice(5,-1)+'"'))die('missing colour '+m);
-if(all.length!==110||new Set(all.map(VT.art)).size!==110||new Set(all.map(VT.fileName)).size!==110)die('designs '+all.length);
+if(all.length!==136||new Set(all.map(VT.art)).size!==136||new Set(all.map(VT.fileName)).size!==136)die('designs '+all.length);
 console.log(`PASS ${n} verses, 3 layouts each, all read back; ${sets.size} different sets; ${min} to ${max} numeral tiles each; ${used.size} of ${all.length} designs used; ${hidden} verses (Psalm 119:100 to 176) show their value tile only in the wall layout; clothing ${JSON.stringify(worn)}`);

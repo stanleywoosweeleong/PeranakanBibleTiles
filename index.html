@@ -67,9 +67,14 @@ section.page{display:flex;flex-direction:column;gap:16px}
 .books button img{margin-bottom:4px}
 .books button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
-.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .vals button{border:2.5px solid transparent;border-radius:10px;background:none;padding:4px 2px;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:anywhere}
 .vals button img{margin-bottom:5px}
+.alts{display:flex;flex-wrap:wrap;gap:8px}
+.alts button{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:5px 12px 5px 5px;font-weight:600;line-height:1.2;text-align:left}
+.alts img{width:52px!important;flex:none;border-radius:4px}
+.nowval{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
+.nowval b{display:block;font-size:1.25rem;line-height:1.25;color:var(--maroon)}
 .vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 details{border-top:1.5px solid var(--line);padding-top:10px}
 details.card{border-top:1.5px solid var(--line);padding-top:12px}
@@ -77,9 +82,6 @@ summary{font-weight:700;min-height:40px;display:flex;align-items:center;justify-
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}
 details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
-.fam{display:grid;grid-template-columns:44px 1fr;gap:8px 10px;align-items:start;padding:8px 0}
-.fam img{width:44px;height:44px;display:block}
-.fam div{display:flex;flex-wrap:wrap;gap:6px}
 
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:12px;padding:10px;border:1.5px solid var(--line)}
@@ -186,8 +188,8 @@ html[data-page=play] main{padding:10px 12px 0}
 .flow img{margin-bottom:5px}
 .flow .m{display:block;height:9px;width:100%;margin:5px 0 0}
 .vlist{display:grid;gap:10px}
-.vlist div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
-.vlist b{display:block}#wlist div{grid-template-columns:96px 1fr}
+.vlist div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.vlist b{display:block}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
 .blist{display:grid;grid-template-columns:1fr;gap:12px;padding:0;margin:0;list-style:none}
 .blist li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;line-height:1.35}
 .blist b{display:block;color:var(--maroon);font-size:1.08rem}
@@ -216,9 +218,9 @@ html[data-page=play] main{padding:10px 12px 0}
 .first .grid3{width:100%;max-width:400px}
 .first .b{min-height:58px;font-size:1.1rem;color:var(--ink);border-color:var(--gold)}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700}
-html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
+html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:1fr 1fr}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
 @media(max-width:350px){.top .logo{display:none}}
-@media(min-width:700px){.vals,html[data-z="2"] .vals{grid-template-columns:repeat(8,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
+@media(min-width:700px){.vals,html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:repeat(6,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
 </style>
 
 <header class="top">
@@ -239,11 +241,14 @@ html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}
       </div>
       <div class="pick" id="picker" hidden></div>
       <div class="lab" id="lValue" data-t="value"></div>
-      <div class="vals" id="vals" role="group" aria-labelledby="lValue"></div>
-      <p id="why"></p>
+      <div class="nowval" id="nowVal" role="status"></div>
+      <p id="why" hidden></p>
+      <div id="lOthers" data-t="others" hidden></div>
+      <div class="alts" id="vals" role="group" aria-labelledby="lOthers" hidden></div>
+      <details id="allVals"><summary id="allSum"></summary><div class="stack" id="allGrid"></div></details>
       <div class="lab" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
-      <details id="ready"><summary data-t="ready"></summary><div id="readyList"></div></details>
+      <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="stack">
       <h2 id="ref"></h2>
@@ -285,6 +290,7 @@ html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}
     <div class="card stack"><h3 data-t="numbers"></h3><div class="flow" id="flow"></div><h3 data-t="morseTitle"></h3><p data-t="morseText"></p></div>
     <button type="button" class="go" id="saveKey" data-t="saveKey"></button>
     <div class="card stack"><h3 data-t="books"></h3><p data-t="series"></p><ul class="blist" id="blist"></ul></div>
+    <div class="card stack"><h3 data-t="trinTitle"></h3><p data-t="trinText"></p><div class="vlist" id="tlist"></div></div>
     <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><div class="vlist" id="vlist"></div>
     </div>
     <div class="card stack"><h3 data-t="clothes"></h3><p data-t="clothesHint"></p><div class="vlist" id="wlist"></div>
@@ -353,10 +359,10 @@ en: {
   html: "en", code: "EN", app: "Verse Tiles", tag: "Every Bible verse as nine tiles",
   navMake: "Make", navRead: "Read", navKey: "Key", size: "Text size", share: "Share", close: "Close",
   book: "Book", chapter: "Chapter", verse: "Verse", ot: "Old Testament", nt: "New Testament",
-  value: "Value tile", layout: "Layout", square: "Square", row: "One row", wall: "Wall",
+  value: "Heart of the verse", layout: "Layout", square: "Square", row: "One row", wall: "Wall",
   ready: "Verses to start from", loading: "Loading the verse…", textFail: "The verse text could not load. Open the app once with internet and it stays on your phone. The tiles are still correct.",
-  whyWord: "Chosen because the verse says “{w}”. Tap another if it fits better.", whyNone: "This verse names none of the other values, so it gets the open book. Tap another if it fits better.", whyPick: "Your choice.", whySet: "Suggested for this verse. Tap another if it fits better.",
-  reads: "How this set reads", rBook: "Gold frames: {d} is book {n}, {name}", rPic: "The tile between them is the sign of {name}: {m}", rVal: "Value tile: {v}", rWear: "Peranakan clothing, not part of the number: {w}", noVal: "Numbers fill all nine places here, so the value tile shows only in the Wall layout.", rCh: "Maroon frames: chapter {n}", rVs: "Blue frames: verse {n}",
+  whyWord: "The verse says “{w}”.", whyNone: "No other tile clearly fits this verse, so it gets the open Bible.", whyPick: "Your choice.", whySet: "Suggested for this verse.", others: "Also in this verse", allVals: "Choose from all {n}", backVals: "Show all {n} again", keyVerse: "Key verse: {r}", trinTitle: "The Trinity", trinText: "Father, Son and Holy Spirit, one God. This is who God is and not a value, so the tile stands by itself. The app suggests it only for verses that speak of all three.", g: ["Father, Son and Holy Spirit", "The fruit of the Spirit", "What God gives us", "Becoming like Christ", "Living with God and one another"],
+  reads: "How this set reads", rBook: "Gold frames: {d} is book {n}, {name}", rPic: "The tile between them is the sign of {name}: {m}", rVal: "Heart of the verse: {v}. {d}.", rWear: "Peranakan clothing, not part of the number: {w}", noVal: "Numbers fill all nine places here, so the value tile shows only in the Wall layout.", rCh: "Maroon frames: chapter {n}", rVs: "Blue frames: verse {n}",
   savePic: "Save picture", savePrint: "Print file", sendSet: "Send on WhatsApp", order: "Tiles in this set ({n})", orderHint: "Tap a tile to save its own print file.",
   sendMsg: "{ref} in tiles", merged: "The Chinese Union Version joins this verse to another one, so both are shown.", src: "King James Version",
   saveTitle: "Save", saveHint: "Press and hold the picture to save it, or use the button.", save: "Save file", shareFile: "Share", saved: "Saved.", saveFail: "This browser would not save the file. Press and hold the picture instead.", making: "Drawing…",
@@ -374,25 +380,25 @@ en: {
   openSet: "Show these tiles", fix: "Not right? Tap Book, Chapter or Verse above to read that part again.",
   keyTitle: "The key", s1: "Look at the frame. Gold is the book, maroon is the chapter, blue is the verse.", s2: "Count the petals. That is the number. The empty ring is 0.", s3: "The two gold flowers give the book number. The tile between them is the book’s own sign.",
   morseTitle: "It is also real Morse code", morseText: "The beads and bars along each side spell the same number in Morse. Read the top side from left to right. All four sides are the same, so a tile laid any way up still reads correctly. The book tiles carry no Morse.",
-  numbers: "The ten flowers", values: "The eight value tiles", valuesHint: "The value tile sits beside the chapter number. In Psalms 100 to 150 it sits beside the verse number. It gives the heart of the verse and is not part of the number.", clothes: "The five clothing tiles", clothesHint: "They come from traditional Peranakan dress and fill the places the code leaves free. They have no frame and no Morse, so they are not part of the number. Each verse always gets the same piece.", plains: "A plain green tile is a rest. It appears only in the Wall layout.", books: "The 66 book tiles", series: "Books that come in a series share a sign. Count the red roses in each corner: one is the first book, two the second, three the third.", saveKey: "Save the key as a picture",
-  whyTitle: "Why nine tiles", whyText: "Spelling every letter of John 3:16 would take 113 tiles, and the longest verse, Esther 8:9, would take 426. Coding the reference takes nine tiles for every verse in the Bible, and 110 tile designs in all: 66 books, 30 numbers, 8 values, 5 pieces of clothing and 1 plain tile.",
-  designTitle: "About the design", designText: "The tiles follow the church’s Peranakan idea: a square frame, one sign repeated round a flower, corners that join the next tile, and pieces of Peranakan dress in between. All 110 are new drawings, so nobody’s artwork is copied. The signs and their meanings are this app’s own choice, not a statement from the church.",
+  numbers: "The ten flowers", values: "The 33 value tiles", valuesHint: "A value tile sits beside the chapter number. In Psalms 100 to 150 it sits beside the verse number. It gives the heart of the verse and is not part of the number.", clothes: "The five clothing tiles", clothesHint: "They come from traditional Peranakan dress and fill the places the code leaves free. They have no frame and no Morse, so they are not part of the number. Each verse always gets the same piece.", plains: "A plain green tile is a rest. It appears only in the Wall layout.", books: "The 66 book tiles", series: "Books that come in a series share a sign. Count the red roses in each corner: one is the first book, two the second, three the third.", saveKey: "Save the key as a picture",
+  whyTitle: "Why nine tiles", whyText: "Spelling every letter of John 3:16 would take 113 tiles, and the longest verse, Esther 8:9, would take 426. Coding the reference takes nine tiles for every verse in the Bible, and 136 tile designs in all: 66 books, 30 numbers, 33 values, the Trinity, 5 pieces of clothing and 1 plain tile.",
+  designTitle: "About the design", designText: "The tiles follow the church’s Peranakan idea: a square frame, one sign repeated round a flower, corners that join the next tile, and pieces of Peranakan dress in between. All 136 are new drawings, so nobody’s artwork is copied. The signs and their meanings are this app’s own choice, not a statement from the church.",
   srcTitle: "Bible text", srcText: "English: King James Version. Chinese: Chinese Union Version, 1919. Both are out of copyright. Verse numbers follow the King James Version.",
   shareTitle: "Share this app", shareHint: "Scan this code with a phone camera to open the app.", moreApps: "More apps:", wa: "Share on WhatsApp", copy: "Copy link", more: "More…", copied: "Link copied.", copyFail: "Press and hold the address to copy it.", shareMsg: "Verse Tiles: turn any Bible verse into nine Peranakan-style tiles. Free, and works offline.", preview: "Private preview. The app itself is at this address.",
   update: "A new version is ready. Tap to load it.", install: "On iPhone: tap Share in Safari, then Add to Home Screen.",
-  v: { love: "Love", peace: "Peace", hope: "Hope", healing: "Healing", joy: "Joy", faith: "Faith", light: "Light", word: "The Word" },
+  v: { trinity: "The Trinity", love: "Love", joy: "Joy", peace: "Peace", patience: "Patience", kindness: "Kindness", goodness: "Goodness", faithful: "Faithfulness", gentle: "Gentleness", control: "Self-control", grace: "Grace", mercy: "Mercy", forgive: "Forgiveness", hope: "Hope", healing: "Healing", light: "Light", truth: "Truth", word: "The Word", holy: "Holiness", justice: "Justice", humble: "Humility", service: "Service", sacrifice: "Sacrifice", obey: "Obedience", courage: "Courage", wisdom: "Wisdom", faith: "Faith", prayer: "Prayer", worship: "Worship", thanks: "Thankfulness", caring: "Caring", giving: "Generosity", unity: "Unity", mission: "Mission" },
   w: { kebaya: "Kebaya", kerosang: "Kerosang", pending: "Silver belt", sarong: "Sarong", manek: "Beaded slippers" },
   wd: { kebaya: "The lace blouse, over a batik sarong", kerosang: "Brooches on a chain, to close the kebaya", pending: "Linked silver panels and a buckle, over the folds of a skirt", sarong: "Batik flowers and butterflies, with an orange panel", manek: "The beadwork on the slippers, one bead at a time" },
-  vd: { love: "Four hearts", peace: "Two doves and an olive branch", hope: "Four anchors", healing: "The tree of life, with twelve fruits", joy: "The desert rose", faith: "A cross", light: "A lamp flame", word: "An open Bible" }
+  vd: { trinity: "Three equal rings, linked so that none can be taken away, with one light", love: "Four hearts", joy: "The rose that blooms in the desert", peace: "Two doves and an olive branch", patience: "Seeds in good ground, growing slowly until they bloom", kindness: "A cup of cold water for someone thirsty", goodness: "Honey, because we can taste and see that the Lord is good", faithful: "The rainbow, sign of the promise God keeps", gentle: "Lambs, gently led by their shepherd", control: "The bridle that guides a strong horse", grace: "The fountain where anyone may drink freely", mercy: "The sunrise, because his mercies are new every morning", forgive: "Snow on scarlet, because sins like scarlet become white as snow", hope: "Four anchors, to hold the soul steady", healing: "The tree of life, with twelve fruits and healing leaves", light: "A lamp flame", truth: "Swallows flying free, because the truth sets us free", word: "An open Bible", holy: "White lilies, a church sign of purity", justice: "The mighty stream, because righteousness should flow and never dry up", humble: "Flowers that bow their heads", service: "The basin and towels, for washing one another’s feet", sacrifice: "The crown of thorns", obey: "Noah’s ark, built just as God commanded", courage: "David’s sling and five smooth stones", wisdom: "Rubies and pearls, because wisdom is worth more", faith: "A cross", prayer: "Windows opened to pray, as Daniel opened his", worship: "Palm branches, held before the throne of God", thanks: "The first of the harvest, given back to God", caring: "A hen gathering her chicks", giving: "The boy’s five loaves and two fishes, given away to feed many", unity: "Ribbons woven into one cloth", mission: "Fish and a net, because Jesus makes us fishers of men" }
 },
 zh: {
   html: "zh-Hans", code: "中文", app: "经文花砖", tag: "每节经文，九块花砖",
   navMake: "做花砖", navRead: "读花砖", navKey: "对照表", size: "字体大小", share: "分享", close: "关闭",
   book: "书卷", chapter: "章", verse: "节", ot: "旧约", nt: "新约",
-  value: "主题砖", layout: "排法", square: "方形", row: "一行", wall: "整面墙",
+  value: "经文的重点", layout: "排法", square: "方形", row: "一行", wall: "整面墙",
   ready: "可以先试这些经文", loading: "正在载入经文……", textFail: "经文载入不了。请先连网打开一次，之后就会留在手机里。花砖本身没有错。",
-  whyWord: "因为英文经文里有“{w}”这个字。觉得别的更合适，点一下就能换。", whyNone: "这节经文没有直接提到其他主题，所以用打开的圣经。觉得别的更合适，点一下就能换。", whyPick: "这是您选的。", whySet: "这是为这节经文建议的。觉得别的更合适，点一下就能换。",
-  reads: "这组花砖怎么读", rBook: "金框：{d}，第{n}卷，{name}", rPic: "中间那块是{name}的记号：{m}", rVal: "主题砖：{v}", rWear: "娘惹服饰，不算在数字里：{w}", noVal: "这一节的九个位置都放了数字，所以主题砖只出现在“整面墙”的排法里。", rCh: "红框：第{n}章", rVs: "蓝框：第{n}节",
+  whyWord: "英文经文里有“{w}”。", whyNone: "没有别的花砖明显适合这一节，所以用打开的圣经。", whyPick: "这是您选的。", whySet: "这是为这节经文建议的。", others: "这节经文里还有", allVals: "从全部{n}块里选", backVals: "再看全部{n}块", keyVerse: "主要经文：{r}", trinTitle: "三位一体", trinText: "圣父、圣子、圣灵，独一的神。这是说神是谁，不是一种品格，所以这块花砖自成一类。只有同时提到圣父、圣子、圣灵的经文，软件才会建议用它。", g: ["圣父、圣子、圣灵", "圣灵所结的果子", "神所赐的", "活出基督的样式", "与神同行，彼此相爱"],
+  reads: "这组花砖怎么读", rBook: "金框：{d}，第{n}卷，{name}", rPic: "中间那块是{name}的记号：{m}", rVal: "经文的重点：{v}。{d}。", rWear: "娘惹服饰，不算在数字里：{w}", noVal: "这一节的九个位置都放了数字，所以主题砖只出现在“整面墙”的排法里。", rCh: "红框：第{n}章", rVs: "蓝框：第{n}节",
   savePic: "保存图片", savePrint: "印刷文件", sendSet: "用 WhatsApp 发送", order: "这组用到的花砖（{n}块）", orderHint: "点一块花砖，可以单独保存它的印刷文件。",
   sendMsg: "花砖经文：{ref}", merged: "和合本把这一节和相邻的一节合在一起，所以两节一起显示。", src: "和合本",
   saveTitle: "保存", saveHint: "长按图片就能保存，也可以按下面的按钮。", save: "保存文件", shareFile: "分享", saved: "已保存。", saveFail: "这个浏览器保存不了文件，请长按图片保存。", making: "正在画……",
@@ -410,25 +416,25 @@ zh: {
   openSet: "显示这组花砖", fix: "不对吗？点上面的书卷、章或节，就能重读那一部分。",
   keyTitle: "对照表", s1: "看边框。金框是书卷，红框是章，蓝框是节。", s2: "数花瓣。有几片花瓣就是几。空圆圈是0。", s3: "两朵金框的花是书卷的号码，中间那块是这卷书自己的记号。",
   morseTitle: "它也是真的摩斯密码", morseText: "四边的圆点和长条，用摩斯密码写出同一个数字。请从左到右读最上面的一边。四边都一样，所以花砖怎么转，读出来都对。书卷花砖没有摩斯密码。",
-  numbers: "十朵花", values: "八块主题砖", valuesHint: "主题砖放在章的数字旁边；诗篇100到150篇，就放在节的数字旁边。它表达经文的重点，不算在数字里。", clothes: "五块服饰花砖", clothesHint: "图案取自传统的娘惹服饰，用来补密码留下的空位。它们没有边框，也没有摩斯密码，所以不算在数字里。同一节经文，每次都是同一款。", plains: "纯绿的花砖是停顿，只出现在“整面墙”的排法里。", books: "66卷书的花砖", series: "同一系列的书卷用同一个记号。数一数每个角的红玫瑰：一朵是第一本，两朵是第二本，三朵是第三本。", saveKey: "把对照表存成图片",
-  whyTitle: "为什么是九块", whyText: "如果用英文把约翰福音3:16一个字母一个字母拼出来，要113块花砖；最长的以斯帖记8:9要426块。只写出处的话，圣经里每一节都是九块，总共110款花砖：66款书卷、30款数字、8款主题、5款服饰、1款纯色砖。",
-  designTitle: "关于设计", designText: "花砖沿用教会的娘惹花砖概念：方形边框，同一个记号围着中间的花重复排列，四角和旁边的花砖相连，中间穿插娘惹服饰的图案。110款都是重新画的，没有照抄别人的作品。记号和它们的意思是本软件自己选的，不代表教会的说法。",
+  numbers: "十朵花", values: "33块主题砖", valuesHint: "主题砖放在章的数字旁边；诗篇100到150篇，就放在节的数字旁边。它表达经文的重点，不算在数字里。", clothes: "五块服饰花砖", clothesHint: "图案取自传统的娘惹服饰，用来补密码留下的空位。它们没有边框，也没有摩斯密码，所以不算在数字里。同一节经文，每次都是同一款。", plains: "纯绿的花砖是停顿，只出现在“整面墙”的排法里。", books: "66卷书的花砖", series: "同一系列的书卷用同一个记号。数一数每个角的红玫瑰：一朵是第一本，两朵是第二本，三朵是第三本。", saveKey: "把对照表存成图片",
+  whyTitle: "为什么是九块", whyText: "如果用英文把约翰福音3:16一个字母一个字母拼出来，要113块花砖；最长的以斯帖记8:9要426块。只写出处的话，圣经里每一节都是九块，总共136款花砖：66款书卷、30款数字、33款主题、1款三位一体、5款服饰、1款纯色砖。",
+  designTitle: "关于设计", designText: "花砖沿用教会的娘惹花砖概念：方形边框，同一个记号围着中间的花重复排列，四角和旁边的花砖相连，中间穿插娘惹服饰的图案。136款都是重新画的，没有照抄别人的作品。记号和它们的意思是本软件自己选的，不代表教会的说法。",
   srcTitle: "圣经译本", srcText: "英文：英王钦定本（King James Version）。中文：1919年和合本。两个译本都已过版权期。节数按照英王钦定本。",
   shareTitle: "分享这个软件", shareHint: "用手机相机扫这个码，就能打开软件。", moreApps: "更多软件：", wa: "用 WhatsApp 分享", copy: "复制链接", more: "更多……", copied: "链接已复制。", copyFail: "请长按网址复制。", shareMsg: "经文花砖：把任何一节圣经变成九块娘惹风格花砖。免费，离线也能用。", preview: "私人预览。正式的软件在这个网址。",
   update: "新版本已就绪，点此更新。", install: "iPhone：在 Safari 点“分享”，再点“添加到主屏幕”。",
-  v: { love: "爱", peace: "平安", hope: "盼望", healing: "医治", joy: "喜乐", faith: "信心", light: "光", word: "神的话" },
+  v: { trinity: "三位一体", love: "爱", joy: "喜乐", peace: "平安", patience: "忍耐", kindness: "恩慈", goodness: "良善", faithful: "信实", gentle: "温柔", control: "节制", grace: "恩典", mercy: "怜悯", forgive: "饶恕", hope: "盼望", healing: "医治", light: "光", truth: "真理", word: "神的话", holy: "圣洁", justice: "公义", humble: "谦卑", service: "服事", sacrifice: "舍己", obey: "顺服", courage: "勇敢", wisdom: "智慧", faith: "信心", prayer: "祷告", worship: "敬拜", thanks: "感恩", caring: "关怀", giving: "慷慨", unity: "合一", mission: "宣教" },
   w: { kebaya: "可巴雅", kerosang: "胸针", pending: "银腰带", sarong: "纱笼", manek: "珠鞋" },
   wd: { kebaya: "蕾丝上衣，下面是峇迪纱笼", kerosang: "用链子连起来的胸针，用来扣住可巴雅", pending: "一节一节相连的银片和带扣，后面是裙子的褶", sarong: "峇迪花卉和蝴蝶，中间一幅橙色", manek: "珠鞋上的珠绣，一颗一颗绣上去" },
-  vd: { love: "四颗心", peace: "两只鸽子和橄榄枝", hope: "四个锚", healing: "生命树，结十二样果子", joy: "沙漠里的玫瑰", faith: "十字架", light: "灯火", word: "打开的圣经" }
+  vd: { trinity: "三个相同的环连在一起，缺一不可，中间是同一个光", love: "四颗心", joy: "沙漠里开的玫瑰", peace: "两只鸽子和橄榄枝", patience: "好土里的种子，慢慢长大，直到开花", kindness: "给口渴的人一杯凉水", goodness: "蜂蜜：尝尝主恩的滋味，便知道他是美善", faithful: "彩虹，神守约的记号", gentle: "牧人慢慢引导的小羊", control: "勒住骏马的嚼环", grace: "白白给人喝的生命泉", mercy: "日出：他的怜悯每早晨都是新的", forgive: "朱红上的雪：罪虽像朱红，必变成雪白", hope: "四个锚，使灵魂坚固牢靠", healing: "生命树，结十二样果子，叶子能医治", light: "灯火", truth: "自由飞翔的燕子：真理叫人得以自由", word: "打开的圣经", holy: "白百合，教会用来表示纯洁的花", justice: "滔滔的江河：公义要像江河滔滔不绝", humble: "低着头的花", service: "水盆和手巾，彼此洗脚", sacrifice: "荆棘冠冕", obey: "挪亚方舟，照神所吩咐的去造", courage: "大卫的机弦和五块光滑石子", wisdom: "红宝石和珍珠：智慧比它们更宝贵", faith: "十字架", prayer: "打开窗户祷告，像但以理一样", worship: "在神宝座前拿着的棕树枝", thanks: "把初熟的果子献给神", caring: "母鸡聚集小鸡", giving: "孩子献上的五饼二鱼，使许多人吃饱", unity: "不同的丝带织成一块布", mission: "鱼和网：耶稣叫我们得人如得鱼" }
 },
 ms: {
   html: "ms", code: "BM", app: "Jubin Ayat", tag: "Setiap ayat Alkitab, sembilan jubin",
   navMake: "Buat", navRead: "Baca", navKey: "Kunci", size: "Saiz teks", share: "Kongsi", close: "Tutup",
   book: "Kitab", chapter: "Bab", verse: "Ayat", ot: "Perjanjian Lama", nt: "Perjanjian Baru",
-  value: "Jubin nilai", layout: "Susunan", square: "Segi empat", row: "Satu baris", wall: "Dinding",
+  value: "Inti ayat", layout: "Susunan", square: "Segi empat", row: "Satu baris", wall: "Dinding",
   ready: "Ayat untuk bermula", loading: "Memuatkan ayat…", textFail: "Teks ayat tidak dapat dimuatkan. Buka aplikasi ini sekali dengan internet dan teks akan kekal dalam telefon. Jubinnya tetap betul.",
-  whyWord: "Dipilih kerana ayat bahasa Inggeris menyebut “{w}”. Ketik jubin lain jika lebih sesuai.", whyNone: "Ayat ini tidak menyebut nilai yang lain, jadi ia mendapat Alkitab terbuka. Ketik jubin lain jika lebih sesuai.", whyPick: "Pilihan anda.", whySet: "Dicadangkan untuk ayat ini. Ketik jubin lain jika lebih sesuai.",
-  reads: "Cara membaca set ini", rBook: "Bingkai emas: {d} ialah kitab {n}, {name}", rPic: "Jubin di antaranya ialah lambang {name}: {m}", rVal: "Jubin nilai: {v}", rWear: "Pakaian Peranakan, bukan sebahagian daripada nombor: {w}", noVal: "Nombor mengisi kesembilan-sembilan tempat di sini, jadi jubin nilai hanya muncul dalam susunan Dinding.", rCh: "Bingkai merah: bab {n}", rVs: "Bingkai biru: ayat {n}",
+  whyWord: "Ayat bahasa Inggeris menyebut “{w}”.", whyNone: "Tiada jubin lain yang jelas sesuai dengan ayat ini, jadi ia mendapat Alkitab terbuka.", whyPick: "Pilihan anda.", whySet: "Dicadangkan untuk ayat ini.", others: "Juga dalam ayat ini", allVals: "Pilih daripada kesemua {n}", backVals: "Lihat kesemua {n} semula", keyVerse: "Ayat utama: {r}", trinTitle: "Tritunggal", trinText: "Bapa, Anak dan Roh Kudus, Tuhan yang esa. Ini tentang siapa Tuhan dan bukan satu nilai, jadi jubin ini berdiri sendiri. Aplikasi mencadangkannya hanya untuk ayat yang menyebut ketiga-tiganya.", g: ["Bapa, Anak dan Roh Kudus", "Buah Roh", "Pemberian Tuhan", "Menjadi serupa dengan Kristus", "Hidup bersama Tuhan dan sesama"],
+  reads: "Cara membaca set ini", rBook: "Bingkai emas: {d} ialah kitab {n}, {name}", rPic: "Jubin di antaranya ialah lambang {name}: {m}", rVal: "Inti ayat: {v}. {d}.", rWear: "Pakaian Peranakan, bukan sebahagian daripada nombor: {w}", noVal: "Nombor mengisi kesembilan-sembilan tempat di sini, jadi jubin nilai hanya muncul dalam susunan Dinding.", rCh: "Bingkai merah: bab {n}", rVs: "Bingkai biru: ayat {n}",
   savePic: "Simpan gambar", savePrint: "Fail cetak", sendSet: "Hantar di WhatsApp", order: "Jubin dalam set ini ({n})", orderHint: "Ketik satu jubin untuk menyimpan fail cetaknya.",
   sendMsg: "{ref} dalam jubin", merged: "Versi Cina menggabungkan ayat ini dengan ayat bersebelahan, jadi kedua-duanya ditunjukkan.", src: "King James Version. Kami tidak menemui Alkitab Melayu lengkap yang bebas dicetak semula, jadi sila baca ayat ini dalam Alkitab anda.",
   saveTitle: "Simpan", saveHint: "Tekan lama pada gambar untuk menyimpannya, atau guna butang di bawah.", save: "Simpan fail", shareFile: "Kongsi", saved: "Disimpan.", saveFail: "Pelayar ini tidak dapat menyimpan fail. Tekan lama pada gambar.", making: "Sedang melukis…",
@@ -446,16 +452,16 @@ ms: {
   openSet: "Tunjukkan jubin ini", fix: "Tidak betul? Ketik Kitab, Bab atau Ayat di atas untuk membaca bahagian itu semula.",
   keyTitle: "Kunci", s1: "Lihat bingkai. Emas ialah kitab, merah ialah bab, biru ialah ayat.", s2: "Kira kelopak bunga. Itulah nombornya. Gelang kosong ialah 0.", s3: "Dua bunga berbingkai emas memberi nombor kitab. Jubin di antaranya ialah lambang kitab itu.",
   morseTitle: "Ia juga kod Morse sebenar", morseText: "Manik dan bar di setiap sisi mengeja nombor yang sama dalam kod Morse. Baca sisi atas dari kiri ke kanan. Keempat-empat sisi sama, jadi jubin yang dipusing tetap dibaca dengan betul. Jubin kitab tiada kod Morse.",
-  numbers: "Sepuluh bunga", values: "Lapan jubin nilai", valuesHint: "Jubin nilai terletak di sebelah nombor bab. Dalam Mazmur 100 hingga 150, ia terletak di sebelah nombor ayat. Ia menunjukkan inti ayat dan bukan sebahagian daripada nombor.", clothes: "Lima jubin pakaian", clothesHint: "Coraknya daripada pakaian tradisional Peranakan dan mengisi tempat yang dibiarkan kosong oleh kod. Ia tiada bingkai dan tiada kod Morse, jadi ia bukan sebahagian daripada nombor. Setiap ayat sentiasa mendapat jubin yang sama.", plains: "Jubin hijau kosong ialah tanda berhenti. Ia hanya muncul dalam susunan Dinding.", books: "Jubin 66 kitab", series: "Kitab yang bersiri berkongsi satu lambang. Kira bunga ros merah di setiap sudut: satu ialah kitab pertama, dua kitab kedua, tiga kitab ketiga.", saveKey: "Simpan kunci sebagai gambar",
-  whyTitle: "Mengapa sembilan jubin", whyText: "Mengeja setiap huruf Yohanes 3:16 dalam bahasa Inggeris memerlukan 113 jubin, dan ayat terpanjang, Ester 8:9, memerlukan 426. Dengan kod rujukan, setiap ayat Alkitab hanya memerlukan sembilan jubin, dengan 110 reka bentuk semuanya: 66 kitab, 30 nombor, 8 nilai, 5 pakaian dan 1 jubin kosong.",
-  designTitle: "Tentang reka bentuk", designText: "Jubin ini mengikut idea Peranakan gereja: bingkai segi empat, satu lambang yang berulang di sekeliling bunga, sudut yang bersambung dengan jubin sebelah, dan corak pakaian Peranakan di antaranya. Kesemua 110 ialah lukisan baharu, jadi karya orang lain tidak ditiru. Lambang dan maknanya ialah pilihan aplikasi ini sendiri, bukan kenyataan gereja.",
+  numbers: "Sepuluh bunga", values: "33 jubin nilai", valuesHint: "Jubin nilai terletak di sebelah nombor bab. Dalam Mazmur 100 hingga 150, ia terletak di sebelah nombor ayat. Ia menunjukkan inti ayat dan bukan sebahagian daripada nombor.", clothes: "Lima jubin pakaian", clothesHint: "Coraknya daripada pakaian tradisional Peranakan dan mengisi tempat yang dibiarkan kosong oleh kod. Ia tiada bingkai dan tiada kod Morse, jadi ia bukan sebahagian daripada nombor. Setiap ayat sentiasa mendapat jubin yang sama.", plains: "Jubin hijau kosong ialah tanda berhenti. Ia hanya muncul dalam susunan Dinding.", books: "Jubin 66 kitab", series: "Kitab yang bersiri berkongsi satu lambang. Kira bunga ros merah di setiap sudut: satu ialah kitab pertama, dua kitab kedua, tiga kitab ketiga.", saveKey: "Simpan kunci sebagai gambar",
+  whyTitle: "Mengapa sembilan jubin", whyText: "Mengeja setiap huruf Yohanes 3:16 dalam bahasa Inggeris memerlukan 113 jubin, dan ayat terpanjang, Ester 8:9, memerlukan 426. Dengan kod rujukan, setiap ayat Alkitab hanya memerlukan sembilan jubin, dengan 136 reka bentuk semuanya: 66 kitab, 30 nombor, 33 nilai, Tritunggal, 5 pakaian dan 1 jubin kosong.",
+  designTitle: "Tentang reka bentuk", designText: "Jubin ini mengikut idea Peranakan gereja: bingkai segi empat, satu lambang yang berulang di sekeliling bunga, sudut yang bersambung dengan jubin sebelah, dan corak pakaian Peranakan di antaranya. Kesemua 136 ialah lukisan baharu, jadi karya orang lain tidak ditiru. Lambang dan maknanya ialah pilihan aplikasi ini sendiri, bukan kenyataan gereja.",
   srcTitle: "Teks Alkitab", srcText: "Bahasa Inggeris: King James Version. Bahasa Cina: Chinese Union Version, 1919. Tempoh hak cipta kedua-duanya sudah tamat. Nombor ayat mengikut King James Version.",
   shareTitle: "Kongsi aplikasi ini", shareHint: "Imbas kod ini dengan kamera telefon untuk membuka aplikasi.", moreApps: "Lagi aplikasi:", wa: "Kongsi di WhatsApp", copy: "Salin pautan", more: "Lagi…", copied: "Pautan disalin.", copyFail: "Tekan lama pada alamat untuk menyalinnya.", shareMsg: "Jubin Ayat: tukar mana-mana ayat Alkitab kepada sembilan jubin gaya Peranakan. Percuma, dan boleh digunakan tanpa internet.", preview: "Pratonton peribadi. Aplikasi sebenar ada di alamat ini.",
   update: "Versi baharu sudah sedia. Ketik untuk memuatkannya.", install: "iPhone: ketik Share dalam Safari, kemudian Add to Home Screen.",
-  v: { love: "Kasih", peace: "Damai", hope: "Harapan", healing: "Sembuh", joy: "Sukacita", faith: "Iman", light: "Terang", word: "Firman" },
+  v: { trinity: "Tritunggal", love: "Kasih", joy: "Sukacita", peace: "Damai", patience: "Kesabaran", kindness: "Budi baik", goodness: "Kebaikan", faithful: "Kesetiaan", gentle: "Lemah lembut", control: "Penguasaan diri", grace: "Anugerah", mercy: "Belas kasihan", forgive: "Pengampunan", hope: "Harapan", healing: "Penyembuhan", light: "Terang", truth: "Kebenaran", word: "Firman", holy: "Kekudusan", justice: "Keadilan", humble: "Kerendahan hati", service: "Pelayanan", sacrifice: "Pengorbanan", obey: "Ketaatan", courage: "Keberanian", wisdom: "Hikmat", faith: "Iman", prayer: "Doa", worship: "Penyembahan", thanks: "Kesyukuran", caring: "Prihatin", giving: "Kemurahan hati", unity: "Kesatuan", mission: "Misi" },
   w: { kebaya: "Kebaya", kerosang: "Kerosang", pending: "Tali pinggang perak", sarong: "Sarung", manek: "Kasut manek" },
   wd: { kebaya: "Baju renda di atas sarung batik", kerosang: "Kerosang berantai untuk mengancing kebaya", pending: "Kepingan perak bersambung dengan kepala tali pinggang, di atas lipatan kain", sarong: "Bunga dan rama-rama batik, dengan panel jingga", manek: "Sulaman manik pada kasut, sebutir demi sebutir" },
-  vd: { love: "Empat hati", peace: "Dua merpati dan ranting zaitun", hope: "Empat sauh", healing: "Pohon kehidupan, dua belas buah", joy: "Mawar gurun", faith: "Salib", light: "Nyala pelita", word: "Alkitab terbuka" }
+  vd: { trinity: "Tiga gelang yang sama, berpaut dan tidak dapat dipisahkan, dengan satu cahaya", love: "Empat hati", joy: "Bunga ros yang mekar di gurun", peace: "Dua merpati dan ranting zaitun", patience: "Benih di tanah yang baik, tumbuh perlahan-lahan hingga berbunga", kindness: "Secawan air sejuk untuk orang yang dahaga", goodness: "Madu, kerana kita dapat mengecap betapa baiknya Tuhan", faithful: "Pelangi, tanda janji yang Tuhan tepati", gentle: "Anak domba yang dipimpin dengan lembut oleh gembalanya", control: "Kekang yang mengawal kuda yang kuat", grace: "Mata air yang boleh diminum dengan percuma oleh sesiapa sahaja", mercy: "Matahari terbit, kerana belas kasihan-Nya baharu setiap pagi", forgive: "Salji di atas merah, kerana dosa yang merah menjadi putih seperti salji", hope: "Empat sauh yang meneguhkan jiwa", healing: "Pohon kehidupan, dua belas buah dan daun yang menyembuhkan", light: "Nyala pelita", truth: "Burung layang-layang terbang bebas, kerana kebenaran memerdekakan kita", word: "Alkitab terbuka", holy: "Bunga lili putih, lambang kesucian dalam gereja", justice: "Sungai yang deras, kerana keadilan harus mengalir tanpa henti", humble: "Bunga yang menundukkan kepala", service: "Besen dan tuala, untuk membasuh kaki satu sama lain", sacrifice: "Mahkota duri", obey: "Bahtera Nuh, dibina tepat seperti perintah Tuhan", courage: "Umban Daud dan lima biji batu licin", wisdom: "Batu delima dan mutiara, kerana hikmat lebih berharga", faith: "Salib", prayer: "Tingkap yang dibuka untuk berdoa, seperti yang Daniel lakukan", worship: "Daun palma yang dipegang di hadapan takhta Tuhan", thanks: "Hasil tuaian pertama yang dipersembahkan kepada Tuhan", caring: "Ibu ayam mengumpulkan anak-anaknya", giving: "Lima roti dan dua ikan seorang budak, diberikan untuk ramai orang", unity: "Reben yang ditenun menjadi sehelai kain", mission: "Ikan dan pukat, kerana Yesus menjadikan kita penjala manusia" }
 }};
 if (typeof module !== "undefined" && module.exports) module.exports = { T: T, BOOKS: BOOKS };
 
@@ -800,9 +806,152 @@ const WEAR = {
     for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) { const c = Q[Math.floor(Math.abs(j - 9.5))][Math.floor(Math.abs(i - 9.5))]; (B[c] = B[c] || []).push(`M${i * 10 - 95} ${j * 10 - 95}h.1`); }
     return cloth("#40101F", Object.keys(B).map(k => el(B[k].join(""), "none", `stroke="${col[k]}" stroke-width="8.800" stroke-linecap="round"`)).join("")); }
 };
-return { DEFS, art: n => EM[n](), wear: k => WEAR[k](), books: Object.keys(EM).map(Number) };
+return { kit: { C, f, el, circ, line, ring, fan, at, flip, both, pt, rd, pool, ball, leaf, bloom, rose, lotus, hub6, hub12, lobes, drop, star, ear, heart, cloud, heart8, posy, curl, quatre }, DEFS, art: n => EM[n](), wear: k => WEAR[k](), books: Object.keys(EM).map(Number) };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = BOOKART;
+
+/* The value tiles added on 28 Dec 2026, and the tile of the Trinity. The first eight are in tiles.js.
+   Each one repeats a sign round a centre, inside the plain band that all value tiles share, so it is never taken for a numeral or a book.
+   A motif is drawn pointing up and turned round the centre. */
+var VALUEART = (function (root) {
+"use strict";
+const K = (root.BOOKART || require("./books.js")).kit, { C, f, el, circ, line, ring, fan, at, both, pt, rd, pool, ball, leaf, bloom, rose, lotus, hub6, hub12, drop, star, heart, cloud, heart8, curl } = K;
+const P = line(C.pale, 1.8), p1 = line(C.pale, 1.3), GR = "url(#vt-green)", GO = "url(#vt-gold)", RE = "url(#vt-red)", RO = "url(#vt-rose)", TE = "url(#vt-teal)", NA = "url(#vt-navy)", MA = "url(#vt-maroon)", WH = "url(#vt-white)", OR = "url(#vt-orange)", BROWN = "#8A5A2B";
+const A = b => ring(4, b), D = b => ring(4, b, 45), sc = (s, b) => `<g transform="scale(${s})">${b}</g>`;
+const DEFS = pool("v-sky", "#7FCBD8", "#1E6FA0") + pool("v-dawn", "#F7B79A", "#B8476A") + pool("v-scarlet", "#D23A44", "#8E1429") + pool("v-mint", "#DCEBD9", "#8DB79A") + pool("v-plum", "#8A6BB0", "#3E2A66") + pool("v-soil", "#A8713C", "#5E3212", 34) + pool("v-rock", "#4E8F86", "#1F4A5C") + ball("v-stone", "#FFFDF5", "#A79C86") + ball("v-pine", "#F9DE7A", "#D98A1E") + ball("v-loaf", "#F3C77F", "#B06A24") + ball("v-hen", "#D9683E", "#8E2A1C");
+const frame = (band, inner, edge, body) => `<path d="M-100 -100H100V100H-100Z" fill="${band}"/>` + el("M-91 -91H91V91H-91Z", inner, line(edge, 2.4)) + body;
+/* corner figures */
+const tri = (c, fl) => A(at(-91, -91, el("M0 0H42L0 42Z", c) + at(13.5, 13.5, fl)));
+const quart = (c, c2, r = 34) => A(at(-91, -91, el(`M0 0H${r}A${r} ${r} 0 0 1 0 ${r}Z`, c) + el(`M0 0H${r * .5}A${r * .5} ${r * .5} 0 0 1 0 ${r * .5}Z`, c2)));
+const spray = (c, l = 38, w = 8) => A(at(-91, -91, fan(3, el(pt(3, l, w), c), 135, 32)));
+const mini = (n, r, c, m = C.gold) => bloom(n, r, c, m);
+
+const V = {
+  patience: () => { /* the seed in good ground, growing slowly: Luke 8:15 */
+    const shoot = el("M0 -22V-62", "none", line(C.forest, 4)) + both(at(0, -40, el(pt(0, 31, 9), GR, p1), 58)) + el("M0 -56C-13 -60 -12 -76 0 -88C12 -76 13 -60 0 -56Z", RO, P) + el("M0 -56C-8 -58 -9 -66 -6 -72L0 -64L6 -72C9 -66 8 -58 0 -56Z", GR, p1);
+    return frame(BROWN, "url(#e-honey)", C.pale, tri(C.forest, mini(4, 11, C.gold, C.forest)) + D(at(0, -62, drop(30), 180, 1)) + A(shoot) + circ(0, 0, 32, "url(#v-soil)", P) + A(at(0, -5, el("M0 -17C8 -13 8 -4 0 0C-8 -4 -8 -13 0 -17Z", "url(#e-amber)", p1) + el("M0 -17V-27", "none", line("#CFE3CF", 2.4))))); },
+  kindness: () => { /* a cup of cold water: Matthew 10:42 */
+    const cup = el("M-22 -64H22C22 -44 15 -34 6 -32H-6C-15 -34 -22 -44 -22 -64Z", WH, line(C.navy, 2)) + el("M-9 -32H9L11 -26H-11Z", NA, line(C.pale, 1.2)) + el("M22 -60C36 -62 36 -42 17 -43", "none", line(C.navy, 4)) + el("M-22 -64C-22 -72 22 -72 22 -64C22 -57 -22 -57 -22 -64Z", TE, line(C.navy, 2)) + el("M-14 -65C-8 -68 -3 -62 3 -65C8 -67 11 -66 14 -64", "none", line("#E4F6F4", 1.8)) + at(-1, -47, mini(5, 8.5, C.red));
+    return frame(C.navy, "url(#e-pink)", C.pale, tri(TE, mini(4, 11, C.pale, C.navy)) + D(leaf(18, 50, 7) + both(at(0, -34, el(pt(0, 22, 5.5), GR, p1), 60)) + at(0, -58, mini(5, 9.5, C.pale, C.red))) + A(cup) + sc(.8, lotus(RE, GO))); },
+  goodness: () => { /* honey: taste and see that the LORD is good, Psalm 34:8 */
+    const hx = r => { let d = ""; for (let i = 0; i < 6; i++) d += (i ? "L" : "M") + f(r * Math.sin(i * Math.PI / 3)) + " " + f(-r * Math.cos(i * Math.PI / 3)); return d + "Z"; };
+    const cell = (x, y, c) => at(x, y, el(hx(17.5), c, line(C.pale, 2.4)) + el(hx(10.5), "none", line("#FBE9B0", 1.4)));
+    const w = 30.3, h = 26.2, AM = "url(#e-amber)", OC = "#C77F1C"; let comb = "";
+    [[-1, 0, AM], [1, 0, AM], [-.5, -1, OC], [.5, -1, AM], [-.5, 1, AM], [.5, 1, OC]].forEach(q => comb += cell(q[0] * w, q[1] * h, q[2]));
+    comb += [[0, -2, AM], [0, 2, AM]].map(q => cell(q[0] * w, q[1] * h, q[2])).join("") + [[-1.5, -1, OC], [1.5, 1, OC], [1.5, -1, AM], [-1.5, 1, AM]].map(q => cell(q[0] * w, q[1] * h, q[2])).join("");
+    const bee = both(el("M2 -4C10 -20 26 -18 24 -7C22 1 9 2 2 0Z", "#E3F1F0", line(C.navy, 1.4))) + el("M0 -9C8 -9 9 4 6 11C4 16 2 18 0 21C-2 18 -4 16 -6 11C-9 4 -8 -9 0 -9Z", C.gold, line(C.navy, 1.6)) + el("M-7 0H7M-7 6H7M-5 12H5", "none", line(C.navy, 2.8)) + circ(0, -11, 5, C.navy);
+    return frame(C.ochre, C.cream, C.maroon, spray(GR, 40, 9) + comb + at(0, 0, el(hx(17.5), C.maroon, line(C.pale, 2.4)) + mini(6, 12, C.gold, C.maroon)) + at(-67, 0, bee, -90, .92) + at(67, 0, bee, 90, .92) + [-1, 1].map(s => both(at(28, s * 73, mini(5, 9, RE)))).join("")); },
+  faithful: () => { /* the rainbow of the promise: Genesis 9:16 */
+    const cols = ["#C22F3B", "#E8823C", C.gold, "#4E9A6C", "#2F8C97", "#4B4FA3"], y = -40;
+    const bow = [40, 34.5, 29, 23.5, 18, 12.5].map((r, i) => el(`M${-r} ${y}A${r} ${r} 0 0 1 ${r} ${y}`, "none", `stroke="${cols[i]}" stroke-width="5.8"`)).join("") + el(`M-43 ${y}A43 43 0 0 1 43 ${y}`, "none", line(C.pale, 1.8)) + el(`M-9.5 ${y}A9.5 9.5 0 0 1 9.5 ${y}`, "none", line(C.pale, 1.8));
+    return frame(C.navy, "url(#e-peri)", C.gold, A(bow) + D(at(0, -56, cloud(WH, C.pale), 0, 1.12)) + A(at(-91, -91, circ(15, 15, 6, C.gold))) + circ(0, 0, 25, C.cream, P) + ring(12, el(pt(10, 23, 3.2), GO)) + circ(0, 0, 10, C.gold, line(C.ochre, 1.4)) + circ(0, 0, 4, C.maroon)); },
+  gentle: () => { /* lambs, gently led: Isaiah 40:11 */
+    const wool = [[-17, -56], [-15, -66], [-5, -71], [6, -70], [14, -64], [15, -54], [7, -49], [-4, -48], [-13, -50]];
+    const lamb = [[-12], [-5], [6], [12]].map(q => el(`M${q[0]} -50V-37`, "none", line("#5B463A", 4))).join("") + wool.map(q => circ(q[0], q[1], 8.6, C.pale, line("#B9AE97", 1.6))).join("") + el("M-17 -57L-15 -66L-5 -70L6 -70L14 -64L15 -54L7 -49L-13 -49Z", C.pale) + el("M-9 -60C-6 -64 -2 -62 -3 -58M2 -63C5 -66 9 -64 8 -60M0 -54C3 -57 7 -55 6 -52", "none", line("#CBBFA6", 1.6)) + circ(-25, -57, 4.5, C.pale, line("#B9AE97", 1.4)) +
+      el("M15 -72C22 -77 32 -73 34 -66C35 -60 31 -56 26 -58C20 -59 14 -63 15 -72Z", "#6B5446", line(C.pale, 1.4)) + el("M17 -70C12 -72 8 -69 8 -65C13 -64 17 -66 19 -69Z", "#5B463A", line(C.pale, 1)) + circ(25, -67.5, 1.7, C.pale) + circ(16, -74, 5, C.pale, line("#B9AE97", 1.2));
+    return frame(C.forest, "url(#v-mint)", C.pale, tri(C.forest, mini(5, 11, RO, C.gold)) + circ(0, 0, 38, "#4E8A6C", P) + ring(24, el(pt(33, 43, 2.4), "#4E8A6C")) + A(lamb) + D(at(0, -56, mini(5, 9.5, C.rose, C.gold)) + el("M0 -36V-47", "none", line(C.forest, 2.2))) + ring(8, at(0, -27, mini(5, 5.2, C.pale, C.gold))) + sc(.82, lotus(GO, RE))); },
+  control: () => { /* the bridle: James 3:2 */
+    const head = el("M-20 -24C-26 -42 -22 -66 -8 -77L-7 -89L1 -79C8 -78 13 -73 17 -66L31 -51C34 -47 32 -41 27 -40C22 -39 18 -42 14 -46C9 -47 6 -46 4 -43C5 -36 10 -30 16 -24Z", "url(#e-horn)", P) + el("M-7 -88C-16 -82 -28 -66 -28 -50C-29 -40 -27 -31 -22 -24L-14 -28C-19 -38 -18 -62 -4 -76Z", "#3E2010", line(C.pale, 1.3)) + el("M-24 -46L-17 -44M-23 -58L-15 -54M-17 -69L-10 -64M-23 -35L-17 -34", "none", line("#8A5A2B", 1.6));
+    const bridle = el("M-4 -77L8 -45M21 -62L15 -46M17 -48C8 -38 -6 -32 -17 -31M5 -58L19 -64", "none", line(C.gold, 3)) + circ(17, -48, 3.6, C.red, p1) + circ(6, -57, 2.6, C.red, line(C.pale, 1)) + circ(9, -69, 2, C.pale) + circ(28, -45.5, 1.4, C.pale);
+    return frame(C.wine, "url(#e-sage)", C.gold, quart(C.maroon, C.gold) + D(leaf(26, 66, 8) + at(0, -68, mini(5, 9, RE))) + A(at(-2, -3, head + bridle, 0, .95)) + circ(0, 0, 25, C.maroon, line(C.gold, 2)) + sc(.8, heart8(GO, C.maroon, C.gold))); },
+  grace: () => { /* the fountain that anyone may drink from freely: Revelation 21:6 */
+    const W = "#D8F0F0", jet = both(el("M0 -46C1 -72 11 -88 22 -84C32 -80 33 -64 32 -52", "none", line(W, 3.6)) + el("M0 -46C1 -62 7 -72 13 -70C19 -67 20 -58 19 -48", "none", line("#8FD0D0", 3.2)) + circ(32, -46, 2.4, W) + circ(19, -42.5, 2, "#8FD0D0")) + el("M0 -46V-80", "none", line(C.pale, 3.6)) + circ(0, -86, 3, C.pale);
+    const bowl = el("M-24 -44H24C22 -33 12 -30 5 -29L7 -20H-7L-5 -29C-12 -30 -22 -33 -24 -44Z", GO, P) + el("M-26 -47H26V-42H-26Z", C.gold, p1);
+    return frame(C.rose, "url(#v-plum)", C.gold, tri(C.rose, mini(4, 11, C.pale, C.maroon)) + A(jet + bowl) + D(leaf(24, 48, 6, TE) + at(0, -57, mini(5, 10, RO))) + circ(0, 0, 23, "url(#e-sea)", line(C.gold, 2.4)) + circ(0, 0, 16, "none", line(W, 1.3)) + sc(.55, lotus(WH, RO))); },
+  mercy: () => { /* his mercies are new every morning: Lamentations 3:22-23 */
+    const s = at(0, -33, fan(7, el(pt(35, 58, 4.6), C.gold, line(C.pale, 1.4)), 0, 27) + el("M-31 0A31 31 0 0 1 31 0Z", GO, P) + el("M-21 0A21 21 0 0 1 21 0", "none", line(C.ochre, 2)) + el("M-11 0A11 11 0 0 1 11 0Z", OR));
+    return frame(C.orange, "url(#v-dawn)", C.pale, tri(C.orange, mini(4, 11, C.gold, C.maroon)) + A(s) + circ(0, 0, 39, GR, P) + ring(12, el("M-9 -34C-5 -40 5 -40 9 -34", "none", line("#A9CDB2", 1.8))) + ring(8, leaf(17, 32, 4.5, "#7FB394"), 22.5) + sc(.84, heart8(RO, C.gold, C.maroon))); },
+  forgive: () => { /* scarlet made white as snow: Isaiah 1:18 */
+    const arm = (L, w) => el(`M0 0V${-L}` + [.42, .62, .82].map((q, i) => { const y = -L * q, b = L * [.3, .27, .17][i]; return `M0 ${f(y)}L${f(b * .82)} ${f(y - b * .58)}M0 ${f(y)}L${f(-b * .82)} ${f(y - b * .58)}`; }).join(""), "none", line(C.pale, w));
+    const small = ring(6, arm(15, 2.2)) + circ(0, 0, 2.2, C.gold);
+    return frame(C.wine, "url(#v-scarlet)", C.pale, ring(6, arm(82, 5)) + ring(6, el("M0 -22L10 -34L0 -46L-10 -34Z", "url(#v-scarlet)", line(C.pale, 3)) + el(pt(27, 41, 3.6), RO), 0) + ring(6, el(pt(12, 34, 5), RO, p1), 30) + ring(6, circ(0, -58, 3, C.gold), 30) + circ(0, 0, 13, C.pale) + sc(.5, heart8(RE, C.gold, C.maroon)) + D(at(0, -106, small))); },
+  truth: () => { /* the truth shall make you free: John 8:32. Swallows fly out through an open ring */
+    const bird = both(el("M1 -2L15 27L4 14L0 8Z", NA, p1) + el("M2 -14C14 -22 32 -20 44 1C32 -6 18 -5 4 3Z", NA, P) + el("M12 -13C22 -14 30 -10 36 -4", "none", line(C.peri, 1.6))) + el("M0 -30C6 -28 8 -18 6.5 -6C5.5 2 3 8 0 12C-3 8 -5.5 2 -6.5 -6C-8 -18 -6 -28 0 -30Z", NA, P) + el("M0 -14C3.5 -10 3.5 0 0 6C-3.5 0 -3.5 -10 0 -14Z", WH) + el("M-4.5 -21C-2 -17 2 -17 4.5 -21C3 -27 -3 -27 -4.5 -21Z", C.red) + el("M-2 -29.5L0 -36L2 -29.5Z", C.orange);
+    return frame(C.navy, "url(#e-sand)", C.pale, tri(C.navy, mini(4, 11, C.aqua, C.gold)) + circ(0, 0, 55, "none", line(C.ochre, 3.4) + ' stroke-dasharray="1 7"') + A(at(0, -55, bird, 72, .86)) + ring(8, leaf(14, 30, 5), 22.5) + sc(.8, hub12(MA, C.gold))); },
+  holy: () => { /* white lilies, long a church sign of purity; 1 Peter 1:16 */
+    const lily = el("M0 -22V-46", "none", line("#9CC3A6", 3)) + both(el("M0 -38C6 -48 9 -58 16 -66C22 -73 31 -74 33 -66C27 -67 23 -62 20 -54C16 -44 9 -38 0 -36Z", WH, line("#A9BC9C", 1.6))) + el("M0 -34C-12 -42 -13 -62 0 -84C13 -62 12 -42 0 -34Z", WH, line("#A9BC9C", 1.6)) + el("M0 -42V-72", "none", line("#D6D9B4", 1.8)) + both(el("M2 -60C5 -68 7 -74 11 -78", "none", line(C.ochre, 1.6)) + at(11.5, -79, el("M-1.6 -4C2 -4 3 3 0 4C-3 3 -3 -3 -1.6 -4Z", C.orange), 30));
+    return frame(C.gold, "url(#e-crown2)", C.pale, A(at(-91, -91, circ(16, 16, 6.5, C.gold))) + D(leaf(18, 78, 9.5, "#7FB394") + both(at(0, -34, el(pt(0, 30, 5.5), "#7FB394", p1), 42))) + A(lily) + sc(.86, heart8(GO, C.maroon, C.gold))); },
+  justice: () => { /* righteousness as a mighty stream: Amos 5:24 */
+    const edge = "C12 -26 6 -34 13 -40C22 -47 13 -55 20 -61C29 -68 21 -76 29 -82C33 -86 32 -90 32 -96";
+    const mir = edge.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => -x + " " + y);
+    const st = el("M10 -18" + edge + "H0V-18Z", "url(#v-sky)") + el("M-10 -18" + mir + "H0V-18Z", "url(#v-sky)") + el("M10 -18" + edge + "M-10 -18" + mir, "none", line(C.pale, 3)) +
+      [[-36, 8], [-50, 11], [-65, 15], [-81, 19]].map(([y, w]) => el(`M${-w} ${y}C${-w * .6} ${y - 8} ${-w * .3} ${y - 8} 0 ${y}C${w * .3} ${y - 8} ${w * .6} ${y - 8} ${w} ${y}`, "none", line(C.pale, 2.6))).join("");
+    return frame(C.teal, "url(#v-mint)", C.pale, `<g clip-path="url(#v-in)">${A(st)}</g>` + D(leaf(26, 62, 8) + both(at(0, -40, el(pt(0, 26, 6), GR, p1), 48)) + at(0, -74, mini(6, 15, GO, C.maroon))) + circ(0, 0, 27, C.navy, line(C.pale, 3)) + heart8(GO, C.maroon, C.gold)); },
+  humble: () => { /* flowers that bow their heads; 1 Peter 5:6 */
+    const bell = (c, s) => sc(s, el("M0 -2C7 -2 10 5 10 13C10 17 13 19 15 23C10 24 8 21 5 25C3 22 -3 22 -5 25C-8 21 -10 24 -15 23C-13 19 -10 17 -10 13C-10 5 -7 -2 0 -2Z", c, line(C.pale, 1.6)) + el("M-4 5V15M4 5V15", "none", line("#C9B8E4", 1.6)) + circ(0, 26, 2.6, C.gold));
+    const m = both(el("M0 -20C0 -52 4 -80 20 -80C30 -80 32 -72 31 -64", "none", line(C.forest, 3)) + at(31, -64, bell("url(#v-plum)", 1))) + el("M0 -20V-60", "none", line(C.forest, 3)) + at(0, -54, mini(5, 8.5, GO, C.maroon));
+    return frame("#5B4A8A", C.cream, C.gold, spray(GR, 36, 8) + D(leaf(18, 46, 8)) + A(m) + sc(.86, heart8(GO, C.maroon, C.gold))); },
+  service: () => { /* the basin and the towel: John 13:14 */
+    const towel = el("M-19 -36C-17 -50 -21 -64 -19 -80H19C21 -64 17 -50 19 -36Z", WH, P) + el("M-19 -72H19M-19.5 -67H19.500M-18.5 -49H18.5", "none", line(C.red, 3)) + el("M-7 -80C-8 -66 -5 -52 -7 -38M7 -80C6 -66 9 -52 7 -38", "none", line("#D9CDB4", 1.6)) + [-16, -9.5, -3, 3, 9.5, 16].map(x => el(`M${x} -81V-87`, "none", line(C.pale, 2.2))).join("");
+    return frame(C.aqua, "url(#e-brick)", C.pale, tri(C.navy, mini(4, 11, C.aqua, C.gold)) + D(leaf(38, 76, 7, TE) + both(at(0, -50, el(pt(0, 22, 5.5), TE, p1), 58)) + at(0, -56, mini(5, 9.5, GO, C.maroon))) + A(towel) + circ(0, 0, 39, GO, line(C.ochre, 1.6)) + ring(24, circ(0, -35, 1.7, C.maroon)) + circ(0, 0, 31, "url(#e-sea)", P) + ring(8, el("M-8 -22C-4 -26 4 -26 8 -22", "none", line("#E4F6F4", 1.8))) + sc(.72, lotus(WH, RO))); },
+  sacrifice: () => { /* the crown of thorns: Ephesians 5:2 */
+    const wind = (ph, c, w) => { let d = ""; for (let i = 0; i <= 120; i++) { const t = i * Math.PI / 60, r = 57 + 6.5 * Math.sin(8 * t + ph); d += (i ? "L" : "M") + f(r * Math.sin(t)) + " " + f(-r * Math.cos(t)); } return el(d + "Z", "none", line(C.pale, w + 3)) + el(d + "Z", "none", line(c, w)); };
+    const th = (r, a, s) => `<g transform="rotate(${a})">${at(0, -r, el("M-4.5 2C-2 -4 -1 -10 4 -17C4 -9 5 -3 5 2Z", "#5E3212", line(C.pale, 1)), s < 0 ? 180 : 0)}</g>`;
+    let t = ""; for (let i = 0; i < 16; i++) { t += th(62, i * 22.5 + 6, 1); t += th(51, i * 22.5 + 16, -1); }
+    return frame(C.red, "url(#e-creamg)", C.maroon, quart(MA, C.gold, 30) + t + wind(0, "#8A5A2B", 5.5) + wind(2.1, "#6B3F1A", 5) + wind(4.2, "#A8713C", 4.5) + ring(4, at(0, -57, rose(13)), 45) + ring(8, el(pt(22, 38, 5), GR, p1), 22.5) + ring(8, el(rd(5, 29, 8.5), RE, P)) + ring(8, el(rd(4, 20, 6), RO, p1), 22.5) + circ(0, 0, 8, C.gold, P)); },
+  obey: () => { /* Noah built the ark as God commanded: Genesis 6:22 */
+    const ark = el("M-17 -58V-69H17V-58Z", "url(#v-loaf)", P) + el("M-22 -69L-12 -81H12L22 -69Z", RE, P) + el("M-10.5 -66H-4.500V-60.500H-10.500ZM4.5 -66H10.500V-60.500H4.500Z", C.wine) + el("M-36 -61C-30 -57 -20 -57 0 -57C20 -57 30 -57 36 -61C35 -46 27 -36 18 -34H-18C-27 -36 -35 -46 -36 -61Z", "url(#e-horn)", P) + el("M-32 -50C-18 -47 18 -47 32 -50M-26 -42C-14 -40 14 -40 26 -42", "none", line("#F0C48A", 1.6));
+    const sea = r => { let d = ""; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, b = a + Math.PI / 8, m = a + Math.PI / 16; d += (i ? "" : `M${f(r * Math.sin(a))} ${f(-r * Math.cos(a))}`) + `Q${f((r + 9) * Math.sin(m))} ${f(-(r + 9) * Math.cos(m))} ${f(r * Math.sin(b))} ${f(-r * Math.cos(b))}`; } return d + "Z"; };
+    return frame(C.gold, "url(#e-turq)", C.navy, tri(C.navy, star(8, 11, 5, C.gold, "")) + D(at(0, -62, drop(17))) + A(at(0, -3, ark)) + el(sea(36), "#2F8C97", P) + `<g transform="rotate(11.25)">${el(sea(28), "#27336A", P)}</g>` + el(sea(18), "#2F8C97", P) + sc(.5, heart8(GO, C.maroon, C.gold))); },
+  courage: () => { /* David's sling and five smooth stones: 1 Samuel 17:40 */
+    const st = s => sc(s, el("M-10 1C-11 -7 -4 -10 2 -9.500C10 -9 11 -2 10 3C8 9 -5 10 -8 7C-10 5 -10 3 -10 1Z", "url(#v-stone)", line(C.pale, 1.4)));
+    const sl = both(el("M2 -18C20 -30 30 -44 24 -62", "none", line(C.ochre, 5.4)) + el("M2 -18C20 -30 30 -44 24 -62", "none", line(C.gold, 3) + ' stroke-dasharray="4 3.5"')) + at(0, -73, st(1.25)) + el("M-28 -68C-20 -44 20 -44 28 -68C16 -58 -16 -58 -28 -68Z", "#A8622C", P) + el("M-20 -60C-10 -51 10 -51 20 -60", "none", line("#F0C48A", 1.6));
+    return frame(BROWN, "url(#e-mar)", C.gold, quart(C.gold, C.maroon, 30) + D(leaf(22, 60, 8) + both(at(0, -40, el(pt(0, 22, 5), GR, p1), 55)) + at(0, -66, mini(5, 10, RO))) + A(sl) + circ(0, 0, 25, C.wine, line(C.gold, 2.2)) + st(1.7)); },
+  wisdom: () => { /* more precious than rubies: Proverbs 3:15 */
+    const gem = s => sc(s, el("M-13 -24H13L24 -13V13L13 24H-13L-24 13V-13Z", "#8E1429", line(C.gold, 4)) + el("M-13 -24H13L8 -13H-8Z", "#F08B86") + el("M-24 -13L-13 -24L-8 -13L-13 -8Z", "#D9466A") + el("M24 -13L13 -24L8 -13L13 -8Z", "#D23A44") + el("M-8 -13H8L13 -8V8L8 13H-8L-13 8V-8Z", "#C22F3B", line("#F6B7B0", 1.2)) + el("M-24 13V-13L-13 -8V8Z", "#B3213A") + el("M-13 24H13L8 13H-8Z", "#6B0F22") + el("M-8 -9H3L-9 3Z", "#F6B7B0"));
+    const set = at(0, -58, ring(8, circ(0, -28, 3.2, "url(#e-pearl)"), 22.5) + gem(.86));
+    return frame(C.gold, "url(#e-cobalt)", C.pale, D(el("M0 -20C-10 -34 -10 -48 0 -60C10 -48 10 -34 0 -20Z", GO, line(C.ochre, 1.2)) + both(el("M2 -44C16 -46 24 -58 18 -68C13 -74 6 -68 10 -63", "none", line(C.gold, 3.2))) + circ(0, -74, 6, "url(#e-emer)", p1)) + A(set) + sc(.78, gem(.8)) + ring(12, circ(0, -26, 2.3, "url(#e-pearl)"))); },
+  prayer: () => { /* the windows opened to pray, as on a Peranakan shophouse: Daniel 6:10 */
+    const lou = "#2F8C97", sh = el("M15 -36L31 -32V-70L15 -74Z", lou, P) + [-67, -61.5, -56, -50.5, -45, -39.5].map(y => el(`M18 ${y - 1}L28.5 ${y + 1.6}`, "none", line("#CFEDEB", 1.7))).join("");
+    const win = both(sh) + el("M-15 -34V-72A15 15 0 0 1 15 -72V-34Z", GO, line(C.pale, 3)) + el("M0 -46L4 -58L12 -72M0 -46L-4 -58L-12 -72M0 -46V-80M0 -46L10 -56M0 -46L-10 -56", "none", line("#FFF6D6", 1.8)) + el("M-19 -34H19V-28H-19Z", RO, P) + el("M-19 -73A19 19 0 0 1 19 -73", "none", line(RO.replace(/.*/, C.rose), 3.4));
+    return frame(C.peri, "url(#e-dusk)", C.gold, A(at(-74, -74, star(8, 11, 4.5, C.gold, ""))) + D(at(0, -62, star(4, 13, 3.6, C.gold, "")) + at(0, -40, star(4, 6, 2, C.pale, ""))) + A(at(0, -2, win, 0, .95)) + circ(0, 0, 21, C.maroon, line(C.gold, 2)) + sc(.76, heart8(RO, C.gold, C.maroon))); },
+  worship: () => { /* palm branches before the Lamb: Revelation 7:9 */
+    let fr = ""; for (let i = 0; i < 9; i++) { const y = -28 - i * 5.6, L = [15, 21, 25, 27, 27, 25, 22, 18, 13][i]; fr += both(at(0, y, el(pt(0, L, 3.7), i % 2 ? "#5E9478" : C.forest, line(C.pale, 1)), 56 - i * 3.5)); }
+    const palm = fr + at(0, -73, el(pt(0, 14, 3.7), C.forest, line(C.pale, 1))) + el("M0 -14V-76", "none", line("#CFE0A8", 2.2));
+    return frame(C.maroon, "url(#e-sand)", C.pale, A(palm) + D(sc(.98, palm)) + ring(8, at(0, -84, circ(0, 0, 4, C.red, p1)), 22.5) + circ(0, 0, 20, C.maroon, P) + sc(.7, heart8(GO, C.red, C.gold))); },
+  thanks: () => { /* the first of the harvest, given back with thanks: Deuteronomy 26:10 */
+    let sk = ""; for (let i = -3; i <= 3; i++) sk += `M${i * 9 - 16} -32L${i * 9 + 16} -64M${i * 9 + 16} -32L${i * 9 - 16} -64`;
+    const body = "M0 -28C15 -28 18 -38 17 -48C16 -60 10 -66 0 -66C-10 -66 -16 -60 -17 -48C-18 -38 -15 -28 0 -28Z";
+    const pine = el("M0 -62C-6 -70 -14 -74 -19 -72C-14 -80 -7 -78 -4 -75C-6 -82 -3 -88 0 -91C3 -88 6 -82 4 -75C7 -78 14 -80 19 -72C14 -74 6 -70 0 -62Z", GR, p1) + el(body, "url(#v-pine)", P) + `<g clip-path="url(#v-pc)">${el(sk, "none", line("#A8641A", 1.5))}</g>` + el(body, "none", P);
+    return frame(C.orange, C.cream, C.maroon, spray(GR, 38, 8.5) + D(leaf(18, 58, 9) + both(at(0, -34, el(pt(0, 26, 6), GR, p1), 50)) + at(0, -60, mini(5, 12, RE))) + A(pine) + sc(.96, heart8(RE, C.gold, C.maroon))); },
+  caring: () => { /* the hen and her chicks: Matthew 23:37 */
+    const hen = el("M-22 -58C-30 -62 -36 -72 -33 -80C-28 -78 -27 -76 -26 -73C-26 -80 -22 -83 -18 -84C-17 -77 -14 -70 -8 -66C-2 -63 4 -66 6 -72C8 -80 14 -85 21 -82C26 -80 27 -75 26 -71C25 -60 24 -46 12 -40H-10C-18 -42 -23 -50 -22 -58Z", "url(#v-hen)", P) + el("M11 -83C9 -90 14 -91 15 -87C17 -92 22 -90 21 -86C25 -88 27 -84 24 -81Z", C.red, line(C.pale, 1.1)) + el("M26 -76L34 -73L26 -70Z", C.gold, line(C.pale, 1)) + el("M24 -69C28 -68 28 -62 25 -62C22 -62 22 -67 24 -69Z", C.red) + circ(20, -76, 1.9, C.pale) + el("M-15 -58C-10 -64 4 -62 10 -56C6 -46 -8 -44 -15 -58Z", "#F0B45A", line(C.pale, 1.4)) + el("M-9 -56C-4 -52 0 -52 5 -54M-5 -51C-2 -49 1 -49 3 -50", "none", line("#8E2A1C", 1.6));
+    const chick = both("") + circ(0, 0, 6.5, C.gold, line(C.ochre, 1.2)) + circ(5, -7, 4.6, C.gold, line(C.ochre, 1.2)) + el("M9 -8L13 -6.500L9 -5Z", C.orange) + circ(6, -8, 1.1, C.ink || "#3A1420") + el("M-4 -1C-1 3 3 2 4 -1", "none", line(C.ochre, 1.3));
+    return frame(C.red, "url(#e-turq)", C.pale, tri(C.maroon, mini(5, 11, C.gold, C.red)) + circ(0, 0, 37, "#5E9478", P) + ring(20, el(pt(31, 42, 2.6), "#5E9478"), 9) + A(at(0, 2, hen)) + D(at(-3, -46, chick, 0, 1.15)) + ring(8, at(0, -27, mini(5, 5, C.pale, C.gold))) + sc(.8, lotus(RE, GO))); },
+  giving: () => { /* the boy's five loaves and two fishes: John 6:9 */
+    const loaf = (x, y, r) => at(x, y, el("M-12 5C-14 -4 -7 -9 0 -9C7 -9 14 -4 12 5C6 8 -6 8 -12 5Z", "url(#v-loaf)", p1) + el("M-5 -6L-3 1M1 -7L3 0", "none", line("#FBE6BE", 1.7)), r);
+    const bas = loaf(-13, -61, -14) + loaf(13, -61, 14) + loaf(0, -69, 0) + el("M-27 -57H27L20 -29H-20Z", "#B98242", P) + el("M-25 -50H25M-23 -43H23M-21.5 -36H21.5", "none", line("#7A4A1E", 1.8)) + el("M-16 -57L-13 -29M-5.5 -57L-4.5 -29M5.5 -57L4.5 -29M16 -57L13 -29", "none", line("#F0CE96", 1.8)) + el("M-29 -60H29V-54H-29Z", "#D9A760", p1);
+    const fish = el("M-20 0C-12 -11 6 -12 17 0C6 12 -12 11 -20 0Z", WH, line(C.navy, 1.8)) + el("M-18 0L-29 -8C-27 -3 -27 3 -29 8Z", TE, line(C.navy, 1.6)) + circ(9, -2, 1.8, C.navy) + el("M3 -7C0 -3 0 3 3 7M-4 -6C-7 -2 -7 2 -4 6", "none", line(C.navy, 1.4));
+    return frame(C.gold, "url(#e-crown2)", C.pale, A(at(-91, -91, circ(15, 15, 6, C.gold))) + A(bas) + D(at(0, -56, fish, 0, .86) + el(pt(22, 42, 5), "#7FB394", p1)) + circ(0, 0, 21, C.cream, P) + sc(.74, heart8(RE, C.gold, C.maroon))); },
+  unity: () => { /* knit together in love: Colossians 2:2. Four ribbons woven into one cloth */
+    const cols = ["#B3213A", C.gold, "#2F8C97", C.forest], ed = ["#F2A7A2", "#FFF3C4", "#CFEDEB", "#BFD9C4"], X = [-63, -21, 21, 63], w = 15.5;
+    const strip = (i, a, b) => el(`M${X[i] - w} ${a}H${X[i] + w}V${b}H${X[i] - w}Z`, cols[i]) + el(`M${X[i] - w} ${a}V${b}M${X[i] + w} ${a}V${b}`, "none", `stroke="${C.pale}" stroke-width="2.2"`) + el(`M${X[i] - 9} ${a}V${b}M${X[i] + 9} ${a}V${b}`, "none", `stroke="${ed[i]}" stroke-width="1.8"`);
+    let s = X.map((x, i) => strip(i, -90, 90)).join("") + `<g transform="rotate(90)">${X.map((x, i) => strip(i, -90, 90)).join("")}</g>`;
+    /* over and under: where the sum of the places is even the upright ribbon comes back on top */
+    X.forEach((x, i) => X.forEach((y, j) => { if ((i + j) % 2 === 0) s += strip(i, y - w - 1.1, y + w + 1.1); }));
+    X.forEach((x, i) => X.forEach((y, j) => { s += at(x, y, (i + j) % 2 ? heart(.36, C.pale) : mini(5, 6.5, C.pale, C.maroon)); }));
+    return frame(C.ochre, C.wine, C.pale, s); },
+  mission: () => { /* fishers of men: Matthew 4:19 */
+    let n = ""; for (let i = -7; i <= 7; i++) n += `M${i * 21 - 91} -91L${i * 21 + 91} 91M${i * 21 + 91} -91L${i * 21 - 91} 91`;
+    const fish = (a, b) => el("M0 -84C13 -74 15 -56 4 -42L0 -36L-4 -42C-15 -56 -13 -74 0 -84Z", a, P) + el("M0 -40L-12 -26C-5 -29 5 -29 12 -26Z", b, P) + el("M-9.5 -66C-5 -61 5 -61 9.5 -66M-10.5 -58C-5 -53 5 -53 10.5 -58M-8.5 -50C-4 -46 4 -46 8.5 -50", "none", line(C.pale, 1.5)) + both(circ(5, -72, 1.9, C.navy, line(C.pale, 1.2)) + el("M11 -62L20 -55L10 -52Z", b, p1));
+    return frame(C.teal, "url(#e-cobalt)", C.pale, `<g clip-path="url(#v-in)">${el(n, "none", line("#8FA2D6", 1.7))}</g>` + quart(C.teal, C.gold, 34) + A(fish(OR, C.gold)) + `<g transform="rotate(45) scale(.8)">${A(fish(TE, C.aqua))}</g>` + circ(0, 0, 18, C.maroon, P) + sc(.66, heart8(GO, C.red, C.gold))); },
+  trinity: () => { /* three equal rings, linked so that none can be taken away, and one light: Matthew 28:19 */
+    const R = 34, d = 26, T = Math.PI * 2 / 3, cs = [0, 1, 2].map(i => [d * Math.sin(i * T), -d * Math.cos(i * T)]);
+    const arc = (i, a, b) => { const [x, y] = cs[i], q = t => f(x + R * Math.sin(t)) + " " + f(y - R * Math.cos(t)); return `M${q(a)}A${R} ${R} 0 ${b - a > Math.PI ? 1 : 0} 1 ${q(b)}`; };
+    const edge = d => el(d, "none", `stroke="${C.wine}" stroke-width="12.5"`), band = d => el(d, "none", `stroke="${C.gold}" stroke-width="9"`) + el(d, "none", `stroke="#FFF3C4" stroke-width="1.8"`);
+    const full = i => { const [x, y] = cs[i]; return `M${f(x)} ${f(y - R)}A${R} ${R} 0 1 1 ${f(x - .01)} ${f(y - R)}Z`; };
+    /* each ring passes over the next one and under the one before, all the way round */
+    let s = [0, 1, 2].map(i => edge(full(i)) + band(full(i))).join("");
+    const X = (i, j) => { const [x1, y1] = cs[i], [x2, y2] = cs[j], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), h = Math.sqrt(R * R - L * L / 4); return [1, -1].map(k => [mx + k * h * -dy / L, my + k * h * dx / L]); };
+    const ang = (i, p) => Math.atan2(p[0] - cs[i][0], -(p[1] - cs[i][1]));
+    [[0, 1], [1, 2], [2, 0]].forEach(([i, j]) => X(i, j).forEach(p => { const a = ang(i, p); s += edge(arc(i, a - .27, a + .27)) + band(arc(i, a - .36, a + .36)); }));
+    const foil = r => { let o = ""; for (let i = 0; i < 3; i++) { const a = i * T; o += circ(38 * Math.sin(a), -38 * Math.cos(a), r, C.gold); } return o; };
+    return frame(C.gold, "url(#v-plum)", C.pale, ring(24, el(pt(40, 118, 3.4), "#F0CF6A", 'opacity=".5"')).replace(/^/, '<g clip-path="url(#v-in)">') + "</g>" + A(at(-91, -91, el("M0 0H30A30 30 0 0 1 0 30Z", C.gold) + ring(3, el(rd(0, 9, 4.5), C.maroon), 0).replace(/^/, '<g transform="translate(11 11) rotate(-45)">') + "</g>")) + foil(47.5) + foil(45.5).split(C.gold).join(C.maroon) + circ(0, 0, 30, C.maroon) + s + circ(0, 0, 9, C.pale) + ring(12, el(pt(6, 14, 1.8), C.pale))); }
+};
+const EXTRA = '<clipPath id="v-in"><path d="M-90 -90H90V90H-90Z"/></clipPath><clipPath id="v-pc"><path d="M0 -28C15 -28 18 -38 17 -48C16 -60 10 -66 0 -66C-10 -66 -16 -60 -17 -48C-18 -38 -15 -28 0 -28Z"/></clipPath>';
+return { DEFS: DEFS + EXTRA, art: k => V[k] && V[k](), ids: Object.keys(V) };
+})(typeof self !== "undefined" ? self : {});
+if (typeof module !== "undefined" && module.exports) module.exports = VALUEART;
 
 /* Verse Tiles: the code (reference <-> tiles) and the tile artwork.
    Plain script: works in the page (window.VT) and in Node (module.exports).
@@ -810,11 +959,18 @@ if (typeof module !== "undefined" && module.exports) module.exports = BOOKART;
 (function (root) {
 "use strict";
 var BOOKART = root.BOOKART || (typeof require === "function" ? require("./books.js") : null);     /* the 66 book tiles and the clothing tiles */
+var VALUEART = root.VALUEART || (typeof require === "function" ? require("./values.js") : null);   /* the value tiles that are not drawn below, and the Trinity */
 
 /* ---------- the code ---------- */
 /* International Morse for the ten numerals. "." = bead, "-" = bar. */
 var MORSE = { 0: "-----", 1: ".----", 2: "..---", 3: "...--", 4: "....-", 5: ".....", 6: "-....", 7: "--...", 8: "---..", 9: "----." };
-var VALUES = ["love", "peace", "hope", "healing", "joy", "faith", "light", "word"];
+/* The value tiles, in the groups the app shows them in. The Trinity is not a value: it is who God is, so it stands by itself. */
+var GROUPS = [["trinity"],
+  ["love", "joy", "peace", "patience", "kindness", "goodness", "faithful", "gentle", "control"],     /* the fruit of the Spirit, in the order of Galatians 5:22-23 */
+  ["grace", "mercy", "forgive", "hope", "healing", "light", "truth", "word"],
+  ["holy", "justice", "humble", "service", "sacrifice", "obey", "courage", "wisdom"],
+  ["faith", "prayer", "worship", "thanks", "caring", "giving", "unity", "mission"]];
+var VALUES = [].concat.apply([], GROUPS);
 
 /* A set is always nine tiles, three rows of three.
    Row 1, gold frames:   book number, two numerals, with the book's own tile between them.
@@ -874,7 +1030,7 @@ var DEFS = grad("vt-red", "#E2505A", "#8E1429", 60) + grad("vt-maroon", "#B23A50
   grad("vt-rose", "#FBD3D3", "#DB6F83", 60) + grad("vt-navy", "#6F7CC6", C.navy, 60) + grad("vt-green", "#5E9478", C.forest, 60) +
   grad("vt-teal", "#A6DEDC", "#2F8C97", 60) + grad("vt-orange", "#F4A45C", "#C94F24", 60) + grad("vt-white", "#F3E3C4", "#FFFDF8", 60) +
   '<radialGradient id="vt-pm" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#8A2140"/><stop offset="1" stop-color="#6A1229"/></radialGradient>' +     /* cloth of the brooch tile */
-  '<radialGradient id="vt-ps" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#9DAB90"/><stop offset="1" stop-color="#7F9073"/></radialGradient>' + BOOKART.DEFS;
+  '<radialGradient id="vt-ps" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#9DAB90"/><stop offset="1" stop-color="#7F9073"/></radialGradient>' + BOOKART.DEFS + VALUEART.DEFS;
 
 /* the ten flowers: the number of petals is the numeral */
 var FLOWER = [
@@ -983,12 +1139,12 @@ function ringPath() { return "M0 -84C10 -84 18 -78 20 -70C14 -50 12 -34 13 -13C3
 
 function art(id) {
   if (id === "ps") return '<rect x="-100" y="-100" width="200" height="200" fill="url(#vt-' + id + ')"/>';
-  if (/^v-/.test(id)) return VALUE[id.slice(2)]();
+  if (/^v-/.test(id)) return VALUE[id.slice(2)] ? VALUE[id.slice(2)]() : VALUEART.art(id.slice(2));
   if (id[0] === "w") return BOOKART.wear(id.slice(2));
   if (id[0] === "k") return BOOKART.art(+id.slice(1));
   return numeral(id[0], +id[1]);
 }
-/* every design there is: 30 numerals, 66 books, 8 values, 5 pieces of clothing, 1 plain */
+/* every design there is: 30 numerals, 66 books, 33 values, the Trinity, 5 pieces of clothing, 1 plain */
 function allIds() {
   var a = []; ["b", "c", "e"].forEach(function (p) { for (var d = 0; d < 10; d++) a.push(p + d); });
   for (var n = 1; n <= 66; n++) a.push(bookId(n));
@@ -1030,9 +1186,149 @@ function setSVG(rows, o) {
 var EN = "genesis,exodus,leviticus,numbers,deuteronomy,joshua,judges,ruth,1-samuel,2-samuel,1-kings,2-kings,1-chronicles,2-chronicles,ezra,nehemiah,esther,job,psalms,proverbs,ecclesiastes,song-of-solomon,isaiah,jeremiah,lamentations,ezekiel,daniel,hosea,joel,amos,obadiah,jonah,micah,nahum,habakkuk,zephaniah,haggai,zechariah,malachi,matthew,mark,luke,john,acts,romans,1-corinthians,2-corinthians,galatians,ephesians,philippians,colossians,1-thessalonians,2-thessalonians,1-timothy,2-timothy,titus,philemon,hebrews,james,1-peter,2-peter,1-john,2-john,3-john,jude,revelation".split(",");
 var PARTNAME = { b: "gold-book", c: "maroon-chapter", e: "blue-verse" };
 function fileName(id) { return id === "ps" ? "plain-green" : id[0] === "w" ? "clothing-" + id.slice(2) : id[0] === "k" ? "book-" + id.slice(1) + "-" + EN[+id.slice(1) - 1] : /^v-/.test(id) ? "value-" + id.slice(2) : PARTNAME[id[0]] + "-" + id[1]; }
-var VT = { MORSE: MORSE, VALUES: VALUES, WEAR: WEAR, COLORS: C, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, DEFS: DEFS, defs: defs, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: function (d) { return FLOWER[d](); } };
+var VT = { MORSE: MORSE, VALUES: VALUES, GROUPS: GROUPS, WEAR: WEAR, COLORS: C, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, DEFS: DEFS, defs: defs, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: function (d) { return FLOWER[d](); } };
 if (typeof module !== "undefined" && module.exports) module.exports = VT; else root.VT = VT;
 })(typeof self !== "undefined" ? self : this);
+
+/* Which value tile goes with a verse. Verses are written book.chapter.verse, King James numbering.
+   1. READY and MORE: verses matched by hand. READY holds the key verse of each value first; the app offers these to start from.
+   2. WORDS: every other verse goes by the words of the King James text, after SKIP has taken out words that mean something else.
+   Nothing here touches the code: the tiles read the same whichever value is chosen. */
+var MATCH = (function () {
+"use strict";
+var READY = {
+  trinity: "40.28.19 47.13.14 43.14.26 40.3.16", 
+  love: "62.4.19 43.3.16 46.13.13 24.31.3", joy: "50.4.4 23.35.1 16.8.10 42.2.10", peace: "43.14.27 50.4.7 23.26.3 1.8.11",
+  patience: "42.8.15 59.1.4 45.8.25 19.40.1", kindness: "49.4.32 40.10.42 20.31.26 51.3.12", goodness: "19.34.8 19.23.6 45.12.21 48.6.10",
+  faithful: "5.7.9 1.9.16 46.1.9 52.5.24", gentle: "40.11.29 23.40.11 40.5.5 20.15.1", control: "20.16.32 59.3.2 46.9.25 61.1.6",
+  grace: "49.2.8 47.12.9 43.1.16 66.21.6", mercy: "25.3.22 25.3.23 42.6.36 19.103.8", forgive: "62.1.9 23.1.18 51.3.13 19.103.12",
+  hope: "58.6.19 45.15.13 24.29.11 66.22.16", healing: "66.22.2 19.147.3 23.53.5 28.14.5", light: "43.8.12 20.6.23 40.5.14 43.1.5",
+  truth: "43.8.32 43.14.6 49.4.25 64.1.4", word: "55.3.16 43.1.1 6.1.8 23.40.8",
+  holy: "60.1.16 19.24.3 23.6.3 58.12.14", justice: "30.5.24 33.6.8 23.1.17 40.5.6", humble: "50.2.3 50.2.8 40.18.4 59.4.10",
+  service: "43.13.14 41.10.45 48.5.13 6.24.15", sacrifice: "49.5.2 43.19.2 43.15.13 45.12.1", obey: "43.14.15 1.6.22 9.15.22 40.7.24",
+  courage: "6.1.9 9.17.40 23.41.10 55.1.7", wisdom: "59.1.5 20.3.15 20.9.10 20.2.6",
+  faith: "58.11.1 20.3.5 41.11.22 46.16.13", prayer: "50.4.6 27.6.10 40.7.7 52.5.17", worship: "19.95.6 66.7.9 43.4.24 19.150.6",
+  thanks: "52.5.18 5.26.10 19.100.4 19.107.1", caring: "60.5.7 40.23.37 48.6.2 42.10.34", giving: "47.9.7 43.6.9 42.6.38 44.20.35",
+  unity: "19.133.1 51.2.2 49.4.3 43.17.21", mission: "44.1.8 40.4.19 23.52.7 23.6.8"
+};
+var MORE = {
+  trinity: "41.1.10 42.3.22 43.15.26 45.15.30 48.4.6 49.2.18 60.1.2",
+  love: "43.13.34 43.13.35 43.15.9 43.15.12 45.5.5 45.8.35 45.8.38 45.8.39 46.13.1 46.13.2 46.13.8 46.16.14 48.2.20 49.3.17 49.3.18 51.3.14 5.6.5 40.22.37 40.22.39 41.12.30 41.12.31 42.10.27 62.3.1 62.4.7 62.4.8 62.4.9 62.4.10 62.4.11 62.4.16 62.4.18 60.4.8 36.3.17 22.8.7 22.2.4 19.63.3 8.1.16 48.5.22",
+  joy: "19.16.11 19.30.5 19.51.12 19.118.24 19.126.5 20.17.22 23.55.12 23.61.10 35.3.18 42.15.7 42.15.10 43.15.11 43.16.22 43.16.24 45.12.12 58.12.2 59.1.2 60.1.8",
+  peace: "4.6.26 19.4.8 19.29.11 19.46.10 19.122.6 23.9.6 23.32.17 23.48.18 40.5.9 40.11.28 41.4.39 42.2.14 43.16.33 43.20.21 45.5.1 45.12.18 45.14.19 49.2.14 51.3.15 53.3.16",
+  patience: "19.27.14 19.37.7 23.40.31 41.4.28 45.5.3 45.5.4 48.6.9 58.6.12 58.10.36 58.12.1 59.1.3 59.1.12 59.5.7 59.5.8 59.5.11 61.3.9 66.3.10 21.3.1",
+  kindness: "8.2.8 10.9.7 20.19.22 44.28.2 45.12.10 46.13.4 56.3.4",
+  goodness: "1.1.31 19.27.13 19.107.9 19.145.9 34.1.7 40.7.12 44.10.38 45.8.28 49.2.10 58.13.16 59.1.17",
+  faithful: "1.9.13 4.23.19 19.36.5 19.89.1 19.117.2 42.16.10 40.25.21 40.25.23 46.4.2 46.10.13 47.1.20 50.1.6 53.3.3 55.2.13 58.10.23 66.2.10 6.21.45 6.23.14",
+  gentle: "23.42.3 40.12.20 47.10.1 48.6.1 52.2.7 55.2.24 56.3.2 60.3.4 59.3.17 10.22.36",
+  control: "20.4.23 20.13.3 20.21.23 20.25.28 40.26.41 45.6.12 45.13.14 46.6.19 46.9.27 46.10.31 48.5.16 48.5.23 56.2.12 59.1.19 59.1.26 60.5.8 19.141.3 19.39.1 27.1.8 49.4.26",
+  grace: "43.1.14 44.4.12 44.15.11 45.3.24 45.5.8 45.5.20 45.6.14 45.6.23 45.8.1 45.10.9 45.10.13 45.11.6 46.15.10 47.5.17 47.5.21 47.8.9 49.1.7 49.2.9 56.2.11 58.4.16 23.55.1 23.12.3 66.22.17 66.22.21 40.1.21 42.19.10 49.2.5 56.3.6",
+  mercy: "2.34.6 19.51.1 19.86.5 19.136.1 23.30.18 23.54.10 28.6.6 32.4.2 33.7.18 40.5.7 40.9.13 42.1.50 42.18.13 45.9.16 45.12.8 60.1.3 65.1.21 59.2.13 49.2.4 56.3.5",
+  forgive: "1.50.20 19.32.1 19.32.5 19.51.7 19.51.10 19.130.4 20.28.13 23.43.25 23.55.7 24.31.34 33.7.19 40.6.12 40.6.14 40.18.22 41.11.25 42.15.20 42.23.34 43.8.11 44.2.38 44.3.19 51.1.14 59.5.16",
+  hope: "18.19.25 19.42.5 19.62.5 19.71.5 19.130.5 25.3.24 40.28.6 41.16.6 42.24.6 43.11.25 43.14.1 43.14.2 43.14.3 45.5.2 45.8.18 45.15.4 46.2.9 46.15.20 46.15.55 46.15.57 47.4.17 47.4.18 50.1.21 51.1.27 52.4.14 56.2.13 60.1.4 66.21.4 66.22.20",
+  healing: "2.15.26 19.30.2 19.34.18 19.41.3 19.103.3 20.4.22 20.16.24 23.61.1 24.17.14 24.30.17 39.4.2 40.4.23 41.5.34 44.3.6 60.2.24 59.5.15",
+  light: "1.1.3 4.6.25 19.18.28 19.27.1 19.36.9 20.4.18 23.9.2 23.60.1 40.5.16 43.1.4 43.12.46 47.4.6 49.5.8 60.2.9 62.1.5 62.1.7 66.21.23 50.2.15",
+  truth: "19.15.2 19.25.5 19.51.6 19.119.160 20.12.22 20.23.23 20.3.3 2.20.16 38.8.16 43.1.17 43.16.13 43.17.17 43.18.37 49.4.15 49.6.14 50.4.8 51.3.9 55.2.15 62.3.18",
+  word: "1.1.1 5.6.6 5.8.3 19.1.2 19.19.7 19.33.4 19.119.9 19.119.11 19.119.18 19.119.89 19.119.105 19.119.130 23.55.11 40.4.4 40.24.35 43.20.31 44.17.11 45.10.17 45.15.4 58.4.12 59.1.21 60.1.23 60.1.25 60.2.2 66.1.3",
+  holy: "2.3.5 2.15.11 2.20.8 3.19.2 3.20.26 9.2.2 14.7.16 19.24.4 19.29.2 19.119.9 40.5.8 40.6.9 46.3.16 47.7.1 49.1.4 52.4.7 52.5.23 60.1.15 60.2.9 66.4.8",
+  justice: "1.18.25 5.10.18 5.16.20 5.32.4 19.82.3 19.89.14 19.106.3 20.21.3 20.31.8 20.31.9 23.11.4 23.42.1 23.58.6 23.61.8 24.22.3 24.9.24 38.7.9 40.6.33 42.4.18 42.18.7 43.7.24 45.12.19 45.14.17",
+  humble: "4.12.3 14.7.14 19.25.9 19.131.1 19.138.6 20.3.7 20.11.2 20.15.33 20.16.18 20.22.4 20.27.2 23.57.15 23.66.2 38.9.9 40.5.3 40.20.27 40.21.5 40.23.12 42.14.11 42.18.14 43.3.30 45.12.3 45.12.16 47.12.10 50.2.7 59.4.6 60.5.5 60.5.6",
+  service: "5.10.12 9.12.24 19.100.2 27.3.17 40.4.10 40.6.24 40.20.26 40.20.28 40.25.40 41.9.35 42.10.40 42.22.26 42.22.27 43.12.26 43.13.5 45.12.7 45.12.11 46.15.58 51.3.23 51.3.24 60.4.10 58.6.10",
+  sacrifice: "1.22.8 23.53.3 23.53.4 23.53.6 23.53.7 40.16.24 40.16.25 40.20.28 40.26.28 40.27.35 40.27.46 41.8.34 41.8.35 42.9.23 42.22.19 42.22.20 42.22.42 42.23.33 42.23.46 43.1.29 43.10.11 43.12.24 43.19.17 43.19.18 43.19.30 45.6.6 46.1.18 46.5.7 46.6.20 46.11.26 47.5.15 48.1.4 48.6.14 49.5.25 50.3.8 50.3.10 56.2.14 58.9.22 58.9.28 58.13.12 60.1.19 60.3.18 62.1.7 62.3.16 66.5.9 66.5.12",
+  obey: "1.12.1 1.12.4 1.22.2 2.19.5 2.24.7 5.5.33 5.11.1 6.1.7 19.40.8 19.119.33 19.119.60 21.12.13 32.3.3 40.6.10 40.12.50 40.21.31 40.26.39 40.28.20 41.14.36 42.1.38 42.5.5 42.6.46 42.11.28 43.2.5 43.14.21 43.14.23 43.15.10 43.15.14 44.5.29 49.6.1 51.3.20 58.5.8 58.13.17 59.1.22 62.2.3 62.5.3 63.1.6",
+  courage: "1.15.1 2.14.13 5.31.6 5.31.8 9.17.45 9.17.47 13.28.20 14.20.15 16.4.14 17.4.14 19.3.6 19.18.2 19.23.4 19.28.7 19.31.24 19.46.1 19.46.2 19.56.3 19.112.7 19.118.6 19.121.1 19.121.2 19.138.3 20.18.10 20.28.1 20.29.25 23.12.2 23.35.4 23.43.1 23.43.2 27.3.18 40.10.28 40.14.27 41.4.40 42.1.37 44.4.13 44.4.29 44.18.9 45.8.31 45.8.37 47.4.8 49.6.10 49.6.11 50.4.13 55.4.7 58.13.6",
+  wisdom: "11.3.9 18.28.28 19.90.12 19.111.10 19.119.99 20.1.7 20.3.6 20.3.13 20.4.7 20.6.6 20.8.11 20.11.30 20.14.12 20.16.9 20.16.16 20.19.20 20.22.6 20.27.17 21.7.12 21.12.1 23.55.8 23.55.9 27.12.3 40.7.25 40.10.16 42.2.40 42.2.52 45.11.33 45.12.2 46.1.25 46.1.30 51.3.16 51.2.3 49.5.15 59.3.13",
+  faith: "1.15.6 19.37.5 19.56.4 19.62.8 23.12.2 23.26.4 24.17.7 35.2.4 40.14.31 40.17.20 41.9.23 41.9.24 42.1.45 42.17.6 43.1.12 43.6.35 43.11.26 43.20.29 44.16.31 45.1.16 45.1.17 45.10.10 45.10.11 47.5.7 48.3.26 49.6.16 55.4.7 58.11.3 58.11.6 58.12.2 59.2.17 59.2.26 62.5.4 62.5.5",
+  prayer: "9.1.27 13.4.10 13.16.11 14.7.14 19.5.3 19.17.6 19.34.4 19.55.17 19.55.22 19.66.19 19.91.15 19.119.58 19.141.2 19.143.1 19.145.18 23.55.6 23.65.24 24.29.12 24.33.3 40.6.6 40.6.7 40.6.8 40.6.9 40.6.11 40.6.13 40.7.8 40.7.11 40.18.19 40.18.20 40.21.22 41.1.35 41.11.24 42.6.12 42.11.1 42.11.9 42.18.1 43.14.13 43.14.14 43.15.7 43.17.20 44.1.14 44.12.5 45.8.26 49.6.18 51.4.2 54.2.1 59.5.13 59.5.16 62.5.14 66.3.20 65.1.20",
+  worship: "2.15.2 2.20.3 13.16.29 14.5.13 15.3.11 18.1.21 19.8.1 19.9.1 19.19.1 19.19.14 19.22.3 19.29.2 19.34.1 19.40.3 19.42.1 19.47.1 19.63.4 19.84.1 19.84.2 19.84.10 19.95.1 19.96.1 19.96.9 19.98.1 19.98.4 19.100.1 19.103.1 19.103.2 19.104.33 19.113.3 19.145.1 19.145.3 19.146.1 19.148.1 19.149.1 19.150.1 23.6.1 23.25.1 23.43.21 35.3.17 40.2.11 40.21.9 42.1.46 42.19.38 43.4.23 43.12.13 44.16.25 49.5.19 50.2.10 50.2.11 58.13.15 60.2.9 66.4.11 66.5.13 66.15.4 65.1.25",
+  thanks: "9.7.12 13.16.34 13.29.14 19.9.1 19.50.14 19.92.1 19.95.2 19.116.12 19.116.17 19.118.1 27.2.23 32.2.9 40.15.36 42.17.15 42.17.16 42.22.17 43.6.11 43.11.41 46.11.24 46.15.57 47.2.14 47.9.15 49.5.20 50.1.3 50.4.11 51.2.7 51.3.17 54.4.4 54.6.6 58.12.28",
+  caring: "1.4.9 1.16.13 2.3.7 5.31.6 5.32.11 5.33.27 11.17.6 11.19.5 19.8.4 19.23.1 19.23.2 19.68.5 19.68.6 19.91.4 19.121.3 19.121.4 19.121.7 19.139.13 20.12.10 20.27.10 23.40.1 23.43.2 23.46.4 23.49.15 23.49.16 23.66.13 26.34.11 26.34.16 40.6.26 40.6.30 40.10.30 40.10.31 40.18.12 40.18.14 40.25.35 40.25.36 41.1.41 41.6.34 41.10.14 41.10.16 42.12.7 42.12.24 42.15.4 42.19.10 43.10.11 43.10.14 43.11.35 43.14.18 43.19.27 43.21.15 43.21.17 47.1.3 47.1.4 50.2.4 50.4.19 52.4.18 52.5.11 52.5.14 59.1.27 60.5.2",
+  giving: "2.35.5 3.19.9 3.23.22 5.8.18 5.15.7 5.15.11 5.16.17 13.29.9 13.29.17 19.37.21 19.41.1 19.112.9 20.3.9 20.3.27 20.11.24 20.11.25 20.14.31 20.19.17 20.21.13 20.22.9 20.28.27 23.58.7 23.58.10 39.3.10 40.5.42 40.6.3 40.6.19 40.6.20 40.10.8 40.19.21 41.12.42 41.12.43 41.12.44 42.3.11 42.12.33 42.12.48 42.19.8 42.21.2 42.21.3 42.21.4 44.2.45 44.3.6 44.4.32 44.4.34 45.12.13 47.8.2 47.8.7 47.9.6 47.9.8 54.6.17 54.6.18 58.13.2 62.3.17 50.4.18",
+  unity: "1.2.24 1.13.8 21.4.9 21.4.10 21.4.12 40.18.20 43.10.16 43.17.11 43.17.22 43.17.23 44.1.14 44.2.1 44.2.42 44.2.44 44.2.46 45.12.4 45.12.5 45.12.16 45.15.5 45.15.6 46.1.10 46.10.17 46.12.12 46.12.13 46.12.25 46.12.26 46.12.27 47.13.11 48.3.28 49.2.19 49.2.21 49.4.16 50.1.27 50.2.2 58.10.24 58.10.25 60.3.8 62.1.3 49.4.4",
+  mission: "1.12.3 1.12.2 13.16.24 19.67.2 19.71.18 19.96.3 23.49.6 23.61.1 23.45.22 32.1.2 35.2.14 40.5.13 40.9.37 40.9.38 40.10.7 40.16.18 40.24.14 40.28.18 41.1.17 41.13.10 41.16.15 42.4.18 42.4.43 42.10.2 42.15.7 42.19.10 42.24.47 42.24.48 43.4.35 43.12.32 43.20.21 44.4.12 44.8.4 44.9.15 44.10.34 44.13.47 44.16.9 44.20.24 45.10.14 45.10.15 45.1.16 45.15.20 46.9.16 46.9.22 47.5.20 49.6.15 51.4.3 55.4.2 55.4.5 60.3.15 66.14.6"
+};
+var ORDER = "patience kindness gentle control forgive humble unity sacrifice courage thanks mission giving caring wisdom grace mercy holy truth prayer obey faithful healing hope justice goodness peace joy light faith love worship service word".split(" ");
+var HAND = {};     /* verse -> values, best first */
+[READY, MORE].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
+
+/* words that look like a value but are not one here */
+var SKIP = [
+  /\b(hold|held|holdeth|holdest|holding)\b[^.;:]{0,20}\bpeace\b/gi, /\bpeace offerings?\b/gi, /\b(no|not|taken away my|without) peace\b/gi, /\bPeace, peace\b/g,
+  /\b(thank|praise|sacrifice of) offerings?\b/gi, /\bmercy ?seat\b/gi, /\bno (hope|joy|mercy|pity|faith|truth|light|healing|knowledge|understanding|wisdom|compassion)\b/gi, /\bwithout (hope|mercy|understanding|natural affection)\b/gi,
+  /\b(hope|joy|trust|light|expectation|triumphing)( of| of the)? ?(the )?(wicked|hypocrites?|unjust|ungodly)\b/gi, /\bhope (is|was) (perished|lost|cut off)\b/gi, /\bshall not (rejoice|be healed|be forgiven|pity|have pity|have mercy|spare)\b/gi, /\b(neither|nor) (rejoice|pity|have (pity|mercy|compassion))\b/gi, /\bnot (pity|have (pity|mercy|compassion))\b/gi, /\brejoice not\b/gi,
+  /\b(find|found|findeth) (grace|mercy|favour) in\b/gi, /\bin (no|any) wise\b/gi, /\b(on|in) (this|that|like) wise\b/gi, /\bwise men\b/gi, /\bwise hearted\b/gi,
+  /\b(a )?light thing\b/gi, /\blight (bread|of foot|persons|on|upon)\b/gi, /\b(set|made|makes?) light (by|of)\b/gi, /\bburden is light\b/gi, /\blamps? thereof\b/gi, /\bmorning light\b/gi, /\buntil (the )?light\b/gi,
+  /\blove of money\b/gi, /\bloved (darkness|the praise|cursing|the wages|strangers)\b/gi, /\blove (violence|vanity|simplicity|evil|sleep|death|a lie|lies)\b/gi, /\bloveth (violence|transgression|not|gifts|silver)\b/gi, /\bbeloved wife\b/gi,
+  /\b(believed?|believeth) (it )?not\b/gi, /\bnot (believed?|trust(ed)?|believing)\b/gi, /\btrust(ed|eth|est)? (in|on|upon) (lying|vanity|chariots|oppression|their|his (own|riches)|thy (beauty|wickedness|works)|the (staff|shadow)|Egypt|the abundance|emptiness)\b/gi, /\bno faith\b/gi,
+  /\b(obeyed not|not obey(ed)?|obeyedst not|not obeying|disobedien\w+|disobey\w*)\b/gi, /\b(not|neither|nor) (have ye )?(kept|keep|walked?|obeyed) (in )?(my|his|thy|the)\b/gi,
+  /\b(I|we|let me)\b[^.;:?]{0,12}\bpray (thee|you|ye|him|them)\b/gi, /\bpray (thee|you|tell)\b/gi, /\bprayed (him|them|me|thee)\b/gi,
+  /\b(worship(ped|ping)?|serve[d]?|praised?|sacrificed?)\b[^.;:]{0,16}\b(other gods|strange gods|them|the (golden |graven )?images?|the beast|devils|idols|Baal\w*|the host|the calf|the sun|the moon|the works|it)\b/gi, /\bpraise of men\b/gi, /\bsinging (men|women)\b/gi,
+  /\bholy (place|garments|convocations?|ointment|oil|things?|Ghost|crown|perfume|gifts|flesh|chambers?|portion|oblation|vessels)\b/gi, /\bmost holy\b/gi, /\bHoly (Ones?|Ghost|Spirit)\b/g, /\bpure (gold|incense|frankincense|myrrh|wool|oil|candlestick|river|table)\b/gi,
+  /\bhumbled (her|them|thy|ye her|his)\b/gi, /\brefused? to humble\b/gi, /\b(humbled|humble) not\b|\bnot humbled?\b/gi, /\bof a truth\b/gi, /\btruth is (perished|fallen|not)\b/gi,
+  /\b(own|false) (righteousness|wisdom|understanding)\b/gi, /\brighteousness(es)? (of the wicked|are as filthy)\b/gi, /\bturneth away from his righteousness\b/gi, /\bwise in (his|their|your|thine) own\b/gi, /\b(destroy|perish|taken?|turneth)[^.;:]{0,18}\b(wisdom|wise|understanding)\b/gi,
+  /\b(comforters are ye|not (be )?comforted|no comforters?|none to comfort|refused to be comforted)\b/gi, /\b(strong|mighty) (drink|men|man|hand|holds?|wind)\b/gi, /\bstrengthened (himself|themselves|the hands of (evil|the wicked))\b/gi,
+  /\bgood(ness)? (is as|for nothing)\b/gi, /\b(not|none that|no|nor) (do(eth)?|doing) good\b/gi, /\bnot good\b/gi, /\bgo ye (not|out|away|up|to)\b/gi, /\bbewitched\b/gi, /\bone body with\b|\bbe one flesh with\b|\bone body[^.;:]{0,10}\bharlot\b/gi, /\bburnt sacrifices?\b/gi,
+  /\blove to have it\b/gi, /\bfill of love\b/gi, /\bwith loves\b/gi, /\b(joy|gladness|mirth)\b[^.;:]{0,40}\b(taken|cease|ceased|withered|gone|darkened|cut off)\b/gi, /\brejoice over (her|them|me|thee)\b/gi, /\bmake merry\b/gi, /\bany (peace|resurrection)\b/gi, /\bno resurrection\b/gi,
+  /\b(lie|lay|laid|liers|lieth|lying|layeth|lurk)[^.;:]{0,4} (in )?wait for\b/gi, /\bfaithful city\b/gi, /\bsalvation, but it is far\b/gi, /\bwho shall have pity\b/gi, /\bnot pardon(ed)?\b/gi, /\b(many|two great|great) lights\b/gi, /\blight was against light\b/gi, /\bholy gods\b/gi,
+  /\bsanctif(y|ied) (the|it|them|him|his|her|unto|thee|a|every)\b/gi, /\b(go|stand|stood|standing|went) upright\b/gi, /\bnot (heal|cure)\b/gi, /\bhis blood be on\b/gi, /\b(trust not|trust to his)\b/gi, /\bsay, Peace\b/g, /\bseek peace, and there shall be none\b/gi, /\bbuy the poor\b/gi, /\bworship any\b/gi, /\bknees worshipped\b/gi, /\bpraise (you|not)\b|\bI praise (you )?in this\b/gi, /\b(are|to) be redeemed\b/gi, /\bno murderer hath eternal life\b/gi, /\b(not|nor|no more) (give |cause )?(her |his |their |its |thy )?(light|shine)\b/gi, /\bharlot is one body\b/gi, /\bwe are all one man\b/gi, /\bbe strong[^.;:]{0,40}Philistines\b/gi, /\bin his heart, I shall not be moved\b/gi, /\bfear not God\b/gi, /\bmy strength (is )?(faileth|fail|dried)\b/gi, /\bone mind, and shall give\b/gi, /\b(rushed|ran upon him|made insurrection)[^.;:]{0,20} with one accord\b/gi,
+  /\b(oppress|rob|crush|grind|devour|sell|sold|swallow up|turn aside|despise|mock)\w*[^.;:]{0,24}\b(the )?(poor|needy)\b/gi, /\bin fellowship, or\b/gi, /\bthe LORD exalted him\b/gi
+];
+/* [pattern, weight]: a plain name of the value weighs 1, a looser sign of it less */
+var WORDS = {
+  love: [[/\b(love[ds]?|loveth|lovest|lovedst|lovingkindness(es)?|charity)\b/gi, 1], [/\bbeloved\b/gi, .55]],
+  joy: [[/\b(joy|joyful|joyfully|joyous|rejoice[ds]?|rejoiceth|rejoicing|gladness)\b/gi, 1], [/\b(glad|delight|merry)\b/gi, .75]],
+  peace: [[/\b(peace|peaceable|peaceably|peacemakers)\b/gi, 1], [/\b(reconciled|reconciliation|quietness|be still)\b/gi, .8]],
+  patience: [[/\b(patience|patient|patiently|longsuffering|slow to anger)\b/gi, 1.3], [/\b(wait(ed|eth)?|waiteth) (for|on|upon) (the LORD|him|thee|God)\b/gi, .9], [/\bendure (unto|hardness|afflictions?|temptation|chastening)\b|\bendureth (temptation|to the end)\b/gi, 1]],
+  kindness: [[/\b(kindness|kindly affectioned|be ye kind|is kind|shewed kindness)\b/gi, 1.15]],
+  goodness: [[/\b(goodness)\b/gi, 1.1], [/\b(good works?|do(ing|eth)? good|(the LORD|God) is good|thou art good|well doing|do well)\b/gi, .85]],
+  faithful: [[/\b(faithful|faithfully|faithfulness)\b/gi, 1.1], [/\b(remembered|remember|keep(eth|est)?|establish(ed)?) (his|my|thy) covenant\b/gi, .9]],
+  gentle: [[/\b(meek|meekness|gentle|gentleness|gently)\b/gi, 1.3]],
+  control: [[/\b(temperance|temperate|sober|soberly|sober minded)\b/gi, 1.3], [/\b(ruleth his spirit|bridleth not his tongue|with a bridle|keepeth his (mouth|tongue)|refraineth|refrain (my|thy|his) (tongue|lips|mouth))\b/gi, 1]],
+  grace: [[/\bgrace\b/gi, 1.05], [/\bgracious\b/gi, .85], [/\b(salvation|saviour|redeemed|redeemer|redeemeth|redemption|justified)\b/gi, .75]],
+  mercy: [[/\b(mercy|mercies|merciful|compassions?)\b/gi, 1], [/\b(pity|pitieth|pitied)\b/gi, .8]],
+  forgive: [[/\b(forgive|forgiven|forgiveth|forgiveness|forgiving|forgave|remission of sins|pardon|pardoneth|pardoned)\b/gi, 1.3], [/\b(repent ye|repentance|blot out my|blotteth out|blotted out as)\b/gi, .9]],
+  hope: [[/\b(hope[ds]?|hopeth)\b/gi, 1.05], [/\b(eternal life|everlasting life|resurrection|(Christ|Lord|Jesus|Son of man)[^.;:]{0,16} risen|he is risen|risen with)\b/gi, .85]],
+  healing: [[/\b(heal(ed|eth|ing|s)?|made (thee |him |her )?whole|bindeth up|cured)\b/gi, 1.1], [/\b(restoreth my soul|restore health)\b/gi, .9]],
+  light: [[/\b(light|lights|shine|shined|shineth)\b/gi, .95], [/\b(lamp|lamps|candle)\b/gi, .7]],
+  truth: [[/\b(truth)\b/gi, 1], [/\b(lie not|not lie|speak truth|uprightly|uprightness|integrity)\b/gi, .75]],
+  word: [[/\b(thy (words?|law|testimonies|precepts|statutes|commandments|judgments)|scriptures?|word of God)\b/gi, .85], [/\bword of the LORD\b/g, .6]],
+  holy: [[/\b(holiness|holy)\b/gi, .95], [/\b(sanctify|sanctified|sanctification|pure heart|pure in heart|undefiled|purify)\b/gi, .7]],
+  justice: [[/\b(justice|judgment and righteousness|righteous judgment|the oppressed)\b/gi, 1.1], [/\brighteousness\b/gi, .8], [/\b(just weights?|just balance|do judgment|execute judgment|judge righteously)\b/gi, .9]],
+  humble: [[/\b(humble[ds]?|humbleth|humbleness|humility|lowly|lowliness|contrite)\b/gi, 1.2]],
+  service: [[/\b(serve (the LORD|God|one another)|serving the Lord|ministered unto|minister unto)\b/gi, .85], [/\b(servant of all|be your servant|good and faithful servant)\b/gi, 1.2]],
+  sacrifice: [[/\b(living sacrifice|gave himself|given himself|la(y|id|yeth) down (his|my|our|their) li(fe|ves)|died for|offered (up )?himself|(his own|through his|by his|in his) blood|blood of (Jesus|Christ|the Lamb)|crucified|crucify|take up (his|the) cross|cross of|the Lamb of God|suffered for|made perfect through sufferings)\b/gi, 1.1]],
+  obey: [[/\b(obey|obeyed|obeyeth|obedience|obedient)\b/gi, 1.1], [/\b(keep|kept|do|doeth|keepeth) (all )?(his|my|thy|the) (commandments?|statutes|will|sayings)\b/gi, .85], [/\bwalk(ed|eth)? in (his|my|thy|all his) (ways|statutes|law|commandments)\b/gi, .85]],
+  courage: [[/\b(courage|courageous|boldness|boldly)\b/gi, 1.2], [/\b(fear (thou |ye )?not|(be|being) (thou |ye )?not (afraid|dismayed)|be strong|not (be afraid|fear)|not be (afraid|moved)|whom shall I fear|my strength|strengthen (thee|me|ye))\b/gi, 1]],
+  wisdom: [[/\bwisdom\b/gi, 1.05], [/\b(wise|understanding|prudent|instruction|discretion)\b/gi, .75]],
+  faith: [[/\b(faith|believe[ds]?|believeth|believing)\b/gi, 1], [/\b(trust|trusted|trusteth)\b/gi, .9]],
+  prayer: [[/\b(pray|prayed|prayers?|prayeth|praying|supplications?|intercessions?)\b/gi, 1.1], [/\b(call(ed|eth)? (up)?on (the name|him|me|thee|the LORD|God)|cried unto (the LORD|thee|God)|cry unto thee|hear my (cry|voice))\b/gi, .85]],
+  worship: [[/\b(worship|worshipped|worshippeth|praise[ds]?|praiseth|praising)\b/gi, 1], [/\b(sing|sang|bless(ed)? (be )?the LORD|glorif(y|ied|ying)|magnify the|exalt (thee|the LORD|his name)|alleluia|hosanna)\b/gi, .75]],
+  thanks: [[/\b(thanks|thank|thankful|thanksgivings?|thanked)\b/gi, 1.2]],
+  caring: [[/\b(careth|took care|care for|comforts?|comforted|comforteth|bear ye one another|my shepherd|good shepherd|feed (my|his) (sheep|lambs|flock)|visit(ed)? (me|the fatherless))\b/gi, 1], [/\b(refuge|nourish(ed)?|the poor|needy)\b/gi, .6]],
+  giving: [[/\b(alms|liberal|liberally|bountiful|bountifully|giver|given to hospitality|given? (un)?to the poor|giveth (un)?to the poor|lend(eth)?|willingly offered|freely give)\b/gi, 1.1]],
+  unity: [[/\b(unity|one mind|same mind|one heart|one body|one accord|knit together|fellowship|I and my Father are one|we are one|are all one|may be one|all be one)\b/gi, 1.1]],
+  mission: [[/\b(gospel|good tidings|glad tidings|fishers of men)\b/gi, 1.15], [/\b(preach|preached|preaching|preacheth|witnesses unto|(teach|among|unto) all nations|ends of the earth|publish(ed|eth)? (peace|salvation|the name|good))\b/gi, .8]]
+};
+/* a verse full of killing, idols or shame gets a value only when the verse is plainly about it */
+var DARK = /\b(slay|slain|slew|smite|smote|smitten|kill(ed|eth)?|sword|destroy(ed)?|destruction|curse[ds]?|wrath|fury|abominations?|harlots?|whoredoms?|idols?|graven|plagues?|pestilence|desolat\w+|wicked(ness)?|hate[ds]?|hateth|vengeance|burnt? (it )?with fire|burned|blood|adulter\w+|concubines?|devour(ed)?|perish(ed)?|woe|captiv\w+|bullocks?|rams?|burnt offerings?|lain|lie with|hanged|stoned|spoil(ed)?|perverse|liar|snare|enemies|hypocrites?|damnation|hell|died|die|torment\w*|lovers|bed|false\w*|robbers?)\b/gi;
+/* every value the words of a verse point to, best first: [{value, n, word}] */
+function read(s) {
+  SKIP.forEach(function (x) { s = s.replace(x, " _ "); });
+  var out = [], dark = (s.match(DARK) || []).length;
+  ORDER.forEach(function (k, i) {
+    var n = 0, best = 0, word = "";
+    WORDS[k].forEach(function (p) { var m = s.match(p[0]); if (m) { n += p[1] * (1 + .5 * (m.length - 1)); if (p[1] > best) { best = p[1]; word = m[0].toLowerCase().replace(/\bgod\b/, "God").replace(/\blord\b/, "LORD").replace(/\bjesus\b/, "Jesus").replace(/\bchrist\b/, "Christ").replace(/\blamb\b/, "Lamb").replace(/\bi\b/, "I"); } } });
+    if (n) out.push({ value: k, n: n, word: word, i: i });
+  });
+  var bar = dark > 1 ? 1.4 : dark ? .82 : .54;
+  return out.filter(function (x) { return x.n >= bar; }).sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+}
+/* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
+var SIGN = { peace: "1.8.11", joy: "23.35.1", kindness: "40.10.42", faithful: "1.9.16", gentle: "23.40.11", control: "59.3.2", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", light: "20.6.23", sacrifice: "43.19.2", obey: "1.6.22", courage: "9.17.40", wisdom: "20.3.15", prayer: "27.6.10", worship: "66.7.9", thanks: "5.26.10", caring: "40.23.37", giving: "43.6.9", unity: "51.2.2", mission: "40.4.19" };
+function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
+return { READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = MATCH;
 
 /* The key as one upright picture, to print and hang beside the wall. */
 function KEYPIC(t, names, VT) {
@@ -1068,6 +1364,11 @@ function KEYPIC(t, names, VT) {
     two.forEach(function (q, j) { b += text(x + 66, yy + 157 + j * 17, q, Math.min(17, 124 / (q.length * (q.charCodeAt(q.length - 1) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });
   });
   y += 11 * 178 + 24;
+  [[t.trinTitle, VT.GROUPS[0]], [t.values, [].concat.apply([], VT.GROUPS.slice(1))]].forEach(function (q) {
+    b += text(60, y, q[0], 27, { serif: 1, w: 700, c: "#7B1831" }); y += 24;
+    q[1].forEach(function (k, i) { var x = 54 + (i % 6) * 132, yy = y + Math.floor(i / 6) * 156, n = t.v[k]; b += tile("v-" + k, x + 6, yy, 120) + text(x + 66, yy + 141, n, Math.min(18, 126 / (n.length * (n.charCodeAt(0) > 0x2e7f ? 1 : 0.67))), { mid: 1, w: 700 }); });
+    y += Math.ceil(q[1].length / 6) * 156 + 28;
+  });
   b += text(60, y, t.clothes, 27, { serif: 1, w: 700, c: "#7B1831" }); y += 32;
   wrap(t.skip, 780, 21).forEach(function (s) { b += text(60, y, s, 21); y += 28; }); y -= 8;
   ["kebaya", "kerosang", "pending", "sarong", "manek"].forEach(function (k, i) { b += tile("w-" + k, 60 + i * 158, y, 140) + text(130 + i * 158, y + 164, t.w[k], Math.min(18, 150 / (t.w[k].length * (t.w[k].charCodeAt(0) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });
@@ -1089,14 +1390,7 @@ var S = { b: 43, c: 3, v: 16, value: null, layout: "square" };    /* value null 
 var lang = store.get("lang"), size = +store.get("size") || 0, page = "make", t = T.en, names = BOOKS.en;
 var READ = { b: "", c: "", e: "" }, part = "b", PAST = [], warn = "";
 
-/* starting verses, checked against the King James text; the first verse fits the drawing on the tile where one does */
-var READY = {
-  love: [[62, 4, 19], [43, 3, 16], [46, 13, 13], [24, 31, 3]], peace: [[43, 14, 27], [50, 4, 7], [23, 26, 3], [1, 8, 11]],
-  hope: [[58, 6, 19], [45, 15, 13], [24, 29, 11], [66, 22, 16]], healing: [[66, 22, 2], [19, 147, 3], [23, 53, 5], [28, 14, 5]],
-  joy: [[23, 35, 1], [16, 8, 10], [50, 4, 4], [42, 2, 10]], faith: [[58, 11, 1], [20, 3, 5], [49, 2, 8], [46, 16, 13]],
-  light: [[20, 6, 23], [43, 8, 12], [40, 5, 14], [43, 1, 5]], word: [[43, 1, 1], [6, 1, 8], [23, 40, 8], [55, 3, 16]]
-};
-var SUGGEST = {}; Object.keys(READY).forEach(function (k) { READY[k].forEach(function (r) { SUGGEST[r.join("-")] = k; }); });
+var READY = MATCH.READY;     /* the key verse of each value first */
 
 /* ---------- verse text ---------- */
 var START = [], n0 = 0; COUNTS.forEach(function (bk) { START.push(bk.map(function (n) { var a = n0; n0 += n; return a; })); });
@@ -1121,21 +1415,15 @@ function verseText(b, c, v) {
   if (a[index(b, c, v) + 1] === "<" && !merged && v < COUNTS[b - 1][c - 1]) merged = true;
   return { state: "ok", text: s, merged: merged };
 }
-/* Which value does a verse name? Read from the King James words. "Held his peace" (kept silent) and "peace offering" do not count. */
-var WORDS = {
-  love: /\b(love[ds]?|loveth|lovest|lovingkindness(?:es)?|charity|beloved)\b/gi, peace: /\b(peace|peaceable|peacemakers)\b/gi, hope: /\b(hope[ds]?|hopeth)\b/gi,
-  healing: /\b(heal(?:ed|eth|ing|s)?|made whole)\b/gi, joy: /\b(joy|joyful|joyfully|joyous|rejoice[ds]?|rejoiceth|rejoicing|gladness)\b/gi,
-  faith: /\b(faith|faithful|faithfully|faithfulness|believe[ds]?|believeth|believing|trust|trusted|trusteth)\b/gi,
-  light: /\b(light|lights|lamp|lamps|shine|shined|shineth)\b/gi, word: /\b(word of (?:the LORD|God)|thy words?|scriptures?)\b/gi
-};
+/* Which value fits a verse? The verses matched by hand come first, then what the King James words point to (src/match.js).
+   list holds every value that fits, best first; the first is the one the app uses. */
 function autoValue(b, c, v) {
-  var set = SUGGEST[[b, c, v].join("-")]; if (set) return { value: set, why: t.whySet };
-  if (!TEXT.kjv) return { value: "word", why: "" };
-  var s = TEXT.kjv[index(b, c, v)].replace(/\b(hold|held|holdeth|holdest|holding)\b[^.;:]{0,20}\bpeace\b/gi, "").replace(/\bpeace offerings?\b/gi, ""), best = null;
-  VT.VALUES.forEach(function (k) { var m = s.match(WORDS[k]); if (m && (!best || m.length > best.n)) best = { value: k, n: m.length, word: m[0].toLowerCase() }; });
-  return best ? { value: best.value, why: fill(t.whyWord, { w: best.word }) } : { value: "word", why: t.whyNone };
+  var hand = MATCH.HAND[[b, c, v].join("-")] || [], found = TEXT.kjv ? MATCH.read(TEXT.kjv[index(b, c, v)]) : [], list = hand.slice(), said = {};
+  found.forEach(function (x) { said[x.value] = x.word; if (list.indexOf(x.value) < 0) list.push(x.value); });
+  function why(k) { return hand.indexOf(k) >= 0 ? t.whySet : said[k] ? fill(t.whyWord, { w: said[k] }) : t.whyPick; }
+  return list.length ? { value: list[0], why: why(list[0]), list: list, says: why } : { value: "word", why: TEXT.kjv ? t.whyNone : "", list: ["word"], says: function (k) { return k === "word" ? t.whyNone : t.whyPick; } };
 }
-function current() { var a = autoValue(S.b, S.c, S.v); return S.value ? { value: S.value, why: t.whyPick } : a; }
+function current() { var a = autoValue(S.b, S.c, S.v), v = S.value || a.value; return { value: v, why: v === a.value ? a.why : a.says(v), list: a.list }; }
 function refName(b, c, v) { return (t === T.en && b === 19 ? "Psalm" : names[b - 1]) + " " + c + (v ? ":" + v : ""); }
 
 /* ---------- drawing ---------- */
@@ -1159,8 +1447,13 @@ function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v
 function drawMake() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
   $("#valB").textContent = names[S.b - 1]; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
-  $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? cur.why : t.noVal;
-  $$("#vals button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
+  $("#nowVal").innerHTML = pic("v-" + v) + "<p><b>" + esc(t.v[v]) + "</b>" + esc(cur.why) + "</p>";
+  $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? "" : t.noVal; $("#why").hidden = !$("#why").textContent;
+  /* the others that fit this verse, at most three; every value stays one tap further, by group */
+  var more = cur.list.filter(function (k) { return k !== v; }).slice(0, 3);
+  $("#lOthers").hidden = $("#vals").hidden = !more.length;
+  $("#vals").innerHTML = more.map(valButton).join("");
+  $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
   $("#ref").textContent = name;
   $("#setpic").innerHTML = setPic(r, null, name);
@@ -1168,20 +1461,24 @@ function drawMake() {
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#vsrc").textContent = x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
-  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic("v-" + v) + "<span>" + esc(fill(t.rVal, { v: t.v[v] })) + "</span></p>" : "");
+  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic("v-" + v) + "<span>" + esc(fill(t.rVal, { v: t.v[v], d: t.vd[v] })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
   var worn = Object.keys(count).filter(function (id) { return id[0] === "w"; });
   if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
   $("#orderSum").textContent = fill(t.order, { n: total });
   $("#order").innerHTML = Object.keys(count).map(function (id) { return '<button type="button" data-tile="' + id + '">' + pic(id) + "× " + count[id] + "</button>"; }).join("");
-  $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(fill(t.sendMsg, { ref: name }) + (x.state === "ok" ? "\n" + x.text : "") + "\n" + APP_URL + "#" + hash());
+  $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(fill(t.sendMsg, { ref: name }) + (x.state === "ok" ? "\n" + x.text : "") + "\n" + APP_URL + "#" + hash(v));
   store.set("last", hash());
 }
-function hash() { return "v-" + [S.b, S.c, S.v, S.value || "auto", S.layout].join("-"); }
+/* a link that is sent names its value, so it shows the same tiles even if the app later suggests another */
+function hash(v) { return "v-" + [S.b, S.c, S.v, v || S.value || "auto", S.layout].join("-"); }
 function fromHash(h) {
   var m = /^#?v-(\d+)-(\d+)-(\d+)-([a-z]+)-([a-z]+)$/.exec(h || ""); if (!m || !valid(+m[1], +m[2], +m[3])) return false;
   S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 ? null : m[4], layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
 }
+function valButton(k) { return '<button type="button" data-v="' + k + '">' + pic("v-" + k) + esc(t.v[k]) + "</button>"; }
+/* all values in their groups; b makes one button */
+function grouped(b) { return VT.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.g[i]) + '</div><div class="vals">' + g.map(b).join("") + "</div>"; }).join(""); }
 function go(b, c, v) { S.b = b; S.c = c; S.v = v; S.value = null; openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */
@@ -1218,32 +1515,46 @@ function buildStatic() {
   $$("[data-label]").forEach(function (x) { x.setAttribute("aria-label", t[x.dataset.label]); });
   $("#langBtn").textContent = t.code;
   $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
-  $("#vals").innerHTML = VT.VALUES.map(function (k) { return '<button type="button" data-v="' + k + '">' + pic("v-" + k) + esc(t.v[k]) + "</button>"; }).join("");
+  $("#allSum").textContent = fill(t.allVals, { n: VT.VALUES.length }); $("#allGrid").innerHTML = "";
   $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
-  $("#readyList").innerHTML = VT.VALUES.map(function (k) { return '<div class="fam">' + pic("v-" + k) + "<div>" + READY[k].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div></div>"; }).join("");
+  fam = null; $("#readyList").innerHTML = "";
   $("#logo").innerHTML = pic("v-love"); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
   $("#ks3").innerHTML = setPic([["b4", "k43", "b3"]], { pad: 0 }); $("#k43").textContent = "43 = " + names[42];
   $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + pic("f" + d) + d + morse(d) + "</div>"; }).join("");
   $("#blist").innerHTML = ""; $("#bookGrid").innerHTML = ""; lists();
-  $("#vlist").innerHTML = VT.VALUES.map(function (k) { var r = READY[k][0]; return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k]) + "<br>" + esc(refName(r[0], r[1], r[2])) + "</p></div>"; }).join("");
+  $("#vlist").innerHTML = $("#tlist").innerHTML = "";
   $("#wlist").innerHTML = ["kebaya", "kerosang", "pending", "sarong", "manek"].map(function (k) { return "<div>" + pic("w-" + k) + "<p><b>" + esc(t.w[k]) + "</b>" + esc(t.wd[k]) + "</p></div>"; }).join("");
   $("#skips").innerHTML = "";
   $("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(t.shareMsg + " " + APP_URL);
 }
 /* the two long lists of book tiles are drawn only when they are looked at */
+function valueLine(k) {
+  var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
+  return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + "<br>" + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</p></div>";
+}
+/* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
+var fam = null;
+function readyShow() {
+  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + '</p></div><div class="grid2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: VT.VALUES.length })) + "</button>" :
+    grouped(function (k) { return '<button type="button" data-fam="' + k + '">' + pic("v-" + k) + esc(t.v[k]) + "</button>"; });
+}
 function lists() {
+  if (page === "key" && !$("#vlist").firstChild) { $("#tlist").innerHTML = valueLine("trinity"); $("#vlist").innerHTML = VT.GROUPS.slice(1).map(function (g, i) { return "<h4>" + esc(t.g[i + 1]) + "</h4>" + g.map(valueLine).join(""); }).join(""); }
+  if ($("#allVals").open && !$("#allGrid").firstChild) { $("#allGrid").innerHTML = grouped(valButton); var now = current().value; $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === now); }); }
+  if ($("#ready").open && !$("#readyList").firstChild) readyShow();
   if (page === "key" && !$("#blist").firstChild) $("#blist").innerHTML = names.map(function (n, i) { return "<li>" + bookPic(i + 1) + "<p><b>" + (i + 1) + ". " + esc(n) + "</b>" + esc(meaning(i + 1)) + "</p></li>"; }).join("");
   if ($("#skipPick").open && !$("#skips").firstChild) $("#skips").innerHTML = VT.VALUES.map(function (k) { return pic("v-" + k); }).concat(VT.WEAR.map(function (k) { return pic("w-" + k); }), pic("ps")).join("");
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
-["#bookPick", "#skipPick"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
-function redraw() { warn = ""; buildStatic(); if (open) openPick(open); drawMake(); drawRead(); if (G) drawPlay(); }
+["#bookPick", "#skipPick", "#allVals", "#ready"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
+function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); if (G) drawPlay(); }
 function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); if (G) drawPlay(); }); }
 function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
 $$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
 $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
+$("#allGrid").onclick = function (e) { var x = e.target.closest("[data-v]"); if (x) { S.value = x.dataset.v; $("#allVals").open = false; drawMake(); $("#lValue").scrollIntoView({ block: "start" }); } };
 $("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
-$("#readyList").onclick = function (e) { var x = e.target.closest("[data-go]"); if (x) { var r = x.dataset.go.split("-"); $("#ready").open = false; go(+r[0], +r[1], +r[2]); $("#ref").scrollIntoView({ block: "start" }); } };
+$("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); $("#ref").scrollIntoView({ block: "start" }); } };
 
 /* ---------- reading tiles back ---------- */
 /* One question at a time: the two gold tiles, then the maroon ones, then the blue ones.

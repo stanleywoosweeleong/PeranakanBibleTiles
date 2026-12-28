@@ -1,0 +1,5 @@
+/* Writes notes/value-symbols.md, the list of the value tiles.  node tools/make_value_notes.js */
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),VT=require('../src/tiles.js'),M=require('../src/match.js'),{T,BOOKS}=require('../src/i18n.js');
+const ref=r=>(r[0]===19?'Psalm':BOOKS.en[r[0]-1])+' '+r[1]+':'+r[2];let o='# The value tiles and the Trinity\n\nChosen for this app, not by the church. Made by `tools/make_value_notes.js` from the source.\n';
+VT.GROUPS.forEach((g,i)=>{o+='\n## '+T.en.g[i]+'\n\n| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |\n|---|---|---|---|---|---|---|\n';g.forEach(k=>{const R=M.READY[k],s=M.SIGN[k];o+=`| ${T.en.v[k]} | ${T.zh.v[k]} | ${T.ms.v[k]} | ${T.en.vd[k]} | ${k==='humble'?'this app’s own':s?ref(s[0]):['love','faith','holy','trinity'].includes(k)?'church tradition':ref(R[0])} | ${ref(R[0])} | ${R.slice(1).map(ref).join(', ')} |\n`})});
+fs.writeFileSync(path.join(root,'notes/value-symbols.md'),o);console.log('notes written');

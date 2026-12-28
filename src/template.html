@@ -41,9 +41,14 @@ section.page{display:flex;flex-direction:column;gap:16px}
 .books button img{margin-bottom:4px}
 .books button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
-.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .vals button{border:2.5px solid transparent;border-radius:10px;background:none;padding:4px 2px;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:anywhere}
 .vals button img{margin-bottom:5px}
+.alts{display:flex;flex-wrap:wrap;gap:8px}
+.alts button{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:5px 12px 5px 5px;font-weight:600;line-height:1.2;text-align:left}
+.alts img{width:52px!important;flex:none;border-radius:4px}
+.nowval{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
+.nowval b{display:block;font-size:1.25rem;line-height:1.25;color:var(--maroon)}
 .vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 details{border-top:1.5px solid var(--line);padding-top:10px}
 details.card{border-top:1.5px solid var(--line);padding-top:12px}
@@ -51,9 +56,6 @@ summary{font-weight:700;min-height:40px;display:flex;align-items:center;justify-
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}
 details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
-.fam{display:grid;grid-template-columns:44px 1fr;gap:8px 10px;align-items:start;padding:8px 0}
-.fam img{width:44px;height:44px;display:block}
-.fam div{display:flex;flex-wrap:wrap;gap:6px}
 
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:12px;padding:10px;border:1.5px solid var(--line)}
@@ -160,8 +162,8 @@ html[data-page=play] main{padding:10px 12px 0}
 .flow img{margin-bottom:5px}
 .flow .m{display:block;height:9px;width:100%;margin:5px 0 0}
 .vlist{display:grid;gap:10px}
-.vlist div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
-.vlist b{display:block}#wlist div{grid-template-columns:96px 1fr}
+.vlist div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.vlist b{display:block}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
 .blist{display:grid;grid-template-columns:1fr;gap:12px;padding:0;margin:0;list-style:none}
 .blist li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;line-height:1.35}
 .blist b{display:block;color:var(--maroon);font-size:1.08rem}
@@ -190,9 +192,9 @@ html[data-page=play] main{padding:10px 12px 0}
 .first .grid3{width:100%;max-width:400px}
 .first .b{min-height:58px;font-size:1.1rem;color:var(--ink);border-color:var(--gold)}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700}
-html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
+html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:1fr 1fr}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
 @media(max-width:350px){.top .logo{display:none}}
-@media(min-width:700px){.vals,html[data-z="2"] .vals{grid-template-columns:repeat(8,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
+@media(min-width:700px){.vals,html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:repeat(6,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
 </style>
 
 <header class="top">
@@ -213,11 +215,14 @@ html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}
       </div>
       <div class="pick" id="picker" hidden></div>
       <div class="lab" id="lValue" data-t="value"></div>
-      <div class="vals" id="vals" role="group" aria-labelledby="lValue"></div>
-      <p id="why"></p>
+      <div class="nowval" id="nowVal" role="status"></div>
+      <p id="why" hidden></p>
+      <div id="lOthers" data-t="others" hidden></div>
+      <div class="alts" id="vals" role="group" aria-labelledby="lOthers" hidden></div>
+      <details id="allVals"><summary id="allSum"></summary><div class="stack" id="allGrid"></div></details>
       <div class="lab" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
-      <details id="ready"><summary data-t="ready"></summary><div id="readyList"></div></details>
+      <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="stack">
       <h2 id="ref"></h2>
@@ -259,6 +264,7 @@ html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}
     <div class="card stack"><h3 data-t="numbers"></h3><div class="flow" id="flow"></div><h3 data-t="morseTitle"></h3><p data-t="morseText"></p></div>
     <button type="button" class="go" id="saveKey" data-t="saveKey"></button>
     <div class="card stack"><h3 data-t="books"></h3><p data-t="series"></p><ul class="blist" id="blist"></ul></div>
+    <div class="card stack"><h3 data-t="trinTitle"></h3><p data-t="trinText"></p><div class="vlist" id="tlist"></div></div>
     <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><div class="vlist" id="vlist"></div>
     </div>
     <div class="card stack"><h3 data-t="clothes"></h3><p data-t="clothesHint"></p><div class="vlist" id="wlist"></div>
