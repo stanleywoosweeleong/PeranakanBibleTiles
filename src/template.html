@@ -237,7 +237,8 @@ html[data-page=play] body{background:#123A2E}
 .qr-box svg{display:block;width:100%;height:auto}
 .wb-link{font-weight:700;color:var(--maroon);overflow-wrap:anywhere}
 .share-url{width:100%;padding:8px 10px;border-radius:8px;background:var(--bg);font:600 .88rem/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-.savepic{display:block;max-width:100%;max-height:48vh;max-height:max(40dvh,min(62dvh,100dvh - 330px));border-radius:6px;border:1.5px solid var(--line)}
+/* the picture gives way, so the button always stands on the screen */
+#saveDlg .sheet-card>:not(img){flex:none}#savePick .b{padding:6px 4px;font-size:min(1rem,4.7vw)}.savepic{display:block;max-width:100%;flex:0 1 auto;min-height:150px;object-fit:contain;max-height:52vh;max-height:62dvh;border-radius:6px;border:1.5px solid var(--line)}
 .first{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 38%,#7F1829,#4A0A16);color:#FFFCF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
 .first img{width:min(360px,80vw,44vh);height:auto;display:block}.logo img{width:100%;height:100%;border-radius:4px}#plain{float:left;width:84px;margin:0 12px 4px 0}#plain img{display:block;width:100%;height:auto}
 .first h1{color:#FFFCF5;font-size:1.75rem;line-height:1.4}
@@ -385,6 +386,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 <div id="saveDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle" hidden><div class="sheet-card">
   <button type="button" class="sheet-x" data-close data-label="close">×</button>
   <h2 id="saveTitle" data-t="saveTitle"></h2>
+  <div class="grid2" id="savePick" style="width:100%" role="group" aria-labelledby="saveTitle" hidden></div>
   <img class="savepic" id="saveImg" alt="">
   <p id="saveHint"></p>
   <button type="button" class="go" id="saveGo" data-t="save"></button>

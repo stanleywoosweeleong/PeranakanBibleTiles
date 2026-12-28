@@ -556,20 +556,31 @@ function toPicture(svg, w, h, H, type) {
   });
 }
 function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), h = Math.round(w * m[4] / m[3]); return { svg: svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '), w: w, h: h }; }
-/* kind "png": save the picture.  kind "svg": save the line drawing, show it as a picture. */
-function save(svg, w, name, kind, from) {
-  var q = sized(svg, w); job = null;
-  $("#saveStatus").textContent = kind === "png" ? t.making : ""; $("#saveHint").textContent = kind === "png" ? t.saveHint : t.printHint;
-  $("#saveImg").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(q.svg); $("#saveImg").alt = name;
-  $("#saveGo").disabled = true; $("#saveShare").hidden = true; openD($("#saveDlg"), from);
-  var mine = {}; job = mine;
-  (kind === "svg" ? Promise.resolve(new Blob([svg], { type: "image/svg+xml" })) : toPNG(q.svg, q.w, q.h)).then(function (blob) {
-    if (job !== mine) return;
-    mine.blob = blob; mine.name = name + "." + kind; $("#saveGo").disabled = false; $("#saveStatus").textContent = "";
-    if (kind === "png") { var fr = new FileReader(); fr.onload = function () { if (job === mine) $("#saveImg").src = fr.result; }; fr.readAsDataURL(blob); }
-    try { mine.file = new File([blob], mine.name, { type: blob.type }); $("#saveShare").hidden = !(navigator.canShare && navigator.canShare({ files: [mine.file] })); } catch (e) { }
-  }).catch(function (e) { console.warn(e); if (job === mine) $("#saveStatus").textContent = t.saveFail; });
+/* The save window: first which one (the door or the tiles, a page to print or a line drawing), then the picture itself, then one button.
+   list: [{ pick, name, say, look, make }]   make() gives a promise of { blob, look }; look is the picture to show, where the file itself is not one.
+   On an iPhone a download link opens the phone's own file viewer over the app, and that offers whatever app it knows (a video editor, for an SVG).
+   So wherever files can be shared, an iPhone gets only the share list (Save Image, Save to Files, Print), which closes back into the app. */
+var picks = null;
+function save(list, from, at) {
+  picks = list; $("#savePick").hidden = list.length < 2;
+  $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
+  openD($("#saveDlg"), from); showPick(at || 0);
 }
+function showPick(i) {
+  var o = picks[i], im = $("#saveImg"), mine = job = {}, apple = isApple(), st = $("#saveStatus");
+  $$("#savePick button").forEach(function (x, k) { x.setAttribute("aria-pressed", k === i); });
+  $("#saveHint").textContent = o.say(false); st.textContent = t.making; im.alt = o.name; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
+  if (o.look) im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.look); im.hidden = !o.look;
+  o.make().then(function (r) {
+    if (job !== mine) return;
+    mine.blob = r.blob; mine.name = o.name + (r.ext || o.ext); $("#saveGo").disabled = false; st.textContent = "";
+    try { mine.file = new File([r.blob], mine.name, { type: r.blob.type }); if (navigator.canShare && navigator.canShare({ files: [mine.file] })) { $("#saveShare").hidden = false; $("#saveGo").hidden = apple; } } catch (e) { }
+    var list = !$("#saveShare").hidden; $("#saveShare").textContent = apple ? t[o.print ? "sharePrint" : "shareSave"] : t.shareFile; $("#saveShare").className = apple ? "go" : "go alt"; $("#saveHint").textContent = o.say(apple && list, r);
+    var pic = r.look || r.blob; if (/svg/.test(pic.type)) return;
+    var fr = new FileReader(); fr.onload = function () { if (job === mine) { im.src = fr.result; im.hidden = false; } }; fr.readAsDataURL(pic);
+  }).catch(function (e) { console.warn(e); if (job === mine) st.textContent = t.saveFail; });
+}
+$("#savePick").onclick = function (e) { var x = e.target.closest("[data-pick]"); if (x && picks) { showPick(+x.dataset.pick); if (picks[0].pick === "pickDoor") store.set("pic", x.dataset.pick); } };
 var host = null;                                  /* the private preview page saves through its host */
 if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { host = d; }, function () { });
 $("#saveGo").onclick = function () {
@@ -577,12 +588,12 @@ $("#saveGo").onclick = function () {
   if (window.claude && window.claude.use) { if (!host) { st.textContent = t.saveFail; return; } host.save({ filename: job.name, data: job.blob }).then(function () { st.textContent = t.saved; }, function () { st.textContent = t.saveFail; }); return; }
   try { var u = URL.createObjectURL(job.blob), a = document.createElement("a"); a.href = u; a.download = job.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); } catch (e) { st.textContent = t.saveFail; }
 };
-$("#saveShare").onclick = function () { if (job && job.file) navigator.share({ files: [job.file] }).catch(function () { }); };
+$("#saveShare").onclick = function () { if (job && job.file) navigator.share({ files: [job.file] }).catch(function (e) { if (e && e.name !== "AbortError") $("#saveStatus").textContent = t.shareFail; }); };
 function fileName() { return "verse-tiles-" + BOOKS.en[S.b - 1].toLowerCase().replace(/ /g, "-") + "-" + S.c + "-" + S.v; }
 /* saved and printed tiles get the full glaze, with softer edges; the screen gets a lighter one */
 function finest(draw) { GLAZE.fine(true); try { return draw(); } finally { GLAZE.fine(false); } }
 function finestSet() { return finest(function () { return VT.setSVG(rows()); }); }
-/* ---------- Send on WhatsApp: the picture of the tiles, with the verse as its caption ----------
+/* ---------- Send on WhatsApp: the verse framed like a Peranakan door, with the verse as its caption ----------
    A phone lets a page hand over a picture only straight from the tap, so the picture is drawn beforehand, once the verse rests.
    1600 on the long side is what WhatsApp itself keeps. Some iPhones have dropped the words or the picture when both come
    together, so there the words are copied too, and the picture can be sent alone. A wa.me link can carry words only: that is
@@ -591,10 +602,24 @@ var sending = { key: "", file: null }, sendTimer = 0;
 function canSend() { try { return navigator.maxTouchPoints > 0 && !!navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] }); } catch (e) { return false; } }
 function isApple() { return /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; }
 function sendSay(k, alone) { k = [].concat(k || []); $("#sendNote").textContent = k.map(function (x) { return t[x]; }).join(lang === "zh" ? "" : " "); $("#sendNote").hidden = !k.length; $("#sendAlone").hidden = !alone; }
+/* the picture belongs to one verse, one set of tiles and one language */
+function picKey() { return lang + " " + verseText(S.b, S.c, S.v).state + " " + hash(current().value); }
+/* the door carries the verse too, so it needs the Bible text; without it, or if the phone cannot draw the door, the tiles go alone */
+function doorPicture() {
+  return new Promise(function (ok, no) {
+    var x = verseText(S.b, S.c, S.v); if (x.state !== "ok") { no(new Error("no text yet")); return; }
+    finest(function () { return DOOR.picture({ rows: rows(), ref: refName(S.b, S.c, S.v), text: x.text, version: x.avb ? t.srcAvb : t.srcShort || t.src, lang: lang }); }).then(function (r) { ok(r.blob); }, no);
+  });
+}
+/* the tiles alone: 1600 on the long side, which is what WhatsApp itself keeps */
+function flatPicture() {
+  var svg = finestSet(), m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), k = 1600 / Math.max(+m[3], +m[4]), q = sized(svg, Math.round(m[3] * k));
+  return toPicture(q.svg, q.w, q.h, Math.max(q.h, Math.round(q.w / 2)), "image/jpeg");
+}
 function sendPicture() {
-  var key = hash(current().value); if (sending.key === key) return sending.job;
-  var mine = sending = { key: key, file: null }, svg = finestSet(), m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), k = 1600 / Math.max(+m[3], +m[4]), q = sized(svg, Math.round(m[3] * k));
-  mine.job = toPicture(q.svg, q.w, q.h, Math.max(q.h, Math.round(q.w / 2)), "image/jpeg").then(function (b) { mine.file = new File([b], fileName() + ".jpg", { type: "image/jpeg" }); return mine; });
+  var key = picKey(); if (sending.key === key) return sending.job;
+  var mine = sending = { key: key, file: null };
+  mine.job = doorPicture().catch(function (e) { console.warn(e); return flatPicture(); }).then(function (b) { mine.file = new File([b], fileName() + ".jpg", { type: "image/jpeg" }); return mine; });
   mine.job.catch(function (e) { console.warn(e); if (sending === mine) sending = { key: "", file: null }; });
   return mine.job;
 }
@@ -610,19 +635,32 @@ function send(alone) {
     return navigator.share(alone ? { files: [x.file] } : { files: [x.file], text: words });
   }
   function wrong(e) { if (e && e.name === "AbortError") return; console.warn(e); sendSay(e && e.name === "NotAllowedError" ? "waAgain" : "waFail"); }
-  try { if (sending.key === hash(current().value) && sending.file) go(sending).catch(wrong); else { sendSay("making"); sendPicture().then(go).catch(wrong); } } catch (e) { wrong(e); }
+  try { if (sending.key === picKey() && sending.file) go(sending).catch(wrong); else { sendSay("making"); sendPicture().then(go).catch(wrong); } } catch (e) { wrong(e); }
 }
 $("#sendSet").onclick = function (e) {
   if (canSend()) { e.preventDefault(); send(false); return; }
-  if (window.claude && window.claude.use) return;                 /* the private preview cannot save by itself */
+  if (window.claude && window.claude.use || isApple()) return;    /* the private preview cannot save by itself; on an old iPhone a download would cover the app */
   /* the link opens WhatsApp with the words; the picture is saved, to be attached there */
   sendSay("making"); sendPicture().then(function (x) { var u = URL.createObjectURL(x.file), a = document.createElement("a"); a.href = u; a.download = x.file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); sendSay("waSaved"); }).catch(function () { sendSay("waFail"); });
 };
 $("#sendAlone").onclick = function () { send(true); };
-$("#savePic").onclick = function () { save(finestSet(), S.layout === "row" ? 2700 : 1800, fileName(), "png", this); };
-$("#savePrint").onclick = function () { save(finestSet(), 900, fileName(), "svg", this); };
-$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(finest(function () { return VT.tileSVG(x.dataset.tile); }), 600, "tile-" + VT.fileName(x.dataset.tile), "svg", x); };
-$("#saveKey").onclick = function () { save(KEYPIC(t, names, VT), 1800, "verse-tiles-key-" + (lang || "en"), "png", this); };
+function said(k, ios) { return function (apple) { return t[apple ? ios : k]; }; }
+function picture(svg, w) { var q = sized(svg, w); return function () { return toPNG(q.svg, q.w, q.h).then(function (b) { return { blob: b }; }); }; }
+function drawing(svg) { return function () { return Promise.resolve({ blob: new Blob([svg], { type: "image/svg+xml" }) }); }; }
+/* a page to print, and the line drawing for a tile printer */
+function prints(svg, across, down, name, title) {
+  return [{ pick: "pickPdf", name: name, ext: ".pdf", look: svg, print: true, say: function (apple, r) { return r ? fill(t.pdfHint, { mm: r.mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : "") : t.pdfWait; },
+      make: function () { return PDF.sheet({ svg: svg, across: across, down: down, name: title, note: function (mm) { return [title, fill(t.pdfNote, { mm: mm })]; } }); } },
+    { pick: "pickSvg", name: name, ext: ".svg", look: svg, say: said("printHint", "svgIos"), make: drawing(svg) }];
+}
+$("#savePic").onclick = function () {
+  var svg = finestSet(), name = fileName();
+  save([{ pick: "pickDoor", name: name, ext: ".jpg", say: said("saveHint", "picIos"), make: function () { return sendPicture().then(function (x) { return { blob: x.file }; }); } },
+    { pick: "pickTiles", name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, +store.get("pic") || 0);
+};
+$("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v)), this); };
+$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(prints(finest(function () { return VT.tileSVG(x.dataset.tile); }), 1, 1, "tile-" + VT.fileName(x.dataset.tile), t.oneTile), x); };
+$("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pick: "", name: "verse-tiles-key-" + (lang || "en"), ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, 1800) }], this); };
 
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
