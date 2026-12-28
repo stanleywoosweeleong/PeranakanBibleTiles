@@ -52,7 +52,7 @@ section.page{display:flex;flex-direction:column;gap:12px}
 img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px;align-items:start}
 .vals button{border:2px solid transparent;border-radius:10px;background:none;padding:4px 0;min-width:0;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:break-word;hyphens:manual}
-.vals button img{margin-bottom:5px}
+.vals button img{margin-bottom:5px}#order{margin-top:8px}#order b{display:block}
 .alts{display:flex;flex-wrap:wrap;gap:8px}
 .alts button{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:5px 12px 5px 5px;font-weight:600;line-height:1.2;text-align:left}
 .alts img{width:52px!important;flex:none;border-radius:4px}
@@ -76,7 +76,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:10px;padding:5px;border:1.5px solid var(--line)}
 #setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2}.sides i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;margin-top:-4px}
-.setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+#says{margin:0;line-height:1.35}.setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
 .verse{display:grid;gap:4px}
 /* changing the tiles: a small picture of the set stays in sight, so every tap is seen at once. It is set as every other row of the
@@ -290,6 +290,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <button type="button" data-open="v" aria-expanded="false"><span data-t="verse"></span><b id="valV"></b></button>
     </div>
     <div class="pick" id="picker" hidden></div>
+    <p id="says" data-t="says"></p>
     <figure class="setpic" id="setpic"></figure>
     <div class="grid2 sides"><button type="button" class="b" id="prevV"><i aria-hidden="true">‹</i><span></span></button><button type="button" class="b" id="nextV"><span></span><i aria-hidden="true">›</i></button></div>
     <p id="swipeNote" data-t="swipe"></p>
@@ -327,7 +328,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
     </div>
     <div class="card stack"><h3 data-t="reads"></h3><div class="how" id="how"></div>
-      <details><summary id="orderSum"></summary><p data-t="orderHint"></p><div class="tl" id="order"></div></details>
+      <details><summary id="orderSum"></summary><p data-t="orderHint"></p><div class="vals" id="order"></div></details>
     </div>
   </section>
 
@@ -419,7 +420,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <a id="shareWa" class="go wa" href="https://wa.me/" target="_blank" rel="noopener" data-t="wa">Share on WhatsApp</a>
   <button type="button" id="shareCopy" class="go alt" data-t="copy">Copy link</button>
   <button type="button" id="shareMore" class="go alt" data-t="more" hidden>More…</button>
-  <p data-t="install"></p>
+  <p id="install"></p>
   <p id="shareStatus" role="status" aria-live="polite"></p>
 </div></div>
 

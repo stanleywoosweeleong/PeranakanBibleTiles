@@ -159,7 +159,7 @@ function drawMake() {
   if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
   var ww = wordsNow(); if (ww.length) $("#how").innerHTML = '<p class="pic">' + pic("d-" + ww[0]) + "<span>" + esc(fill(t.rWord, { w: ww.map(function (k) { return t.d[k]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>" + $("#how").innerHTML;
   $("#orderSum").textContent = fill(t.order, { n: total });
-  $("#order").innerHTML = Object.keys(count).map(function (id) { return '<button type="button" data-tile="' + id + '" aria-label="' + esc(tileName(id) + " × " + count[id]) + '">' + pic(id) + "× " + count[id] + "</button>"; }).join("");
+  $("#order").innerHTML = Object.keys(count).map(function (id) { return '<button type="button" data-tile="' + id + '" aria-label="' + esc(tileName(id) + " × " + count[id]) + '">' + pic(id) + esc(soft(tileName(id))) + "<b>× " + count[id] + "</b>" + "</button>"; }).join("");
   $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(caption()); getReady();
   store.set("last", hash());
 }
@@ -402,7 +402,7 @@ function drawFind() {
       return s ? "<h3>" + esc(g[0]) + "</h3>" + s : "";
     }).join("") + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
   }
-  $("#findTile").innerHTML = '<div class="nowval">' + pic(id) + "<p><b>" + esc(tileName(id)) + "</b>" + esc(mean) + (sum ? '<span class="sum" role="status">' + esc(sum) + "</span>" : "") + "</p></div><p>" + esc(why) + '</p><button type="button" class="go alt" id="findPrint">' + esc(t.findPrint) + "</button>";
+  $("#findTile").innerHTML = '<div class="nowval">' + pic(id) + "<p><b>" + esc(soft(tileName(id))) + "</b>" + esc(mean) + (sum ? '<span class="sum" role="status">' + esc(sum) + "</span>" : "") + "</p></div><p>" + esc(why) + '</p><button type="button" class="go alt" id="findPrint">' + esc(t.findPrint) + "</button>";
   if (h !== findNow) $("#find").innerHTML = findNow = h;     /* unchanged: the page keeps its place */
 }
 /* a book is written only when it is opened, so the page comes at once however many verses there are */
@@ -766,7 +766,9 @@ $("#titleBtn").onclick = function () { retry(); openD($("#titleDlg"), this); };
 
 /* share box (Woo Brothers standard) */
 $("#shareUrl").textContent = APP_URL.replace("https://", ""); $("#previewNote").hidden = !PREVIEW;
-$("#shareBtn").onclick = function () { var n = false; try { n = !!navigator.share && window.top === window; } catch (e) { } $("#shareMore").hidden = !n; $("#shareStatus").textContent = ""; openD($("#shareDlg"), this); };
+$("#shareBtn").onclick = function () { var n = false; try { n = !!navigator.share && window.top === window; } catch (e) { } $("#shareMore").hidden = !n; $("#shareStatus").textContent = "";
+  /* how to keep it on the home screen: for this phone, and on a computer for both */
+  $("#install").innerHTML = (isApple() ? [t.install] : /Android/.test(navigator.userAgent) ? [t.installA] : [t.install, t.installA]).map(esc).join("<br>"); openD($("#shareDlg"), this); };
 $("#shareCopy").onclick = function () {
   function bad() { $("#shareStatus").textContent = t.copyFail; }
   try { navigator.clipboard.writeText(APP_URL).then(function () { $("#shareStatus").textContent = t.copied; }, bad); } catch (e) { bad(); }
@@ -894,13 +896,15 @@ $("#sendAlone").onclick = function () { send(true); };
 function said(k, ios) { return function (apple) { return t[apple ? ios : k]; }; }
 /* old iPhones paint no picture above 16.7 million dots, so a long one is made narrower */
 function picture(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg); w = Math.min(w, Math.floor(Math.sqrt(14e6 * m[3] / m[4]))); var q = sized(svg, w); return function () { return toPNG(q.svg, q.w, q.h).then(function (b) { return { blob: b }; }); }; }
-function drawing(svg) { return function () { return Promise.resolve({ blob: new Blob([svg], { type: "image/svg+xml" }) }); }; }
+/* a program for drawings goes by the size written in the file: 150 mm a tile, the joints in step */
+var MM = 150;
+function drawing(svg) { var s = svg.replace(/viewBox="(\S+) (\S+) (\S+) (\S+)"/, function (m, x, y, w, h) { return m + ' width="' + w * MM / 200 + 'mm" height="' + h * MM / 200 + 'mm"'; }); return function () { return Promise.resolve({ blob: new Blob([s], { type: "image/svg+xml" }) }); }; }
 /* a page to print, and the line drawing for a tile printer. Both show the tiles themselves, as large as the window allows (keep: not
    the page with its white margins); the line under the picture says the paper and the size */
 function prints(svg, across, down, name, title, alt) {
   return [{ pick: "pickPdf", alt: alt, name: name, ext: ".pdf", look: svg, keep: true, print: true, say: function (apple, r) { return r ? fill(t.pdfHint, { mm: r.mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : "") : t.pdfWait; },
       make: function () { return PDF.sheet({ svg: svg, across: across, down: down, name: title, note: function (mm) { return [title, fill(t.pdfNote, { mm: mm })]; } }); } },
-    { pick: "pickSvg", alt: alt, name: name, ext: ".svg", look: svg, say: said("printHint", "svgIos"), make: drawing(svg) }];
+    { pick: "pickSvg", alt: alt, name: name, ext: ".svg", look: svg, say: function (apple) { return fill(t[apple ? "svgIos" : "printHint"], { mm: MM }); }, make: drawing(svg) }];
 }
 $("#savePic").onclick = function () {
   var svg = finestSet(), name = fileName(), alt = fill(t.inTiles, { r: refName(S.b, S.c, S.v) }), late = onTheWay;

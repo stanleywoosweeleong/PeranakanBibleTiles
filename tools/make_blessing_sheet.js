@@ -9,8 +9,8 @@ const word=(r,l)=>l==='en'?K[at(...r)]:l==='zh'?Z[at(...r)]:AVB[r.join('-')],ref
 let y=56,b='';const tx=(x,z,s,l,o='')=>{b+=`<text x="${x}" y="${y}" font-size="${z}" font-family="${F[l]}" ${o}>${esc(s)}</text>`};
 b+=`<image x="${M}" y="${y-10}" width="200" height="200" href="data:image/png;base64,${new Resvg(VT.tileSVG('v-word'),{fitTo:{mode:'width',value:400}}).render().asPng().toString('base64')}"/>`;
 y+=36;tx(M+232,44,'A blessing for you  ·  给您的祝福  ·  Berkat untuk anda','zh','font-weight="bold" fill="#6B1220"');y+=52;
-for(const s of ['18 verses that the app gives as a blessing, under a verse that has no tile of its own.','They stand under this heading, apart from the verse, so that nobody takes them for its meaning.','The tile stands for faith, hope and love, 1 Corinthians 13:13.']){tx(M+232,25,s,'en','fill="#2B1118"');y+=38}
-y+=36;Q.forEach(([l,n,v],i)=>tx(M+i*(CW+G),25,n+', '+v,'zh','font-weight="bold" fill="#1C5141"'));y+=26;
+for(const s of ['18 verses that the app gives as a blessing, under a verse that has no tile of its own.','They stand under this heading, apart from the verse, so that nobody takes them for its meaning.','None stands beside a verse of killing, idols, uncleanness or evil, such as Judges 19:25 and Psalm 137:9.','The tile stands for faith, hope and love, 1 Corinthians 13:13.']){tx(M+232,25,s,'en','fill="#2B1118"');y+=38}
+y+=46;Q.forEach(([l,n,v],i)=>tx(M+i*(CW+G),25,n+', '+v,'zh','font-weight="bold" fill="#1C5141"'));y+=26;
 for(const [k,names] of [['faith',['Faith','信','Iman']],['hope',['Hope','望','Harapan']],['love',['Love','爱','Kasih']]]){
   b+=`<rect x="${M-16}" y="${y}" width="${W-2*M+32}" height="54" rx="6" fill="#6B1220"/>`;y+=38;names.forEach((s,i)=>tx(M+i*(CW+G),31,s,'zh','font-weight="bold" fill="#FFF8E6"'));y+=46;
   B[k].forEach((r,n)=>{const top=y;let end=y;Q.forEach(([l],i)=>{y=top+10;tx(M+i*(CW+G),25,ref(r,l),'zh','font-weight="bold" fill="#8A2434"');y+=35;for(const s of wrap(word(r,l),l==='zh'?27:24.5,CW)){tx(M+i*(CW+G),l==='zh'?27:24.5,s,l,'fill="#2B1118"');y+=36}end=Math.max(end,y)});y=end+2;if(n<5)b+=`<rect x="${M}" y="${y-18}" width="${W-2*M}" height="1.5" fill="#D8C7A0"/>`;y+=n<5?20:-6})}

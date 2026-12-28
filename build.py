@@ -23,7 +23,7 @@ def page(preview):
 <meta property="og:site_name" content="Verse Tiles">
 <meta property="og:title" content="Verse Tiles · 经文花砖 · Jubin Ayat">
 <meta property="og:description" content="Every Bible verse as nine Peranakan-style tiles. Free, and works offline.">
-<meta property="og:image" content="{APP_URL}icons/verse-tiles-og-image.png">
+<meta property="og:image" content="{APP_URL}icons/verse-tiles-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

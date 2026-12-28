@@ -1,11 +1,11 @@
 /* One picture of the six tiles on the way of salvation, for someone to check: name and meaning in three languages, where the
    sign comes from, the verses that start with it, how many verses take it, and the verse of hope.  node tools/make_salvation_sheet.js <out.png> */
-const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),{Resvg}=require('@resvg/resvg-js'),VT=require('../src/tiles.js'),M=require('../src/match.js'),{T,BOOKS}=require('../src/i18n.js'),C=require('../src/counts.json'),P=require('../src/promises.js');require('../src/i18n-more.js');
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),{Resvg}=require('@resvg/resvg-js'),VT=require('../src/tiles.js'),M=require('../src/match.js'),UF=require('../src/unfit.js'),{T,BOOKS}=require('../src/i18n.js'),C=require('../src/counts.json'),P=require('../src/promises.js');require('../src/i18n-more.js');
 const L=fs.readFileSync(path.join(root,'text/kjv-1.txt'),'utf8').split('\n'),at=(b,c,v)=>{let i=0;for(let a=0;a<b-1;a++)i+=C[a].reduce((x,y)=>x+y);for(let a=0;a<c-1;a++)i+=C[b-1][a];return L[i+v-1]};
 const ref=r=>(r[0]===19?'Psalm':BOOKS.en[r[0]-1])+' '+r[1]+':'+r[2],esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),W=1400,X=420,F='Noto Serif CJK SC,Noto Sans CJK SC,DejaVu Serif,serif';
 const wide=ch=>/[\u3000-\u9fff\uff00-\uffef]/.test(ch)?1:/[A-Zmw]/.test(ch)?.86:/[iljt.,;:'’ ]/.test(ch)?.4:.63;
 const wrap=(s,z,w)=>{const o=[];let l='',n=0;(s.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+\s*|\s+/g)||[]).forEach(t=>{const q=[...t].reduce((a,c)=>a+wide(c),0)*z;if(n+q>w&&l&&!/^[，。；：、）”]/.test(t)){o.push(l);l='';n=0}l+=t;n+=q});if(l)o.push(l);return o};
-const took={};{let i=0;C.forEach((B,b)=>B.forEach((n,c)=>{for(let v=1;v<=n;v++){const h=M.HAND[[b+1,c+1,v].join('-')]||[],promise=P.ids.some(k=>P.AT[k].some(q=>q.join()===[b+1,c+1,v].join())),k=h[0]||(promise?'promise':(M.read(L[i])[0]||{}).value);i++;(took[k]=took[k]||[]).push([b+1,c+1,v])}}))}
+const took={};{let i=0;C.forEach((B,b)=>B.forEach((n,c)=>{for(let v=1;v<=n;v++){const h=M.HAND[[b+1,c+1,v].join('-')]||[],promise=P.ids.some(k=>P.AT[k].some(q=>q.join()===[b+1,c+1,v].join())),k=h[0]||(promise?'promise':(M.read(L[i]).filter(x=>!UF.off('v',x.value,b+1,c+1,v))[0]||{}).value);i++;(took[k]=took[k]||[]).push([b+1,c+1,v])}}))}
 /* fourteen verses spread evenly over all that take the tile */
 const some=k=>{const a=(took[k]||[]).filter(r=>!M.READY[k].some(q=>q.join()===r.join()));return a.length<15?a:Array.from({length:14},(_,i)=>a[Math.floor((i+.5)*a.length/14)])};
 let y=78,b='';const tx=(s,z,c,o='')=>{wrap(s,z,W-X-50).forEach(l=>{b+=`<text x="${X}" y="${y}" font-size="${z}" fill="${c||'#2B1118'}" ${o}>${esc(l)}</text>`;y+=z*1.42})};
