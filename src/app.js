@@ -145,7 +145,7 @@ function beside(d) {
 /* the heading keeps its place on the screen, though the card above it may grow or shrink */
 function step(d) {
   var r = beside(d); if (!r) return false;
-  var y = $("#ref").getBoundingClientRect().top; go(r[0], r[1], r[2]); window.scrollBy(0, $("#ref").getBoundingClientRect().top - y); return true;
+  var y = $("#ref").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#ref").getBoundingClientRect().top - y); return true;
 }
 function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = n; x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
 function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; openPick(null); drawMake(); }
@@ -155,19 +155,21 @@ var open = null, tab = null;
 function openPick(k) {
   open = k; $$("[data-open]").forEach(function (x) { x.setAttribute("aria-expanded", x.dataset.open === k); });
   var p = $("#picker"); p.hidden = !k; if (!k) { p.innerHTML = ""; return; }
+  var shut = '<button type="button" class="b shut" data-shut="1">' + esc(t.close) + "</button>";
   if (k === "b") {
     if (tab === null) tab = S.b > 39 ? 1 : 0;
-    p.innerHTML = '<div class="grid2"><button type="button" class="b" data-tab="0" aria-pressed="' + (tab === 0) + '">' + esc(t.ot) + '</button><button type="button" class="b" data-tab="1" aria-pressed="' + (tab === 1) + '">' + esc(t.nt) + "</button></div>" +
+    p.innerHTML = shut + '<div class="grid2"><button type="button" class="b" data-tab="0" aria-pressed="' + (tab === 0) + '">' + esc(t.ot) + '</button><button type="button" class="b" data-tab="1" aria-pressed="' + (tab === 1) + '">' + esc(t.nt) + "</button></div>" +
       (tab ? bookButtons(40, 66, S.b) : bookButtons(1, 39, S.b));
   } else {
     var n = k === "c" ? COUNTS[S.b - 1].length : COUNTS[S.b - 1][S.c - 1], s = "";
     for (var i = 1; i <= n; i++) s += '<button type="button" class="b" data-' + k + '="' + i + '" aria-pressed="' + (i === S[k]) + '">' + i + "</button>";
-    p.innerHTML = '<div class="nums">' + s + "</div>";
+    p.innerHTML = shut + '<div class="nums">' + s + "</div>";
   }
 }
 $$("[data-open]").forEach(function (x) { x.onclick = function () { tab = null; openPick(open === x.dataset.open ? null : x.dataset.open); }; });
 $("#picker").onclick = function (e) {
   var x = e.target.closest("button"); if (!x) return; var d = x.dataset;
+  if (d.shut) { openPick(null); $(".refs").scrollIntoView({ block: "start" }); return; }
   if (d.tab) { tab = +d.tab; openPick("b"); return; }
   S.value = null; S.words = null;
   if (d.b) { S.b = +d.b; S.c = 1; S.v = 1; openPick(COUNTS[S.b - 1].length > 1 ? "c" : "v"); }
@@ -217,24 +219,26 @@ function promShow() {
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); $("#ref").scrollIntoView({ block: "start" }); } };
 function wordGroups(b) { return WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals words">' + g.map(b).join("") + "</div>"; }).join(""); }
 /* the Apostles' Creed: every line with its tile and its verse; a tap opens the verse with that tile in the set */
+var creedNow = "";
 function drawCreed() {
   if (page !== "creed") return;
   var L = CREED[lang || "en"], old = lang === "zh" ? "zh-Hans" : t.html;
-  $("#creed").innerHTML = CREED.PARTS.map(function (from, p) {
+  var h = CREED.PARTS.map(function (from, p) {
     var to = CREED.PARTS[p + 1] || L.length, out = "";
     for (var i = from; i < to; i++) { var q = CREED.LINES[i], x = verseText(q[1], q[2], q[3]);
       out += '<li><button type="button" data-line="' + i + '">' + pic(q[0]) + '<span><b lang="' + old + '">' + esc(L[i]) + '</b><span class="at">' + esc(refName(q[1], q[2], q[3])) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>" + (i === CREED.HELL ? "<p>" + esc(t.creedHell) + "</p>" : i === CREED.CHURCH ? "<p>" + esc(t.creedCath) + "</p>" : "") + "</li>"; }
     return "<h3>" + esc(t.creedParts[p]) + '</h3><ul class="creed">' + out + "</ul>";
   }).join("");
+  if (h !== creedNow) $("#creed").innerHTML = creedNow = h;     /* unchanged: the page keeps its pictures and its place */
 }
 var fromCreed = null;
 $("#creed").onclick = function (e) {
   var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i], k = q[0].slice(2);
-  show("make"); go(q[1], q[2], q[3]); fromCreed = i;
+  visit("make"); go(q[1], q[2], q[3]); fromCreed = i;
   if (q[0][0] === "d") { if (wordsNow().indexOf(k) < 0) toggleWord(k); } else { S.value = k; drawMake(); }
   $("#creedBack").hidden = false; $("#creedBack").scrollIntoView({ block: "start" });
 };
-$("#creedBack").onclick = function () { var i = fromCreed; show("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } visit("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
   if ($("#allWords").open && !$("#wordGrid").firstChild) { var on = wordsNow(); $("#wordGrid").innerHTML = wordGroups(function (k) { return wordButton(k, on.indexOf(k) >= 0); }); }
@@ -336,7 +340,7 @@ function drawRead() {
   a.innerHTML = '<h2></h2><p class="vtext"></p><p></p><button type="button" class="go"></button><p></p>';
   a.children[0].textContent = refName(b, c, v); a.children[1].textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   a.children[1].lang = vLang(x); a.children[2].textContent = vSrc(x);
-  a.children[3].textContent = t.openSet; a.children[3].onclick = function () { go(b, c, v); show("make"); };
+  a.children[3].textContent = t.openSet; a.children[3].onclick = function () { visit("make"); go(b, c, v); };
   a.children[4].textContent = t.fix;
 }
 function up() { try { scrollTo(0, 0); } catch (e) { } }
@@ -453,7 +457,35 @@ $("#p-play").onclick = function (e) {
 
 /* ---------- pages, text size, dialogs ---------- */
 function show(p) { page = p; document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === (p === "creed" ? "make" : p)) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
-$$("[data-page]").forEach(function (x) { x.onclick = function () { show(x.dataset.page); }; });
+$$("[data-page]").forEach(function (x) { x.onclick = function () { visit(x.dataset.page); }; });
+/* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
+   do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it. */
+var STEPS = [], at = 0, hist = true;
+function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice() } : null, line: $("#creedBack").hidden ? null : fromCreed }; }
+function mark(how) { try { history[how]({ vt: 1, n: at, p: page }, "", location.pathname + location.search + (page === "creed" ? "#creed" : "")); } catch (e) { hist = false; } }
+function visit(p) { if (p === page) { show(p); return; } note(); show(p); STEPS.length = ++at; mark("pushState"); }
+function land(n, p) {
+  at = n; var o = STEPS[n]; if (!o) { show(p); return; }
+  if (o.s) { S = o.s; openPick(null); drawMake(); fromCreed = o.line; $("#creedBack").hidden = o.line === null; }
+  show(o.p);
+  var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
+  to(); requestAnimationFrame(to);
+}
+/* one screen back; the first screen of all is Make. If the phone's history does not answer, the app goes back by itself */
+function goBack() {
+  if (!at) { show("make"); mark("replaceState"); return; }
+  var n = at, alone = function () { if (at === n) { note(); land(n - 1, "make"); mark("replaceState"); } };
+  if (!hist) { alone(); return; }
+  history.back(); setTimeout(alone, 600);
+}
+$("#goBack").onclick = goBack;
+window.addEventListener("popstate", function (e) {
+  var o = e.state; if (!o || !o.vt) return;     /* an address typed by hand: hashchange below */
+  if ($$(".sheet").some(function (x) { return !x.hidden; })) { closeAll(); mark("pushState"); return; }     /* the first step back closes an open sheet */
+  note(); land(o.n, o.p);
+});
+/* closing a long list from far down: stay at its heading */
+$$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
 function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
@@ -519,9 +551,14 @@ $("#saveKey").onclick = function () { save(KEYPIC(t, names, VT), 1800, "verse-ti
 if (T[lang] === undefined) lang = null;
 setSize();
 if (!fromHash(location.hash)) fromHash(store.get("last"));
-redraw(); show(location.hash === "#creed" ? "creed" : "make"); ensureText();
+try { history.scrollRestoration = "manual"; if (history.state && history.state.vt) at = history.state.n; } catch (e) { }
+redraw(); show(location.hash === "#creed" ? "creed" : "make"); mark("replaceState"); ensureText();
 if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; }
-window.addEventListener("hashchange", function () { if (location.hash === "#creed") show("creed"); else if (fromHash(location.hash)) { openPick(null); drawMake(); show("make"); } });
+window.addEventListener("hashchange", function () {
+  if (history.state && history.state.vt) return;     /* one of the app's own steps */
+  note(); if (location.hash === "#creed") show("creed"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
+  STEPS.length = ++at; mark("replaceState");
+});
 
 /* offline use and updates; not in the private preview */
 if (!PREVIEW && "serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {

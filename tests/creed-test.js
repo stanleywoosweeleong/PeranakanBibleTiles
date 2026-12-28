@@ -15,7 +15,7 @@ async function boot(lang,hash){const errs=[],vc=new VirtualConsole();vc.on('jsdo
 (async()=>{for(const l of ['en','zh','ms']){
   ok(C[l].join(l==='zh'?'':' ')===WHOLE[l]&&C[l].length===17&&C.LINES.length===17,l+' whole wording');
   const p=await boot(l,''),X=T[l];ok(p.q('.creedgo').textContent.includes(X.creedName)&&p.q('#creedPic').src.startsWith('data:'),l+' way in, on the first screen');p.q('.creedgo').click();
-  ok(!p.q('#p-creed').hidden&&p.q('#p-make').hidden&&p.t('#p-creed h2')===X.creedName&&p.t('#p-creed .lead')===X.creedLead&&p.q('.nav [aria-current]').dataset.page==='make'&&p.qa('.nav button').length===4,l+' the screen says what it is');
+  ok(!p.q('#p-creed').hidden&&p.q('#p-make').hidden&&p.t('#p-creed h2')===X.creedName&&p.t('#goBack').includes(X.back)&&p.t('#p-creed .lead')===X.creedLead&&p.q('.nav [aria-current]').dataset.page==='make'&&p.qa('.nav button').length===4,l+' the screen says what it is');
   ok(p.qa('#creed [data-line]').length===17&&p.qa('#creed h3').map(x=>x.textContent).join()===X.creedParts.join(),l+' 17 lines, three parts');
   ok(p.qa('#creed li')[6].querySelector('p').textContent===X.creedHell&&p.qa('#creed li')[12].querySelector('p').textContent===X.creedCath&&p.qa('#creed p').length===2,l+' two notes');
   for(let i=0;i<17;i++){const [tile,b,c,v]=C.LINES[i],B=()=>p.q(`#creed [data-line="${i}"]`),s=B().textContent,k=[b,c,v].join('-');
@@ -24,8 +24,8 @@ async function boot(lang,hash){const errs=[],vc=new VirtualConsole();vc.on('jsdo
     B().click();ok(!p.q('#p-make').hidden&&p.t('#ref').endsWith(c+':'+v)&&p.q('#setpic img').dataset.tiles.split(',').includes(tile),l+' opens with its tile '+tile+' '+k);
     /* the link that is sent keeps the tile */
     const h=decodeURIComponent(p.q('#sendSet').href).split('#')[1];p.w.location.hash='#'+h;p.w.dispatchEvent(new p.w.Event('hashchange'));await wait(5);ok(p.q('#setpic img').dataset.tiles.split(',').includes(tile),l+' link keeps '+tile+' '+h);
-    p.w.location.hash='#creed';await wait(5);B().click();ok(!p.q('#creedBack').hidden&&p.t('#creedBack').includes(X.creedBack),'a way back');p.q('#creedBack').click();ok(!p.q('#p-creed').hidden,'goes back');}
-  p.q('#creed [data-line="0"]').click();p.q('#nextV').click();ok(p.q('#creedBack').hidden,'the way back goes away with the next verse');
+    p.w.location.hash='#creed';await wait(5);B().click();ok(!p.q('#creedBack').hidden&&p.t('#creedBack').includes(X.creedBack),'a way back');p.q('#creedBack').click();await wait(45);ok(!p.q('#p-creed').hidden,'goes back');}
+  p.q('#creed [data-line="0"]').click();p.q('#nextV').click();ok(!p.q('#creedBack').hidden,'the way back stays with the next verse');p.q('[data-page=make]').click();
   p.q('.creedgo').click();p.q('[data-lang='+(l==='en'?'zh':'en')+']').click();await wait(300);ok(p.t('#creed b')===C[l==='en'?'zh':'en'][0],'changes with the language');ok(!p.errs.length,l+' errors '+p.errs);
   const d=await boot(l,'#creed');ok(!d.q('#p-creed').hidden&&d.qa('#creed [data-line]').length===17,l+' own address')}
   console.log(bad?`${bad} of ${n} failed`:`PASS all ${n} checks`);process.exit(bad?1:0)})();
