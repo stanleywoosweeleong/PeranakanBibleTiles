@@ -2938,10 +2938,12 @@ function drawMake() {
 }
 /* the words under the picture in WhatsApp: the reference, the verse, its Bible, a verse of hope where one belongs, and the link that opens the same tiles */
 function credit(x) { return x.avb ? t.srcAvb : t.srcShort; }
+/* in brackets, with none inside */
+function within(s) { return "(" + s.replace(" (", ", ").replace(")", "") + ")"; }
 function caption() {
   var x = verseText(S.b, S.c, S.v), h = hopeFor();
-  return held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n(" + credit(x) + ")" : "") +
-    (h ? "\n\n" + h.label + (lang === "zh" ? "：" : ": ") + h.ref + (h.text ? "\n" + h.text + (h.version ? "\n(" + h.version + ")" : "") : "") : "") + "\n\n" + APP_URL + "#" + hash(current().value);
+  return held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n" + within(credit(x)) : "") +
+    (h ? "\n\n" + h.label + (lang === "zh" ? "：" : ": ") + h.ref + (h.text ? "\n" + h.text + (h.version ? "\n" + within(h.version) : "") : "") : "") + "\n\n" + APP_URL + "#" + hash(current().value);
 }
 /* Sin, Death and Judgment never go out alone. version: only where it is another Bible than the verse above it */
 function hopeFor() {
