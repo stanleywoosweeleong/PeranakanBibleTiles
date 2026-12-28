@@ -81,8 +81,18 @@ function autoValue(b, c, v) {
 /* the name and the meaning of what stands in the heart of the verse: a value or a promise */
 function nm(k) { return t.v[k] || t.q[k]; }
 /* the word tiles: what the person chose, or what the King James words of the verse point to */
-function wordsNow() { return S.words || (TEXT.kjv ? WORDLIST.pick(sense(S.b, S.c, S.v)) : []); }
-function current() { var a = autoValue(S.b, S.c, S.v), v = S.value || a.value; return { value: v, why: v === a.value ? a.why : a.says(v), list: a.list }; }
+/* only what fits the verse can stand in its set: what the app finds in it, The Word (faith, hope and love), and the tile that the
+   Creed lays with its verse. Anything else, from an old link or one written by hand, gives way to the app's own choice. The choice
+   itself is kept, because a fitting one can be known only once the King James text is there */
+function creedLays(kind, k) { return CREED.LINES.some(function (q) { return q[0] === kind + "-" + k && q[1] === S.b && q[2] === S.c && q[3] === S.v; }); }
+function fitsValue(k, a) { return k === "word" || a.list.indexOf(k) >= 0 || creedLays("v", k); }
+function wordsHere() { return WORDLIST.read(sense(S.b, S.c, S.v)).map(function (x) { return x.id; }); }
+function wordsNow() {
+  var own = TEXT.kjv ? WORDLIST.pick(sense(S.b, S.c, S.v)) : []; if (!S.words) return own;
+  var here = wordsHere(), kept = S.words.filter(function (k) { return here.indexOf(k) >= 0 || creedLays("d", k); });
+  return kept.length || !S.words.length ? kept : own;
+}
+function current() { var a = autoValue(S.b, S.c, S.v), v = S.value && fitsValue(S.value, a) ? S.value : a.value; return { value: v, why: v === a.value ? a.why : a.says(v), list: a.list }; }
 function refName(b, c, v) { return (t === T.en && b === 19 ? "Psalm" : names[b - 1]) + " " + c + (v ? ":" + v : ""); }
 
 /* ---------- drawing ---------- */
@@ -109,28 +119,35 @@ function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v
 
 /* how far below the header an open list may start: under the small picture */
 function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documentElement.style.setProperty("--mini", h + "px"); }
-window.addEventListener("resize", fitMini);
+window.addEventListener("resize", function () { fitMini(); fitRefs(); });
+/* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
+   too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
+function fitRefs() {
+  var b = $("#valB"), s = b.firstChild, room, k; if (!s) return; b.classList.remove("two"); s.style.fontSize = ""; room = b.clientWidth; if (!room) return;
+  k = room / s.scrollWidth; if (k >= 1 && s.offsetWidth <= room) return; k = Math.min(k, room / s.offsetWidth);
+  if (k < .8 && / /.test(s.textContent)) { b.classList.add("two"); s.style.fontSize = "80%"; k = s.scrollWidth > room ? .8 * room / s.scrollWidth : .8; }
+  s.style.fontSize = Math.floor(k * 98) + "%";
+}
 $("#mini").onclick = up;
 function drawMake() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
-  $("#valB").textContent = soft(names[S.b - 1]); $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#valB").innerHTML = "<span>" + esc(names[S.b - 1]) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   $("#hope").innerHTML = hopeBox(v); $("#hope").hidden = !MATCH.HOPE[v];
   drawWords();
   $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? "" : t.noVal; $("#why").hidden = !$("#why").textContent;
-  /* the others that fit this verse, at most three; every value stays one tap further, by group */
-  var more = cur.list.filter(function (k) { return k !== v; }).slice(0, 3);
+  /* the others that fit this verse, and The Word, which fits every verse. Where nothing else fits there is nothing to choose */
+  var more = cur.list.concat("word").filter(function (k, i, a) { return k !== v && a.indexOf(k) === i; });
   $("#lOthers").hidden = $("#vals").hidden = !more.length;
   $("#vals").innerHTML = more.map(valButton).join("");
-  $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
   drawSides();
-  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini();
+  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini(); fitRefs();
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#again").hidden = x.state !== "failed"; $("#ref").textContent = held(S.b, S.c, S.v, x); $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
   var bl = blessFor(); $("#bless").hidden = !bl;
-  $("#bless").innerHTML = bl ? '<span><b>' + esc(bl.label) + '</b><span class="at">' + esc(bl.ref) + '</span><span lang="' + bl.lang + '">' + esc(bl.text) + "</span>" + (bl.version ? "<span>" + esc(bl.version) + "</span>" : "") + "</span>" : "";
+  $("#bless").innerHTML = bl ? '<div class="from">' + pic("v-word") + '<div><h3 id="blessT">' + esc(bl.label) + "</h3><p>" + esc(t.blessTile) + '</p></div></div><blockquote class="vtext" lang="' + bl.lang + '">' + esc(bl.text) + '</blockquote><p class="at">' + esc(bl.ref) + "</p>" + (bl.version ? "<p>" + esc(bl.version) + "</p>" : "") : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
   $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
@@ -170,14 +187,13 @@ function fromHash(h) {
   S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 && m[4] !== "spirit" && !promiseHere(m[4], +m[1], +m[2], +m[3]) ? null : m[4], words: m[6] ? m[6].split(".").filter(function (k, i, a) { return VT.WORDS.indexOf(k) >= 0 && a.indexOf(k) === i; }).slice(0, 6) : null, layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
 }
 function valButton(k) { return '<button type="button" data-v="' + k + '">' + pic(VT.heart(k)) + esc(soft(nm(k))) + "</button>"; }
-/* the words of this verse as buttons: pressed ones are in the set. A word the person added from the full list stays shown. */
+/* the words of this verse as buttons: pressed ones are in the set */
 function wordButton(k, on) { return '<button type="button" data-w="' + k + '" aria-pressed="' + on + '">' + pic("d-" + k) + esc(t.d[k]) + "</button>"; }
 function drawWords(note) {
-  var on = wordsNow(), s = sense(S.b, S.c, S.v), all = WORDLIST.read(s).map(function (x) { return x.id; });
+  var on = wordsNow(), s = sense(S.b, S.c, S.v), all = wordsHere();
   on.forEach(function (k) { if (all.indexOf(k) < 0) all.push(k); });
   $("#words").innerHTML = all.map(function (k) { return wordButton(k, on.indexOf(k) >= 0); }).join("");
   $("#wordNote").textContent = note || (!s ? failed.kjv && verseText(S.b, S.c, S.v).state === "ok" ? t.wordsFail : "" : !all.length ? t.wordsNone : !S.words && !on.length ? t.wordsHard : t.wordsHint);
-  $$("#wordGrid button").forEach(function (x) { x.setAttribute("aria-pressed", on.indexOf(x.dataset.w) >= 0); });
 }
 /* put a word in or take it out; the set keeps the order of the verse, and added words follow */
 function toggleWord(k) {
@@ -239,10 +255,9 @@ function buildStatic() {
   $$("[data-label]").forEach(function (x) { x.setAttribute("aria-label", t[x.dataset.label]); });
   $("#langBtn").textContent = t.code;
   $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
-  $("#allSum").textContent = fill(t.allVals, { n: VT.VALUES.length }); $("#allGrid").innerHTML = ""; $("#allWordSum").textContent = fill(t.allWords, { n: VT.WORDS.length }); $("#wordGrid").innerHTML = "";
   $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
   fam = prom = null; $("#readyList").innerHTML = $("#promList").innerHTML = "";
-  $("#creedPic").src = src("d-cross"); $("#logo").innerHTML = pic("v-love"); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
+  $("#creedPic").src = src("d-cross"); $("#logo").innerHTML = pic("v-love"); $("#titleBtn").setAttribute("aria-label", t.app + (lang === "zh" ? "：" : ": ") + t.logoT); drawTitle(); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
   $("#ks3").innerHTML = setPic([["b4", "k43", "b3"]], { pad: 0 }); $("#k43").textContent = "43 = " + names[42];
   $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + pic("f" + d) + d + morse(d) + "</div>"; }).join("");
   $("#blist").innerHTML = ""; $("#bookGrid").innerHTML = ""; lists();
@@ -277,7 +292,6 @@ function promShow() {
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
-function wordGroups(b) { return WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals words">' + g.map(b).join("") + "</div>"; }).join(""); }
 /* the Apostles' Creed: every line with its tile and its verse; a tap opens the verse with that tile in the set */
 var creedNow = "";
 function drawCreed() {
@@ -301,13 +315,11 @@ $("#creed").onclick = function (e) {
 $("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
-  if ($("#allWords").open && !$("#wordGrid").firstChild) { var on = wordsNow(); $("#wordGrid").innerHTML = wordGroups(function (k) { return wordButton(k, on.indexOf(k) >= 0); }); }
   if (page === "key" && !$("#qlist").firstChild) {
     $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + pic("q-" + k) + "<p><b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span></p></div>"; }).join(""); }).join("");
     $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return "<div>" + pic("d-" + k) + esc(t.d[k]) + "<small>" + String(WORDLIST.MANY[k]).replace(/(\d)(?=\d{3}$)/, "$1,") + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</div>"; }).join("") + "</div>"; }).join("");
   }
   if (page === "key" && !$("#vlist").firstChild) { $("#tlist").innerHTML = valueLine("trinity"); $("#vlist").innerHTML = VT.GROUPS.slice(1).map(function (g, i) { return "<h4>" + esc(t.g[i + 1]) + "</h4>" + g.map(valueLine).join(""); }).join(""); }
-  if ($("#allVals").open && !$("#allGrid").firstChild) { $("#allGrid").innerHTML = grouped(valButton); var now = current().value; $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === now); }); }
   if ($("#ready").open && !$("#readyList").firstChild) readyShow();
   if (page === "key" && !$("#blist").firstChild) $("#blist").innerHTML = names.map(function (n, i) { return "<li>" + bookPic(i + 1) + "<p><b>" + (i + 1) + ". " + esc(n) + "</b>" + esc(meaning(i + 1)) + "</p></li>"; }).join("");
   /* what the tiles without a number are for, kind by kind */
@@ -315,9 +327,9 @@ function lists() {
     return "<div><h4>" + esc(t.kinds[x[0]][0]) + "</h4><p>" + esc(t.kinds[x[0]][1]) + '</p><div class="kinds">' + x[1].map(pic).join("") + "</div></div>"; }).join("");
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
-["#bookPick", "#kindPick", "#allVals", "#ready", "#proms", "#allWords"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
+["#bookPick", "#kindPick", "#ready", "#proms"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
 function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); if (G) drawPlay(); }
-function drawTexts() { drawMake(); drawRead(); drawCreed(); if (G) drawPlay(); }
+function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); if (G) drawPlay(); }
 /* both files at once, and each is shown as it comes */
 function ensureText() { need().forEach(function (id) { if (!TEXT[id]) load(id).then(drawTexts); }); }
 window.addEventListener("online", retryNow);
@@ -344,8 +356,7 @@ $("#prevV").onclick = function () { step(-1); }; $("#nextV").onclick = function 
   f.addEventListener("touchend", end); f.addEventListener("touchcancel", end);
 })();
 $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
-$("#allGrid").onclick = function (e) { var x = e.target.closest("[data-v]"); if (x) { S.value = x.dataset.v; $("#allVals").open = false; drawMake(); $("#lValue").scrollIntoView({ block: "start" }); } };
-$("#words").onclick = $("#wordGrid").onclick = function (e) { var x = e.target.closest("[data-w]"); if (x) toggleWord(x.dataset.w); };
+$("#words").onclick = function (e) { var x = e.target.closest("[data-w]"); if (x) toggleWord(x.dataset.w); };
 $("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
 $("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); up(); } };
 
@@ -583,7 +594,7 @@ function turn(p) {
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
   if (o.s) { S = o.s; openPick(null); drawMake(); fromCreed = o.line; $("#creedBack").hidden = o.line === null; }
-  show(o.p); fitMini();
+  show(o.p); fitMini(); fitRefs();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
 }
@@ -603,7 +614,7 @@ window.addEventListener("popstate", function (e) {
 });
 /* closing a long list from far down: stay at its heading */
 $$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
-function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitEnd(); }
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitRefs(); fitEnd(); }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */
@@ -618,6 +629,13 @@ $$("[data-close]").forEach(function (x) { x.onclick = closeAll; });
 $$(".sheet").forEach(function (x) { x.addEventListener("click", function (e) { if (e.target === x) closeAll(); }); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 $("#langBtn").onclick = function () { openD($("#langDlg"), this); };
+/* the tile in the title: what it means, with its verse in full */
+function drawTitle() {
+  var x = verseText(62, 4, 19);
+  $("#logoBig").innerHTML = pic("v-love"); $("#logoName").textContent = t.v.love; $("#logoMean").textContent = t.vd.love;
+  $("#logoRef").textContent = held(62, 4, 19, x); $("#logoVerse").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading; $("#logoVerse").lang = vLang(x); $("#logoSrc").textContent = vSrc(x);
+}
+$("#titleBtn").onclick = function () { retry(); openD($("#titleDlg"), this); };
 
 /* share box (Woo Brothers standard) */
 $("#shareUrl").textContent = APP_URL.replace("https://", ""); $("#previewNote").hidden = !PREVIEW;

@@ -17,6 +17,7 @@ h2{font-size:clamp(17px,6.9vw,1.5rem)}h3{font-size:1.15rem}p{margin:0}
 .top .logo{width:38px;height:38px;flex:none;border-radius:4px}
 .top b{flex:1;font:700 21px/1.1 Georgia,"Songti SC","Noto Serif SC",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top button{flex:none;min-width:46px;height:44px;padding:0 8px;border:1.5px solid rgba(255,252,245,.65);border-radius:8px;background:none;color:#FFFCF5;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.top .name{flex:1;min-width:0;padding:0;border:0;gap:6px;justify-content:flex-start;text-align:left}
 .top button svg{width:23px;height:23px;display:block}
 
 main{max-width:760px;margin:0 auto;padding:10px 12px 20px;overflow-x:clip}
@@ -27,10 +28,11 @@ section.page{display:flex;flex-direction:column;gap:12px}
 
 /* settings */
 /* one row; a long book name at a large text size takes a row of its own */
-.refs{display:flex;flex-wrap:wrap;gap:7px}.refs button{flex:1 1 auto;min-width:64px}.refs button:first-child{flex-grow:30}
+/* book, chapter and verse always on one row: the book has what is left, and fitRefs() makes a long name fit it. The number boxes keep the width of three figures and the names one height, so nothing moves from verse to verse */
+.refs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}.refs button{min-width:0}
 .refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:5px 8px 6px;text-align:center;min-height:60px}
 .refs button span{display:block;font-size:.88rem;font-weight:600;line-height:1.3}
-.refs button b{display:block;font-size:1.18rem;line-height:1.2;overflow-wrap:anywhere}
+.refs button b{display:flex;align-items:center;justify-content:center;font-size:1.18rem;line-height:1.05;height:1.2em}.refs button+button b{min-width:3.6ch}.refs #valB{height:auto;min-height:calc(1.18rem*1.2)}.refs #valB span{font-size:inherit;font-weight:inherit;line-height:inherit;white-space:nowrap}.refs #valB.two span{white-space:normal}
 .refs button:nth-child(1){border-color:var(--gold)}.refs button:nth-child(2){border-color:var(--maroon)}.refs button:nth-child(3){border-color:var(--navy)}
 .refs button[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pick{display:flex;flex-direction:column;gap:8px}
@@ -219,7 +221,10 @@ html[data-page=play] body{background:#123A2E}
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
 .creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
 .creed p{padding:6px 4px 0}.creed .hope{margin-top:8px}
-#bless{margin-top:10px}
+/* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
+#bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
+#bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
+.logobig{width:min(56vw,230px)}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
 .hope{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}.hope b{color:var(--maroon)}.hope span span{display:block;margin-top:3px}.hope .at{font-weight:700}
 
 /* bottom bar */
@@ -252,8 +257,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 </style>
 
 <header class="top">
-  <span class="logo" id="logo" aria-hidden="true"></span>
-  <b data-t="app"></b>
+  <button type="button" class="name" id="titleBtn" aria-haspopup="dialog"><span class="logo" id="logo" aria-hidden="true"></span><b data-t="app"></b></button>
   <button type="button" id="langBtn" aria-haspopup="dialog"></button>
   <button type="button" id="sizeBtn" data-label="size">Aa</button>
   <button type="button" id="shareBtn" aria-haspopup="dialog" data-label="share"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
@@ -276,7 +280,6 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <p class="vtext" id="vtext"></p>
       <p id="vsrc"></p>
       <button type="button" class="b" id="again" data-t="again" hidden></button>
-      <div class="hope" id="bless" hidden></div>
     </div>
     <div class="act">
       <button type="button" class="go" id="savePic" data-t="savePic"></button>
@@ -285,6 +288,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <p id="sendNote" role="status" hidden></p>
       <button type="button" class="go alt" id="sendAlone" data-t="waAlone" hidden></button>
     </div>
+    <div class="card" id="bless" role="group" aria-labelledby="blessT" hidden></div>
     <div class="card stack"><h3 data-t="findT"></h3>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
@@ -297,11 +301,9 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <p id="why" hidden></p>
       <div id="lOthers" data-t="others" hidden></div>
       <div class="alts" id="vals" role="group" aria-labelledby="lOthers" hidden></div>
-      <details id="allVals"><summary id="allSum"></summary><div class="stack" id="allGrid"></div></details>
       <div class="lab line" id="lWords" data-t="words"></div>
       <p id="wordNote"></p>
       <div class="vals words" id="words" role="group" aria-labelledby="lWords"></div>
-      <details id="allWords"><summary id="allWordSum"></summary><div class="stack" id="wordGrid"></div></details>
       <div class="lab line" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
     </div>
@@ -369,6 +371,16 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <button type="button" class="sheet-x" data-close data-label="close">×</button>
   <h2 id="langTitle" data-t="app"></h2>
   <div class="grid3" style="width:100%"><button type="button" class="b" data-lang="zh">中文</button><button type="button" class="b" data-lang="en">English</button><button type="button" class="b" data-lang="ms">Malay</button></div>
+</div></div>
+
+<div id="titleDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="logoT" hidden><div class="sheet-card">
+  <button type="button" class="sheet-x" data-close data-label="close">×</button>
+  <h2 id="logoT" data-t="logoT"></h2>
+  <div class="logobig" id="logoBig" aria-hidden="true"></div>
+  <h3 id="logoName"></h3>
+  <p id="logoMean"></p>
+  <p data-t="logoWhy"></p>
+  <div class="hope"><span class="at ln" id="logoRef"></span><span class="ln" id="logoVerse"></span><span class="ln" id="logoSrc"></span></div>
 </div></div>
 
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden><div class="sheet-card">
