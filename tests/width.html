@@ -35,6 +35,7 @@
       check(d, at + "make");
       for (var o of ["#proms", "#great", "#ready"]) { $(o).open = true; await wait(25); check(d, at + o); if (o === "#proms") { tap("#promList [data-prom]"); check(d, at + "one promise"); } if (o === "#great") for (var g of ["palms", "supper", "again"]) { tap("#greatList [data-day=" + g + "]"); check(d, at + g); tap('#greatList [data-day=""]'); } if (o === "#ready") { tap("#readyList [data-fam]"); check(d, at + "one value"); } $(o).open = false; }
       $("#order").closest("details").open = true; check(d, at + "tiles in the set");
+      for (var f of ["d-water", "v-courage", "d-temple"]) { d.defaultView.location.hash = "#tile-" + f; await wait(120); check(d, at + "verses of " + f); var y = d.querySelectorAll("#find details"); for (var z of [0, y.length - 1]) { y[z].open = true; await wait(20); } check(d, at + "books of " + f); tap("#find [data-verse]"); check(d, at + "verse of " + f); }
       for (var l of ["row", "wall", "square"]) { tap('[data-l="' + l + '"]'); check(d, at + l); }
       w.location.hash = "#v-12-1-6-auto-square"; await wait(90); if ($("#bless").hidden) { bad++; out.textContent += at + "no blessing under 2 Kings 1:6\n"; } check(d, at + "blessing"); w.location.hash = "#v-19-119-105-auto-square"; await wait(60);
       /* book, chapter and verse on one row for every book, with three figures in both, the name whole and the row as high as ever */
