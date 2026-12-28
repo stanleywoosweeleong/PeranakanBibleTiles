@@ -7,8 +7,8 @@ async function boot(lang,hash){const errs=[],vc=new VirtualConsole();vc.on('jsdo
   return{w,errs,q:s=>w.document.querySelector(s),t:s=>w.document.querySelector(s).textContent}}
 (async()=>{
   const keys=Object.keys(AVB),per={};keys.forEach(k=>{const b=k.split('-')[0];per[b]=(per[b]||0)+1});
-  ok(keys.length>=125&&keys.length<=1000,'number of verses');for(const b in per)ok(per[b]*2<=CN[b-1].reduce((a,c)=>a+c),'half of book '+b);
-  for(const k of keys){const s=AVB[k];ok(s===s.trim()&&!/\.\.\.|\s\s|\d|["']/.test(s)&&/^[A-Z“a-z]/.test(s),'words of '+k)}
+  ok(keys.length>=151&&keys.length<=1000,'number of verses');for(const b in per)ok(per[b]*2<=CN[b-1].reduce((a,c)=>a+c),'half of book '+b);
+  for(const k of keys){const s=AVB[k];ok(s===s.trim()&&!/\.\.\.|\s\s|\d|["']/.test(s)&&/^[A-Z“‘a-z]/.test(s),'words of '+k)}
   const p=await boot('ms','#v-43-3-16-auto-square');
   ok(p.t('#vtext')===AVB['43-3-16']&&/^Allah begitu mengasihi/.test(p.t('#vtext')),'John 3:16 in AVB');ok(p.t('#vsrc')===T.ms.srcAvb&&/^AVB/.test(p.t('#vsrc'))&&p.q('#vtext').lang==='ms','AVB is named');
   const wa=decodeURIComponent(p.q('#sendSet').href);ok(wa.includes(AVB['43-3-16']+'\n('+T.ms.srcAvb+')'),'WhatsApp text names AVB');

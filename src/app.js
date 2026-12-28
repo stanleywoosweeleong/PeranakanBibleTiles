@@ -203,7 +203,8 @@ function toggleWord(k) {
   S.words = a.map(function (w, j) { return [at[w] === undefined ? 1e4 + j : at[w], w]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); drawMake();
 }
 /* all values in their groups; b makes one button */
-function grouped(b) { return VT.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.g[i]) + '</div><div class="vals">' + g.map(b).join("") + "</div>"; }).join(""); }
+var OWN = VT.GROUPS.slice(0, 6), OWNS = [].concat.apply([], OWN).length;     /* the great days have a list of their own */
+function grouped(b) { return OWN.map(function (g, i) { return '<div class="lab">' + esc(t.g[i]) + '</div><div class="vals">' + g.map(b).join("") + "</div>"; }).join(""); }
 /* the verse before or after, across chapters and books; null at Genesis 1:1 and Revelation 22:21 */
 function beside(d) {
   var b = S.b, c = S.c, v = S.v + d;
@@ -256,7 +257,7 @@ function buildStatic() {
   $("#langBtn").textContent = t.code;
   $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
   $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
-  fam = prom = null; $("#readyList").innerHTML = $("#promList").innerHTML = "";
+  fam = prom = day = null; $("#readyList").innerHTML = $("#greatList").innerHTML = $("#promList").innerHTML = "";
   $("#creedPic").src = src("d-cross"); $("#logo").innerHTML = pic("v-love"); $("#titleBtn").setAttribute("aria-label", t.app + (lang === "zh" ? "：" : ": ") + t.logoT); drawTitle(); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
   $("#ks3").innerHTML = setPic([["b4", "k43", "b3"]], { pad: 0 }); $("#k43").textContent = "43 = " + names[42];
   $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + pic("f" + d) + d + morse(d) + "</div>"; }).join("");
@@ -282,7 +283,7 @@ function valueLine(k) {
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
 function readyShow() {
-  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: VT.VALUES.length })) + "</button>" :
+  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: OWNS })) + "</button>" :
     grouped(function (k) { return '<button type="button" data-fam="' + k + '">' + pic("v-" + k) + esc(soft(t.v[k])) + "</button>"; });
 }
 /* a promise first, then its verses; prom is the promise being looked at */
@@ -292,6 +293,21 @@ function promShow() {
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
+/* the great days in the order of the Gospel; day is the one being looked at. A verse opens with the tile of its day in the set */
+var day = null;
+function greatShow() {
+  var g = day && MATCH.GREAT[day];
+  $("#greatList").innerHTML = g ? '<div class="nowval">' + pic(g.tile) + "<p><b>" + esc(t.gd[day][0]) + "</b>" + esc(t.gd[day][1]) + '</p></div><div class="grid2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-day="">' + esc(t.greatBack) + "</button>" :
+    "<p>" + esc(t.greatPick) + '</p><div class="vals">' + Object.keys(MATCH.GREAT).map(function (k) { return '<button type="button" data-day="' + k + '">' + pic(MATCH.GREAT[k].tile) + esc(t.gd[k][0]) + "</button>"; }).join("") + "</div>";
+}
+$("#greatList").onclick = function (e) {
+  var x = e.target.closest("button"); if (!x) return;
+  if (x.dataset.day !== undefined) { day = x.dataset.day || null; greatShow(); $("#great").scrollIntoView({ block: "start" }); return; }
+  var r = x.dataset.go.split("-"), q = MATCH.GREAT[day].tile; $("#great").open = false; day = null; $("#greatList").innerHTML = "";
+  go(+r[0], +r[1], +r[2]); layTile(q); up();
+};
+/* a list lays its own tile with the verse it opens: a word tile among the words, any other in the heart of the set */
+function layTile(id) { var k = id.slice(2); if (id[0] === "d") { if (wordsNow().indexOf(k) < 0) toggleWord(k); } else { S.value = k; drawMake(); } }
 /* the Apostles' Creed: every line with its tile and its verse; a tap opens the verse with that tile in the set */
 var creedNow = "";
 function drawCreed() {
@@ -307,14 +323,15 @@ function drawCreed() {
 }
 var fromCreed = null;
 $("#creed").onclick = function (e) {
-  var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i], k = q[0].slice(2);
+  var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i];
   visit("make"); go(q[1], q[2], q[3]); fromCreed = i;
-  if (q[0][0] === "d") { if (wordsNow().indexOf(k) < 0) toggleWord(k); } else { S.value = k; drawMake(); }
+  layTile(q[0]);
   $("#creedBack").hidden = false;
 };
 $("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
+  if ($("#great").open && !$("#greatList").firstChild) greatShow();
   if (page === "key" && !$("#qlist").firstChild) {
     $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + pic("q-" + k) + "<p><b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span></p></div>"; }).join(""); }).join("");
     $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return "<div>" + pic("d-" + k) + esc(t.d[k]) + "<small>" + String(WORDLIST.MANY[k]).replace(/(\d)(?=\d{3}$)/, "$1,") + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</div>"; }).join("") + "</div>"; }).join("");
@@ -327,7 +344,7 @@ function lists() {
     return "<div><h4>" + esc(t.kinds[x[0]][0]) + "</h4><p>" + esc(t.kinds[x[0]][1]) + '</p><div class="kinds">' + x[1].map(pic).join("") + "</div></div>"; }).join("");
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
-["#bookPick", "#kindPick", "#ready", "#proms"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
+["#bookPick", "#kindPick", "#ready", "#proms", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
 function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); if (G) drawPlay(); }
 function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); if (G) drawPlay(); }
 /* both files at once, and each is shown as it comes */

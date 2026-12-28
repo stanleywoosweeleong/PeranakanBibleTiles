@@ -14,7 +14,8 @@ var GROUPS = [["trinity"],
   ["grace", "mercy", "forgive", "hope", "healing", "light", "truth", "word"],
   ["holy", "justice", "humble", "service", "sacrifice", "obey", "courage", "wisdom"],
   ["faith", "prayer", "worship", "thanks", "caring", "giving", "unity", "mission"],
-  ["sin", "death", "judgment", "atonement", "repentance", "redemption"]];     /* the way of salvation, in its order */
+  ["sin", "death", "judgment", "atonement", "repentance", "redemption"],     /* the way of salvation, in its order */
+  ["christmas", "palms", "supper", "ascension", "pentecost"]];     /* the great days, in the order of the Gospel */
 var VALUES = [].concat.apply([], GROUPS);
 
 /* The promises of God (src/promises.js). A promise tile takes the place of the value tile in the verses that hold the promise. */
@@ -62,7 +63,7 @@ function decode(tiles) {
 /* Drawn by church.js. Every drawing carries its own colours, named after the tile, so any number of tiles can share one picture. */
 var PALE = "#FFFAF0";
 function art(id) { return CHURCH.art(id); }
-/* every design there is: 30 numerals, 66 books, 33 values, the Trinity, 6 on the way of salvation, 5 pieces of clothing, 1 plain, 80 words, 30 promises */
+/* every design there is: 30 numerals, 66 books, 33 values, the Trinity, 6 on the way of salvation, 5 great days, 5 pieces of clothing, 1 plain, 80 words, 30 promises */
 function allIds() {
   var a = []; ["b", "c", "e"].forEach(function (p) { for (var d = 0; d < 10; d++) a.push(p + d); });
   for (var n = 1; n <= 66; n++) a.push(bookId(n));

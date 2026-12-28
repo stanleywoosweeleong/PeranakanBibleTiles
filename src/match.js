@@ -19,8 +19,27 @@ var READY = {
   thanks: "52.5.18 5.26.10 19.100.4 19.107.1", caring: "60.5.7 19.91.4 48.6.2 42.10.34", giving: "47.9.7 47.9.6 42.6.38 44.20.35",
   unity: "19.133.1 51.2.2 49.4.3 43.17.21", mission: "44.1.8 40.4.19 23.52.7 23.6.8",
   sin: "45.3.23 62.1.8 19.51.3 21.7.20", death: "45.5.12 23.40.7 58.9.27 1.3.19", judgment: "66.20.12 47.5.10 44.17.31 21.12.14",
-  atonement: "62.2.2 3.17.11 2.12.13 45.5.11", repentance: "44.3.19 42.15.18 40.4.17 29.2.13", redemption: "60.1.18 19.107.2 48.3.13 49.1.7"
+  atonement: "62.2.2 3.17.11 2.12.13 45.5.11", repentance: "44.3.19 42.15.18 40.4.17 29.2.13", redemption: "60.1.18 19.107.2 48.3.13 49.1.7",
+  christmas: "42.2.7 42.2.11 40.1.23 23.7.14", palms: "43.12.13 40.21.9 42.19.38 38.9.9", supper: "42.22.19 40.26.26 46.11.26 46.10.16",
+  ascension: "44.1.9 42.24.51 41.16.19 60.3.22", pentecost: "44.2.3 44.2.4 44.2.17 29.2.28"
 };
+/* The five great days go by hand only, never by a word: the day's own passages in the Gospels and Acts, the prophecies that the New
+   Testament itself ties to it, and 1 Corinthians 10 and 11 for the Supper. In DAYS the day comes first, since the verse tells of it.
+   In ALSO another tile keeps the first place (joy, peace, worship, a promise) and the day can be chosen beside it. */
+var DAYS = {
+  christmas: "40.1.18 40.1.20 40.1.22 40.2.1 40.2.2 40.2.5 40.2.6 40.2.9 40.2.10 42.1.26 42.1.27 42.1.28 42.1.31 42.1.32 42.1.35 42.2.4 42.2.5 42.2.6 42.2.8 42.2.9 42.2.12 42.2.13 42.2.15 42.2.16 42.2.17 42.2.18 42.2.19 42.2.20 33.5.2 48.4.4",
+  palms: "40.21.2 40.21.3 40.21.4 40.21.7 40.21.8 40.21.10 40.21.11 40.21.15 40.21.16 41.11.2 41.11.3 41.11.7 41.11.8 41.11.9 41.11.10 42.19.30 42.19.31 42.19.34 42.19.35 42.19.36 42.19.37 42.19.39 42.19.40 43.12.12 43.12.14 43.12.15 43.12.16 19.118.25 19.118.26",
+  supper: "42.22.20 40.26.27 40.26.28 40.26.29 41.14.22 41.14.23 41.14.24 41.14.25 42.22.14 42.22.15 42.22.16 42.22.17 42.22.18 46.11.23 46.11.24 46.11.25 46.11.27 46.11.28 44.20.7",
+  ascension: "44.1.2 44.1.10 44.1.12 42.24.50 42.24.52 19.68.18 49.4.8 49.4.10 49.1.20 19.110.1 44.2.34 44.3.21 44.7.55 44.7.56 58.4.14 58.8.1 58.9.24 43.3.13 43.6.62 43.16.28 43.20.17",
+  pentecost: "44.2.1 44.2.2 44.2.5 44.2.6 44.2.11 44.2.16 44.2.18 44.2.33 44.2.39 44.1.4 44.1.5 29.2.29 42.24.49 40.3.11 41.1.8 42.3.16 43.7.39 43.16.7 44.11.15 44.11.16"
+};
+var ALSO = {
+  christmas: "42.2.10 42.2.14 40.1.21 40.2.11 43.1.14 50.2.7 23.9.6", palms: "40.21.5", supper: "46.10.17 44.2.42",
+  ascension: "44.1.11 58.10.12 58.1.3", pentecost: "44.1.8 44.2.38"
+};
+/* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before */
+var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
+  friday: ["v-sacrifice", "43.19.18 43.19.30 23.53.6"], easter: ["d-tomb", "40.28.6 42.24.6 46.15.20"], ascension: ["v-ascension", "44.1.9 42.24.51 41.16.19"], pentecost: ["v-pentecost", "44.2.3 44.2.4 29.2.28"], again: ["q-again", "44.1.11 43.14.3 66.22.20"] };
 /* Sin, Death and Judgment never stand alone: each names a verse of hope beside it */
 var HOPE = { sin: [45, 6, 23], death: [46, 15, 57], judgment: [43, 5, 24] };
 var MORE = {
@@ -89,7 +108,7 @@ function way(s) {
   return out;
 }
 var HAND = {};     /* verse -> values, best first */
-[READY, MORE].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
+[READY, DAYS, MORE, ALSO].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
 
 /* words that look like a value but are not one here */
 var SKIP = [
@@ -167,12 +186,13 @@ function read(s) {
   return kept.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
 }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14" };
+var SIGN = { joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */
 var SPIRIT = /\bHoly Ghost\b|\bSpirit\b|\bholy spirit\b|\bspirit of (?:God|the LORD|the Lord)\b/, NOTSPIRIT = /God is a Spirit|departed from|blasphem|to lie to|to tempt the Spirit|resist the|done despite|vexed his|bear record in heaven|having not the Spirit|offered them money|[Ww]hich way went/;
 function spirit(s) { return SPIRIT.test(s) && !NOTSPIRIT.test(s); }
-return { HOPE: HOPE, spirit: spirit, READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
+Object.keys(GREAT).forEach(function (k) { GREAT[k] = { tile: GREAT[k][0], at: refs({ x: GREAT[k][1] }).x }; });
+return { HOPE: HOPE, GREAT: GREAT, spirit: spirit, READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = MATCH;

@@ -72,6 +72,16 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Repentance | 悔改 | Pertaubatan | The road that turns round and comes home to the father’s house | Luke 15:20 | Acts 3:19 | Luke 15:18, Matthew 4:17, Joel 2:13 |
 | Redemption | 救赎 | Penebusan | The broken chain, for he brake their bands in sunder | Psalm 107:14 | 1 Peter 1:18 | Psalm 107:2, Galatians 3:13, Ephesians 1:7 |
 
+## The great days
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| Christmas | 圣诞节 | Krismas | Four mangers with the swaddling cloth, round the star of Bethlehem | Matthew 2:9 | Luke 2:7 | Luke 2:11, Matthew 1:23, Isaiah 7:14 |
+| Palm Sunday | 棕枝主日 | Minggu Palma | The road laid with garments and palm branches | Matthew 21:8 | John 12:13 | Matthew 21:9, Luke 19:38, Zechariah 9:9 |
+| The Lord’s Supper | 圣餐 | Perjamuan Kudus | One bread, broken, and the cup, on an embroidered Nyonya table cloth | Luke 22:19 | Luke 22:19 | Matthew 26:26, 1 Corinthians 11:26, 1 Corinthians 10:16 |
+| The Ascension | 耶稣升天 | Kenaikan Yesus | The cloud opening over the Mount of Olives | Acts 1:12 | Acts 1:9 | Luke 24:51, Mark 16:19, 1 Peter 3:22 |
+| Pentecost | 五旬节 | Pentakosta | Twelve cloven tongues of fire, and the rushing wind | Acts 2:2 | Acts 2:3 | Acts 2:4, Acts 2:17, Joel 2:28 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24.

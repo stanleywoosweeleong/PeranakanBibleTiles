@@ -32,7 +32,7 @@ function KEYPIC(t, names, VT) {
     two.forEach(function (q, j) { b += text(x + 66, yy + 157 + j * 17, q, Math.min(17, 124 / (q.length * (q.charCodeAt(q.length - 1) > 0x2e7f ? 1 : .6))), { mid: 1, w: 700 }); });
   });
   y += 11 * 178 + 24;
-  [[t.trinTitle, VT.GROUPS[0]], [t.values, [].concat.apply([], VT.GROUPS.slice(1, 5))], [t.g[5], VT.GROUPS[5]]].forEach(function (q) {
+  [[t.trinTitle, VT.GROUPS[0]], [t.values, [].concat.apply([], VT.GROUPS.slice(1, 5))], [t.g[5], VT.GROUPS[5]], [t.g[6], VT.GROUPS[6]]].forEach(function (q) {
     b += text(60, y, q[0], 27, { serif: 1, w: 700, c: "#6B1220" }); y += 24;
     q[1].forEach(function (k, i) { var x = 54 + (i % 6) * 132, yy = y + Math.floor(i / 6) * 156, n = t.v[k]; b += tile("v-" + k, x + 6, yy, 120) + text(x + 66, yy + 141, n, Math.min(18, 126 / (n.length * (n.charCodeAt(0) > 0x2e7f ? 1 : 0.67))), { mid: 1, w: 700 }); });
     y += Math.ceil(q[1].length / 6) * 156 + 28;

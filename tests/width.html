@@ -33,7 +33,7 @@
       f.width = W[b] + w.innerWidth - d.documentElement.clientWidth;     /* a computer's scroll bar takes width that a phone's does not */
       sum.textContent = "Checking " + at + "…"; await wait(30);
       check(d, at + "make");
-      for (var o of ["#proms", "#ready"]) { $(o).open = true; await wait(25); check(d, at + o); if (o === "#proms") { tap("#promList [data-prom]"); check(d, at + "one promise"); } if (o === "#ready") { tap("#readyList [data-fam]"); check(d, at + "one value"); } $(o).open = false; }
+      for (var o of ["#proms", "#great", "#ready"]) { $(o).open = true; await wait(25); check(d, at + o); if (o === "#proms") { tap("#promList [data-prom]"); check(d, at + "one promise"); } if (o === "#great") for (var g of ["palms", "supper", "again"]) { tap("#greatList [data-day=" + g + "]"); check(d, at + g); tap('#greatList [data-day=""]'); } if (o === "#ready") { tap("#readyList [data-fam]"); check(d, at + "one value"); } $(o).open = false; }
       $("#order").closest("details").open = true; check(d, at + "tiles in the set");
       for (var l of ["row", "wall", "square"]) { tap('[data-l="' + l + '"]'); check(d, at + l); }
       w.location.hash = "#v-12-1-6-auto-square"; await wait(90); if ($("#bless").hidden) { bad++; out.textContent += at + "no blessing under 2 Kings 1:6\n"; } check(d, at + "blessing"); w.location.hash = "#v-19-119-105-auto-square"; await wait(60);

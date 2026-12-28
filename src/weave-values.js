@@ -68,6 +68,35 @@ redemption:()=>way('B')+R4([-20.5,20.5].map(a=>at(at(S('M-11 0H11','#F3E6CC',11)
 };
 const LINK=()=>`<rect x="-17" y="-10" width="34" height="20" rx="10" fill="none" stroke="#F3E6CC" stroke-width="10"/><rect x="-17" y="-10" width="34" height="20" rx="10" fill="none" stroke="${C.iron}" stroke-width="6.600"/><rect x="-17" y="-10" width="34" height="20" rx="10" fill="none" stroke="${C.sage}" stroke-width="1.300"/>`;
 Object.keys(Z).forEach(k=>T['v-'+k]=Z[k]);
+/* ---- the great days: a royal purple edge, with the lozenges of a Peranakan silver belt set in it ---- */
+const day=(k,fill)=>field('grape','gold',k,fill||'white')+R4([-45,-30,-15,0,15,30,45].map(x=>P(`M${x-5} -95L${x} -97.600L${x+5} -95L${x} -92.400Z`,x%30?'lil':'yel','')).join(''))+quarter('greenL');
+/* the swaddling cloth, folded and bound with its bands, lying on the straw of a manger, seen from the end */
+const manger=()=>MX(P('M12 -3L22 9H15L6 -3Z','earth',W(1.100)))+two([84,66,48],a=>at(P(pet(25,3),a===66?'yel':'gold',W(.8)),0,-15,a))
+ +P('M-19 -18C-22 -31 -14 -39 0 -39C14 -39 22 -31 19 -18Z','white',`stroke="${C.sage}" stroke-width="1.700"`)+MX(S('M0 -38C7 -33 12 -26 13.500 -19','sage',1.500)+S('M0 -32C4 -29 7 -24.500 8 -19','sage',1.500))+S('M-19.500 -26C-9 -21.500 9 -21.500 19.500 -26','rose',2.400)
+ +P('M-27 -20H27L18.500 -2H-18.500Z','crust',W(1.500))+S('M-23.500 -14H23.500M-20.500 -8H20.500','earth',1.500);
+/* one loaf, broken in four, with its crust, on a plate */
+const loaf4=()=>O(0,0,35,'mint',W(1.500))+O(0,0,31,'white','')+R4(P('M-2.200 -2.400L-3.600 -8L-1.800 -13L-3.400 -18.500L-2.200 -27.500A27.500 27.500 0 0 0 -27.500 -2.200L-18 -3.400L-13 -1.800L-8 -3.600Z','crust',W(1.200))+P('M-4.400 -4.600L-5.600 -9L-4 -13.500L-5.600 -18.500L-4.800 -23.600A24 24 0 0 0 -23.600 -4.800L-18 -5.600L-13.500 -4L-9 -5.600Z','honey','')+S('M-8 -20C-13.500 -18 -18 -13.500 -20 -8','cream',1.700));
+const chalice=()=>P('M-11 0H11C9 -4.500 3.400 -5.500 2.800 -10V-15H-2.800V-10C-3.400 -5.500 -9 -4.500 -11 0Z','gold',W(1.200))+O(0,-12.500,3.800,'red',W(.9))+P('M-16 -37C-16 -23 -10 -16 0 -16C10 -16 16 -23 16 -37Z','gold',W(1.400))+P('M-16 -37A16 5 0 0 1 16 -37A16 5 0 0 1 -16 -37Z','yelL',W(1))+P('M-12.500 -37A12.500 3 0 0 1 12.500 -37A12.500 3 0 0 1 -12.500 -37Z','mar','')+S('M-13.500 -28C-7 -24 7 -24 13.500 -28','mar',1.500);
+/* a cloven tongue of fire: two points on one flame */
+const cloven=(k=1)=>P(`M0 0C${-16*k} ${-5*k} ${-18*k} ${-19*k} ${-11*k} ${-29*k}C${-9*k} ${-34*k} ${-9*k} ${-40*k} ${-11*k} ${-46*k}C${-4*k} ${-42*k} ${-1*k} ${-36*k} 0 ${-28*k}C${1*k} ${-36*k} ${4*k} ${-42*k} ${11*k} ${-46*k}C${9*k} ${-40*k} ${9*k} ${-34*k} ${11*k} ${-29*k}C${18*k} ${-19*k} ${16*k} ${-5*k} 0 0Z`,'red',W(1.300))+P(`M0 ${-3*k}C${-9*k} ${-6*k} ${-11*k} ${-16*k} ${-6.500*k} ${-25*k}C${-4*k} ${-20*k} ${-1.500*k} ${-19*k} 0 ${-14*k}C${1.500*k} ${-19*k} ${4*k} ${-20*k} ${6.500*k} ${-25*k}C${11*k} ${-16*k} ${9*k} ${-6*k} 0 ${-3*k}Z`,'yel','');
+/* a garment spread on the road, with its hem and its batik flowers */
+const garment=()=>R(-19,-64,38,64,'mar',W(1.500))+R(-15.500,-60.500,31,57,'red','')+S('M-15.500 -56H15.500M-15.500 -8H15.500','gold',1.800);
+const D={
+/* Luke 2:7, Matthew 2:9: the manger and the swaddling cloth, four times round the star */
+christmas:()=>day('A')+P(FA(83,19,6),'navy','')+n(manger(),41,1.130)+even(8,a=>a%90?at(P('M0 0L-6.500 -13L0 -48L6.500 -13Z','yel',W(1.100)),0,0,a):'')+even(8,a=>a%90?'':at(P('M0 0L-8.500 -12L0 -35L8.500 -12Z','gold',W(1.200)),0,0,a))+even(8,a=>at(S('M0 -8V-27','yelL',1.300),0,0,a))+O(0,0,7.500,'white',W(1))+O(0,0,3.600,'yel')+d(MX(at(leaf(19,6,'greenL'),0,-58,58))+at(mel(.920),0,-66),0),
+/* John 12:13, Matthew 21:8: garments spread as a road, and branches cut from the palms laid upon them */
+palms:()=>day('A')+n(garment(),20)+n([0,1,2,3].map(i=>MX(at(leaf(25,5.200,i%2?'greenL':'green'),0,-6-i*14,46))).join('')+S('M0 0V-58','greenL',3)+at(leaf(16,5,'greenL'),0,-46),20)
+ +d(at(palm(48),0,0)+at(rose(.420,'rose','red'),0,-2),30)+O(0,0,24,'gold',W(1.400))+O(0,0,20.500,'white')+star('red','gold',.940),
+/* Luke 22:19-20: one bread, broken, and the cup, on an embroidered cloth */
+supper:()=>day('A')+R4(Array.from({length:9},(_,i)=>O(-60+i*15,-68,8,'red',W(1))+O(-60+i*15,-68.500,3.400,'cream')).join(''))+R(-68,-68,136,136,'cream',`stroke="${C.red}" stroke-width="2.400"`)+S(sq(62.500),'gold',1.500)+d(at(bunch(),0,-41,0,.760)+S('M0 -34V-43','green',2.600)+MX(at(leaf(19,6.600),0,-36,62)),0)+loaf4()+n(at(chalice(),0,0,0,.640),36),
+/* Acts 1:9, 12: over the mount called Olivet the cloud opens, and receives him out of their sight */
+ascension:()=>day('B')+n(two([33,22,11,0],a=>at(P(pet(58,3.800,.75),a%22?'yel':'gold',W(.8)),0,-2,a))+MX(P('M8 -37C4 -44 8 -52 15 -52C16 -60 27 -63 32.500 -56C40 -57 44 -49 40 -43C40 -37 34 -34 29 -35C23 -31 12 -31 8 -37Z','white',W(1.300))+S('M15 -40C17 -45 23 -46 26 -42M27 -47C31 -51 36 -48 35 -43','sky',1.900)),25)
+ +d(N.olive(),30,1.040)+n(P('M-23 0C-22 -17 -13 -27 0 -27C13 -27 22 -17 23 0Z','greenL',W(1.400))+S('M-15.500 -4C-13 -14 -8 -20 0 -20C8 -20 13 -14 15.500 -4','cel',1.500),25,1)+O(0,0,24,'green',W(1.400))+O(0,0,20.500,'white')+star('greenL','gold',.940),
+/* Acts 2:2-4: a rushing mighty wind, and cloven tongues like as of fire upon the twelve */
+pentecost:()=>day('R')+R4(MX(P(stroke([[3,-27,3],[8,-37,6],[18,-42,7.500],[27,-37,6.500],[28,-28,5],[21,-25,2.400]]),'sky',W(1.100))+S('M7 -33C10 -39 17 -41 23 -38','white',1.500)))
+ +Array.from({length:12},(_,i)=>i%3?at(at(cloven(.740),0,-50),0,0,i*30):'').join('')+R4(at(cloven(.960),0,-41))+eye('red','gold',1.360)
+};
+Object.keys(D).forEach(k=>T['v-'+k]=D[k]);
 /* ---- the promises: the bow of Genesis 9:13 in the four corners, a navy edge ---- */
 const bowF=(fill)=>box(100,'white')+(fill?R(-91,-91,182,182,fill,''):'')+S('M-91 -91H91V91H-91Z','yelD',2)+R4(`<path d="M-100 -96.5H100" stroke="${C.navy}" stroke-width="7"/>`)+h.bow();
 const Q={

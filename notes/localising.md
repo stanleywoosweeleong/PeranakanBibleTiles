@@ -86,7 +86,7 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Jude | Wandering stars and wild waves | even on four sides |
 | Revelation | Alpha and Omega | one centre: one Alpha and Omega |
 
-## The values, the Trinity and the way of salvation
+## The values, the Trinity, the way of salvation and the great days
 
 | Tile | What it is | How it is built |
 |---|---|---|
@@ -130,6 +130,11 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Atonement | A Peranakan door, its lintel and two posts marked with the blood of the lamb, and hyssop beside it | even on four sides |
 | Repentance | The road that turns round and comes home to the father’s house | even on four sides |
 | Redemption | The broken chain, for he brake their bands in sunder | even on four sides |
+| Christmas | Four mangers with the swaddling cloth, round the star of Bethlehem | even on four sides |
+| Palm Sunday | The road laid with garments and palm branches | even on four sides |
+| The Lord’s Supper | One bread, broken, and the cup, on an embroidered Nyonya table cloth | even on four sides |
+| The Ascension | The cloud opening over the Mount of Olives | even on four sides |
+| Pentecost | Twelve cloven tongues of fire, and the rushing wind | even on four sides |
 
 ## The 80 words
 
