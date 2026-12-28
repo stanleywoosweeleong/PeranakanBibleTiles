@@ -10,7 +10,9 @@ from pathlib import Path
 
 root = Path(__file__).parent
 APP_URL = "https://stanleywoosweeleong.github.io/PeranakanBibleTiles/"
-src = lambda n: (root / "src" / n).read_text(encoding="utf-8")
+# the drawings from before the pattern tiles never run in the app, so they stay out of it (tools/slim.js proves that no tile changes)
+slim = json.loads(subprocess.run(["node", "tools/slim.js"], cwd=root, capture_output=True, text=True, check=True).stdout)
+src = lambda n: slim.get(n) or (root / "src" / n).read_text(encoding="utf-8")
 DESC = "Turn any Bible verse into a set of nine Peranakan-style tiles, and read the tiles back. Chinese, English and Malay. Works offline. By Woo Brothers."
 
 
@@ -34,7 +36,7 @@ def page(preview):
 <meta name="apple-mobile-web-app-title" content="Verse Tiles">
 """
     search = '<meta name="claude:search" content="A tool that turns any Bible verse into a set of nine Peranakan-style tiles, like a picture code, and reads the tiles back to the verse. Pick a book, chapter and verse, choose a value tile and a layout, and save the picture. Also a tile code maker, scripture mosaic, verse cipher.">\n' if preview else ""
-    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("i18n-more.js"), src("meanings.js"), src("avb.js"), src("glaze.js"), src("ornament.js"), src("words.js"), src("wordlist.js"), src("books.js"), src("values.js"), src("promises.js"), src("local.js"), src("parts.js"), src("weave-words.js"), src("weave-books.js"), src("weave-values.js"), src("pattern.js"), src("church.js"), src("creed.js"), src("tiles.js"), src("door.js"), src("pdf.js"), src("match.js"), src("keypic.js"), src("app.js")])
+    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};function GONE(){{throw new Error("this drawing is not in the app")}}', src("i18n.js"), src("i18n-more.js"), src("meanings.js"), src("avb.js"), src("glaze.js"), src("ornament.js"), src("words.js"), src("wordlist.js"), src("books.js"), src("values.js"), src("promises.js"), src("local.js"), src("parts.js"), src("weave-words.js"), src("weave-books.js"), src("weave-values.js"), src("pattern.js"), src("church.js"), src("creed.js"), src("tiles.js"), src("door.js"), src("pdf.js"), src("match.js"), src("keypic.js"), src("app.js")])
     assert "</script" not in js
     return f"""<!DOCTYPE html>
 <html lang="zh-Hans">

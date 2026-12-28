@@ -17,7 +17,7 @@ async function boot(lang,hash){const errs=[],vc=new VirtualConsole();vc.on('jsdo
   const p=await boot(l,''),X=T[l];ok(p.q('.creedgo').textContent.includes(X.creedName)&&p.q('#creedPic').src.startsWith('data:'),l+' way in, on the first screen');p.q('.creedgo').click();
   ok(!p.q('#p-creed').hidden&&p.q('#p-make').hidden&&p.t('#p-creed h2')===X.creedName&&p.t('#goBack').includes(X.back)&&p.t('#p-creed .lead')===X.creedLead&&p.q('.nav [aria-current]').dataset.page==='make'&&p.qa('.nav button').length===4,l+' the screen says what it is');
   ok(p.qa('#creed [data-line]').length===17&&p.qa('#creed h3').map(x=>x.textContent).join()===X.creedParts.join(),l+' 17 lines, three parts');
-  ok(p.qa('#creed li')[6].querySelector('p').textContent===X.creedHell&&p.qa('#creed li')[12].querySelector('p').textContent===X.creedCath&&p.qa('#creed p').length===2,l+' two notes');
+  ok(p.qa('#creed li')[6].querySelector('p').textContent===X.creedHell&&p.qa('#creed li')[12].querySelector('p').textContent===X.creedCath&&p.qa('#creed p').length===(l==='ms'?3:2)&&(l!=='ms'||p.qa('#creed p')[2].textContent===X.srcAvb),l+' two notes, and the owner of the AVB under the Malay verses');
   for(let i=0;i<17;i++){const [tile,b,c,v]=C.LINES[i],B=()=>p.q(`#creed [data-line="${i}"]`),s=B().textContent,k=[b,c,v].join('-');
     ok(s.startsWith(C[l][i])&&B().querySelector('img').dataset.id===tile&&s.includes(c+':'+v),l+' line '+(i+1));
     ok(l==='ms'?s.includes(' · AVB')&&s.endsWith(AVB[k]):s.includes(SAY[l][i])&&!s.includes('AVB'),l+' verse of line '+(i+1)+' '+k);

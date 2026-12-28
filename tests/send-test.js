@@ -24,7 +24,7 @@ async function boot(lang,ua,o={}){const log={words:[],share:[],clip:[],down:[],s
   p.tap('#sendAlone');ok(p.log.share.length===2&&!('text' in p.log.share[1])&&p.log.share[1].files.length===1&&p.note()===X.waCopied&&!p.alone(),l+' the picture alone');
   const [w,h]=p.log.size[0];ok(w===1440&&h>w,l+' size '+w+'x'+h);
   /* another verse, another picture, another caption */
-  p.tap('#nextV');ok(p.note()===X.waPick&&!p.alone(),l+' a new verse starts afresh');await wait(+process.env.REST||1100);p.tap('#sendSet');ok(/3-17\.jpg$/.test(p.log.share[2].files[0].name)&&/#v-43-3-17-/.test(p.log.share[2].text)&&!/3:16/.test(p.log.share[2].text)&&(l!=='ms'||/\n\(King James Version\)\n/.test(p.log.share[2].text)),l+' the next verse');
+  p.tap('#nextV');ok(p.note()===X.waPick&&!p.alone(),l+' a new verse starts afresh');await wait(+process.env.REST||1100);p.tap('#sendSet');ok(/3-17\.jpg$/.test(p.log.share[2].files[0].name)&&/#v-43-3-17-/.test(p.log.share[2].text)&&!/3:16/.test(p.log.share[2].text)&&(l!=='ms'||/\n\(King James Version, bahasa Inggeris\)\n/.test(p.log.share[2].text)),l+' the next verse');
   for(const lay of ['row','wall']){p.tap(`[data-l=${lay}]`);await wait(+process.env.REST||1100);const [a,b]=p.log.size.pop();ok(a===1440&&b>a,l+' '+lay+' '+a+'x'+b);p.tap('#sendSet');ok(p.log.share.pop().text.endsWith('-'+lay),l+' '+lay+' in the link')}
   const before=p.log.size.length;for(let i=0;i<4;i++){p.tap('#nextV');await wait(20)}await wait(+process.env.REST||1100);ok(p.log.size.length===before+1,l+' quick swipes draw one picture');
   /* tapped at once: the picture is finished, then handed over; if the phone says too late, one more tap does it */

@@ -10,7 +10,7 @@ t+='\n## The 80 words\n\n'+H;W.GROUPS.flat().forEach(k=>t+=row('d-'+k,E.d[k],E.d
 t+='\n## The 30 promises\n\n'+H;P.ids.forEach(k=>t+=row('q-'+k,E.q[k],'its sign in the field, the bow of Genesis 9:13 in the corners'));
 fs.writeFileSync(path.join(root,'notes/localising.md'),`# What makes each tile Peranakan, and what stays as Scripture has it
 
-The owner, 28 December 2026: "Since you have understood the concept, please proceed to do all if not most. Only those strictly should be the Scriptures that hard to be localised stays." And, of the first localised set: "We are trying to avoid  simply putting some drawings on the tile and call it a day. Real Peranakan descendants will know it."
+The rule: every tile is localised to Peranakan life, Malacca first, unless Scripture itself fixes the sign. A tile is a true pattern that a Peranakan home could have had, never a drawing set on a tile.
 
 Made by \`tools/make_local_notes.js\`. Drawings: \`src/pattern.js\`, \`src/parts.js\`, \`src/weave-*.js\`. Sources: \`notes/peranakan-research.md\`. How a pattern is built: \`notes/church-design-standard.md\`, "Pattern, not picture".
 

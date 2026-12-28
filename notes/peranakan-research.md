@@ -37,7 +37,7 @@
 5. Redrawn 28 Dec 2026 with fewer, larger shapes, because it was too busy inside a whole verse. Tried and dropped: a four-way kebaya that looked like a starfish when small, and a checked cloth that looked Scottish.
 
 ## Localising (28 Dec 2026)
-Asked by the owner: tiles that belong to the Peranakan homes of Malacca. Looked at on screen, not in person.
+Tiles that belong to the Peranakan homes of Malacca. Looked at on screen, not in person.
 
 - **Hibiscus, bunga raya**: a motif on nyonya kebaya of the 1950s, printed and embroidered; the museum text says it was common in Singapore and the Federation. Pictures looked at. [21][22]
 - **Rose**: cutwork and coloured sprays on kebaya; cabbage roses and rosebuds in beadwork. [23][24][25]

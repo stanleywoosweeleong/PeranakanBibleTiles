@@ -1,6 +1,6 @@
 # The word tiles
 
-The owner’s rule for every tile (28 December 2026): "As long as the tiles bring meaning, edifying meaning, loyal to Christian faith, Apostle creed, zero cult imagery, we will be in good shape."
+The rule for every tile: an edifying meaning, true to the Christian faith and the Apostles’ Creed, with no cult imagery.
 
 Made by `tools/make_notes.js` from `src/wordlist.js`. The app lays at most three of them (six on a long verse) when the King James text of the verse says the word, the rarest first. It lays none on a verse of killing, idols or uncleanness.
 

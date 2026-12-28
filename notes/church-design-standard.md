@@ -1,10 +1,10 @@
 # The design guide for every tile
 
-The tiles are inspired by the Peranakan art deco installation in the church. The owner, 28 December 2026: "I proposed we design our own tiles close to the design principles. There is no limitations of we must comply to them." So this page is a guide, and the set must read as one family.
+The tiles are inspired by the Peranakan art deco installation in the church. The app has tiles of its own, close to those design principles but not bound by them. So this page is a guide, and the set must read as one family.
 
-He added: "Many of your designs are excellent, hopefully you will be able to get them 'merge' into the new directive." So today's signs stay, with their verses, their raised ivory lines and soft glaze, on a light ground and in the church's clear colours. A sign that works only once (Nehemiah's wall, the cross with the crown of thorns, the lamp) keeps the centre, and the church's frame, scrolls and corners carry the pattern; the others stand four times round a centre.
+The signs of the first set stay, with their verses, their raised ivory lines and soft glaze, on a light ground and in the church's clear colours. A sign that works only once (Nehemiah's wall, the cross with the crown of thorns, the lamp) keeps the centre, and the church's frame, scrolls and corners carry the pattern; the others stand four times round a centre.
 
-Read from his photos of the four tiles, the stairs, the wall and the doors, at full size. New tiles should sit beside them as one family. They are new drawings: never trace or copy the church's four.
+New tiles should sit beside the installation's as one family. They are new drawings: never trace or copy the installation's own.
 
 1. **Four times round a centre.** The sign stands four times, on the sides or on the corners, turned a quarter each time, always pointing outward from a small centre. A single flower may take the centre itself. Nothing seems to spin, and no ring of many equal rays.
 2. **White or cream ground.** No dark discs, no gold metal, no black.
@@ -15,7 +15,7 @@ Read from his photos of the four tiles, the stairs, the wall and the doors, at f
 7. **Fillers** are scrolls with a rolled head, small round beads, single drops and leaves. They keep clear of the sign.
 8. **Plain tiles belong to the pattern.** On the church's wall about half the places are plain maroon or plain sage, on a white joint, stepping down in diagonals. A whole verse is laid the same way: number and sign tiles together, plain tiles round them and in the free places.
 9. **The code stays readable.** Petals count the number. The beads and bars stand in the border on all four sides: maroon on yellow for the book, cream on maroon for the chapter, white on navy for the verse.
-10. **His other rules hold:** solemn, no cartoon, true to the Christian faith and the Apostles' Creed, no cult imagery, no lotus, no animals but the church's doves, no faces.
+10. **The other rules hold:** solemn, no cartoon, true to the Christian faith and the Apostles' Creed, no cult imagery, no lotus, no animals but the church's doves, no faces.
 
 The door panels use another hand: flowers with a fine gold line round every petal on maroon or dark green. That suits the clothing tiles, not the signs.
 
@@ -25,7 +25,7 @@ The names were given by people, not by Scripture, and the app must say so.
 
 | Flower | Christian name | Source | Tile it could serve |
 |---|---|---|---|
-| Caladium bicolor, keladi | Heart of Jesus | NParks Flora & Fauna Web. The heart is the leaf; the flower is small and rarely seen | The Word (his choice) |
+| Caladium bicolor, keladi | Heart of Jesus | NParks Flora & Fauna Web. The heart is the leaf; the flower is small and rarely seen | The Word |
 | Passiflora | Passion flower: the corona is the crown of thorns, three stigmas the nails, five anthers the wounds, ten petals and sepals the faithful apostles | Kew Science blog | Sacrifice |
 | Kaempferia rotunda and K. galanga (cekur, 沙姜) | Resurrection lily. K. rotunda flowers straight from the ground while it has no leaves | NParks Flora & Fauna Web | The promise Resurrection |
 | Peristeria elata | Holy Ghost orchid, dove orchid | NParks Flora & Fauna Web | The promise The Holy Spirit |
@@ -34,10 +34,10 @@ The names were given by people, not by Scripture, and the app must say so.
 Left out: names of devotion to a saint, and Rose of Sharon as a fixed plant, because no one is sure which flower Song of Solomon 2:1 means.
 
 ## Peranakan, since 28 December 2026
-The owner asked for every tile to be localised, Malacca first. The composition above stays; the plants, the things of the home and the borders became Peranakan. See `localising.md`.
+Every tile is localised, Malacca first. The composition above stays; the plants, the things of the home and the borders became Peranakan. See `localising.md`.
 
 ## Pattern, not picture (28 December 2026)
-The owner, after the Peranakan set went live: "I thought many of the Peranakan tiles are in Symmetric but the grape is clearly now. We are trying to avoid  simply putting some drawings on the tile and call it a day. Real Peranakan descendants will know it." ("now" read as "not".)
+The rule: real Peranakan tiles are even on all sides, so each tile is a pattern, and a drawing set in the middle of a tile is not enough.
 
 Measured with `tools/check_symmetry.js`: besides the numbers only about 20 of the tiles were even on all four sides. The rest were one picture in a ring.
 
@@ -48,7 +48,7 @@ How the real ones are built (Malacca-made tiles in Garland Magazine; Science Cen
 4. A corner carries a quarter flower that closes when four tiles are laid together.
 5. Petals lie evenly, every second one on top, so nothing seems to spin.
 6. A thing that Scripture makes one (the cross, the Trinity) keeps the centre, and the pattern grows round it.
-Drawn in `src/pattern.js`, `src/parts.js` and `src/weave-*.js`. The owner answered the samples on 28 December 2026: "Yes, redraw them all". All 252 tiles are drawn this way and the app shows them; `PATTERNS=0` shows the set before.
+Drawn in `src/pattern.js`, `src/parts.js` and `src/weave-*.js`. All 252 tiles are drawn this way and the app shows them; `PATTERNS=0` shows the set before.
 7. Four pictures turned round a centre are still pictures. Take a thing by its parts: the house by its fanlights, shutters and roof tile ends; the cups by one shared rim; the ship by sails on one keel with waves curling between.
 8. Few shapes, drawn large, with air round them. Look at the whole verse at phone size before calling a tile done.
 9. Every tile carries the same quarter jasmine in its corners, slim petals lying apart, seen from above. No cupped, layered petals in a corner: laid together they look like a lotus.

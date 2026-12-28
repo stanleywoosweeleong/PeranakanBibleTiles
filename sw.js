@@ -8,7 +8,8 @@
    The app (words, pictures and logic) is inside index.html. The Bible text is
    in text/*.txt, kept in a cache of its own: it is fetched once and never
    again, however often the app is updated. To correct the text, give the files
-   a new number (kjv-2.txt) here, in src/app.js and in tools/make_text.py. */
+   a new number (kjv-2.txt) in src/app.js (FILES) and in tools/make_text.py:
+   this worker reads the names in the page. */
 "use strict";
 
 var CACHE_PREFIX = "verse-tiles-";         /* unique to THIS app — see activate */
@@ -26,15 +27,41 @@ var SHELL = [
   "./icons/verse-tiles-favicon-64.png"
 ];
 
-var TEXT_CACHE = "verse-tiles-text", TEXTS = ["./text/kjv-1.txt", "./text/cuv-1.txt"];
-/* fetch any verse text not kept yet, and drop text files from older numbers */
-function keepText(){
+var TEXT_CACHE = "verse-tiles-text", LINES = 31102;
+/* a fetch that gives up: one file that never arrives must not hold back the others */
+function timed(url, how, ms){
+  return new Promise(function(ok, no){
+    var t = setTimeout(function(){ no(new Error("too slow")); }, ms);
+    fetch(url, how).then(function(r){ clearTimeout(t); ok(r); }, function(e){ clearTimeout(t); no(e); });
+  });
+}
+/* the Bible texts that a page asks for, by the names that stand in it */
+function named(html){
+  var out = []; (html.match(/text\/(?:kjv|cuv)-\d+\.txt/g) || []).forEach(function(n){ var u = new URL("./" + n, self.location.href).href; if (out.indexOf(u) < 0) out.push(u); });
+  return out;
+}
+/* one Bible text, stored only when every verse is in it: a cut file or a wrong page would otherwise stay for good */
+function fetchText(u){
+  return fetch(u).then(function(res){
+    if (!res || !res.ok) throw new Error("no text");
+    return res.text().then(function(s){
+      if (s.replace(/\n$/, "").split("\n").length !== LINES) throw new Error("incomplete text");
+      var r = new Response(s, { headers: { "Content-Type": "text/plain; charset=utf-8" } }), copy = r.clone();
+      return caches.open(TEXT_CACHE).then(function(c){ return c.put(u, copy); }).catch(function(){ }).then(function(){ return r; });
+    });
+  });
+}
+function haveTexts(want){
   return caches.open(TEXT_CACHE).then(function(c){
-    var want = TEXTS.map(function(u){ return new URL(u, self.location.href).href; });
-    return Promise.all(want.map(function(u){
-      return c.match(u).then(function(hit){ return hit ? null : fetch(u).then(function(res){ return res.ok ? c.put(u, res) : null; }); });
-    })).then(function(){ return c.keys(); }).then(function(ks){
-      return Promise.all(ks.map(function(k){ return want.indexOf(k.url) < 0 ? c.delete(k) : null; }));
+    return Promise.all(want.map(function(u){ return c.match(u).then(function(hit){ return hit ? null : fetchText(u); }); }));
+  });
+}
+/* fetch any verse text that the kept page needs, and drop text files from older numbers */
+function keepText(){
+  return caches.open(CACHE).then(function(c){ return c.match(INDEX); }).then(function(r){ return r ? r.text() : ""; }).then(function(html){
+    var want = named(html); if (!want.length) return null;
+    return haveTexts(want).then(function(){ return caches.open(TEXT_CACHE); }).then(function(c){
+      return c.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return want.indexOf(k.url) < 0 ? c.delete(k) : null; })); });
     });
   }).catch(function(){ });
 }
@@ -46,20 +73,29 @@ function sameBytes(a, b){
   return true;
 }
 
+/* is this the whole app, and not some other page that came in its place? */
+function isPage(html){ return html.indexOf('id="p-make"') > 0 && /<\/html>/.test(html); }
+
 /* Fetch one file past the HTTP cache and store it. Resolves true only when a
-   copy was already cached and the new one differs. Errors and non-200
-   responses leave the cache alone, so a 404/503 can never replace the app. */
+   copy was already cached and the new one differs. Errors, non-200 responses
+   and pages that are not this app leave the cache alone, so neither a 404/503
+   nor a login page of some Wi-Fi can ever replace the app. A new index.html
+   that needs another Bible text waits until that text is kept: after the
+   "new version" notice the app must open without internet as before. */
 function refresh(url){
-  return fetch(url, { cache: "no-cache" }).then(function(res){
+  return timed(url, { cache: "no-cache" }, url === INDEX ? 60000 : 20000).then(function(res){
     if (!res || !res.ok) return false;
     return caches.open(CACHE).then(function(c){
       return c.match(url).then(function(old){
         return Promise.all([
           old ? old.arrayBuffer() : null,
-          res.clone().arrayBuffer()
+          res.clone().arrayBuffer(),
+          url === INDEX ? res.clone().text() : null
         ]).then(function(b){
+          var html = b[2];
+          if (url === INDEX ? !isPage(html) : /text\/html/.test(res.headers.get("content-type") || "")) return false;
           var changed = !!b[0] && !sameBytes(b[0], b[1]);
-          return c.put(url, res).then(function(){ return changed; });
+          return (changed && html ? haveTexts(named(html)) : Promise.resolve()).then(function(){ return c.put(url, res); }).then(function(){ return changed; });
         });
       });
     });
@@ -67,15 +103,14 @@ function refresh(url){
 }
 
 /* One refresh at a time: several open windows can all send "check" at once.
-   They share the refresh already running instead of each downloading the shell. */
+   They share the refresh already running instead of each downloading the shell.
+   app: whether index.html changed, known without waiting for the icons. */
 var running = null;
 function refreshShell(){
   if (running) return running;
-  running = Promise.all(SHELL.map(refresh)).then(function(changed){
-    return changed[SHELL.indexOf(INDEX)];
-  });
-  var done = function(){ running = null; };
-  running.then(done, done);
+  var app = refresh(INDEX), rest = Promise.all(SHELL.map(function(u){ return u === INDEX ? app : refresh(u); }));
+  var mine = running = { app: app, rest: rest }, done = function(){ if (running === mine) running = null; };
+  rest.then(done, done);
   return running;
 }
 
@@ -105,7 +140,7 @@ function tellWindows(){
 /* install: precache, then take over at once. Safe because the cache name is
    stable — a new worker never strands an open page on a deleted cache. */
 self.addEventListener("install", function(e){
-  e.waitUntil(refreshShell().then(function(changed){
+  var got = refreshShell(); e.waitUntil(got.app.then(function(changed){
     return changed ? markPending() : null;
   }).then(function(){
     // The app must be in the cache before this worker may take over: if index.html
@@ -164,7 +199,7 @@ self.addEventListener("fetch", function(e){
         return fetch(req).then(function(res){
           if (res.ok){
             var copy = res.clone();
-            caches.open(CACHE).then(function(c){ c.put(INDEX, copy); });
+            res.clone().text().then(function(html){ return isPage(html) ? caches.open(CACHE).then(function(c){ return c.put(INDEX, copy); }) : null; }).catch(function(){ });
           }
           return res;
         });
@@ -177,7 +212,7 @@ self.addEventListener("fetch", function(e){
   if (isText){
     e.respondWith(caches.open(TEXT_CACHE).then(function(c){
       return c.match(req).then(function(hit){
-        return hit || fetch(req).then(function(res){ if (res.status === 200) c.put(req, res.clone()); return res; });
+        return hit || fetchText(url.origin + url.pathname);
       });
     }).catch(function(){ return Response.error(); }));
     return;
@@ -201,9 +236,12 @@ self.addEventListener("fetch", function(e){
    every open window so each can offer a reload. */
 self.addEventListener("message", function(e){
   if (e.data !== "check") return;
+  var got = refreshShell();
   e.waitUntil(
-    Promise.all([refreshShell(), takePending(), keepText()]).then(function(r){
-      if (r[0] || r[1]) return tellWindows();
-    })
+    Promise.all([
+      Promise.all([got.app, takePending()]).then(function(r){ return r[0] || r[1] ? tellWindows() : null; }),
+      got.app.then(keepText),
+      got.rest
+    ])
   );
 });

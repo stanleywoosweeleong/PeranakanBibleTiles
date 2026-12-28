@@ -7,6 +7,7 @@
    DOOR.svg({ ... })                                 -> { svg, w, h }, for an <img>, never as inline SVG in the page
      rows     the set as VT.lay gives it: "square" or "wall". One long line ("row") is laid again three to a line.
      ref      "John 3:16"      text   the verse      version  the Bible's name or its credit line, a string or a list of lines
+     hope     { label, ref, text, version }: a verse of hope under it, or nothing
      lang     "zh", "en" or "ms"      px  width of the finished picture (1440)      quality  of the JPEG (.9)
    Works offline: the phone's own fonts, no other file. The words are measured with the same fonts before they are laid. */
 (function (root) {
@@ -157,10 +158,15 @@ function svg(o){
  /* the verse on the plain door panel */
  const tw=full-2*m-110,size=wide(o.text,1,'x'),chars=zh?[...o.text].length*2.1:size*2.05;let vz=chars<60?88:chars<105?76:chars<170?68:chars<260?60:54,vl;
  for(;;vz-=2){vl=lay(o.text,vz,tw,l);if(vz<=30||vl.every(q=>wide(q,vz,l)<=tw))break}
- const lh=vz*(zh?1.56:1.34),cz=lines(o.version).join('').length>46?34:42,cl=[].concat(...lines(o.version).map(q=>lay(q,cz,tw,/[\u4e00-\u9fff]/.test(q)?'zh':'en'))),ph=vl.length*lh+cl.length*cz*1.35+78;
- y+=m;s+=mould(E+m,y,full-2*m,ph,m)+R(E+m,y,full-2*m,ph,'url(#door-panel)')+sunk(E+m,y,full-2*m,ph);
- vl.forEach((q,i)=>{s+=txt(W/2,y+28+vz*(zh?1.06:.98)+i*lh,vz,q,'#FFFBF0',`font-weight="${zh?600:400}"`)});
- cl.forEach((q,i)=>{s+=txt(W/2,y+ph-32-(cl.length-1-i)*cz*1.35,cz,q,'#E8CF9A',/[\u4e00-\u9fff]/.test(q)?`font-weight="600" font-family="${FONT.zh}"`:'letter-spacing=".6"')});
+ const lh=vz*(zh?1.56:1.34),small=v=>{const cz=lines(v).join('').length>46?34:42;return{cz,q:[].concat(...lines(v).map(q=>lay(q,cz,tw,/[\u4e00-\u9fff]/.test(q)?'zh':'en')))}},c1=small(o.version);
+ /* a verse of hope under Sin, Death and Judgment: no larger than the verse, and large enough to read on a phone */
+ const hp=o.hope&&o.hope.text?o.hope:null,hz=Math.max(46,Math.min(56,vz)),hh=hz*(zh?1.5:1.32),hl=hp?lay(hp.text,hz,tw,l):[],c2=small(hp&&hp.version);
+ const ph=vl.length*lh+c1.q.length*c1.cz*1.35+78+(hp?52+hz*1.5+hl.length*hh+c2.q.length*c2.cz*1.35:0);
+ y+=m;s+=mould(E+m,y,full-2*m,ph,m)+R(E+m,y,full-2*m,ph,'url(#door-panel)')+sunk(E+m,y,full-2*m,ph);let c=y+28;
+ const credit=k=>{k.q.forEach(q=>{c+=k.cz*1.35;s+=txt(W/2,c,k.cz,q,'#E8CF9A',/[\u4e00-\u9fff]/.test(q)?`font-weight="600" font-family="${FONT.zh}"`:'letter-spacing=".6"')})};
+ vl.forEach((q,i)=>{s+=txt(W/2,c+vz*(zh?1.06:.98)+i*lh,vz,q,'#FFFBF0',`font-weight="${zh?600:400}"`)});c+=vl.length*lh+18;credit(c1);
+ if(hp){c+=38;s+=`<path d="M${W/2-190} ${f1(c)}H${W/2+190}" stroke="${GOLD}" stroke-width="3"/><path d="M${W/2} ${f1(c-9)}l9 9-9 9-9-9z" fill="${GOLD}"/>`;c+=14;
+  s+=txt(W/2,c+hz*1.05,hz,hp.label+(zh?'：':': ')+hp.ref,'#FBE9C2','font-weight="700"');c+=hz*1.5;hl.forEach((q,i)=>{s+=txt(W/2,c+hz*(zh?1:.92)+i*hh,hz,q,'#FFFBF0',`font-weight="${zh?600:400}"`)});c+=hl.length*hh;credit(c2)}
  y+=ph+m;const H=Math.round(y+E),L=38,w=Math.round(o.px||1440),h=Math.round(w*H/W);
  const defs=flowerDefs()+glassDefs()+Object.keys(GROUND).map(q=>`<radialGradient id="door-b-${q}" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="${GROUND[q][0]}"/><stop offset="1" stop-color="${GROUND[q][1]}"/></radialGradient>`).join('')
   +'<linearGradient id="door-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#372A2D"/><stop offset=".5" stop-color="#4B3C3F"/><stop offset="1" stop-color="#33272A"/></linearGradient><linearGradient id="door-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2B2F"/><stop offset="1" stop-color="#2B1F23"/></linearGradient><linearGradient id="door-slat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
