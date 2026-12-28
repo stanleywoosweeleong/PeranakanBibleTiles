@@ -51,7 +51,7 @@ section.page{display:flex;flex-direction:column;gap:16px}
 .books button img{margin-bottom:4px}
 .books button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
-.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .vals button{border:2.5px solid transparent;border-radius:10px;background:none;padding:4px 2px;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:anywhere}
 .vals button img{margin-bottom:5px}
 .nowval{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
@@ -199,9 +199,9 @@ html[data-page=play] main{padding:10px 12px 0}
 .first .grid3{width:100%;max-width:400px}
 .first .b{min-height:58px;font-size:1.1rem;color:var(--ink);border-color:var(--gold)}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700}
-html[data-z="2"] .vals,html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
+html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:1fr 1fr}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
 @media(max-width:350px){.top .logo{display:none}}
-@media(min-width:700px){.vals,html[data-z="2"] .vals{grid-template-columns:repeat(8,1fr)}#vals.vals{grid-template-columns:repeat(4,1fr)!important;max-width:420px}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
+@media(min-width:700px){.vals,html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:repeat(6,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
 </style>
 
 <header class="top">
@@ -1430,8 +1430,8 @@ function drawMake() {
   $("#valB").textContent = names[S.b - 1]; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic("v-" + v) + "<p><b>" + esc(t.v[v]) + "</b>" + esc(cur.why) + "</p>";
   $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? "" : t.noVal; $("#why").hidden = !$("#why").textContent;
-  /* the others that fit this verse, at most four; every value stays one tap further, by group */
-  var more = cur.list.filter(function (k) { return k !== v; }).slice(0, 4);
+  /* the others that fit this verse, at most three; every value stays one tap further, by group */
+  var more = cur.list.filter(function (k) { return k !== v; }).slice(0, 3);
   $("#lOthers").hidden = $("#vals").hidden = !more.length;
   $("#vals").innerHTML = more.map(valButton).join("");
   $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
