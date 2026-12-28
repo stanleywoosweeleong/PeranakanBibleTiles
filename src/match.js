@@ -132,7 +132,7 @@ function read(s) {
   return out.filter(function (x) { return x.n >= bar; }).sort(function (a, b) { return b.n - a.n || a.i - b.i; });
 }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", light: "20.6.23", truth: "54.3.15", humble: "22.2.1", service: "43.13.5", sacrifice: "43.19.2", obey: "19.119.35", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.7.9", thanks: "5.26.10", caring: "19.91.4", giving: "47.9.6", unity: "51.2.2", mission: "44.1.8" };
+var SIGN = { joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", humble: "22.2.1", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.7.9", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 return { READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
 })();

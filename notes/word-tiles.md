@@ -1,0 +1,90 @@
+# The word tiles
+
+The owner’s rule for every tile (28 December 2026): "As long as the tiles bring meaning, edifying meaning, loyal to Christian faith, Apostle creed, zero cult imagery, we will be in good shape."
+
+Made by `tools/make_notes.js` from `src/wordlist.js`. The app lays at most three of them (six on a long verse) when the King James text of the verse says the word, the rarest first. It lays none on a verse of killing, idols or uncleanness.
+
+| Tile | 中文 | Malay | What the picture shows, where it is not the word itself |
+|---|---|---|---|
+| Pasture | 草场 | Padang rumput |  |
+| Water | 水 | Air |  |
+| River | 河 | Sungai |  |
+| Rest | 安息 | Rehat |  |
+| Bread | 饼 | Roti |  |
+| Cup | 杯 | Cawan |  |
+| Life | 生命 | Hidup |  |
+| Fig | 无花果 | Ara |  |
+| Olive and oil | 橄榄和油 | Zaitun dan minyak |  |
+| Field | 田地 | Ladang |  |
+| Flower and grass | 花和草 | Bunga dan rumput |  |
+| Fire | 火 | Api |  |
+| Vine | 葡萄树 | Pokok anggur |  |
+| Shepherd and flock | 牧人和羊群 | Gembala dan kawanan |  |
+| Heaven | 天 | Syurga dan langit |  |
+| Sun and morning | 日头和早晨 | Matahari dan pagi |  |
+| Moon | 月亮 | Bulan |  |
+| Star | 星 | Bintang |  |
+| Light | 光 | Terang |  |
+| Night and darkness | 夜和黑暗 | Malam dan kegelapan |  |
+| Cloud | 云 | Awan |  |
+| Wind | 风 | Angin |  |
+| Rain and dew | 雨和露 | Hujan dan embun |  |
+| Well and spring | 井和泉源 | Telaga dan mata air |  |
+| Sea | 海 | Laut |  |
+| Ship | 船 | Kapal |  |
+| Net and fish | 网和鱼 | Jala dan ikan |  |
+| Mountain | 山 | Gunung |  |
+| Rock and stone | 磐石 | Batu |  |
+| Wilderness | 旷野 | Padang gurun |  |
+| Valley | 山谷 | Lembah |  |
+| Way and path | 道路 | Jalan |  |
+| Gate and door | 门 | Pintu gerbang |  |
+| City and wall | 城和城墙 | Kota dan tembok |  |
+| Garden | 园子 | Taman |  |
+| Seed | 种子 | Benih |  |
+| Tree | 树 | Pokok |  |
+| Fruit | 果子 | Buah |  |
+| Harvest | 收割 | Tuaian |  |
+| Thorns | 荆棘 | Duri |  |
+| Leaf | 叶子 | Daun |  |
+| Milk and honey | 奶和蜜 | Susu dan madu |  |
+| Salt | 盐 | Garam |  |
+| Table and feast | 筵席 | Jamuan |  |
+| House of the Lord | 耶和华的殿 | Rumah Tuhan |  |
+| Altar and offering | 坛和祭物 | Mazbah dan persembahan |  |
+| Ark of the covenant | 约柜 | Tabut perjanjian |  |
+| Lamp | 灯 | Pelita |  |
+| Trumpet | 号 | Sangkakala |  |
+| Song and harp | 歌和琴 | Nyanyian dan kecapi |  |
+| Book and writing | 书卷 | Kitab dan tulisan |  |
+| Robe and garment | 衣袍 | Jubah dan pakaian |  |
+| King and crown | 王和冠冕 | Raja dan mahkota |  |
+| Throne | 宝座 | Takhta |  |
+| Sword | 刀剑 | Pedang |  |
+| Shield and refuge | 盾牌和避难所 | Perisai dan perlindungan |  |
+| Yoke | 轭 | Kuk |  |
+| Gold and silver | 金银 | Emas dan perak |  |
+| Jewel and pearl | 宝石和珍珠 | Permata dan mutiara |  |
+| Seal and ring | 印和戒指 | Meterai dan cincin |  |
+| House and builder | 房屋和建造 | Rumah dan pembina |  |
+| Tent | 帐棚 | Khemah |  |
+| Heart | 心 | Hati |  |
+| Wings | 翅膀 | Sayap |  |
+| Tears | 眼泪 | Air mata | The vessel that keeps our tears, Psalm 56:8 |
+| Grave and rising | 坟墓和复活 | Kubur dan kebangkitan |  |
+| Cross | 十字架 | Salib |  |
+| Healing | 医治 | Penyembuhan |  |
+| Washing | 洗净 | Pembasuhan |  |
+| Strength | 力量 | Kekuatan | A strong tower, Proverbs 18:10 |
+| Brothers and sisters | 弟兄姐妹 | Saudara-saudari | A threefold cord, Ecclesiastes 4:12 |
+| Good news | 福音 | Khabar baik | The star over Bethlehem, Luke 2:10 |
+| Work | 工作 | Kerja | The potter’s wheel, Jeremiah 18:3 |
+| Father | 父亲 | Bapa | A great tree with a young one beside it |
+| Children | 儿女 | Anak-anak | Olive plants round the table, Psalm 128:3 |
+| Word and voice | 话语和声音 | Perkataan dan suara | Apples of gold in a silver dish, Proverbs 25:11 |
+| Name | 名 | Nama | The white stone with a new name, Revelation 2:17 |
+| Servant | 仆人 | Hamba | The towel, John 13:4 |
+| Priest | 祭司 | Imam | The breastplate with twelve stones, Exodus 28:21 |
+| People | 百姓 | Umat dan bangsa | The twelve stones of Gilgal, one for each tribe, Joshua 4:20 |
+
+"Hand" has no tile: in the King James text it is mostly part of a saying ("at hand", "into the hand of"), and a hand sign is used by other faiths. "Day" shares the tile Sun and morning.

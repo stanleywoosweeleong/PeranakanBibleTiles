@@ -4,7 +4,7 @@
 (function (root) {
 "use strict";
 var need = function (name, file) { return root[name] || (typeof require === "function" ? require(file) : null); };
-var NUMART = need("NUMART", "./numbers.js"), BOOKART = need("BOOKART", "./books.js"), VALUEART = need("VALUEART", "./values.js");
+var NUMART = need("NUMART", "./numbers.js"), BOOKART = need("BOOKART", "./books.js"), VALUEART = need("VALUEART", "./values.js"), WORDART = need("WORDART", "./words.js"), PROMISEART = need("PROMISEART", "./promises.js"), WORDLIST = need("WORDLIST", "./wordlist.js");
 
 /* ---------- the code ---------- */
 var MORSE = NUMART.MORSE;
@@ -16,7 +16,11 @@ var GROUPS = [["trinity"],
   ["faith", "prayer", "worship", "thanks", "caring", "giving", "unity", "mission"]];
 var VALUES = [].concat.apply([], GROUPS);
 
-/* A set is always nine tiles, three rows of three.
+/* The promises of God (src/promises.js). A promise tile takes the place of the value tile in the verses that hold the promise. */
+var PROMISES = PROMISEART.ids, WORDS = WORDLIST.ids;
+function heart(value) { return (PROMISES.indexOf(value) < 0 ? "v-" : "q-") + value; }
+
+/* The code is always nine tiles, three rows of three.
    Row 1, gold tiles:   book number, two numerals, with the book's own tile between them.
    Row 2, red tiles: chapter.   Row 3, blue tiles: verse.
    The value tile takes the free places of the chapter row, or of the verse row when the chapter has three numerals
@@ -27,8 +31,8 @@ var WEAR = ["sarong", "manek", "kebaya", "kerosang", "pending"];
 function wearOf(b, c, v) { return "w-" + WEAR[(b + c + v) % WEAR.length]; }
 function row(kind, n, value, spare) {
   var d = String(n).split("");
-  if (d.length === 1) { var side = value ? "v-" + value : spare; return [side, kind + d[0], side]; }
-  if (d.length === 2) return [kind + d[0], value ? "v-" + value : spare, kind + d[1]];
+  if (d.length === 1) { var side = value ? heart(value) : spare; return [side, kind + d[0], side]; }
+  if (d.length === 2) return [kind + d[0], value ? heart(value) : spare, kind + d[1]];
   return [kind + d[0], kind + d[1], kind + d[2]];
 }
 function bookId(b) { return "k" + (b < 10 ? "0" : "") + b; }
@@ -46,7 +50,7 @@ function decode(tiles) {
     var m = /^([bce])(\d)$/.exec(t);
     if (m) { s[m[1]] += m[2]; order += m[1]; }
     else if (/^k\d\d$/.test(t)) k = +t.slice(1);
-    else if (/^v-/.test(t)) value = t.slice(2);
+    else if (/^[vq]-/.test(t)) value = t.slice(2);
   });
   if (!/^(bb)?c{1,3}e{1,3}$/.test(order) || (!s.b && !k) || (s.b && k && +s.b !== k)) return null;
   if (s.c[0] === "0" || s.e[0] === "0") return null;
@@ -57,12 +61,12 @@ function decode(tiles) {
 /* Drawn by glaze.js (the glazed clay), ornament.js (flowers, borders), numbers.js, books.js and values.js.
    Every drawing carries its own colours, named after the tile, so any number of tiles can share one picture. */
 var PALE = "#FFFAF0";
-function art(id) { return /^v-/.test(id) ? VALUEART.art(id.slice(2)) : /^[kwp]/.test(id) ? BOOKART.art(id) : NUMART.art(id); }
-/* every design there is: 30 numerals, 66 books, 33 values, the Trinity, 5 pieces of clothing, 1 plain */
+function art(id) { return /^v-/.test(id) ? VALUEART.art(id.slice(2)) : /^d-/.test(id) ? WORDART.art(id.slice(2)) : /^q-/.test(id) ? PROMISEART.art(id.slice(2)) : /^[kwp]/.test(id) ? BOOKART.art(id) : NUMART.art(id); }
+/* every design there is: 30 numerals, 66 books, 33 values, the Trinity, 5 pieces of clothing, 1 plain, 80 words, 30 promises */
 function allIds() {
   var a = []; ["b", "c", "e"].forEach(function (p) { for (var d = 0; d < 10; d++) a.push(p + d); });
   for (var n = 1; n <= 66; n++) a.push(bookId(n));
-  return a.concat(VALUES.map(function (v) { return "v-" + v; }), WEAR.map(function (w) { return "w-" + w; }), ["ps"]);
+  return a.concat(VALUES.map(function (v) { return "v-" + v; }), WEAR.map(function (w) { return "w-" + w; }), ["ps"], WORDS.map(function (w) { return "d-" + w; }), PROMISES.map(function (p) { return "q-" + p; }));
 }
 /* one tile as a stand-alone SVG, sized in millimetres for a printer when mm is given */
 function tileSVG(id, mm) {
@@ -78,10 +82,18 @@ function flowerSVG(d) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox=
 /* square: 3 x 3.  row: the same nine in one line, for a stair or a shelf.
    wall: the square inside a ring, 5 x 5. The ring is dressed from top to bottom: kebaya and brooches above, belts at the
    waist, sarong and beaded slippers below. Four plain tiles stay between them as rests, as on the church's wall. */
-function lay(grid, layout, value) {
-  if (layout === "row") return [grid[0].concat(grid[1], grid[2])];
-  if (layout !== "wall") return grid;
-  var v = "v-" + value, out = [[v, "w-kebaya", "w-kerosang", "w-kebaya", v]];
+/* The word tiles hang above the code, three to a row, in the order of the verse. A short row is filled with the verse's own
+   piece of clothing, as the numbers are. They carry no number, so the code under them reads as it always did. */
+function wordRows(words, wear) {
+  var out = []; for (var i = 0; i < words.length; i += 3) { var r = words.slice(i, i + 3).map(function (w) { return "d-" + w; }); out.push(r.length === 1 ? [wear, r[0], wear] : r.length === 2 ? [r[0], wear, r[1]] : r); }
+  return out;
+}
+function lay(grid, layout, value, words, wear) {
+  var top = wordRows(words || [], wear);
+  if (layout === "row") return [[].concat.apply([], top.concat(grid))];
+  if (layout !== "wall") return top.concat(grid);
+  var v = heart(value), out = [[v, "w-kebaya", "w-kerosang", "w-kebaya", v]];
+  top.forEach(function (r) { out.push(["ps"].concat(r, ["ps"])); });
   grid.forEach(function (r, i) { var s = i === 1 ? "w-pending" : "ps"; out.push([s].concat(r, [s])); });
   return out.concat([[v, "w-sarong", "w-manek", "w-sarong", v]]);
 }
@@ -96,7 +108,7 @@ function setSVG(rows, o) {
 
 var EN = "genesis,exodus,leviticus,numbers,deuteronomy,joshua,judges,ruth,1-samuel,2-samuel,1-kings,2-kings,1-chronicles,2-chronicles,ezra,nehemiah,esther,job,psalms,proverbs,ecclesiastes,song-of-solomon,isaiah,jeremiah,lamentations,ezekiel,daniel,hosea,joel,amos,obadiah,jonah,micah,nahum,habakkuk,zephaniah,haggai,zechariah,malachi,matthew,mark,luke,john,acts,romans,1-corinthians,2-corinthians,galatians,ephesians,philippians,colossians,1-thessalonians,2-thessalonians,1-timothy,2-timothy,titus,philemon,hebrews,james,1-peter,2-peter,1-john,2-john,3-john,jude,revelation".split(",");
 var PARTNAME = { b: "gold-book", c: "maroon-chapter", e: "blue-verse" };
-function fileName(id) { return id === "ps" ? "plain-green" : id[0] === "w" ? "clothing-" + id.slice(2) : id[0] === "k" ? "book-" + id.slice(1) + "-" + EN[+id.slice(1) - 1] : /^v-/.test(id) ? "value-" + id.slice(2) : PARTNAME[id[0]] + "-" + id[1]; }
-var VT = { MORSE: MORSE, VALUES: VALUES, GROUPS: GROUPS, WEAR: WEAR, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, place: place, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: NUMART.flower };
+function fileName(id) { return id === "ps" ? "plain-green" : id[0] === "w" ? "clothing-" + id.slice(2) : id[0] === "k" ? "book-" + id.slice(1) + "-" + EN[+id.slice(1) - 1] : /^v-/.test(id) ? "value-" + id.slice(2) : id[0] === "d" ? "word-" + id.slice(2) : id[0] === "q" ? "promise-" + id.slice(2) : PARTNAME[id[0]] + "-" + id[1]; }
+var VT = { MORSE: MORSE, VALUES: VALUES, GROUPS: GROUPS, WEAR: WEAR, WORDS: WORDS, PROMISES: PROMISES, heart: heart, wearOf: wearOf, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, place: place, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: NUMART.flower };
 if (typeof module !== "undefined" && module.exports) module.exports = VT; else root.VT = VT;
 })(typeof self !== "undefined" ? self : this);

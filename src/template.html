@@ -50,6 +50,9 @@ img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .nowval{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
 .nowval b{display:block;font-size:1.25rem;line-height:1.25;color:var(--maroon)}
 .vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
+.words button[aria-pressed=false] img{opacity:.38}
+.words button small,#dlist small{display:block;font-size:.88rem;font-weight:600}
+#dlist .vals>div{text-align:center;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;content-visibility:auto;contain-intrinsic-size:auto 150px}#dlist .vals img{margin-bottom:5px}
 details{border-top:1.5px solid var(--line);padding-top:10px}
 details.card{border-top:1.5px solid var(--line);padding-top:12px}
 summary{font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
@@ -236,8 +239,13 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <div id="lOthers" data-t="others" hidden></div>
       <div class="alts" id="vals" role="group" aria-labelledby="lOthers" hidden></div>
       <details id="allVals"><summary id="allSum"></summary><div class="stack" id="allGrid"></div></details>
+      <div class="lab" id="lWords" data-t="words"></div>
+      <p id="wordNote"></p>
+      <div class="vals words" id="words" role="group" aria-labelledby="lWords"></div>
+      <details id="allWords"><summary id="allWordSum"></summary><div class="stack" id="wordGrid"></div></details>
       <div class="lab" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
+      <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="stack">
@@ -267,7 +275,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="act"><button type="button" class="go alt" id="undo" data-t="undo"></button><button type="button" class="go alt" id="clear" data-t="clear"></button></div>
     <div class="none" id="noTiles"><b data-t="noTiles"></b><button type="button" class="b" data-page="make" data-t="noMake"></button><button type="button" class="b" data-page="play" data-t="noPlay"></button></div>
     <details class="card" id="bookPick"><summary data-t="pickPic"></summary><div id="bookGrid"></div></details>
-    <details class="card" id="skipPick"><summary data-t="skipWhich"></summary><p data-t="skipWhy"></p><p data-t="lineRule"></p><div class="skips" id="skips"></div></details>
+    <details class="card" id="skipPick"><summary data-t="skipWhich"></summary><p data-t="skipWhy"></p><p data-t="lineRule"></p><div class="skips" id="skips"></div><p data-t="skipMore"></p><div class="skips" id="skips2"></div></details>
   </section>
 
   <section class="page play" id="p-play" hidden></section>
@@ -285,6 +293,8 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="card stack"><h3 data-t="trinTitle"></h3><p data-t="trinText"></p><div class="vlist" id="tlist"></div></div>
     <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><div class="vlist" id="vlist"></div>
     </div>
+    <div class="card stack"><h3 id="promTitle"></h3><p data-t="promKey"></p><div class="vlist" id="qlist"></div></div>
+    <div class="card stack"><h3 id="wordTitle"></h3><p data-t="wordKey"></p><div class="stack" id="dlist"></div></div>
     <div class="card stack"><h3 data-t="clothes"></h3><p data-t="clothesHint"></p><div class="vlist" id="wlist"></div>
       <div class="two"><span id="plain"></span><p data-t="plains"></p></div></div>
     <details class="card"><summary data-t="whyTitle"></summary><p data-t="whyText"></p></details>

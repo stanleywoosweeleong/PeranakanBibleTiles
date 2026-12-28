@@ -1,0 +1,32 @@
+# The church's design: the standard for every tile
+
+The owner, 28 December 2026: "the church has endorsed their original designs and even renovated part of the building for this purpose, so we are trying to match it closely and creating new unique tiles."
+
+Read from his photos of the four tiles, the stairs, the wall and the doors, at full size. New tiles should look as if the same designer made them. They are new drawings: never trace or copy the church's four.
+
+1. **Four times round a centre.** The sign stands four times, on the sides or on the corners, turned a quarter each time, always pointing outward from a small centre. A single flower may take the centre itself. Nothing seems to spin, and no ring of many equal rays.
+2. **White or cream ground.** No dark discs, no gold metal, no black.
+3. **Colours.** Yellow F6DB3C, maroon 6B2231 to red CF3A52, sage 94A78C, deep green 235C4E, slate green 50685F, cream F8E3C3, white FBF8F3, navy 27356C with periwinkle 8E99DD, pale celery C9DBAF. Sky blue 6CCFDB only as a small touch or a thin line. Two or three strong colours to a tile.
+4. **The whole square is used.** A broad coloured border or four coloured corners, then a shaped field inside: hollow corners, a quatrefoil with small steps, a cut-corner square, or one circle. One thin line runs inside the edge of the field.
+5. **Corners** hold a small thing of their own: three drops in green, a leaf pair with a yellow bead, or a fan of thin rays.
+6. **Soft light in flat shapes.** Each shape is flat with a clean edge and glows from its own middle: bright red to maroon, light green to deep green. No bevels, no cast shadows, no outlines but a thin white gap between shapes.
+7. **Fillers** are scrolls with a rolled head, small round beads, single drops and leaves. They keep clear of the sign.
+8. **Plain tiles belong to the pattern.** On the church's wall about half the places are plain maroon or plain sage, on a white joint, stepping down in diagonals. A whole verse is laid the same way: number and sign tiles together, plain tiles round them and in the free places.
+9. **The code stays readable.** Petals count the number. The beads and bars stand in the border on all four sides: maroon on yellow for the book, cream on maroon for the chapter, white on navy for the verse.
+10. **His other rules hold:** solemn, no cartoon, true to the Christian faith and the Apostles' Creed, no cult imagery, no lotus, no animals but the church's doves, no faces.
+
+The door panels use another hand: flowers with a fine gold line round every petal on maroon or dark green. That suits the clothing tiles, not the signs.
+
+## Flowers with Christian names
+
+The names were given by people, not by Scripture, and the app must say so.
+
+| Flower | Christian name | Source | Tile it could serve |
+|---|---|---|---|
+| Caladium bicolor, keladi | Heart of Jesus | NParks Flora & Fauna Web. The heart is the leaf; the flower is small and rarely seen | The Word (his choice) |
+| Passiflora | Passion flower: the corona is the crown of thorns, three stigmas the nails, five anthers the wounds, ten petals and sepals the faithful apostles | Kew Science blog | Sacrifice |
+| Kaempferia rotunda and K. galanga (cekur, 沙姜) | Resurrection lily. K. rotunda flowers straight from the ground while it has no leaves | NParks Flora & Fauna Web | The promise Resurrection |
+| Peristeria elata | Holy Ghost orchid, dove orchid | NParks Flora & Fauna Web | The promise The Holy Spirit |
+| Euphorbia milii | Crown of thorns, Christ plant | NParks Flora & Fauna Web | The word Thorns |
+
+Left out: names of devotion to a saint, and Rose of Sharon as a fixed plant, because no one is sure which flower Song of Solomon 2:1 means.

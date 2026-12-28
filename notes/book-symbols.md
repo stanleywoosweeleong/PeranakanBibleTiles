@@ -1,6 +1,6 @@
 # The sign on each of the 66 book tiles
 
-Chosen for this app, not by the church. Every verse exists in the King James text (the build checks it). Drawings: `src/books.js`. Redrawn 28 December 2026 in the solemn glazed style: no animals, faces or household scenes, so several signs changed.
+Chosen for this app, not by the church. Made by `tools/make_notes.js` from `src/meanings.js`. Every verse exists in the King James text (the build checks it). Drawings: `src/books.js`.
 
 | No. | Book | Sign | 中文 | Malay | Verse |
 |---|---|---|---|---|---|
@@ -21,18 +21,18 @@ Chosen for this app, not by the church. Every verse exists in the King James tex
 | 15 | Ezra | The scroll of the law | 律法书 | Gulungan hukum Taurat | 7:10 |
 | 16 | Nehemiah | The wall of Jerusalem, finished | 耶路撒冷的城墙修完了 | Tembok Yerusalem yang siap dibina | 6:15 |
 | 17 | Esther | The golden sceptre | 金杖 | Tongkat emas raja | 5:2 |
-| 18 | Job | The whirlwind | 旋风 | Angin puting beliung | 38:1 |
+| 18 | Job | Gold tried in the fire | 火炼的精金 | Emas yang diuji dalam api | 23:10 |
 | 19 | Psalms | The harp | 琴 | Kecapi | 33:2 |
 | 20 | Proverbs | Apples of gold in pictures of silver | 金苹果在银网子里 | Buah emas dalam hiasan perak | 25:11 |
-| 21 | Ecclesiastes | A time for everything | 凡事都有定期 | Segala sesuatu ada masanya | 3:1 |
+| 21 | Ecclesiastes | Bread cast upon the waters | 把粮食撒在水面 | Roti yang dilemparkan ke atas air | 11:1 |
 | 22 | Song of Solomon | The pomegranate | 石榴 | Buah delima | 4:3 |
-| 23 | Isaiah | Wings as eagles | 如鹰展翅上腾 | Sayap seperti rajawali | 40:31 |
+| 23 | Isaiah | The new branch from the stem of Jesse | 耶西的根生出的枝子 | Tunas baharu dari tunggul Isai | 11:1 |
 | 24 | Jeremiah | The vessel on the potter’s wheel | 窑匠转轮上的器皿 | Bejana di atas roda tukang periuk | 18:3 |
 | 25 | Lamentations | Tears that run down like water | 流下的眼泪 | Air mata yang mengalir | 1:16 |
-| 26 | Ezekiel | A wheel inside a wheel | 轮中套轮 | Roda di dalam roda | 1:16 |
+| 26 | Ezekiel | The river from the house of the Lord | 从圣所流出来的河 | Sungai dari rumah Tuhan | 47:12 |
 | 27 | Daniel | The windows open toward Jerusalem | 向耶路撒冷打开的窗户 | Tingkap yang terbuka ke arah Yerusalem | 6:10 |
 | 28 | Hosea | Bands of love | 慈绳爱索 | Tali kasih | 11:4 |
-| 29 | Joel | The sun turned dark, the moon to blood | 日头变为黑暗，月亮变为血 | Matahari menjadi gelap, bulan menjadi darah | 2:31 |
+| 29 | Joel | The Spirit poured out | 浇灌下来的灵 | Roh yang dicurahkan | 2:28 |
 | 30 | Amos | The plumbline | 准绳 | Tali unting-unting | 7:8 |
 | 31 | Obadiah | The high place among the stars | 星宿之间的高处 | Tempat tinggi di antara bintang | 1:4 |
 | 32 | Jonah | The great fish | 大鱼 | Ikan besar | 1:17 |
@@ -42,7 +42,7 @@ Chosen for this app, not by the church. Every verse exists in the King James tex
 | 36 | Zephaniah | The lamp that searches Jerusalem | 用灯巡查耶路撒冷 | Pelita yang menyelidiki Yerusalem | 1:12 |
 | 37 | Haggai | The signet ring | 印戒 | Cincin meterai | 2:23 |
 | 38 | Zechariah | The gold lampstand and olive trees | 金灯台和橄榄树 | Kaki pelita emas dan pokok zaitun | 4:2 |
-| 39 | Malachi | The sun with healing wings | 公义的日头 | Matahari dengan sayap penyembuh | 4:2 |
+| 39 | Malachi | The windows of heaven opened | 天上的窗户敞开了 | Tingkap langit yang dibuka | 3:10 |
 | 40 | Matthew | The star of Bethlehem | 伯利恒的星 | Bintang Betlehem | 2:9 |
 | 41 | Mark | The boat on the calmed sea | 风平浪静的船 | Perahu di laut yang tenang | 4:39 |
 | 42 | Luke | The stone rolled away | 石头已经滚开了 | Batu yang telah digolekkan | 24:2 |
@@ -64,9 +64,9 @@ Chosen for this app, not by the church. Every verse exists in the King James tex
 | 58 | Hebrews | The new way through the veil | 从幔子经过的又新又活的路 | Jalan baharu melalui tirai | 10:20 |
 | 59 | James | The early and the latter rain | 秋雨和春雨 | Hujan awal dan hujan akhir | 5:7 |
 | 60 | 1 Peter | The chief corner stone | 房角石 | Batu penjuru | 2:6 |
-| 61 | 2 Peter | The chief corner stone | 房角石 | Batu penjuru | 1 Peter 2:6 |
-| 62 | 1 John | God is love | 神就是爱 | Allah ialah kasih | 4:16 |
-| 63 | 2 John | God is love | 神就是爱 | Allah ialah kasih | 1:3 |
-| 64 | 3 John | God is love | 神就是爱 | Allah ialah kasih | 1:1 |
+| 61 | 2 Peter | The chief corner stone | 房角石 | Batu penjuru | 60:2,6 |
+| 62 | 1 John | God is love | 神就是爱 | Tuhan ialah kasih | 4:16 |
+| 63 | 2 John | God is love | 神就是爱 | Tuhan ialah kasih | 1:3 |
+| 64 | 3 John | God is love | 神就是爱 | Tuhan ialah kasih | 1:1 |
 | 65 | Jude | Wandering stars and wild waves | 流荡的星，海里的狂浪 | Bintang mengembara dan ombak ganas | 1:13 |
 | 66 | Revelation | Alpha and Omega | 阿拉法和俄梅戛 | Alfa dan Omega | 1:8 |
