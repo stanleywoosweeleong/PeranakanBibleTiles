@@ -165,15 +165,15 @@ var open = null, tab = null;
 function openPick(k) {
   open = k; $$("[data-open]").forEach(function (x) { x.setAttribute("aria-expanded", x.dataset.open === k); });
   var p = $("#picker"); p.hidden = !k; if (!k) { p.innerHTML = ""; return; }
-  var shut = '<button type="button" class="b shut" data-shut="1">' + esc(t.close) + "</button>";
+  var shut = '<button type="button" class="b shut" data-shut="1">' + esc(t.close) + "</button></div>";
   if (k === "b") {
     if (tab === null) tab = S.b > 39 ? 1 : 0;
-    p.innerHTML = shut + '<div class="grid2"><button type="button" class="b" data-tab="0" aria-pressed="' + (tab === 0) + '">' + esc(t.ot) + '</button><button type="button" class="b" data-tab="1" aria-pressed="' + (tab === 1) + '">' + esc(t.nt) + "</button></div>" +
+    p.innerHTML = '<div class="pickbar"><button type="button" class="b" data-tab="0" aria-pressed="' + (tab === 0) + '">' + esc(t.ot) + '</button><button type="button" class="b" data-tab="1" aria-pressed="' + (tab === 1) + '">' + esc(t.nt) + "</button>" + shut +
       (tab ? bookButtons(40, 66, S.b) : bookButtons(1, 39, S.b));
   } else {
     var n = k === "c" ? COUNTS[S.b - 1].length : COUNTS[S.b - 1][S.c - 1], s = "";
     for (var i = 1; i <= n; i++) s += '<button type="button" class="b" data-' + k + '="' + i + '" aria-pressed="' + (i === S[k]) + '">' + i + "</button>";
-    p.innerHTML = shut + '<div class="nums">' + s + "</div>";
+    p.innerHTML = '<div class="pickbar">' + shut + '<div class="nums">' + s + "</div>";
   }
 }
 $$("[data-open]").forEach(function (x) { x.onclick = function () { tab = null; openPick(open === x.dataset.open ? null : x.dataset.open); }; });
@@ -219,7 +219,7 @@ document.addEventListener("click", function (e) { var x = e.target.closest("butt
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
-  return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + "<br>" + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</p></div>" + hopeBox(k);
+  return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span></p></div>" + hopeBox(k);
 }
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
@@ -260,7 +260,7 @@ function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
   if ($("#allWords").open && !$("#wordGrid").firstChild) { var on = wordsNow(); $("#wordGrid").innerHTML = wordGroups(function (k) { return wordButton(k, on.indexOf(k) >= 0); }); }
   if (page === "key" && !$("#qlist").firstChild) {
-    $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + pic("q-" + k) + "<p><b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + "<br>" + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</p></div>"; }).join(""); }).join("");
+    $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + pic("q-" + k) + "<p><b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span></p></div>"; }).join(""); }).join("");
     $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return "<div>" + pic("d-" + k) + esc(t.d[k]) + "<small>" + String(WORDLIST.MANY[k]).replace(/(\d)(?=\d{3}$)/, "$1,") + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</div>"; }).join("") + "</div>"; }).join("");
   }
   if (page === "key" && !$("#vlist").firstChild) { $("#tlist").innerHTML = valueLine("trinity"); $("#vlist").innerHTML = VT.GROUPS.slice(1).map(function (g, i) { return "<h4>" + esc(t.g[i + 1]) + "</h4>" + g.map(valueLine).join(""); }).join(""); }
@@ -268,7 +268,7 @@ function lists() {
   if ($("#ready").open && !$("#readyList").firstChild) readyShow();
   if (page === "key" && !$("#blist").firstChild) $("#blist").innerHTML = names.map(function (n, i) { return "<li>" + bookPic(i + 1) + "<p><b>" + (i + 1) + ". " + esc(n) + "</b>" + esc(meaning(i + 1)) + "</p></li>"; }).join("");
   /* what the tiles without a number are for, kind by kind */
-  if ($("#kindPick").open && !$("#kinds").firstChild) $("#kinds").innerHTML = [["v", VT.VALUES.map(function (k) { return "v-" + k; })], ["d", ["d-water", "d-bread", "d-light", "d-shepherd", "d-vine"]], ["q", ["q-withthee", "q-guide", "q-rest", "q-life", "q-notears"]], ["w", VT.WEAR.map(function (k) { return "w-" + k; }).concat("ps")]].map(function (x) {
+  if ($("#kindPick").open && !$("#kinds").firstChild) $("#kinds").innerHTML = [["v", VT.VALUES.map(function (k) { return "v-" + k; })], ["d", ["d-water", "d-bread", "d-light", "d-shepherd"]], ["q", ["q-withthee", "q-guide", "q-rest", "q-life"]], ["w", VT.WEAR.map(function (k) { return "w-" + k; }).concat("ps")]].map(function (x) {
     return "<div><h4>" + esc(t.kinds[x[0]][0]) + "</h4><p>" + esc(t.kinds[x[0]][1]) + '</p><div class="kinds">' + x[1].map(pic).join("") + "</div></div>"; }).join("");
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
@@ -535,7 +535,7 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") clos
 $("#langBtn").onclick = function () { openD($("#langDlg"), this); };
 
 /* share box (Woo Brothers standard) */
-$("#shareUrl").textContent = APP_URL; $("#previewNote").hidden = !PREVIEW;
+$("#shareUrl").textContent = APP_URL.replace("https://", ""); $("#previewNote").hidden = !PREVIEW;
 $("#shareBtn").onclick = function () { var n = false; try { n = !!navigator.share && window.top === window; } catch (e) { } $("#shareMore").hidden = !n; $("#shareStatus").textContent = ""; openD($("#shareDlg"), this); };
 $("#shareCopy").onclick = function () {
   function bad() { $("#shareStatus").textContent = t.copyFail; }
