@@ -9,6 +9,10 @@ Turns any Bible verse into nine Peranakan-style tiles, and reads the tiles back.
 
 **The clothing tiles.** Kebaya, kerosang, silver belt, sarong and beaded slippers, drawn at the end of `src/books.js` from museum pieces (see `notes/peranakan-research.md`). They are ornament and carry no meaning: no frame, no beads along the sides, no single flower in the middle, so they are not mistaken for a numeral, and `decode` skips them. Which piece a verse gets is (book + chapter + verse) modulo 5, so a verse always looks the same. Psalms 100 to 150 have no free place in the nine and get none. The wall layout is dressed from top to bottom and keeps four plain green tiles as rests.
 
+**The Read screen** asks one question at a time: the two gold tiles, the maroon ones, the blue ones. It takes only a tile that can still lead to a real verse and says why when it refuses one. A row ends by itself when nothing more could follow; otherwise the reader says so with the "No more" button, because only the wall can tell verse 1 from verse 16.
+
+**Drawing on the screen:** every tile is an `img` that holds its own colours. Never put a tile into the page as inline SVG: gradients are looked up by name across the whole page, and an iPhone paints nothing when the drawing that holds the name is on a hidden screen (seen 28 Dec 2026). `tests/app-test.js` checks this.
+
 **Build:** `python3 build.py` (needs `segno`). `tools/make_text.py` rebuilds `text/`, `tools/make_art.js` the icons and the 110 printer files in `tiles/`, `tools/make_samples.js` the pictures in `samples/`.
 **Test:** `node tests/code-test.js`, `node tests/offline-test.js`, `node tests/app-test.js` (needs `jsdom`).
 **Publish:** push to `main` with GitHub Pages on. The address stands in `build.py` (`APP_URL`), `manifest.webmanifest` (`id`) and nowhere else. `preview/` and `samples/` are made by the build and the tools and are not kept in the repository.

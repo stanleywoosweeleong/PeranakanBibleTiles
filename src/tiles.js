@@ -188,11 +188,18 @@ function allIds() {
   for (var n = 1; n <= 66; n++) a.push(bookId(n));
   return a.concat(VALUES.map(function (v) { return "v-" + v; }), WEAR.map(function (w) { return "w-" + w; }), ["ps"]);
 }
+/* Every picture carries its own colours, and only the ones it uses. A picture that borrows its colours from another
+   drawing in the page loses them on an iPhone when that drawing is hidden or redrawn. */
+var DEF = {};
+DEFS.replace(/<(\w+) id="([\w-]+)"[^]*?<\/\1>/g, function (m, tag, id) { DEF[id] = m; return m; });
+function defs(body) { var seen = {}, s = ""; body.replace(/url\(#([\w-]+)\)/g, function (m, id) { if (!seen[id]) { seen[id] = 1; s += DEF[id]; } return m; }); return s; }
 /* one tile as a stand-alone SVG, sized in millimetres for a printer when mm is given */
 function tileSVG(id, mm) {
   var size = mm ? ' width="' + mm + 'mm" height="' + mm + 'mm"' : "";
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"' + size + "><defs>" + DEFS + "</defs>" + art(id) + "</svg>";
+  var a = art(id); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"' + size + "><defs>" + defs(a) + "</defs>" + a + "</svg>";
 }
+/* a numeral's flower alone, without its frame */
+function flowerSVG(d) { var a = FLOWER[d](); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-66 -66 132 132"><defs>' + defs(a) + "</defs>" + a + "</svg>"; }
 
 /* ---------- laying a set ---------- */
 /* square: 3 x 3.  row: the same nine in one line, for a stair or a shelf.
@@ -211,12 +218,12 @@ function setSVG(rows, o) {
   var T = 200, g = o.gap == null ? 8 : o.gap, p = o.pad == null ? 16 : o.pad, W = rows[0].length * (T + g) - g + 2 * p, H = rows.length * (T + g) - g + 2 * p, used = {}, body = "";
   rows.forEach(function (r, y) { r.forEach(function (id, x) { used[id] = 1; body += '<use href="#vt-t-' + id + '" x="' + (p + 100 + x * (T + g)) + '" y="' + (p + 100 + y * (T + g)) + '"/>'; }); });
   var syms = Object.keys(used).map(function (id) { return '<g id="vt-t-' + id + '">' + art(id) + "</g>"; }).join("");
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '"' + (o.px ? ' width="' + o.px + '" height="' + Math.round(o.px * H / W) + '"' : "") + (o.attrs || "") + "><defs>" + DEFS + syms + '</defs><rect width="' + W + '" height="' + H + '" fill="' + (o.grout || C.pale) + '"/>' + body + "</svg>";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '"' + (o.px ? ' width="' + o.px + '" height="' + Math.round(o.px * H / W) + '"' : "") + (o.attrs || "") + "><defs>" + defs(syms) + syms + '</defs><rect width="' + W + '" height="' + H + '" fill="' + (o.grout || C.pale) + '"/>' + body + "</svg>";
 }
 
 var EN = "genesis,exodus,leviticus,numbers,deuteronomy,joshua,judges,ruth,1-samuel,2-samuel,1-kings,2-kings,1-chronicles,2-chronicles,ezra,nehemiah,esther,job,psalms,proverbs,ecclesiastes,song-of-solomon,isaiah,jeremiah,lamentations,ezekiel,daniel,hosea,joel,amos,obadiah,jonah,micah,nahum,habakkuk,zephaniah,haggai,zechariah,malachi,matthew,mark,luke,john,acts,romans,1-corinthians,2-corinthians,galatians,ephesians,philippians,colossians,1-thessalonians,2-thessalonians,1-timothy,2-timothy,titus,philemon,hebrews,james,1-peter,2-peter,1-john,2-john,3-john,jude,revelation".split(",");
 var PARTNAME = { b: "gold-book", c: "maroon-chapter", e: "blue-verse" };
 function fileName(id) { return id === "ps" ? "plain-green" : id[0] === "w" ? "clothing-" + id.slice(2) : id[0] === "k" ? "book-" + id.slice(1) + "-" + EN[+id.slice(1) - 1] : /^v-/.test(id) ? "value-" + id.slice(2) : PARTNAME[id[0]] + "-" + id[1]; }
-var VT = { MORSE: MORSE, VALUES: VALUES, WEAR: WEAR, COLORS: C, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, DEFS: DEFS, allIds: allIds, fileName: fileName, flower: function (d) { return FLOWER[d](); } };
+var VT = { MORSE: MORSE, VALUES: VALUES, WEAR: WEAR, COLORS: C, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, DEFS: DEFS, defs: defs, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: function (d) { return FLOWER[d](); } };
 if (typeof module !== "undefined" && module.exports) module.exports = VT; else root.VT = VT;
 })(typeof self !== "undefined" ? self : this);
