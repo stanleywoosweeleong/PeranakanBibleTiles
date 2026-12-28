@@ -66,16 +66,18 @@ function vSrc(x) { return x.state !== "ok" ? "" : x.avb ? t.srcAvb : t.src + (x.
    under the same number, so there the King James words with the same sense are read */
 var ZHSENSE = { "45-16-24": "Erastus the chamberlain of the city saluteth you, and Quartus a brother.", "50-1-16": [50, 1, 17], "50-1-17": [50, 1, 16], "62-5-7": "And it is the Spirit that beareth witness, because the Spirit is truth." };
 function sense(b, c, v) { var z = lang === "zh" && ZHSENSE[[b, c, v].join("-")]; return !TEXT.kjv ? "" : typeof z === "string" ? z : z ? TEXT.kjv[index(z[0], z[1], z[2])] : TEXT.kjv[index(b, c, v)]; }
+/* does this tile stay off the verse (src/unfit.js)? Asked of the verse whose words are read */
+function off(kind, k, b, c, v) { var z = lang === "zh" && ZHSENSE[[b, c, v].join("-")]; return z && typeof z !== "string" ? UNFIT.off(kind, k, z[0], z[1], z[2]) : UNFIT.off(kind, k, b, c, v); }
 /* Which value fits a verse? The verses matched by hand come first, then what the King James words point to (src/match.js).
-   list holds every value that fits, best first; the first is the one the app uses. */
+   Verses where the word is turned round are left out (src/unfit.js). list holds every value that fits, best first; the first is the one the app uses. */
 function autoValue(b, c, v) {
-  var kjv = sense(b, c, v), hand = kjv && lang === "zh" && ZHSENSE[[b, c, v].join("-")] ? [] : MATCH.HAND[[b, c, v].join("-")] || [], found = kjv ? MATCH.read(kjv) : [], list = hand.slice(), said = {};
+  var kjv = sense(b, c, v), hand = kjv && lang === "zh" && ZHSENSE[[b, c, v].join("-")] ? [] : MATCH.HAND[[b, c, v].join("-")] || [], found = kjv ? MATCH.read(kjv).filter(function (x) { return !off("v", x.value, b, c, v); }) : [], list = hand.slice(), said = {};
   found.forEach(function (x) { said[x.value] = x.word; if (list.indexOf(x.value) < 0) list.push(x.value); });
   function why(k) { return k === "spirit" && !promiseHere(k, b, c, v) ? (MATCH.spirit(kjv) ? t.whySpirit : t.whyPick) : t.q[k] ? t.whyProm : hand.indexOf(k) >= 0 ? t.whySet : said[k] ? fill(t.whyWord, { w: said[k] }) : t.whyPick; }
   /* a promise tile is offered only for the verses that hold the promise; the key verse of a value keeps its value first */
   var p = VT.PROMISES.filter(function (k) { return PROMISEART.AT[k].some(function (r) { return r[0] === b && r[1] === c && r[2] === v; }); })[0];
   if (p) list.splice(list.length && READY[list[0]] && READY[list[0]][0].join() === [b, c, v].join() ? 1 : 0, 0, p);
-  if (list.indexOf("spirit") < 0 && MATCH.spirit(kjv) && !WORDLIST.hard(kjv)) list.push("spirit");
+  if (list.indexOf("spirit") < 0 && MATCH.spirit(kjv) && !WORDLIST.hard(kjv) && !off("v", "spirit", b, c, v)) list.push("spirit");
   return list.length ? { value: list[0], why: why(list[0]), list: list, says: why, fits: true } : { value: "word", why: TEXT.kjv ? t.whyNone : "", list: ["word"], says: function (k) { return k === "word" ? t.whyNone : t.whyPick; } };
 }
 /* the name and the meaning of what stands in the heart of the verse: a value or a promise */
@@ -86,9 +88,10 @@ function nm(k) { return t.v[k] || t.q[k]; }
    itself is kept, because a fitting one can be known only once the King James text is there */
 function creedLays(kind, k) { return CREED.LINES.some(function (q) { return q[0] === kind + "-" + k && q[1] === S.b && q[2] === S.c && q[3] === S.v; }); }
 function fitsValue(k, a) { return k === "word" || a.list.indexOf(k) >= 0 || creedLays("v", k); }
-function wordsHere() { return WORDLIST.read(sense(S.b, S.c, S.v)).map(function (x) { return x.id; }); }
+function notHere(k) { return off("d", k, S.b, S.c, S.v); }
+function wordsHere() { return WORDLIST.read(sense(S.b, S.c, S.v), notHere).map(function (x) { return x.id; }); }
 function wordsNow() {
-  var own = TEXT.kjv ? WORDLIST.pick(sense(S.b, S.c, S.v)) : []; if (!S.words) return own;
+  var own = TEXT.kjv ? WORDLIST.pick(sense(S.b, S.c, S.v), notHere) : []; if (!S.words) return own;
   var here = wordsHere(), kept = S.words.filter(function (k) { return here.indexOf(k) >= 0 || creedLays("d", k); });
   return kept.length || !S.words.length ? kept : own;
 }
@@ -171,9 +174,10 @@ function caption() {
 }
 /* Sin, Death and Judgment never go out alone. version: only where it is another Bible than the verse above it */
 function hopeFor() { var r = MATCH.HOPE[current().value]; return !r || r.join() === [S.b, S.c, S.v].join() ? null : besideIt(t.hopeC, r); }
-/* a blessing goes with The Word where no value, promise or sign fits the verse itself (src/bless.js). Never with a verse of hope */
+/* a blessing goes with The Word where no value, promise or sign fits the verse itself (src/bless.js). Never with a verse of hope,
+   and never beside killing, idols or evil, where it could read as if the deed were blessed */
 function blessFor() {
-  if (!TEXT.kjv || current().value !== "word" || autoValue(S.b, S.c, S.v).fits) return null;
+  if (!TEXT.kjv || current().value !== "word" || autoValue(S.b, S.c, S.v).fits || WORDLIST.hard(sense(S.b, S.c, S.v)) || UNFIT.turned(S.b, S.c, S.v)) return null;
   var r = BLESS.pick(index(S.b, S.c, S.v), [S.b, S.c, S.v]), h = besideIt(t.bless, r); return h.text ? h : null;
 }
 function besideIt(label, r) {
@@ -189,7 +193,7 @@ function fromHash(h) {
 }
 /* The tiles of this verse that other verses have too, straight under the verse: one tap opens the list. Four rows, the rest folded in.
    The Word only where the verse itself speaks of it, not where it stands because nothing else fits. NMANY: tools/count_values.js */
-var NMANY = {trinity:11,love:524,joy:512,peace:285,patience:103,kindness:49,goodness:135,faithful:131,gentle:40,control:40,grace:380,mercy:344,forgive:147,hope:220,healing:154,light:261,truth:241,word:577,holy:380,justice:312,humble:75,service:103,sacrifice:127,obey:244,courage:251,wisdom:467,faith:599,prayer:437,worship:579,thanks:138,caring:319,giving:106,unity:78,mission:263,sin:152,death:55,judgment:144,atonement:110,repentance:109,redemption:133,christmas:41,palms:34,supper:25,ascension:28,pentecost:26,spirit:228,withthee:4,rest:3,strength:2,guide:2,needs:3,keep:3,ask:4,wayout:1,good:2,comfort:3,oldage:2,reap:2,newheart:2,child:3,finish:2,never:2,life:3,risen:4,again:3,crown:3,newearth:3,notears:3,noah:2,season:1,nations:3,throne:3,future:2,restore:2,sure:2}, moreNow = "";
+var NMANY = {trinity:11,love:463,joy:423,peace:221,patience:100,kindness:45,goodness:119,faithful:125,gentle:39,control:39,grace:353,mercy:327,forgive:133,hope:185,healing:126,light:205,truth:205,word:501,holy:340,justice:281,humble:66,service:92,sacrifice:108,obey:213,courage:210,wisdom:364,faith:479,prayer:393,worship:499,thanks:131,caring:254,giving:97,unity:68,mission:225,sin:152,death:54,judgment:144,atonement:110,repentance:92,redemption:128,christmas:41,palms:34,supper:25,ascension:28,pentecost:26,spirit:223,withthee:4,rest:3,strength:2,guide:2,needs:3,keep:3,ask:4,wayout:1,good:2,comfort:3,oldage:2,reap:2,newheart:2,child:3,finish:2,never:2,life:3,risen:4,again:3,crown:3,newearth:3,notears:3,noah:2,season:1,nations:3,throne:3,future:2,restore:2,sure:2}, moreNow = "";
 function leads(v) {
   var own = autoValue(S.b, S.c, S.v), a = v === "word" && (!own.fits || own.list.indexOf("word") < 0) ? [] : [VT.heart(v)];
   return TEXT.kjv ? a.concat(wordsNow().map(function (k) { return "d-" + k; })) : [];
@@ -216,7 +220,7 @@ function drawWords(note) {
 function toggleWord(k) {
   var a = wordsNow().slice(), i = a.indexOf(k), at = {}; if (i < 0 && a.length === 6) { drawWords(t.wordsMax); return; }
   if (i < 0) a.push(k); else a.splice(i, 1);
-  WORDLIST.read(sense(S.b, S.c, S.v)).forEach(function (x) { at[x.id] = x.at; });
+  WORDLIST.read(sense(S.b, S.c, S.v), notHere).forEach(function (x) { at[x.id] = x.at; });
   S.words = a.map(function (w, j) { return [at[w] === undefined ? 1e4 + j : at[w], w]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); drawMake();
 }
 /* all values in their groups; b makes one button */
@@ -355,9 +359,9 @@ $("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 
    A value, a promise or a great day: the verses it fits, the same ones that offer it on Make. */
 var FIND = { id: "d-water", open: [] }, FOUND = {};
 function inVerse(id, k, b, c, v) {
-  var s = sense(b, c, v); if (id[0] === "d") return WORDLIST.spots(s, k).length > 0;
+  var s = sense(b, c, v); if (id[0] === "d") return !off("d", k, b, c, v) && WORDLIST.spots(s, k).length > 0;
   if ((MATCH.HAND[[b, c, v].join("-")] || []).indexOf(k) < 0 && !promiseHere(k, b, c, v) && !(k === "spirit" && MATCH.spirit(s)) && !MATCH.may(s, k)) return false;
-  return autoValue(b, c, v).list.indexOf(k) >= 0;
+  var a = autoValue(b, c, v); return a.fits && a.list.indexOf(k) >= 0;     /* The Word only where the verse speaks of it, not where it fills an empty place */
 }
 /* per book the verses, as [chapter, verse] */
 function versesOf(id) {
@@ -936,5 +940,5 @@ if (!PREVIEW && "serviceWorker" in navigator && window.isSecureContext && locati
   navigator.serviceWorker.addEventListener("message", function (e) { if (e.data === "updated") $("#toast").hidden = false; });
 }
 $("#toast").onclick = function () { location.reload(); };
-window.__vt = { state: function () { return S; }, text: verseText, auto: autoValue, valid: valid, counts: COUNTS };
+window.__vt = { state: function () { return S; }, text: verseText, auto: autoValue, list: versesOf, valid: valid, counts: COUNTS };
 })();

@@ -4,12 +4,12 @@
    node tools/coverage.js words 60   the commonest words in those verses */
 "use strict";
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, "..");
-const W = require(R + "/src/wordlist.js"), M = require(R + "/src/match.js"), C = require(R + "/src/counts.json");
+const W = require(R + "/src/wordlist.js"), M = require(R + "/src/match.js"), C = require(R + "/src/counts.json"), U = require(R + "/src/unfit.js");
 const K = fs.readFileSync(R + "/text/kjv-1.txt", "utf8").split("\n").filter(Boolean), refs = [];
 C.forEach((ch, b) => (Array.isArray(ch) ? ch : ch.split(",")).forEach((v, c) => { for (let i = 1; i <= +v; i++) refs.push([b + 1, c + 1, i]); }));
 let word = 0, value = 0, hard = 0, either = 0, tiles = 0; const bare = [];
 refs.forEach((r, i) => {
-  const s = K[i], w = W.pick(s), h = (M.HAND[r.join("-")] || []).concat(M.read(s).map(x => x.value)), v = h.some(x => x !== "word"), hd = W.hard(s);
+  const s = K[i], w = W.pick(s, k => U.off("d", k, ...r)), h = (M.HAND[r.join("-")] || []).concat(M.read(s).map(x => x.value).filter(k => !U.off("v", k, ...r))), v = h.some(x => x !== "word"), hd = W.hard(s);
   if (w.length) word++; if (v) value++; if (w.length || v) either++; else if (hd) hard++; else bare.push([r.join("."), s]); tiles += w.length;
 });
 const pc = n => (100 * n / refs.length).toFixed(1) + "%", say = (t, n) => console.log(t.padEnd(66) + String(n).padStart(7) + pc(n).padStart(8));

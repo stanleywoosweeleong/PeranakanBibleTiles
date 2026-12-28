@@ -77,11 +77,11 @@ var NOTHARD = /lamb that was slain|image of (?:god|his son|him|the invisible)|no
 var ids = [].concat.apply([], G), RE = {};
 ids.forEach(function (k) { var f = k === "father" ? "g" : "gi"; RE[k] = [new RegExp("\\b(?:" + L[k][0] + ")\\b", f), L[k][1] ? new RegExp("\\b(?:" + L[k][1] + ")\\b", "gi") : null]; });
 /* how many verses use each family. A rare word says more about a verse than a common one, so the rare ones are laid first. tests/code-test.js counts them again. */
-var MANY = {"heaven":687,"night":493,"water":621,"light":283,"sun":417,"sea":383,"flower":127,"seed":387,"fruit":280,"tree":398,"star":66,"life":744,"net":104,"pasture":38,"work":707,"rest":393,"field":382,"rain":151,"desert":451,"garden":70,"bread":463,"river":498,"gold":680,"jewel":77,"rock":410,"father":1213,"fig":63,"leaf":23,"word":1596,"tear":346,"child":615,"thorn":59,"veil":497,"ark":194,"fire":453,"sword":641,"way":627,"brethren":1276,"shepherd":479,"altar":1117,"gate":559,"strength":990,"house":617,"city":1444,"name":536,"tent":385,"harp":262,"book":818,"heart":842,"ship":145,"fountain":132,"mountain":805,"wind":176,"wings":122,"olive":352,"harvest":284,"cloud":147,"vine":210,"servant":1038,"people":2907,"crown":2550,"valley":251,"priest":1021,"shield":151,"lamp":88,"washing":346,"honey":82,"feast":318,"healing":154,"news":474,"tomb":261,"yoke":96,"temple":942,"moon":41,"seal":102,"cup":179,"throne":186,"trumpet":108,"salt":20,"cross":75,"earth":1115,"covenant":294,"prophet":493,"disciple":353,"angel":265,"glory":443,"blessing":453,"inherit":305,"save":604,"soul":353,"mouth":475,"family":1720};
-/* every family the verse uses, in the order of the verse: {id, word, at} */
-function read(text) {
+var MANY = {"heaven":647,"night":473,"water":584,"light":213,"sun":394,"sea":372,"flower":121,"seed":334,"fruit":255,"tree":368,"star":60,"life":686,"net":99,"pasture":35,"work":626,"rest":345,"field":366,"rain":140,"desert":423,"garden":64,"bread":416,"river":487,"gold":638,"jewel":72,"rock":360,"father":1091,"fig":61,"leaf":21,"word":1495,"tear":341,"child":540,"thorn":58,"veil":484,"ark":187,"fire":392,"sword":567,"way":525,"brethren":1133,"shepherd":392,"altar":936,"gate":530,"strength":877,"house":567,"city":1375,"name":487,"tent":365,"harp":252,"book":783,"heart":668,"ship":142,"fountain":122,"mountain":767,"wind":173,"wings":112,"olive":337,"harvest":272,"cloud":147,"vine":189,"servant":998,"people":2681,"crown":2376,"valley":237,"priest":929,"shield":139,"lamp":83,"washing":280,"honey":79,"feast":286,"healing":120,"news":413,"tomb":197,"yoke":91,"temple":885,"moon":37,"seal":97,"cup":167,"throne":176,"trumpet":104,"salt":19,"cross":66,"earth":1041,"covenant":229,"prophet":429,"disciple":333,"angel":253,"glory":380,"blessing":427,"inherit":258,"save":514,"soul":316,"mouth":446,"family":1605};
+/* every family the verse uses, in the order of the verse: {id, word, at}. off(id): this family stays off this verse (src/unfit.js) */
+function read(text, off) {
   var s = text.replace(/’/g, "'");
-  return ids.map(function (k) { var r = RE[k], q = r[1] ? s.replace(r[1], function (m) { return " ".repeat(m.length); }) : s; r[0].lastIndex = 0; var m = r[0].exec(q); return m && { id: k, word: m[0], at: m.index }; }).filter(Boolean).sort(function (a, b) { return a.at - b.at; });
+  return ids.map(function (k) { var r = RE[k], q = r[1] ? s.replace(r[1], function (m) { return " ".repeat(m.length); }) : s; r[0].lastIndex = 0; var m = r[0].exec(q); return m && !(off && off(k)) && { id: k, word: m[0], at: m.index }; }).filter(Boolean).sort(function (a, b) { return a.at - b.at; });
 }
 /* where one family stands in the verse: [start, length] of each word, for the list of verses and its marks */
 function spots(text, k) {
@@ -90,8 +90,8 @@ function spots(text, k) {
   r[0].lastIndex = 0; while ((m = r[0].exec(s))) out.push([m.index, m[0].length]); return out;
 }
 /* the words the app lays by itself: three, or six when the verse is that rich, always in the order of the verse */
-function pick(text) {
-  var a = read(text); if (!a.length || API.hard(text)) return [];
+function pick(text, off) {
+  var a = read(text, off); if (!a.length || API.hard(text)) return [];
   var n = a.length >= 6 ? 6 : 3;
   return a.slice().sort(function (x, y) { return MANY[x.id] - MANY[y.id]; }).slice(0, n).sort(function (x, y) { return x.at - y.at; }).map(function (x) { return x.id; });
 }

@@ -1,5 +1,5 @@
 /* The tile code, checked on every verse in the Bible.  node tests/code-test.js */
-const WL=require('../src/wordlist.js'),PA=require('../src/promises.js'),KJV=require('fs').readFileSync(require('path').join(__dirname,'../text/kjv-1.txt'),'utf8').split('\n');
+const WL=require('../src/wordlist.js'),UF=require('../src/unfit.js'),PA=require('../src/promises.js'),KJV=require('fs').readFileSync(require('path').join(__dirname,'../text/kjv-1.txt'),'utf8').split('\n');
 const VT=require('../src/tiles.js'),C=require('../src/counts.json');const many={},laid={},plain=VT.VALUES.concat(VT.PROMISES);let hard=0;let n=0,sets=new Set(),used=new Set(),min=9,max=0;
 let hidden=0;const worn={};const die=m=>{console.error('FAIL',m);process.exit(1)};
 C.forEach((bk,b)=>bk.forEach((vs,c)=>{for(let v=1;v<=vs;v++){const val=plain[n%plain.length],g=VT.encode(b+1,c+1,v,val);
@@ -7,7 +7,7 @@ C.forEach((bk,b)=>bk.forEach((vs,c)=>{for(let v=1;v<=vs;v++){const val=plain[n%p
   const bare=g.flat().filter(t=>!/^[vwq]-/.test(t)).join();if(sets.has(bare))die('two verses share a set '+bare);sets.add(bare);
   for(const l of ['square','row','wall']){const t=VT.lay(g,l,val).flat(),d=VT.decode(t);if(!d||d.b!==b+1||d.c!==c+1||d.v!==v||(VT.hasValue(c+1,v)||l==='wall'?d.value!==val:d.value!==null))die(`${b+1} ${c+1}:${v} ${l}`);t.forEach(x=>used.add(x))}
   /* the word tiles above the code: up to six, in the order of the verse, in full rows, and the code still reads the same */
-  {const said=WL.read(KJV[n]),ws=WL.pick(KJV[n]),at=ws.map(w=>said.find(x=>x.id===w).at);said.forEach(x=>many[x.id]=(many[x.id]||0)+1);if(WL.hard(KJV[n])){hard++;if(ws.length)die('words in a hard verse')}if(at.some((x,i)=>i&&x<at[i-1])||new Set(ws).size!==ws.length||![0,1,2,3,6].includes(ws.length))die('words '+ws);ws.forEach(w=>laid[w]=(laid[w]||0)+1);
+  {const off=k=>UF.off('d',k,b+1,c+1,v),said=WL.read(KJV[n],off),ws=WL.pick(KJV[n],off),at=ws.map(w=>said.find(x=>x.id===w).at);said.forEach(x=>many[x.id]=(many[x.id]||0)+1);if(WL.hard(KJV[n])){hard++;if(ws.length)die('words in a hard verse')}if(at.some((x,i)=>i&&x<at[i-1])||new Set(ws).size!==ws.length||![0,1,2,3,6].includes(ws.length))die('words '+ws);ws.forEach(w=>laid[w]=(laid[w]||0)+1);
    for(const l of ['square','row','wall']){const r=VT.lay(g,l,val,ws,VT.wearOf(b+1,c+1,v)),t=r.flat(),d=VT.decode(t);if(r.some(x=>x.length!==r[0].length)||!d||d.b!==b+1||d.c!==c+1||d.v!==v||t.filter(x=>/^d-/.test(x)).join()!==ws.map(w=>'d-'+w).join())die('words change the code '+l);t.forEach(x=>used.add(x))}}
   if(!VT.hasValue(c+1,v)){hidden++;if(b!==18||c!==118||v<100)die('value missing')}else if(!g[1].concat(g[2]).includes(VT.heart(val)))die('no value tile');
   if(g[0][1]!==VT.bookId(b+1))die('book tile');

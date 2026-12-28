@@ -1,11 +1,11 @@
 /* Every verse with one tile: from the Key and from the tiles of a set, book by book, there and back.
    NODE_PATH=<node_modules> node tests/find-test.js */
-const {boot,wait,T,file}=require('./review-test.js'),W=require('../src/wordlist.js'),M=require('../src/match.js'),VT=require('../src/tiles.js'),P=require('../src/promises.js'),C=require('../src/counts.json');
+const {boot,wait,T,file}=require('./review-test.js'),W=require('../src/wordlist.js'),M=require('../src/match.js'),VT=require('../src/tiles.js'),P=require('../src/promises.js'),C=require('../src/counts.json'),UF=require('../src/unfit.js'),REFS=C.flatMap((b,i)=>b.flatMap((v,j)=>Array.from({length:v},(_,k)=>[i+1,j+1,k+1])));
 let n=0,bad=0;const yes=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}},ONLY=process.env.ONLY;
 const K=file('text/kjv-1.txt').trim().split('\n');
 (async()=>{
  /* the marks stand exactly where the words are, and the quick look never misses a verse */
- {const many={};for(const s of K){const r=new Map(W.read(s).map(x=>[x.id,x]));for(const k of W.ids){const a=W.spots(s,k),x=r.get(k);if(a.length)many[k]=(many[k]||0)+1;if(!!x!==a.length>0||x&&(x.at!==a[0][0]||x.word.length!==a[0][1]))yes(false,'spots '+k+' '+s)}}for(const k of W.ids)yes(many[k]===W.MANY[k],'count '+k+' '+many[k])}
+ {const many={};for(const [i,s] of K.entries()){const r=new Map(W.read(s).map(x=>[x.id,x]));for(const k of W.ids){const a=W.spots(s,k),x=r.get(k);if(a.length&&!UF.off('d',k,...REFS[i]))many[k]=(many[k]||0)+1;if(!!x!==a.length>0||x&&(x.at!==a[0][0]||x.word.length!==a[0][1]))yes(false,'spots '+k+' '+s)}}for(const k of W.ids)yes(many[k]===W.MANY[k],'count '+k+' '+many[k])}
  for(const s of K)for(const x of M.read(s))if(!M.may(s,x.value)){yes(false,'may misses '+x.value+' '+s);break}
  for(const l of ONLY?[ONLY]:['en','zh','ms']){const X=T[l],p=await boot(l),d=p.w.document,all=s=>[...d.querySelectorAll(s)],on=()=>p.on(),sum=()=>[...all('#findTile p')].map(x=>x.textContent).join('|');await wait(800);
   const books=()=>all('#find details'),count=()=>books().reduce((a,x)=>a+ +/(\d+)$/.exec(x.querySelector('summary').textContent)[1],0);
