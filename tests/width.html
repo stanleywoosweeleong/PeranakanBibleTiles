@@ -2,7 +2,8 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles: nothing wider than the screen</title>
 <!-- Open this page in a browser. It loads the app at phone widths, in three languages and three text sizes, opens every screen,
      window, list and picker, and names whatever is wider than its frame. A simulated page (jsdom) has no widths, so this check needs a real browser.
-     width.html?320,390  only these widths      width.html?320&en  only this language -->
+     width.html?320,390  only these widths      width.html?320&en  only this language
+     width.html?next     tests/next.html, a copy of the app to look at before it goes live -->
 <style>body{margin:12px;font:16px/1.5 system-ui,sans-serif}iframe{display:block;border:1px solid #999;margin-top:12px;background:#fff}pre{white-space:pre-wrap;margin:0}</style>
 <h1 id="sum">Checking…</h1><pre id="out"></pre>
 <script>
@@ -26,7 +27,7 @@
   try {
     for (var a = 0; a < L.length; a++) for (var b = 0; b < W.length; b++) for (var z = 0; z < 3; z++) {
       localStorage.setItem(KEYS[0], L[a]); localStorage.setItem(KEYS[1], z); localStorage.removeItem(KEYS[3]);
-      var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = "../index.html#v-19-119-105-auto-square"; document.body.appendChild(f);
+      var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "#v-19-119-105-auto-square"; document.body.appendChild(f);
       await new Promise(function (r) { f.onload = r; }); await wait(250);
       var d = f.contentDocument, w = f.contentWindow, at = L[a] + " " + W[b] + " size " + (z + 1) + " ", $ = function (s) { return d.querySelector(s); }, tap = function (s) { var x = $(s); if (x) x.click(); };
       f.width = W[b] + w.innerWidth - d.documentElement.clientWidth;     /* a computer's scroll bar takes width that a phone's does not */
