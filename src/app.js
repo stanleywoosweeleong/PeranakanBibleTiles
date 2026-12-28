@@ -288,7 +288,7 @@ $("#creed").onclick = function (e) {
   if (q[0][0] === "d") { if (wordsNow().indexOf(k) < 0) toggleWord(k); } else { S.value = k; drawMake(); }
   $("#creedBack").hidden = false;
 };
-$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } visit("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
   if ($("#allWords").open && !$("#wordGrid").firstChild) { var on = wordsNow(); $("#wordGrid").innerHTML = wordGroups(function (k) { return wordButton(k, on.indexOf(k) >= 0); }); }
@@ -529,17 +529,47 @@ $("#p-play").onclick = function (e) {
 };
 
 /* ---------- pages, text size, dialogs ---------- */
-function show(p) { page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === (p === "creed" ? "make" : p)) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
-$$("[data-page]").forEach(function (x) { x.onclick = function () { visit(x.dataset.page); }; });
+/* the Creed is none of the four screens of the bar, so none is marked there: every one of them leads out of it */
+function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+$$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset.page !== "creed" || !twice()) turn(x.dataset.page); }; });
 /* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
-   do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it. */
-var STEPS = [], at = 0, hist = true;
-function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice() } : null, line: $("#creedBack").hidden ? null : fromCreed }; }
-function mark(how) { try { history[how]({ vt: 1, n: at, p: page }, "", location.pathname + location.search + (page === "creed" ? "#creed" : "")); } catch (e) { hist = false; } }
+   do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it.
+   Leaving a screen leaves it for good. A button of the bar never adds a second step for a screen that already has one: it goes
+   back to that step. From one of the other screens it takes that screen's step; only from Make does it add one. So Make, the
+   Creed, Make is one step again, not three, and going round the four buttons never makes a chain to walk back through. */
+var STEPS = [], at = 0, hist = true, turned = 0;
+function verseNow() { return { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice() }; }
+function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? verseNow() : null, line: $("#creedBack").hidden ? null : fromCreed }; }
+/* The screen changes at once; the phone's history follows, one move after the other, since it goes back only after a moment.
+   So a quick second tap can never be undone by a move that was still on its way. */
+var MOVES = [], waits = null, rescue = 0;
+function pump() {
+  while (MOVES.length && !waits && hist) { var m = MOVES.shift();
+    try { if (m.go) { waits = m; history.go(m.go); rescue = setTimeout(late, 600); } else history[m.how](m.state, "", m.url); } catch (e) { hist = false; waits = null; } }
+}
+/* the phone's history did not answer: the step that stands there takes the name of the screen that is shown */
+function late() { waits = null; MOVES.unshift({ how: "replaceState", state: stateNow(), url: urlNow() }); pump(); }
+function stateNow(win) { var o = { vt: 1, n: at, p: page, way: STEPS.slice(0, at) }; if (win) o.win = 1; return o; }
+function urlNow() { return location.pathname + location.search + (page === "creed" ? "#creed" : ""); }
+function mark(how, win) { MOVES.push({ how: how, state: stateNow(win), url: urlNow() }); pump(); }
 /* An open window is a step of its own too, so the phone's Back closes it, on the first screen as well. Closed by its cross, its
    step is left over (top = 2): the next screen or window takes its place, and a Back that meets it goes one further. */
 var top = 0;     /* 1: a window is open and has the last step; 2: that step is left over */
+/* a verse opened from another screen is a new step, with that screen before it */
 function visit(p) { if (p === page) { show(p); return; } note(); show(p); STEPS.length = ++at; mark(top ? "replaceState" : "pushState"); top = 0; }
+/* a button of the bar, or the way to the Creed */
+function turn(p) {
+  if (p === page) { show(p); return; }
+  for (var j = at - 1; j >= 0; j--) if (STEPS[j] && STEPS[j].p === p) {
+    /* the verse seen last stays; only the Creed gives back the verse that stood there before it */
+    if (p === "make" && page !== "creed" && JSON.stringify(STEPS[j].s) !== JSON.stringify(verseNow())) STEPS[j] = { p: p, y: 0, s: verseNow(), line: null };
+    leap(j); return;
+  }
+  if (page === "make") { visit(p); return; }
+  show(p); STEPS.length = at;
+  if (top) { MOVES.push({ go: -1, n: at }); top = 0; pump(); }
+  mark("replaceState");
+}
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
   if (o.s) { S = o.s; openPick(null); drawMake(); fromCreed = o.line; $("#creedBack").hidden = o.line === null; }
@@ -547,18 +577,15 @@ function land(n, p) {
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
 }
-/* one screen back; the first screen of all is Make. If the phone's history does not answer, the app goes back by itself */
-var rescue = 0;     /* stopped as soon as the history answers, or it would throw the person back from the next screen */
-function goBack() {
-  if (!at) { show("make"); mark("replaceState"); return; }
-  var n = at, alone = function () { if (at === n) { note(); land(n - 1, "make"); mark("replaceState"); } };
-  clearTimeout(rescue); if (!hist) { alone(); return; }
-  history.go(top ? -2 : -1); rescue = setTimeout(alone, 600);
-}
-$("#goBack").onclick = goBack;
+function leap(j) { note(); var k = j - at - (top ? 1 : 0); top = 0; land(j, "make"); MOVES.push({ go: k, n: j }); pump(); }
+/* one screen back; the first screen of all is Make */
+function goBack() { if (at) leap(at - 1); else turn("make"); }
+/* Back in the Creed and the Creed's row on Make lie at the same place: the second tap of a double tap must not lead in again */
+function twice() { return Date.now() - turned < 400; }
+$("#goBack").onclick = function () { if (!twice()) goBack(); };
 window.addEventListener("popstate", function (e) {
-  clearTimeout(rescue);
-  var o = e.state; if (!o || !o.vt) return;     /* an address typed by hand: hashchange below */
+  var o = e.state, w = waits; if (!o || !o.vt) return;     /* an address typed by hand: hashchange below */
+  if (w) { clearTimeout(rescue); waits = null; if (o.n === w.n && !o.win) { pump(); return; } }
   if (top === 1) { top = 0; closeAll(); return; }     /* Back closes an open window and nothing else */
   if (o.win) { if (o.n !== at) { note(); land(o.n, o.p); } top = 2; return; }
   if (top && o.n === at) { top = 0; history.back(); return; }
@@ -574,7 +601,7 @@ function still() { var on = $$(".sheet,.first").some(function (x) { return !x.hi
 $$(".sheet,.first").forEach(function (x) { x.addEventListener("touchmove", function (e) { var c = e.target.closest(".sheet-card"); if (e.touches.length < 2 && e.cancelable && !(c && c.scrollHeight > c.clientHeight)) e.preventDefault(); }, { passive: false }); });
 function openD(d, from) {
   back = from || null; d.hidden = false; still(); d.querySelector(".sheet-x").focus();
-  if (hist && top !== 1) { try { history[top ? "replaceState" : "pushState"]({ vt: 1, n: at, p: page, win: 1 }, ""); top = 1; } catch (e) { hist = false; } }
+  if (hist && top !== 1) { mark(top ? "replaceState" : "pushState", 1); if (hist) top = 1; }
 }
 function closeAll() { if (top === 1) top = 2; $$(".sheet").forEach(function (x) { x.hidden = true; }); still(); if (back) back.focus(); back = null; }
 $$("[data-close]").forEach(function (x) { x.onclick = closeAll; });
@@ -724,8 +751,10 @@ $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pi
 if (T[lang] === undefined) lang = null;
 setSize();
 if (!fromHash(location.hash)) fromHash(store.get("last"));
-try { history.scrollRestoration = "manual"; if (history.state && history.state.vt) at = history.state.n; } catch (e) { }
-redraw(); show(location.hash === "#creed" ? "creed" : "make"); mark("replaceState"); ensureText();
+try { history.scrollRestoration = "manual"; } catch (e) { }
+/* loaded again, for a new version too: the same screen, with the same steps behind it */
+var was = history.state && history.state.vt ? history.state : null; if (was) { at = was.n; STEPS = was.way || []; top = was.win ? 2 : 0; }
+redraw(); show(location.hash === "#creed" ? "creed" : was && was.p !== "creed" && $("#p-" + was.p) ? was.p : "make"); if (!top) mark("replaceState"); ensureText();
 if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; still(); }
 window.addEventListener("hashchange", function () {
   if (history.state && history.state.vt) return;     /* one of the app's own steps */
