@@ -9,7 +9,7 @@ var store = { get: function (k) { try { return localStorage.getItem("versetiles.
 var LAYS = ["square", "row", "wall"];
 var S = { b: 43, c: 3, v: 16, value: null, layout: "square" };    /* value null = the app chooses */
 var lang = store.get("lang"), size = +store.get("size") || 0, page = "make", t = T.en, names = BOOKS.en;
-var READ = { b: "", c: "", e: "" }, part = "b", PAST = [], warn = "", G = null;
+var READ = { b: "", c: "", e: "" }, part = "b", PAST = [], warn = "";
 
 /* starting verses, checked against the King James text; the first verse fits the drawing on the tile where one does */
 var READY = {
@@ -159,8 +159,8 @@ function lists() {
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
 ["#bookPick", "#skipPick"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
-function redraw() { warn = ""; buildStatic(); if (open) openPick(open); drawMake(); drawRead(); }
-function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); }); }
+function redraw() { warn = ""; buildStatic(); if (open) openPick(open); drawMake(); drawRead(); if (G) drawPlay(); }
+function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); if (G) drawPlay(); }); }
 function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
 $$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
 $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
@@ -199,23 +199,20 @@ function why(p, s) {
 function drawRead() {
   var some = !!(READ.b || READ.c || READ.e), more = !!(part && part !== "b" && READ[part] && another(part));
   $("#slots").innerHTML = ORDER.map(function (p) {
-    var on = p === part, d = READ[p].split("").filter(String), box = '<i class="hole"></i>', s = G ? [] : d.map(function (x) { return pic(p + x); }), whole = p === "b" && d.length === 2;
-    if (whole && !G) s.splice(1, 0, bookPic(+READ.b));
-    if (G) s = []; else if (p === "b") while (!whole && s.length < 2) s.push(box); else if (!d.length || (on && more)) s.push(box);
+    var on = p === part, d = READ[p].split("").filter(String), box = '<i class="hole"></i>', s = d.map(function (x) { return pic(p + x); }), whole = p === "b" && d.length === 2;
+    if (whole) s.splice(1, 0, bookPic(+READ.b));
+    if (p === "b") while (!whole && s.length < 2) s.push(box); else if (!d.length || (on && more)) s.push(box);
     var val = p === "b" ? (whole ? soft(names[READ.b - 1]) : "") : READ[p];
-    return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !G && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + "><span>" + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + '</span><span class="got">' + s.join("") + "</span><b>" + esc(val) + "</b></button>";
+    return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + "><span>" + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + '</span><span class="got">' + s.join("") + "</span><b>" + esc(val) + "</b></button>";
   }).join("");
-  $("#readTitle").hidden = $("#act").hidden = !!G; $("#game").hidden = !G; if (G) { drawGame(); more = more && G.lv > 0; }
   $("#undo").disabled = !PAST.length; $("#clear").disabled = !some;
-  $("#ask").hidden = $("#keys").hidden = !part; $("#skipPick").hidden = !part || !!G; $("#answer").hidden = !!part;
-  $("#bookPick").hidden = part !== "b" || !!G; $("#enough").hidden = !more;
+  $("#ask").hidden = $("#keys").hidden = $("#skipPick").hidden = !part; $("#answer").hidden = !!part;
+  $("#bookPick").hidden = part !== "b"; $("#enough").hidden = !more;
   if (part) {
-    if (more) $("#enough").textContent = part === "c" ? t.endC : t.endE;
-    var k = $("#keys"), want = G ? "g" : part; k.className = G ? "keys num" : "keys";
-    if (k.dataset.p !== want) { k.dataset.p = want; k.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '">' + (G ? "" : pic(part + d)) + d + "</button>"; }).join(""); }
-    if (G) return;
     $("#askNow").textContent = part === "b" ? (READ.b ? t.askB2 : t.askB1) : READ[part] ? (part === "c" ? t.askC2 : t.askE2) : part === "c" ? t.askC1 : (COUNTS[READ.b - 1].length === 1 ? fill(t.oneCh, { name: names[READ.b - 1] }) + (lang === "zh" ? "" : " ") : "") + t.askE1;
     $("#askNote").textContent = warn || t.skipRule; $("#askNote").className = warn ? "warn" : "";
+    if (more) $("#enough").textContent = part === "c" ? t.endC : t.endE;
+    var k = $("#keys"); if (k.dataset.p !== part) { k.dataset.p = part; k.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '">' + pic(part + d) + d + "</button>"; }).join(""); }
     $$("#keys [data-d]").forEach(function (x) { x.setAttribute("aria-disabled", !can(part, READ[part] + x.dataset.d)); });
     lists(); return;
   }
@@ -223,94 +220,123 @@ function drawRead() {
   a.innerHTML = '<h2></h2><p class="vtext"></p><p></p><button type="button" class="go"></button><p></p>';
   a.children[0].textContent = refName(b, c, v); a.children[1].textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   a.children[2].textContent = x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "";
-  a.children[3].textContent = G ? t.gNext : t.openSet; a.children[3].onclick = G ? round : function () { go(b, c, v); show("make"); };
-  a.children[4].textContent = G ? "" : t.fix; a.children[4].hidden = !!G;
-  if (G) { var w = document.createElement("b"); w.className = "won"; w.textContent = (G.miss ? t.gWon : t.gFirst) + (lang === "zh" ? "" : " ") + fill(t.gTally, { n: SCORE.all }); a.insertBefore(w, a.firstChild); }
+  a.children[3].textContent = t.openSet; a.children[3].onclick = function () { go(b, c, v); show("make"); };
+  a.children[4].textContent = t.fix;
 }
 function up() { try { scrollTo(0, 0); } catch (e) { } }
 $("#keys").onclick = function (e) {
   var x = e.target.closest("[data-d]"); if (!x || !part) return;
-  if (G) { answer(x.dataset.d); return; }
   var s = READ[part] + x.dataset.d;
   if (!can(part, s)) { warn = why(part, s); drawRead(); return; }
   keep(); READ[part] = s; if (!another(part)) next(); drawRead(); if (!part) up();
 };
-$("#enough").onclick = function () { if (G) { finish(); return; } keep(); next(); drawRead(); up(); };
+$("#enough").onclick = function () { keep(); next(); drawRead(); up(); };
 /* tap a row above to read it again; the other rows stay as long as they still fit */
 $("#slots").onclick = function (e) { var x = e.target.closest("[data-part]"); if (x) { keep(); READ[x.dataset.part] = ""; if (part && part !== x.dataset.part && ORDER.indexOf(part) > ORDER.indexOf(x.dataset.part)) READ[part] = ""; part = x.dataset.part; drawRead(); } };
 $("#bookGrid").onclick = function (e) { var x = e.target.closest("[data-b]"); if (!x) return; keep(); READ.b = VT.bookId(+x.dataset.b).slice(1); next(); drawRead(); up(); };
 $("#undo").onclick = function () { var o = PAST.pop(); if (!o) return; READ = o.r; part = o.p; warn = ""; drawRead(); };
 $("#clear").onclick = function () { keep(); READ = { b: "", c: "", e: "" }; part = "b"; drawRead(); up(); };
 
-/* ---------- the game: learn the code by playing ---------- */
-/* It uses the reading steps above (READ, part, next, another). Two things differ: the wall is on the screen, and the keys are
-   plain numbers, so the player has to count petals. A wrong answer is never entered; it brings the tile up large with its
-   petals numbered. Easy marks the tile to read and ends each row by itself. Medium and Hard leave both to the player,
-   as at a real wall, and every second Hard set hangs as a whole wall. Three sets, then the next level. */
+/* ---------- the game: find the hidden verse ---------- */
+/* It has to explain itself. Level 0 shows the whole set and says a verse is hidden in it, then one tile at a time: count the
+   petals, tap one of three numbers, and watch Book, Chapter and Verse fill up. A wrong tap numbers the petals and says what to
+   tap. Levels 1 and 2 show the whole set, then the whole wall, and ask which of three verses it hides; a wrong choice says
+   what the tiles say. Level 1 fades the tiles that are not numbers; level 2 leaves them, as on a real wall. One screen holds one question, and everything on it fits a small phone without scrolling. */
 var ROUNDS = [
-  [[43, 1, 1], [62, 4, 8], [50, 4, 7], [40, 5, 9], [49, 2, 8], [60, 5, 7], [33, 6, 8], [6, 1, 9], [40, 7, 7], [62, 1, 9], [20, 3, 5], [1, 1, 1]],
-  [[43, 3, 16], [45, 8, 28], [50, 4, 13], [19, 23, 1], [24, 29, 11], [23, 40, 31], [43, 14, 6], [46, 13, 13], [40, 11, 28], [58, 11, 1], [48, 5, 22], [43, 8, 12]],
+  /* the first verse of levels 0 and 1 has no 0, 1 or 2, whose drawings need a word of help */
+  [[45, 5, 8], [59, 4, 8], [47, 5, 7], [62, 4, 8], [50, 4, 7], [40, 5, 9], [49, 2, 8], [60, 5, 7], [43, 1, 1], [33, 6, 8], [6, 1, 9], [40, 7, 7], [62, 1, 9], [20, 3, 5], [1, 1, 1]],
+  [[45, 8, 39], [43, 3, 16], [50, 4, 13], [19, 23, 1], [24, 29, 11], [23, 40, 31], [43, 14, 6], [46, 13, 13], [40, 11, 28], [58, 11, 1], [48, 5, 22], [43, 8, 12]],
   [[45, 12, 12], [19, 119, 105], [58, 13, 8], [19, 118, 24], [24, 31, 3], [19, 139, 14], [23, 53, 5], [19, 100, 5], [66, 21, 4], [19, 147, 3], [42, 2, 11], [19, 121, 2]]
 ];
-/* kept on the phone: the level, all sets read so far, and how many of each level */
-var SCORE = { lv: 0, all: 0, done: [0, 0, 0] }, DESK = {}, seat = "read";
+/* kept on the phone: the level, all verses found so far, and how many at each level */
+var SCORE = { lv: 0, all: 0, done: [0, 0, 0] }, G = null;
 (function (a) { if (a.length === 5 && a.every(function (n) { return n >= 0; }) && a[0] < 3) SCORE = { lv: a[0], all: a[1], done: a.slice(2) }; })((store.get("game") || "").split(".").map(Number));
-/* reading a real wall and playing keep their own places */
-function sit(p) {
-  if (p === seat) return;
-  DESK[seat] = { r: READ, p: part, h: PAST, g: G }; seat = p; warn = "";
-  var o = DESK[p];
-  if (o) { READ = o.r; part = o.p; PAST = o.h; G = o.g; drawRead(); } else round();
-}
-function round() {
-  var lv = SCORE.lv, n = SCORE.done[lv], r = ROUNDS[lv][n % ROUNDS[lv].length], v = autoValue(r[0], r[1], r[2]).value;
-  var grid = VT.lay(VT.encode(r[0], r[1], r[2], v), lv === 2 && n % 2 ? "wall" : "square", v), ids = [].concat.apply([], grid), pos = { b: [], c: [], e: [] };
-  ids.forEach(function (id, i) { if (/^[bce]\d$/.test(id)) pos[id[0]].push(i); });
-  G = { lv: lv, ids: ids, cols: grid[0].length, pos: pos, look: null, count: false, note: "", miss: 0 };
-  READ = { b: "", c: "", e: "" }; part = "b"; PAST = []; drawRead(); up();
-}
 function saveGame() { store.set("game", [SCORE.lv, SCORE.all].concat(SCORE.done).join(".")); }
-function due() { return part ? G.pos[part][READ[part].length] : undefined; }          /* where the next numeral hangs; none = the row is read */
-function help(note) { G.miss++; G.look = due(); G.count = !note; G.note = note || ""; drawRead(); }
-function won() { var lv = G.lv; SCORE.all++; SCORE.done[lv]++; if (lv < 2 && SCORE.done[lv] % 3 === 0) SCORE.lv = lv + 1; saveGame(); }
-function advance() { next(); if (!part) won(); }
-function answer(d) {
-  var i = due();
-  if (i === undefined) { help(part === "c" ? "gEndC" : "gEndE"); return; }
-  if (G.ids[i][1] !== d) { help(); return; }
-  READ[part] += d; G.look = null; G.count = false; G.note = "";
-  if (due() === undefined && (part === "b" || !G.lv || !another(part))) advance();
-  drawRead(); if (!part) up();
+/* the nearest real verse that differs only in one part (0 book, 1 chapter, 2 verse) */
+function near(r, p) { for (var k = 1; k < 80; k++) for (var s = 1; s > -2; s -= 2) { var q = r.slice(); q[p] += k * s; if (valid(q[0], q[1], q[2])) return q; } }
+function round(fresh) {
+  if (G) clearTimeout(G.timer);
+  var lv = SCORE.lv, n = SCORE.done[lv], r = ROUNDS[lv][n % ROUNDS[lv].length], v = autoValue(r[0], r[1], r[2]).value;
+  var grid = VT.lay(VT.encode(r[0], r[1], r[2], v), lv === 2 ? "wall" : "square", v), ids = [].concat.apply([], grid), seq = [];
+  ORDER.forEach(function (p) { ids.forEach(function (id, i) { if (id[0] === p && /^.\d$/.test(id)) seq.push({ p: p, d: +id[1], i: i }); }); });
+  G = { lv: lv, r: r, ids: ids, cols: grid[0].length, seq: seq, at: 0, mode: lv ? "pick" : fresh ? "start" : "count", wrong: [], look: null, show: null };
+  if (lv) {
+    var two = lv === 2 ? [1, 2] : [[0, 1], [1, 2], [0, 2]][n % 3];
+    G.opts = two.concat(2, 1, 0).map(function (p) { return near(r, p); }).concat([near(near(r, 2), 2)]).filter(function (q, i, a) { return q && a.findIndex(function (o) { return o && o.join() === q.join(); }) === i; }).slice(0, 2); G.opts.splice((n * 2 + 1) % 3, 0, r);
+  }
+  drawPlay(); up();
 }
-function finish() { if (due() !== undefined) { help(part === "c" ? "gMoreC" : "gMoreE"); return; } G.look = null; G.note = ""; G.count = false; advance(); drawRead(); if (!part) up(); }
+/* three numbers in a row that hold the right one */
+function three(s) { var a = Math.min(7, Math.max(0, s.d - (s.d * 7 + G.at + G.r[2]) % 3)); return [a, a + 1, a + 2]; }
+function found() { G.mode = "end"; SCORE.all++; SCORE.done[G.lv]++; saveGame(); }
+function answer(d) {
+  var s = G.seq[G.at]; if (G.mode !== "count") return;
+  if (d !== s.d) { if (G.wrong.indexOf(d) < 0) G.wrong.push(d); drawPlay(); return; }
+  G.mode = "yes"; drawPlay();
+  G.timer = setTimeout(function () { var was = s.p, n = G.seq[++G.at]; G.wrong = []; if (!n) found(); else G.mode = was === "b" && n.p !== "b" ? "book" : "count"; drawPlay(); if (!n) up(); }, 1100);
+}
+function choose(k) {
+  var q = G.opts[k], r = G.r, p = q[0] !== r[0] ? 0 : q[1] !== r[1] ? 1 : q[2] !== r[2] ? 2 : -1;
+  G.look = null; if (p < 0) { found(); drawPlay(); up(); return; }
+  if (G.wrong.indexOf(k) < 0) G.wrong.push(k); G.show = { p: p, a: r[p], b: q[p] }; drawPlay();
+}
 /* a flower with its petals numbered */
 function counted(d) {
   var s = "", n = +d, a, r;
   for (var i = 0; i < n; i++) { a = ((n === 2 || n === 4 ? 45 : 0) + i * 360 / n) * Math.PI / 180; r = n === 1 ? 20 : 39; var x = r * Math.sin(a), y = -r * Math.cos(a); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="#FFFCF5" stroke="#2B1118" stroke-width="1.8"/><text x="' + x.toFixed(1) + '" y="' + (y + 5.6).toFixed(1) + '" font-family="system-ui,-apple-system,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#2B1118">' + (i + 1) + "</text>"; }
   return '<img class="bt" alt="" data-count="' + d + '" src="' + dataURI(VT.flowerSVG(d).replace("</svg>", s + "</svg>"), 264) + '">';
 }
-function drawGame() {
-  var i = due(), read = {}, mark = G.lv && !G.count && !/^gMore/.test(G.note) ? undefined : i, look = G.look === null || G.look === undefined ? (G.lv ? undefined : i) : G.look;
-  ORDER.forEach(function (p) { READ[p].split("").forEach(function (d, j) { read[G.pos[p][j]] = d; }); });
-  if (!part) look = G.ids.indexOf(VT.bookId(+READ.b));
-  $("#levels").innerHTML = [0, 1, 2].map(function (l) { return '<button type="button" class="b" data-lv="' + l + '" aria-pressed="' + (l === G.lv) + '">' + esc(t["l" + l]) + "</button>"; }).join("");
-  $("#hang").style.gridTemplateColumns = "repeat(" + G.cols + ",1fr)";
-  $("#hang").innerHTML = G.ids.map(function (id, j) { return '<button type="button" data-i="' + j + '" aria-label="' + esc(fill(t.gTile, { n: j + 1 })) + '"' + (j === mark ? ' class="now"' : "") + (read[j] ? ' data-n="' + read[j] + '"' : "") + ">" + pic(id) + "</button>"; }).join("");
-  var id = look === undefined ? "" : G.ids[look];
-  $("#big").innerHTML = G.count ? counted(id[1]) : id ? pic(id) : esc(t.gTap);
-  if (!part) return;
-  var P = part.toUpperCase(), n = $("#askNote"), own = G.look !== null && G.look !== undefined;
-  $("#askNow").textContent = G.lv ? t["g" + P + (READ[part] ? 2 : 1)] : t["g" + P];
-  n.className = G.count || G.note ? "tell" : "";
-  n.textContent = G.count ? (id[1] === "0" ? t.nNone : id[1] === "1" ? t.nOne : fill(t.nMany, { n: "123456789".slice(0, +id[1]).split("").join(lang === "zh" ? "、" : ", ") })) :
-    G.note ? t[G.note] : !own ? (G.lv ? t.skipRule : t.gZero) : /^[bce]\d$/.test(id) ? t["k" + id[0].toUpperCase()] : id[0] === "k" ? t.kSign : id === "ps" ? t.kPlain : fill(t.kSkip, { w: id[0] === "v" ? t.v[id.slice(2)] : t.w[id.slice(2)] });
+/* the whole set; shown: the numbers already read, by place */
+function wall(tap, shown) {
+  var tags = tap ? '<div class="tags" aria-hidden="true">' + [t.book, t.chapter, t.verse].map(function (x, i) { return '<span class="bg-' + ORDER[i] + '">' + esc(x) + "</span>"; }).join("") + "</div>" : "";
+  return (tap ? '<div class="tagged">' + tags : "") + '<div class="hang' + (G.mode === "end" ? " pop" : "") + (tap && G.lv === 1 ? " quiet" : "") + '" style="grid-template-columns:repeat(' + G.cols + ',1fr)">' + G.ids.map(function (id, j) {
+    var n = shown[j] === undefined ? "" : ' data-n="' + shown[j] + '"', at = ' data-i="' + j + '" style="--i:' + j + '"' + n;
+    return tap ? '<button type="button" aria-label="' + esc(fill(t.gTile, { n: j + 1 })) + '"' + (/^[bce]\d$/.test(id) ? "" : ' class="deco"') + at + ">" + pic(id) + "</button>" : "<div" + at + ">" + pic(id) + "</div>";
+  }).join("") + "</div>" + (tap ? "</div>" : "");
 }
-/* tapping a tile on the wall only brings it closer and says what it is */
-$("#hang").onclick = function (e) { var x = e.target.closest("[data-i]"); if (!x || !part) return; G.look = +x.dataset.i; G.count = false; G.note = ""; drawRead(); };
-$("#levels").onclick = function (e) { var x = e.target.closest("[data-lv]"); if (!x || (+x.dataset.lv === G.lv && part)) return; SCORE.lv = +x.dataset.lv; saveGame(); round(); };
+/* Book, Chapter, Verse filling up */
+function filling() {
+  var now = G.seq[G.at], on = G.mode === "book" ? "" : now.p, k = G.at + (G.mode === "yes" ? 1 : 0);
+  return '<div class="prog">' + ORDER.map(function (p, x) {
+    var all = G.seq.filter(function (s) { return s.p === p; }), got = G.seq.slice(0, k).filter(function (s) { return s.p === p; }), full = got.length === all.length && (p !== "b" || G.mode !== "yes" || on !== "b");
+    var lab = [full ? t.book : t.pBookNo, t.chapter, t.verse][x], val = full ? "<b>" + esc(p === "b" ? soft(names[G.r[0] - 1]) : G.r[x]) + "</b>" : "<b>" + all.map(function (s, j) { return "<i" + (j < got.length ? ' class="in"' : "") + ">" + (j < got.length ? s.d : "?") + "</i>"; }).join("") + "</b>";
+    return '<div class="s-' + p + (p === on ? " on" : "") + '"><span>' + esc(lab) + (full && p === "b" ? " " + G.r[0] : "") + "</span>" + val + "</div>";
+  }).join("") + "</div>";
+}
+function drawPlay() {
+  var h = "", s = G.seq[G.at], m = G.mode, head = function (x) { return "<h2>" + esc(x) + "</h2>"; }, art = function (x, c) { return '<div class="art' + (c || "") + '">' + x + "</div>"; }, go = function (a, x, alt) { return '<button type="button" class="go' + (alt ? " alt" : "") + '" data-do="' + a + '">' + esc(x) + "</button>"; };
+  var said = function (x, c) { return '<p class="say' + (c || "") + '" role="status">' + esc(x) + "</p>"; };
+  if (m === "start") h = head(t.pStart) + art(wall(false, {})) + said(t.pHow) + go("start", t.pGo);
+  else if (m === "count" || m === "yes") {
+    var bad = m === "count" && G.wrong.length, d = s.d, one = "123456789".slice(0, d).split("").join(lang === "zh" ? "、" : ", ");
+    var first = !G.at ? t.pTap : t["p" + s.p.toUpperCase()], say = m === "yes" ? fill(t.pYes, { n: d }) : bad ? (d < 2 ? t["pNo" + d] : fill(t.pNo, { n: one, d: d })) : d < 3 ? t["p" + d] : first;
+    h = head(t.pTitle) + filling() + art('<div class="one">' + (bad || m === "yes" ? counted(d) : pic(G.ids[s.i])) + "</div>", " f-" + s.p) + '<div class="q"><b>' + esc(t.pAsk) + "</b>" + said(say, m === "yes" ? " yes" : bad ? " tell" : "") + "</div>" +
+      '<div class="three">' + three(s).map(function (n) { return '<button type="button" data-d="' + n + '"' + (m === "yes" && n === d ? ' class="ok"' : "") + (G.wrong.indexOf(n) >= 0 || (m === "yes" && n !== d) ? " disabled" : "") + ">" + n + "</button>"; }).join("") + "</div>";
+  } else if (m === "book") h = head(t.pTitle) + filling() + art('<div class="hang join">' + G.ids.slice(0, 3).map(function (q, j) { return "<div" + (j === 1 ? "" : ' data-n="' + q[1] + '"') + ">" + pic(q) + "</div>"; }).join("") + "</div>") + '<div class="q" role="status"><p class="say">' + esc(fill(t.pJoin, { a: G.seq[0].d, b: G.seq[1].d, n: G.r[0] })) + "</p><b>" + esc(fill(t.pBook, { n: G.r[0], name: names[G.r[0] - 1] })) + "</b></div>" + go("on", t.pNext);
+  else if (m === "pick") {
+    var shown = {}, id = G.look === null ? "" : G.ids[G.look], P = G.show && ORDER[G.show.p]; if (P) G.seq.forEach(function (x) { if (x.p === P) shown[x.i] = x.d; });
+    h = head(t.pWhich) + art(id ? '<button type="button" class="one" data-back="1">' + pic(id) + "</button>" : wall(true, shown)) +
+      said(id ? (/^[bce]\d$/.test(id) ? (id[1] < 3 ? t["p" + id[1]] : t.pCount) : t.pDeco) + (lang === "zh" ? "" : " ") + t.pBack : P ? fill(t["pNot" + P.toUpperCase()], { a: G.show.a, b: G.show.b }) : G.lv === 1 ? t.pMatch : t.pFrame, P && !id ? " tell" : "") +
+      '<div class="opts">' + G.opts.map(function (q, k) { return '<button type="button" data-o="' + k + '"' + (G.wrong.indexOf(k) >= 0 ? " disabled" : "") + "><b>" + esc(refName(q[0], q[1], q[2])) + "</b><span>" + esc(fill(t.pBk, { n: q[0] })) + "</span></button>"; }).join("") + "</div>";
+  } else {
+    var r = G.r, x = verseText(r[0], r[1], r[2]), all = {}; G.seq.forEach(function (q) { all[q.i] = q.d; });
+    h = head(t.pWon) + art(wall(false, all)) + '<div class="end" role="status"><h3>' + esc(refName(r[0], r[1], r[2])) + '</h3><p class="vtext">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
+      '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div><p>" + esc(fill(t.pTally, { n: SCORE.all }) + (lang === "zh" ? "。" : ". ") + (x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "")) + "</p>";
+  }
+  $("#p-play").innerHTML = h; $("#p-play").className = "page play m-" + m + (G.lv === 2 ? " big" : "");
+}
+$("#p-play").onclick = function (e) {
+  var x = e.target.closest("button"); if (!x) return; var d = x.dataset;
+  if (d.d) answer(+d.d);
+  else if (d.o) choose(+d.o);
+  else if (d.i) { G.look = +d.i; drawPlay(); }
+  else if (d.back) { G.look = null; drawPlay(); }
+  else if (d.do === "start" || d.do === "on") { G.mode = "count"; drawPlay(); up(); }
+  else if (d.do) { if (d.do !== "next") { SCORE.lv += d.do === "hard" ? 1 : -1; saveGame(); } round(SCORE.lv === 0 && d.do === "easy"); }
+};
 
 /* ---------- pages, text size, dialogs ---------- */
-function show(p) { page = p; if (p === "read" || p === "play") sit(p); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + (p === "play" ? "read" : p); }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+function show(p) { page = p; document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
 $$("[data-page]").forEach(function (x) { x.onclick = function () { show(x.dataset.page); }; });
 function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };

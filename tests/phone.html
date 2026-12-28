@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles at phone size</title>
+<!-- The app in a frame the size of a phone screen, for checking on a computer: phone.html?390x664 (width x height left between the browser's bars) -->
+<style>body{margin:0;background:#888}iframe{display:block;border:0;background:#fff}</style>
+<script>var m = /(\d+)x(\d+)/.exec(location.search) || [0, 390, 664], f = document.createElement("iframe"); f.src = "../index.html"; f.title = "Verse Tiles"; f.width = m[1]; f.height = m[2]; document.write(f.outerHTML);</script>
+</html>
