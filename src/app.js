@@ -81,9 +81,13 @@ function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; fo
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
 
+/* how far below the header an open list may start: under the small picture */
+function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documentElement.style.setProperty("--mini", h + "px"); }
+window.addEventListener("resize", fitMini);
+$("#mini").onclick = up;
 function drawMake() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
-  $("#valB").textContent = names[S.b - 1]; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#valB").textContent = soft(names[S.b - 1]); $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   drawWords();
   $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? "" : t.noVal; $("#why").hidden = !$("#why").textContent;
@@ -94,7 +98,7 @@ function drawMake() {
   $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
   $("#ref").textContent = name; drawSides();
-  $("#setpic").innerHTML = setPic(r, null, name);
+  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini();
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
@@ -142,12 +146,12 @@ function beside(d) {
   else if (v > COUNTS[b - 1][c - 1]) { v = 1; c++; if (c > COUNTS[b - 1].length) { c = 1; b++; if (b > 66) return null; } }
   return [b, c, v];
 }
-/* the heading keeps its place on the screen, though the card above it may grow or shrink */
+/* the picture keeps its place on the screen, though what stands above it may grow or shrink */
 function step(d) {
   var r = beside(d); if (!r) return false;
-  var y = $("#ref").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#ref").getBoundingClientRect().top - y); return true;
+  var y = $("#setpic").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#setpic").getBoundingClientRect().top - y); return true;
 }
-function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = n; x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
+function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
 function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */
@@ -174,7 +178,7 @@ $("#picker").onclick = function (e) {
   S.value = null; S.words = null;
   if (d.b) { S.b = +d.b; S.c = 1; S.v = 1; openPick(COUNTS[S.b - 1].length > 1 ? "c" : "v"); }
   else if (d.c) { S.c = +d.c; S.v = 1; openPick("v"); }
-  else if (d.v) { S.v = +d.v; openPick(null); $("#ref").scrollIntoView({ block: "start" }); }
+  else if (d.v) { S.v = +d.v; openPick(null); up(); }
   drawMake();
 };
 
@@ -216,7 +220,7 @@ function promShow() {
   $("#promList").innerHTML = prom ? '<div class="nowval">' + pic("q-" + prom) + "<p><b>" + esc(t.q[prom]) + "</b>" + esc(fill(t.promWho, { w: t.qw[prom] })) + '</p></div><div class="grid2">' + PROMISEART.AT[prom].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-prom="">' + esc(fill(t.promBack, { n: VT.PROMISES.length })) + "</button>" :
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
-$("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); $("#ref").scrollIntoView({ block: "start" }); } };
+$("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
 function wordGroups(b) { return WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals words">' + g.map(b).join("") + "</div>"; }).join(""); }
 /* the Apostles' Creed: every line with its tile and its verse; a tap opens the verse with that tile in the set */
 var creedNow = "";
@@ -236,7 +240,7 @@ $("#creed").onclick = function (e) {
   var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i], k = q[0].slice(2);
   visit("make"); go(q[1], q[2], q[3]); fromCreed = i;
   if (q[0][0] === "d") { if (wordsNow().indexOf(k) < 0) toggleWord(k); } else { S.value = k; drawMake(); }
-  $("#creedBack").hidden = false; $("#creedBack").scrollIntoView({ block: "start" });
+  $("#creedBack").hidden = false;
 };
 $("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } visit("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 function lists() {
@@ -281,7 +285,7 @@ $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) {
 $("#allGrid").onclick = function (e) { var x = e.target.closest("[data-v]"); if (x) { S.value = x.dataset.v; $("#allVals").open = false; drawMake(); $("#lValue").scrollIntoView({ block: "start" }); } };
 $("#words").onclick = $("#wordGrid").onclick = function (e) { var x = e.target.closest("[data-w]"); if (x) toggleWord(x.dataset.w); };
 $("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
-$("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); $("#ref").scrollIntoView({ block: "start" }); } };
+$("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); up(); } };
 
 /* ---------- reading tiles back ---------- */
 /* One question at a time: the two gold tiles, then the red ones, then the blue ones.
@@ -467,7 +471,7 @@ function visit(p) { if (p === page) { show(p); return; } note(); show(p); STEPS.
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
   if (o.s) { S = o.s; openPick(null); drawMake(); fromCreed = o.line; $("#creedBack").hidden = o.line === null; }
-  show(o.p);
+  show(o.p); fitMini();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
 }
@@ -486,7 +490,7 @@ window.addEventListener("popstate", function (e) {
 });
 /* closing a long list from far down: stay at its heading */
 $$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
-function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */

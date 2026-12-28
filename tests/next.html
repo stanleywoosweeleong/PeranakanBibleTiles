@@ -52,9 +52,9 @@ section.page{display:flex;flex-direction:column;gap:12px}
 .lab{font-weight:700}
 
 /* settings */
-.refs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
-html[data-z="2"] .refs{grid-template-columns:1fr 1fr}html[data-z="2"] .refs button:first-child{grid-column:1/-1}
-.refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:5px 8px 6px;text-align:center;min-height:64px}
+/* one row; a long book name at a large text size takes a row of its own */
+.refs{display:flex;flex-wrap:wrap;gap:7px}.refs button{flex:1 1 auto;min-width:64px}.refs button:first-child{flex-grow:30}
+.refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:5px 8px 6px;text-align:center;min-height:60px}
 .refs button span{display:block;font-size:.88rem;font-weight:600;line-height:1.3}
 .refs button b{display:block;font-size:1.18rem;line-height:1.2;overflow-wrap:anywhere}
 .refs button:nth-child(1){border-color:var(--gold)}.refs button:nth-child(2){border-color:var(--maroon)}.refs button:nth-child(3){border-color:var(--navy)}
@@ -2151,7 +2151,7 @@ function step(d) {
   var r = beside(d); if (!r) return false;
   var y = $("#setpic").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#setpic").getBoundingClientRect().top - y); return true;
 }
-function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = n; x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
+function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
 function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */

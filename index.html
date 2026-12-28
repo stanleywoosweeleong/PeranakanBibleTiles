@@ -28,7 +28,7 @@
 :root{--top:calc(62px + env(safe-area-inset-top,0px));--bg:#F6F0E3;--card:#FFFCF5;--ink:#2B1118;--line:#D9C9AE;--maroon:#6B1220;--gold:#DDB320;--navy:#1D3468;--green:#123A2E;--sage:#8FA38B;--k:1;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{font-size:calc(17px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);touch-action:manipulation;scroll-padding-top:calc(var(--top) + 8px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html{overscroll-behavior-x:none}html.still{overflow:hidden}
 body{overflow-wrap:break-word}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
@@ -45,16 +45,16 @@ h2{font-size:1.5rem}h3{font-size:1.15rem}p{margin:0}
 .top button{flex:none;min-width:46px;height:44px;padding:0 8px;border:1.5px solid rgba(255,252,245,.65);border-radius:8px;background:none;color:#FFFCF5;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .top button svg{width:23px;height:23px;display:block}
 
-main{max-width:760px;margin:0 auto;padding:14px 12px 24px;overflow-x:clip}
-section.page{display:flex;flex-direction:column;gap:16px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 12px}
-.stack{display:flex;flex-direction:column;gap:12px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 20px;overflow-x:clip}
+section.page{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.stack{display:flex;flex-direction:column;gap:10px}
 .lab{font-weight:700}
 
 /* settings */
-.refs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
-html[data-z="2"] .refs{grid-template-columns:1fr 1fr}html[data-z="2"] .refs button:first-child{grid-column:1/-1}
-.refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:5px 8px 6px;text-align:center;min-height:64px}
+/* one row; a long book name at a large text size takes a row of its own */
+.refs{display:flex;flex-wrap:wrap;gap:7px}.refs button{flex:1 1 auto;min-width:64px}.refs button:first-child{flex-grow:30}
+.refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:5px 8px 6px;text-align:center;min-height:60px}
 .refs button span{display:block;font-size:.88rem;font-weight:600;line-height:1.3}
 .refs button b{display:block;font-size:1.18rem;line-height:1.2;overflow-wrap:anywhere}
 .refs button:nth-child(1){border-color:var(--gold)}.refs button:nth-child(2){border-color:var(--maroon)}.refs button:nth-child(3){border-color:var(--navy)}
@@ -79,7 +79,7 @@ img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .nowval{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
 .nowval b{display:block;font-size:1.25rem;line-height:1.25;color:var(--maroon)}
 .vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
-.words button[aria-pressed=false] img{opacity:.38}
+#words button[aria-pressed=false] img{opacity:.38}
 .words button small,#dlist small{display:block;font-size:.88rem;font-weight:600}
 #dlist .vals>div{text-align:center;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;content-visibility:auto;contain-intrinsic-size:auto 150px}#dlist .vals img{margin-bottom:5px}
 details{border-top:1.5px solid var(--line);padding-top:10px}
@@ -93,10 +93,19 @@ summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px soli
 details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 
 /* the set */
-.setpic{margin:0;background:#E9DFCB;border-radius:12px;padding:10px;border:1.5px solid var(--line)}
+.setpic{margin:0;background:#E9DFCB;border-radius:10px;padding:5px;border:1.5px solid var(--line)}
 #setpic{touch-action:pan-y pinch-zoom}#setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2}.sides i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;margin-top:-4px}
 .setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
+.verse{display:grid;gap:4px}
+/* changing the tiles: a small picture of the set stays in sight, so every tap is seen at once */
+.mini{position:sticky;top:var(--top);z-index:6;margin:-12px -12px 0;padding:8px 12px;background:var(--card);border-bottom:1.5px solid var(--line);border-radius:12px 12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.mini button{display:block;border:0;padding:0;background:none}.mini img{display:block;height:100px;width:auto;max-width:44vw;object-fit:contain;animation:seen .45s}
+.mini h3{font-size:min(1.2rem,25px)}.mini p{font-size:min(1rem,19px);line-height:1.3;margin-top:2px}
+.mini.wide{grid-template-columns:1fr;gap:6px}.mini.wide img{width:100%;height:auto;max-width:none}.mini.wide p{display:none}
+@keyframes seen{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.mini img{animation:none}}
+.change{--more:var(--mini,117px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
+.change .nowval{grid-template-columns:76px 1fr}.line{border-top:1.5px solid var(--line);padding-top:10px}
 .how{display:grid;gap:8px}
 .how p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
 .how img{display:block;width:64px;height:64px}.how p.pic{grid-template-columns:64px 1fr;align-items:center}
@@ -222,12 +231,14 @@ html[data-page=play] body{background:#123A2E}
 .blist li,.vlist div{content-visibility:auto;contain-intrinsic-size:auto 100px}
 
 /* the Creed: a tile, the words of the line, its verse */
-.creedgo{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:6px 12px 6px 6px}
-.creedgo img{display:block;width:56px;height:56px;border-radius:4px}.creedgo i,#creedBack i{font-style:normal;font-size:1.7rem;line-height:.8}
+.creedgo{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;text-align:left;width:100%;padding:4px 12px 4px 4px;font-size:min(1rem,5.2vw);color:var(--maroon);font-weight:700}
+/* on a verse opened from the Creed, the way back stands in that place */
+#creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
+.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{font-style:normal;font-size:1.7rem;line-height:.8}
 .creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
 .creed button{display:grid;grid-template-columns:min(29vw,132px) minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
 /* the way back stays in sight under the header, however long the page */
-.bar{position:sticky;top:var(--top);z-index:10;margin:-14px -12px 0;padding:8px 12px;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:12px}
+.bar{position:sticky;top:var(--top);z-index:10;margin:-10px -12px 0;padding:8px 12px;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:12px}
 .bar .b{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 10px;color:var(--maroon);border-color:var(--maroon)}.bar i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}.bar h2{font-size:1.35rem}
 .creed img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:4px}
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
@@ -272,35 +283,18 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
 <main>
   <section class="page" id="p-make">
-    <div class="card stack">
-      <div class="refs">
-        <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
-        <button type="button" data-open="c" aria-expanded="false"><span data-t="chapter"></span><b id="valC"></b></button>
-        <button type="button" data-open="v" aria-expanded="false"><span data-t="verse"></span><b id="valV"></b></button>
-      </div>
-      <div class="pick" id="picker" hidden></div>
-      <div class="lab" id="lValue" data-t="value"></div>
-      <div class="nowval" id="nowVal" role="status"></div>
-      <p id="why" hidden></p>
-      <div id="lOthers" data-t="others" hidden></div>
-      <div class="alts" id="vals" role="group" aria-labelledby="lOthers" hidden></div>
-      <details id="allVals"><summary id="allSum"></summary><div class="stack" id="allGrid"></div></details>
-      <div class="lab" id="lWords" data-t="words"></div>
-      <p id="wordNote"></p>
-      <div class="vals words" id="words" role="group" aria-labelledby="lWords"></div>
-      <details id="allWords"><summary id="allWordSum"></summary><div class="stack" id="wordGrid"></div></details>
-      <div class="lab" id="lLay" data-t="layout"></div>
-      <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
-      <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
-      <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
-      <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
+    <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span data-t="creedBack"></span></button>
+    <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
+    <div class="refs">
+      <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
+      <button type="button" data-open="c" aria-expanded="false"><span data-t="chapter"></span><b id="valC"></b></button>
+      <button type="button" data-open="v" aria-expanded="false"><span data-t="verse"></span><b id="valV"></b></button>
     </div>
-    <div class="stack">
-      <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span data-t="creedBack"></span></button>
-      <h2 id="ref"></h2>
-      <figure class="setpic" id="setpic"></figure>
-      <p id="swipeNote" data-t="swipe"></p>
-      <div class="grid2 sides"><button type="button" class="b" id="prevV"><i aria-hidden="true">‹</i><span></span></button><button type="button" class="b" id="nextV"><span></span><i aria-hidden="true">›</i></button></div>
+    <div class="pick" id="picker" hidden></div>
+    <figure class="setpic" id="setpic"></figure>
+    <div class="grid2 sides"><button type="button" class="b" id="prevV"><i aria-hidden="true">‹</i><span></span></button><button type="button" class="b" id="nextV"><span></span><i aria-hidden="true">›</i></button></div>
+    <p id="swipeNote" data-t="swipe"></p>
+    <div class="verse"><h2 id="ref"></h2>
       <p class="vtext" id="vtext"></p>
       <p id="vsrc"></p>
     </div>
@@ -308,6 +302,25 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <button type="button" class="go" id="savePic" data-t="savePic"></button>
       <button type="button" class="go alt" id="savePrint" data-t="savePrint"></button>
       <a class="go wa" id="sendSet" href="https://wa.me/" target="_blank" rel="noopener" data-t="sendSet"></a>
+    </div>
+    <div class="card stack"><h3 data-t="findT"></h3>
+      <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
+      <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
+    </div>
+    <div class="card stack change">
+      <div class="mini" id="miniBar"><button type="button" id="mini" data-label="miniUp"></button><div><h3 data-t="changeT"></h3><p data-t="changeS"></p></div></div>
+      <div class="lab" id="lValue" data-t="value"></div>
+      <div class="nowval" id="nowVal" role="status"></div>
+      <p id="why" hidden></p>
+      <div id="lOthers" data-t="others" hidden></div>
+      <div class="alts" id="vals" role="group" aria-labelledby="lOthers" hidden></div>
+      <details id="allVals"><summary id="allSum"></summary><div class="stack" id="allGrid"></div></details>
+      <div class="lab line" id="lWords" data-t="words"></div>
+      <p id="wordNote"></p>
+      <div class="vals words" id="words" role="group" aria-labelledby="lWords"></div>
+      <details id="allWords"><summary id="allWordSum"></summary><div class="stack" id="wordGrid"></div></details>
+      <div class="lab line" id="lLay" data-t="layout"></div>
+      <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
     </div>
     <div class="card stack"><h3 data-t="reads"></h3><div class="how" id="how"></div>
       <details><summary id="orderSum"></summary><p data-t="orderHint"></p><div class="tl" id="order"></div></details>
@@ -550,7 +563,7 @@ en: {
   promTitle: "The {n} promises of God", promKey: "A rainbow stands in every corner of a promise tile, because God set his bow in the cloud as the sign of his promise, Genesis 9:13. The tile takes the place of the value tile, and only in a verse that holds the promise.", skipMore: "All jade green tiles, and all tiles with a rainbow, are skipped too.",
   creedName: "The Apostles’ Creed", creedLead: "What Christians believe, in 17 lines. Tap a line to see its verse in tiles.", creedParts: ["God the Father", "Jesus Christ, his Son", "The Holy Spirit"],
   creedHell: "The word behind “hell” in this line and in Acts 2:31 means the place of the dead. Christians explain this line in more than one way.", creedCath: "“Catholick” means the whole church of Christ, everywhere and in every age.",
-  creedSrc: "Wording: the Book of Common Prayer, 1662, in its own spelling. The verses and tiles were chosen for this app.", creedBack: "Back to the Creed", back: "Back"
+  creedSrc: "Wording: the Book of Common Prayer, 1662, in its own spelling. The verses and tiles were chosen for this app.", creedBack: "Back to the Creed", back: "Back", findT: "Need a verse?", changeT: "Change the tiles", changeS: "Already chosen for you. What you change shows here.", miniUp: "See the picture large"
 },
 zh: {
   dg: ["天空", "水和地", "地里长的", "饮食", "敬拜", "王和国度", "人住的地方", "人和话语", "心和生命"],
@@ -565,7 +578,7 @@ zh: {
   promTitle: "神的{n}个应许", promKey: "应许砖的四个角都有虹，因为神把虹放在云彩中，作立约的记号（创世记9:13）。应许砖放在主题砖的位置，只用在真有这个应许的经文里。", skipMore: "所有玉绿色的花砖，和所有有虹的花砖，也都跳过。",
   creedName: "使徒信经", creedLead: "基督徒所信的，一共17句。点一句，就看见它的经文花砖。", creedParts: ["父神", "神的儿子耶稣基督", "圣灵"],
   creedHell: "“阴间”是死人所在的地方，使徒行传2:31也用这个词。这一句，基督徒有不同的解释。", creedCath: "“公”是指基督的整个教会，不分地方和时代。",
-  creedSrc: "译文：中国基督教协会所用的《使徒信经》。信经里的“上帝”，就是下面经文里的“神”。经文和花砖是本软件选的。", creedBack: "回到使徒信经", back: "返回"
+  creedSrc: "译文：中国基督教协会所用的《使徒信经》。信经里的“上帝”，就是下面经文里的“神”。经文和花砖是本软件选的。", creedBack: "回到使徒信经", back: "返回", findT: "还没想好哪一节？", changeT: "更换花砖", changeS: "软件已经选好。改了什么，这里马上看见。", miniUp: "看大图"
 },
 ms: {
   dg: ["Langit", "Air dan bumi", "Yang tumbuh", "Makanan dan minuman", "Penyembahan", "Raja dan kerajaan", "Tempat tinggal", "Orang dan perkataan", "Hati dan hidup"],
@@ -580,7 +593,7 @@ ms: {
   promTitle: "{n} janji Tuhan", promKey: "Pelangi ada di setiap sudut jubin janji, kerana Tuhan meletakkan pelangi-Nya di awan sebagai tanda janji-Nya, Kejadian 9:13. Jubin ini mengambil tempat jubin nilai, hanya dalam ayat yang mengandungi janji itu.", skipMore: "Semua jubin hijau jed dan semua jubin berpelangi juga dilangkau.",
   creedName: "Pengakuan Iman Rasuli", creedLead: "Apa yang dipercayai orang Kristian, dalam 17 baris. Ketik satu baris untuk melihat ayatnya dalam jubin.", creedParts: ["Bapa", "Yesus Kristus, Anak-Nya", "Roh Kudus"],
   creedHell: "“Alam berzakh” di sini bermaksud tempat orang mati. Dalam Kisah Para Rasul 2:31, AVB menyebutnya “alam maut”. Orang Kristian menerangkan baris ini dengan lebih daripada satu cara.", creedCath: "“Katolika” bermaksud seluruh gereja Kristus, di semua tempat dan pada setiap zaman.",
-  creedSrc: "Susunan kata: Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, dengan ejaan asalnya. Ayat dan jubin dipilih untuk aplikasi ini.", creedBack: "Kembali ke Pengakuan Iman", back: "Kembali"
+  creedSrc: "Susunan kata: Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, dengan ejaan asalnya. Ayat dan jubin dipilih untuk aplikasi ini.", creedBack: "Kembali ke Pengakuan Iman", back: "Kembali", findT: "Belum pilih ayat?", changeT: "Tukar jubin", changeS: "Sudah dipilih untuk anda. Perubahan terus kelihatan di sini.", miniUp: "Lihat gambar besar"
 }
 };
 ["en", "zh", "ms"].forEach(function (l) {
@@ -2068,9 +2081,13 @@ function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; fo
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
 
+/* how far below the header an open list may start: under the small picture */
+function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documentElement.style.setProperty("--mini", h + "px"); }
+window.addEventListener("resize", fitMini);
+$("#mini").onclick = up;
 function drawMake() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
-  $("#valB").textContent = names[S.b - 1]; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#valB").textContent = soft(names[S.b - 1]); $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   drawWords();
   $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? "" : t.noVal; $("#why").hidden = !$("#why").textContent;
@@ -2081,7 +2098,7 @@ function drawMake() {
   $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
   $("#ref").textContent = name; drawSides();
-  $("#setpic").innerHTML = setPic(r, null, name);
+  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini();
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
@@ -2129,12 +2146,12 @@ function beside(d) {
   else if (v > COUNTS[b - 1][c - 1]) { v = 1; c++; if (c > COUNTS[b - 1].length) { c = 1; b++; if (b > 66) return null; } }
   return [b, c, v];
 }
-/* the heading keeps its place on the screen, though the card above it may grow or shrink */
+/* the picture keeps its place on the screen, though what stands above it may grow or shrink */
 function step(d) {
   var r = beside(d); if (!r) return false;
-  var y = $("#ref").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#ref").getBoundingClientRect().top - y); return true;
+  var y = $("#setpic").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#setpic").getBoundingClientRect().top - y); return true;
 }
-function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = n; x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
+function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
 function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */
@@ -2161,7 +2178,7 @@ $("#picker").onclick = function (e) {
   S.value = null; S.words = null;
   if (d.b) { S.b = +d.b; S.c = 1; S.v = 1; openPick(COUNTS[S.b - 1].length > 1 ? "c" : "v"); }
   else if (d.c) { S.c = +d.c; S.v = 1; openPick("v"); }
-  else if (d.v) { S.v = +d.v; openPick(null); $("#ref").scrollIntoView({ block: "start" }); }
+  else if (d.v) { S.v = +d.v; openPick(null); up(); }
   drawMake();
 };
 
@@ -2203,7 +2220,7 @@ function promShow() {
   $("#promList").innerHTML = prom ? '<div class="nowval">' + pic("q-" + prom) + "<p><b>" + esc(t.q[prom]) + "</b>" + esc(fill(t.promWho, { w: t.qw[prom] })) + '</p></div><div class="grid2">' + PROMISEART.AT[prom].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-prom="">' + esc(fill(t.promBack, { n: VT.PROMISES.length })) + "</button>" :
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
-$("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); $("#ref").scrollIntoView({ block: "start" }); } };
+$("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
 function wordGroups(b) { return WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals words">' + g.map(b).join("") + "</div>"; }).join(""); }
 /* the Apostles' Creed: every line with its tile and its verse; a tap opens the verse with that tile in the set */
 var creedNow = "";
@@ -2223,7 +2240,7 @@ $("#creed").onclick = function (e) {
   var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i], k = q[0].slice(2);
   visit("make"); go(q[1], q[2], q[3]); fromCreed = i;
   if (q[0][0] === "d") { if (wordsNow().indexOf(k) < 0) toggleWord(k); } else { S.value = k; drawMake(); }
-  $("#creedBack").hidden = false; $("#creedBack").scrollIntoView({ block: "start" });
+  $("#creedBack").hidden = false;
 };
 $("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } visit("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 function lists() {
@@ -2268,7 +2285,7 @@ $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) {
 $("#allGrid").onclick = function (e) { var x = e.target.closest("[data-v]"); if (x) { S.value = x.dataset.v; $("#allVals").open = false; drawMake(); $("#lValue").scrollIntoView({ block: "start" }); } };
 $("#words").onclick = $("#wordGrid").onclick = function (e) { var x = e.target.closest("[data-w]"); if (x) toggleWord(x.dataset.w); };
 $("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
-$("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); $("#ref").scrollIntoView({ block: "start" }); } };
+$("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); up(); } };
 
 /* ---------- reading tiles back ---------- */
 /* One question at a time: the two gold tiles, then the red ones, then the blue ones.
@@ -2454,7 +2471,7 @@ function visit(p) { if (p === page) { show(p); return; } note(); show(p); STEPS.
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
   if (o.s) { S = o.s; openPick(null); drawMake(); fromCreed = o.line; $("#creedBack").hidden = o.line === null; }
-  show(o.p);
+  show(o.p); fitMini();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
 }
@@ -2473,7 +2490,7 @@ window.addEventListener("popstate", function (e) {
 });
 /* closing a long list from far down: stay at its heading */
 $$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
-function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */

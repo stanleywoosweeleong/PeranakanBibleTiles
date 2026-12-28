@@ -28,6 +28,10 @@ const swipe=async p=>{p.w.history.back();await wait(30)};
     p.click(b);await swipe(p);ok(p.q(d).hidden&&p.on()==='key',l+d+' back swipe closes only the sheet')}
   await swipe(p);ok(p.on()==='make',l+' then the page');ok(p.q('#saveDlg [data-close]'),l+' save sheet has a cross');
   p.click('#shareBtn');ok(p.w.document.documentElement.classList.contains('still'),l+' the page behind a window stays still');p.click('#shareDlg [data-close]');ok(!p.w.document.documentElement.classList.contains('still'),l+' and moves again after it');
+  /* the order of the Make screen, and the small picture that follows every change */
+  {const all=[...p.w.document.querySelectorAll('#p-make [id],#p-make .creedgo')],pos=x=>all.indexOf(p.q(x)),row=['.creedgo','#valB','#setpic','#prevV','#ref','#savePic','#proms','#ready','#mini','#nowVal','#words','#lays','#how'].map(pos);ok(row.every((x,i)=>x>=0&&(!i||x>row[i-1])),l+' the picture comes first, changes after it '+row);
+    ok(!p.q('#p-make .card .creedgo')&&!p.q('details .creedgo')&&p.w.document.querySelectorAll('.nav button').length===4,l+' the Creed has a row of its own, four buttons in the bar');
+    const same=()=>p.q('#mini img').src===p.q('#setpic img').src;ok(same(),l+' small picture');p.click('#lays [data-l="wall"]');ok(same(),l+' small picture follows');p.click('#lays [data-l="square"]');ok(same(),l+' and back')}
   /* pickers and lists */
   for(const k of ['b','c','v']){p.click(`[data-open=${k}]`);ok(!p.q('#picker').hidden&&p.q('#picker [data-shut]').textContent===X.close,l+' picker '+k+' can be closed');p.click('#picker [data-shut]');ok(p.q('#picker').hidden&&p.ref()===first,l+' picker '+k+' closed, same verse')}
   p.q('#proms').open=true;await wait(30);p.click('#promList [data-prom]');ok(p.q('#promList [data-prom=""]'),l+' a promise leads back to all promises');
