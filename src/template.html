@@ -233,6 +233,10 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
 .creed p{padding:6px 4px 0}.creed .hope{margin-top:8px}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
+/* the tiles of the verse that lead to more verses: rows like those of "Need a verse?" */
+.leads{display:grid}.leads button{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
+.leads img{display:block;width:48px;height:48px;border-radius:4px}.leads span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;overflow-wrap:anywhere}.leads i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;color:var(--maroon);margin:-4px 4px 0 0}
+#more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
 #bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
 .logobig{width:min(56vw,230px)}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
@@ -299,6 +303,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <p id="sendNote" role="status" hidden></p>
       <button type="button" class="go alt" id="sendAlone" data-t="waAlone" hidden></button>
     </div>
+    <div class="card stack" id="more" hidden></div>
     <div class="card" id="bless" role="group" aria-labelledby="blessT" hidden></div>
     <div class="card stack"><h3 data-t="findT"></h3>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>

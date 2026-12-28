@@ -146,6 +146,7 @@ function drawMake() {
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#again").hidden = x.state !== "failed"; $("#ref").textContent = held(S.b, S.c, S.v, x); $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
+  drawMore(v);
   var bl = blessFor(); $("#bless").hidden = !bl;
   $("#bless").innerHTML = bl ? '<div class="from">' + pic("v-word") + '<div><h3 id="blessT">' + esc(bl.label) + "</h3><p>" + esc(t.blessTile) + '</p></div></div><blockquote class="vtext" lang="' + bl.lang + '">' + esc(bl.text) + '</blockquote><p class="at">' + esc(bl.ref) + "</p>" + (bl.version ? "<p>" + esc(bl.version) + "</p>" : "") : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
@@ -185,6 +186,22 @@ function promiseHere(k, b, c, v) { return VT.PROMISES.indexOf(k) >= 0 && PROMISE
 function fromHash(h) {
   var m = /^#?v-(\d+)-(\d+)-(\d+)-([a-z]+)-([a-z]+)(?:-([a-z.]+))?$/.exec(h || ""); if (!m || !valid(+m[1], +m[2], +m[3])) return false;
   S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 && m[4] !== "spirit" && !promiseHere(m[4], +m[1], +m[2], +m[3]) ? null : m[4], words: m[6] ? m[6].split(".").filter(function (k, i, a) { return VT.WORDS.indexOf(k) >= 0 && a.indexOf(k) === i; }).slice(0, 6) : null, layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
+}
+/* The tiles of this verse that other verses have too, straight under the verse: one tap opens the list. Four rows, the rest folded in.
+   The Word only where the verse itself speaks of it, not where it stands because nothing else fits. NMANY: tools/count_values.js */
+var NMANY = {trinity:11,love:524,joy:512,peace:285,patience:103,kindness:49,goodness:135,faithful:131,gentle:40,control:40,grace:380,mercy:344,forgive:147,hope:220,healing:154,light:261,truth:241,word:577,holy:380,justice:312,humble:75,service:103,sacrifice:127,obey:244,courage:251,wisdom:467,faith:599,prayer:437,worship:579,thanks:138,caring:319,giving:106,unity:78,mission:263,sin:152,death:55,judgment:144,atonement:110,repentance:109,redemption:133,christmas:41,palms:34,supper:25,ascension:28,pentecost:26,spirit:228,withthee:4,rest:3,strength:2,guide:2,needs:3,keep:3,ask:4,wayout:1,good:2,comfort:3,oldage:2,reap:2,newheart:2,child:3,finish:2,never:2,life:3,risen:4,again:3,crown:3,newearth:3,notears:3,noah:2,season:1,nations:3,throne:3,future:2,restore:2,sure:2}, moreNow = "";
+function leads(v) {
+  var own = autoValue(S.b, S.c, S.v), a = v === "word" && (!own.fits || own.list.indexOf("word") < 0) ? [] : [VT.heart(v)];
+  return TEXT.kjv ? a.concat(wordsNow().map(function (k) { return "d-" + k; })) : [];
+}
+/* the four verses that hold other words in the Chinese Union Version (ZHSENSE) move these counts */
+var ZHMORE = { "d-city": 1, "d-brethren": 1, "d-news": 1, "d-heaven": -1, "d-word": -1, "v-grace": -1, "v-truth": 1, "q-spirit": 1 };
+function manyOf(id) { var k = id.slice(2); return (id[0] === "d" ? WORDLIST.MANY[k] : NMANY[k]) + (lang === "zh" && ZHMORE[id] || 0); }
+function leadRow(id) { var n = manyOf(id); return '<button type="button" data-find="' + id + '">' + pic(id) + "<span><b>" + esc(tileName(id)) + "</b>" + esc(n === 1 ? t.findOne : fill(t.findMany, { n: much(n) })) + '</span><i aria-hidden="true">›</i></button>'; }
+function drawMore(v) {
+  var a = leads(v), cut = a.length > 5 ? 4 : 5, h = !a.length ? "" : "<h3>" + esc(t.moreT) + '</h3><div class="leads">' + a.slice(0, cut).map(leadRow).join("") + "</div>" +
+    (a.length > cut ? "<details><summary>" + esc(fill(t.moreMore, { n: a.length - cut })) + '</summary><div class="leads">' + a.slice(cut).map(leadRow).join("") + "</div></details>" : "");
+  $("#more").hidden = !h; if (h !== moreNow) $("#more").innerHTML = moreNow = h;     /* unchanged: what was opened stays open */
 }
 function valButton(k) { return '<button type="button" data-v="' + k + '">' + pic(VT.heart(k)) + esc(soft(nm(k))) + "</button>"; }
 /* the words of this verse as buttons: pressed ones are in the set */
@@ -422,7 +439,7 @@ function lists() {
   if ($("#great").open && !$("#greatList").firstChild) greatShow();
   if (page === "key" && !$("#qlist").firstChild) {
     $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + rowTo("q-" + k, "<b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span>") + "</div>"; }).join(""); }).join("");
-    $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-find="d-' + k + '">' + pic("d-" + k) + esc(t.d[k]) + "<small>" + much(WORDLIST.MANY[k]) + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</button>"; }).join("") + "</div>"; }).join("");
+    $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-find="d-' + k + '">' + pic("d-" + k) + esc(t.d[k]) + "<small>" + much(manyOf("d-" + k)) + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</button>"; }).join("") + "</div>"; }).join("");
   }
   if (page === "key" && !$("#vlist").firstChild) { $("#tlist").innerHTML = valueLine("trinity"); $("#vlist").innerHTML = VT.GROUPS.slice(1).map(function (g, i) { return "<h4>" + esc(t.g[i + 1]) + "</h4>" + g.map(valueLine).join(""); }).join(""); }
   if ($("#ready").open && !$("#readyList").firstChild) readyShow();
@@ -775,31 +792,37 @@ function save(list, from, at, title, find) {
   $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
   $("#saveTitle").textContent = title || (from && from.id === "savePrint" ? t.savePrint : t.saveTitle);     /* the window says what the button said */
   $("#saveFind").hidden = !find; $("#saveFind").dataset.find = find || "";
-  openD($("#saveDlg"), from); showPick(at || 0);
+  openD($("#saveDlg"), from);
+  /* the line under the picture keeps the room of the longest one, so the window stands still while one chooses */
+  var h = $("#saveHint"), high = 0; h.style.minHeight = ""; list.forEach(function (o) { h.textContent = o.say(isApple(), { mm: 150 }); high = Math.max(high, h.offsetHeight); }); h.style.minHeight = high ? high + "px" : "";
+  showPick(at || 0);
 }
+/* what the window is doing: on the button while it works, in a line of its own only when something has to be said */
+function saveSay(s, busy) { $("#saveStatus").textContent = s; $("#saveStatus").className = s && !busy ? "" : "sr"; $("#saveGo").textContent = busy ? s : t.save; }
 function showPick(i) {
-  var o = picks[i], im = $("#saveImg"), mine = job = {}, apple = isApple(), st = $("#saveStatus");
+  var o = picks[i], im = $("#saveImg"), mine = job = {}, apple = isApple();
   $$("#savePick button").forEach(function (x, k) { x.setAttribute("aria-pressed", k === i); });
-  $("#saveHint").textContent = o.say(false); st.textContent = o.wait && o.wait() ? t.loading : t.making; im.alt = o.alt; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
+  $("#saveHint").textContent = o.say(false); saveSay(o.wait && o.wait() ? t.loading : t.making, true); im.alt = o.alt; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
   if (o.look) im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.look); im.hidden = !o.look;
+  var box = /viewBox="\S+ \S+ (\S+) (\S+)"/.exec(o.look || ""); im.style.minHeight = box && box[1] > 2 * box[2] ? "0" : "";     /* one long row: no empty frame above and below it */
   o.make().then(function (r) {
     if (job !== mine) return;
-    mine.blob = r.blob; mine.name = o.name + (r.ext || o.ext); $("#saveGo").disabled = false; st.textContent = r.warn ? t[r.warn] : "";
+    mine.blob = r.blob; mine.name = o.name + (r.ext || o.ext); $("#saveGo").disabled = false; saveSay(r.warn ? t[r.warn] : "");
     try { mine.file = new File([r.blob], mine.name, { type: r.blob.type }); if (navigator.canShare && navigator.canShare({ files: [mine.file] })) { $("#saveShare").hidden = false; $("#saveGo").hidden = apple; } } catch (e) { }
     var list = !$("#saveShare").hidden; $("#saveShare").textContent = apple ? t[o.print ? "sharePrint" : "shareSave"] : t.shareFile; $("#saveShare").className = apple ? "go" : "go alt"; $("#saveHint").textContent = o.say(apple && list, r);
-    var pic = r.look || r.blob; if (/svg/.test(pic.type)) return;
+    var pic = r.look || r.blob; if (o.keep || /svg/.test(pic.type)) return;
     var fr = new FileReader(); fr.onload = function () { if (job === mine) { im.src = fr.result; im.hidden = false; } }; fr.readAsDataURL(pic);
-  }).catch(function (e) { console.warn(e); if (job === mine) st.textContent = t.saveFail; });
+  }).catch(function (e) { console.warn(e); if (job === mine) saveSay(t.saveFail); });
 }
 $("#savePick").onclick = function (e) { var x = e.target.closest("[data-pick]"); if (x && picks) { showPick(+x.dataset.pick); if (picks[0].pick === "pickDoor") store.set("pic", x.dataset.pick); } };
 var host = null;                                  /* the private preview page saves through its host */
 if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { host = d; }, function () { });
 $("#saveGo").onclick = function () {
-  if (!job || !job.blob) return; var st = $("#saveStatus");
-  if (window.claude && window.claude.use) { if (!host) { st.textContent = t.saveFail; return; } host.save({ filename: job.name, data: job.blob }).then(function () { st.textContent = t.saved; }, function () { st.textContent = t.saveFail; }); return; }
-  try { var u = URL.createObjectURL(job.blob), a = document.createElement("a"); a.href = u; a.download = job.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); } catch (e) { st.textContent = t.saveFail; }
+  if (!job || !job.blob) return; 
+  if (window.claude && window.claude.use) { if (!host) { saveSay(t.saveFail); return; } host.save({ filename: job.name, data: job.blob }).then(function () { saveSay(t.saved); }, function () { saveSay(t.saveFail); }); return; }
+  try { var u = URL.createObjectURL(job.blob), a = document.createElement("a"); a.href = u; a.download = job.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); } catch (e) { saveSay(t.saveFail); }
 };
-$("#saveShare").onclick = function () { if (job && job.file) navigator.share({ files: [job.file] }).catch(function (e) { if (e && e.name !== "AbortError") $("#saveStatus").textContent = t.shareFail; }); };
+$("#saveShare").onclick = function () { if (job && job.file) navigator.share({ files: [job.file] }).catch(function (e) { if (e && e.name !== "AbortError") saveSay(t.shareFail); }); };
 function fileName() { return "verse-tiles-" + BOOKS.en[S.b - 1].toLowerCase().replace(/ /g, "-") + "-" + S.c + "-" + S.v; }
 /* saved and printed tiles get the full glaze, with softer edges; the screen gets a lighter one */
 function finest(draw) { GLAZE.fine(true); try { return draw(); } finally { GLAZE.fine(false); } }
@@ -868,9 +891,10 @@ function said(k, ios) { return function (apple) { return t[apple ? ios : k]; }; 
 /* old iPhones paint no picture above 16.7 million dots, so a long one is made narrower */
 function picture(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg); w = Math.min(w, Math.floor(Math.sqrt(14e6 * m[3] / m[4]))); var q = sized(svg, w); return function () { return toPNG(q.svg, q.w, q.h).then(function (b) { return { blob: b }; }); }; }
 function drawing(svg) { return function () { return Promise.resolve({ blob: new Blob([svg], { type: "image/svg+xml" }) }); }; }
-/* a page to print, and the line drawing for a tile printer */
+/* a page to print, and the line drawing for a tile printer. Both show the tiles themselves, as large as the window allows (keep: not
+   the page with its white margins); the line under the picture says the paper and the size */
 function prints(svg, across, down, name, title, alt) {
-  return [{ pick: "pickPdf", alt: alt, name: name, ext: ".pdf", look: svg, print: true, say: function (apple, r) { return r ? fill(t.pdfHint, { mm: r.mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : "") : t.pdfWait; },
+  return [{ pick: "pickPdf", alt: alt, name: name, ext: ".pdf", look: svg, keep: true, print: true, say: function (apple, r) { return r ? fill(t.pdfHint, { mm: r.mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : "") : t.pdfWait; },
       make: function () { return PDF.sheet({ svg: svg, across: across, down: down, name: title, note: function (mm) { return [title, fill(t.pdfNote, { mm: mm })]; } }); } },
     { pick: "pickSvg", alt: alt, name: name, ext: ".svg", look: svg, say: said("printHint", "svgIos"), make: drawing(svg) }];
 }
