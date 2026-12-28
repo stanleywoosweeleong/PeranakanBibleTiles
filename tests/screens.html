@@ -25,7 +25,7 @@
     for (var y in set) if (set[y] === null) localStorage.removeItem("versetiles." + y); else localStorage.setItem("versetiles." + y, set[y]);
     var g = document.createElement("figure"), f = document.createElement("iframe"), c = document.createElement("figcaption"); g.style.width = m[1] * k + "px"; g.style.height = m[2] * k + "px"; f.width = m[1]; f.height = m[2]; f.style.transform = "scale(" + k + ")"; c.textContent = x[0]; g.append(f, c); document.body.append(g);
     f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now(); await new Promise(function (r) { f.onload = r; });
-    var st = f.contentDocument.createElement("style"); st.textContent = "html{scrollbar-width:none}*{animation-duration:.01s!important;animation-delay:0s!important}"; f.contentDocument.head.append(st); await wait(260);
+    var st = f.contentDocument.createElement("style"); st.textContent = "@font-face{font-family:Georgia;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/gelasio/files/gelasio-latin-700-normal.woff2)}@font-face{font-family:Georgia;font-weight:400 500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/gelasio/files/gelasio-latin-400-normal.woff2)}.blist li,.vlist div,#dlist .vals>div{content-visibility:visible!important}html{scrollbar-width:none}*{animation-duration:.01s!important;animation-delay:0s!important}"; f.contentDocument.head.append(st); await wait(260);
     try { await x[1](f.contentDocument); } catch (e) { c.textContent += " " + e.message; }
   }
   KEYS.forEach(function (n, i) { if (old[i] === null) localStorage.removeItem(n); else localStorage.setItem(n, old[i]); }); document.title = "done";
