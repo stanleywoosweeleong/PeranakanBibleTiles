@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles: nothing wider than the screen</title>
+<!-- Open this page in a browser. It loads the app at phone widths, in three languages and three text sizes, opens every screen,
+     window, list and picker, and names whatever is wider than its frame. A simulated page (jsdom) has no widths, so this check needs a real browser.
+     width.html?320,390  only these widths      width.html?320&en  only this language
+     width.html?next     tests/next.html, a copy of the app to look at before it goes live -->
+<style>body{margin:12px;font:16px/1.5 system-ui,sans-serif}iframe{display:block;border:1px solid #999;margin-top:12px;background:#fff}pre{white-space:pre-wrap;margin:0}</style>
+<h1 id="sum">Checking…</h1><pre id="out"></pre>
+<script>
+(async function () {
+  var start = Date.now(), q = location.search, W = (/(\d+(?:,\d+)*)/.exec(q) || [0, "300,320,356,375,390,430"])[1].split(",").map(Number), L = /\b(en|zh|ms)\b/.test(q) ? [/\b(en|zh|ms)\b/.exec(q)[1]] : ["en", "zh", "ms"];
+  var out = document.getElementById("out"), sum = document.getElementById("sum"), n = 0, bad = 0, seen = {}, KEYS = ["lang", "size", "last", "game", "swiped"].map(function (k) { return "versetiles." + k; });
+  var old = KEYS.map(function (k) { return localStorage.getItem(k); }), wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function name(e) { return e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (e.className && e.className.split ? "." + e.className.trim().split(/\s+/).join(".") : ""); }
+  function check(d, at) {
+    var w = d.defaultView, wide = d.documentElement.clientWidth, faults = [], sheet = Array.from(d.querySelectorAll(".sheet,.first")).filter(function (x) { return !x.hidden; })[0], card = sheet && (sheet.querySelector(".sheet-card") || sheet);
+    if (d.scrollingElement.scrollWidth > wide) faults.push("the page scrolls sideways by " + (d.scrollingElement.scrollWidth - wide));
+    if (card && card.scrollWidth > card.clientWidth) faults.push("the window scrolls sideways by " + (card.scrollWidth - card.clientWidth));
+    var box = card && card.getBoundingClientRect(), from = card ? box.left : 0, to = card ? box.left + card.clientWidth : wide;
+    (card || d.body).querySelectorAll("*").forEach(function (e) {
+      if (e.closest("svg") || e.closest(".sr") || (!card && e.closest(".sheet,.first"))) return; var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
+      if (r.left < from - .6 || r.right > to + .6) faults.push(name(e) + " stands " + Math.max(from - r.left, r.right - to).toFixed(1) + " outside");
+      var s = w.getComputedStyle(e); if (s.display !== "inline" && e.scrollWidth > e.clientWidth + 1 && !/^p-(creed|find)$/.test(e.id) && e.clientWidth && s.textOverflow !== "ellipsis") faults.push(name(e) + " holds something " + (e.scrollWidth - e.clientWidth) + " too wide");
+    });
+    n++; if (faults.length) { bad++; var k = faults.slice(0, 3).join("; "); if (!seen[k]) { seen[k] = 1; out.textContent += at + ": " + k + "\n"; } }
+  }
+  if (/show/.test(q)) { sum.textContent = "log"; out.textContent = sessionStorage.getItem("log"); return; } sessionStorage.removeItem("log");
+  try { await wait(1500);
+    for (var a = 0; a < L.length; a++) for (var b = 0; b < W.length; b++) for (var z = 0; z < 3; z++) {
+      localStorage.setItem(KEYS[0], L[a]); localStorage.setItem(KEYS[1], z); localStorage.setItem(KEYS[3], "1.1.0.1.0");
+      var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + start + "#v-19-119-105-auto-square"; document.body.appendChild(f);
+      await new Promise(function (r) { f.onload = r; }); await wait(250);
+      (function (w) { var go = w.History.prototype.go, back = w.History.prototype.back; function log(k) { sessionStorage.setItem("log", (sessionStorage.getItem("log") || "") + k + " len" + history.length + " n" + (w.history.state && w.history.state.n) + " p" + (w.history.state && w.history.state.p) + " view" + n + " | "); }
+        w.History.prototype.go = function (k) { log("go" + k); go.call(w.history, k); }; w.History.prototype.back = function () { log("back"); back.call(w.history); }; w.addEventListener("popstate", function (e) { log("pop" + JSON.stringify(e.state && [e.state.n, e.state.p])); }); })(f.contentWindow);
+      var d = f.contentDocument, w = f.contentWindow, at = L[a] + " " + W[b] + " size " + (z + 1) + " ", $ = function (s) { return d.querySelector(s); }, tap = function (s) { var x = $(s); if (x) x.click(); };
+      f.width = W[b] + w.innerWidth - d.documentElement.clientWidth;     /* a computer's scroll bar takes width that a phone's does not */
+      sum.textContent = "Checking " + at + "…"; await wait(30);
+      check(d, at + "make");
+      for (var o of ["#proms", "#great", "#ready"]) { $(o).open = true; await wait(25); check(d, at + o); if (o === "#proms") { tap("#promList [data-prom]"); check(d, at + "one promise"); } if (o === "#great") for (var g of ["palms", "supper", "again"]) { tap("#greatList [data-day=" + g + "]"); check(d, at + g); tap('#greatList [data-day=""]'); } if (o === "#ready") { tap("#readyList [data-fam]"); check(d, at + "one value"); } $(o).open = false; }
+      $("#order").closest("details").open = true; check(d, at + "tiles in the set");
+      for (var id of ["d-water", "v-courage", "d-temple"]) { d.defaultView.location.hash = "#tile-" + id; await wait(120); check(d, at + "verses of " + id); var y = d.querySelectorAll("#find details"); for (var bi of [0, y.length - 1]) { y[bi].open = true; await wait(20); } check(d, at + "books of " + id); tap("#find [data-verse]"); check(d, at + "verse of " + id); }
+      for (var l of ["row", "wall", "square"]) { tap('[data-l="' + l + '"]'); check(d, at + l); }
+      w.location.hash = "#v-12-1-6-auto-square"; await wait(90); if ($("#bless").hidden) { bad++; out.textContent += at + "no blessing under 2 Kings 1:6\n"; } check(d, at + "blessing"); w.location.hash = "#v-19-119-105-auto-square"; await wait(60);
+      /* book, chapter and verse on one row for every book, with three figures in both, the name whole and the row as high as ever */
+      if (W[b] >= 360 || z < 1) { var R = d.querySelectorAll(".refs button"), high0 = 0; for (var bk = 0; bk < 66; bk++) { w.location.hash = "#v-" + (bk + 1) + "-1-1-auto-row"; w.dispatchEvent(new w.HashChangeEvent("hashchange")); $("#valC").textContent = "119"; $("#valV").textContent = "176"; w.dispatchEvent(new w.Event("resize"));
+        var box = Array.from(R).map(function (x) { return x.getBoundingClientRect(); }), nm = $("#valB").firstChild.getBoundingClientRect(), lines = $("#valB").classList.contains("two"); high0 = high0 || box[0].height; n++;
+        if (box[0].top !== box[2].top || nm.left < box[0].left || nm.right > box[0].right || nm.bottom > box[0].bottom + 1 || !lines && Math.abs(box[0].height - high0) > 1) { bad++; out.textContent += at + "row of " + $("#valB").textContent + ": " + [box[2].top - box[0].top, nm.width, box[0].width, box[0].height, high0].map(Math.round).join(" ") + "\n"; } } w.location.hash = "#v-19-119-105-auto-square"; await wait(40); }
+      for (var p of ["b", "c", "v"]) { tap('[data-open="' + p + '"]'); check(d, at + "picker " + p); if (p === "b") { tap('[data-tab="1"]'); check(d, at + "picker NT"); } tap("[data-shut]"); }
+      tap('.nav [data-page="read"]'); check(d, at + "look up"); $("#bookPick").open = $("#kindPick").open = true; await wait(25); check(d, at + "look up lists"); tap('#keys [data-d="1"]'); tap('#keys [data-d="9"]'); check(d, at + "look up chapter");
+      for (var k of [1, 1, 9, 1, 0, 5]) tap('#keys [data-d="' + k + '"]'); check(d, at + "look up answer");
+      tap('.nav [data-page="play"]'); check(d, at + "game whole set"); for (var lv of ["hard", "easy", "easy"]) { for (var o3 = 0; o3 < 3 && !$(".m-end"); o3++) tap(".opts button:not(:disabled)"); check(d, at + "verse found " + lv); tap('[data-do="' + lv + '"]'); check(d, at + "game " + lv); } tap('[data-do="start"]'); check(d, at + "game count"); d.querySelectorAll(".three button").forEach(function (x, i) { if (i === 0) x.click(); }); check(d, at + "game tapped");
+      await wait(420); tap(".creedgo"); check(d, at + "creed"); tap('.nav [data-page="key"]'); check(d, at + "key"); d.querySelectorAll("#p-key details").forEach(function (x) { x.open = true; }); await wait(40); check(d, at + "key open");
+      for (var s of ["#langBtn", "#titleBtn", "#shareBtn"]) { tap(s); $("#shareMore").hidden = false; $("#shareStatus").textContent = w.eval("T")[L[a]].shareHint; check(d, at + s); tap(".sheet:not([hidden]) [data-close]"); }
+      tap('.nav [data-page="make"]'); $("#sendNote").hidden = $("#sendAlone").hidden = false; ["waCopied", "waSaved", "waFail"].forEach(function (k) { $("#sendNote").textContent = w.T[L[a]][k]; check(d, at + "send " + k); }); tap("#savePic"); for (var c = 0; c < 40 && $("#saveDlg").hidden; c++) await wait(100); await wait(60); $("#saveShare").hidden = false; check(d, at + "save"); tap("#saveDlg [data-close]");
+      $("#toast").hidden = false; check(d, at + "update line"); $("#toast").hidden = true; $("#first").hidden = false; check(d, at + "first"); f.remove();
+    }
+    sum.textContent = bad ? bad + " of " + n + " views are too wide" : "PASS: " + n + " views, nothing wider than its frame";
+  } catch (e) { sum.textContent = "Stopped: " + e.message; }
+  KEYS.forEach(function (k, i) { if (old[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, old[i]); });
+})();
+</script>
+</html>
+
