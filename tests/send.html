@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verse Tiles: what goes to WhatsApp</title>
+<!-- Shows what "Send on WhatsApp" hands to the phone: the picture as the browser really draws it, and its caption. Nothing is sent.
+     ?next looks at next.html. What WhatsApp does with the two is seen only on a phone. -->
+<style>body{font:17px/1.5 system-ui,sans-serif;margin:12px;background:#FFFAF0;color:#2B1118}iframe{position:absolute;left:-9999px;border:0;width:390px;height:770px}section{display:inline-block;vertical-align:top;width:300px;margin:0 14px 20px 0}img{width:300px;display:block;outline:1px solid #C9B48A}p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}</style></head>
+<body><h1 id="sum">Drawing…</h1><div id="out"></div><script>
+(async function () {
+  var out = document.getElementById("out"), wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, old = localStorage.getItem("versetiles.lang"), n = 0, first = 0;
+  for (var c of [["en", "v-43-3-16-auto-square"], ["zh", "v-45-3-23-auto-square"], ["ms", "v-43-3-16-auto-wall"], ["en", "v-19-23-1-auto-row"], ["en", "v-19-119-105-auto-square"]]) {
+    localStorage.setItem("versetiles.lang", c[0]); var f = document.createElement("iframe"); f.src = (/next/.test(location.search) ? "next.html" : "../index.html") + "?" + (n++) + "#" + c[1]; document.body.appendChild(f);
+    await new Promise(function (r) { f.onload = r; }); var w = f.contentWindow, d = f.contentDocument, got = null, N = w.navigator;
+    Object.defineProperty(N, "maxTouchPoints", { value: 5 }); Object.defineProperty(N, "canShare", { value: function () { return true; } }); Object.defineProperty(N, "share", { value: function (x) { got = x; return Promise.resolve(); } });
+    await wait(500); d.querySelector('[data-l="' + c[1].split("-").pop() + '"]').click(); var t0 = performance.now(); for (var i = 0; i < 100 && !(w.sending || {}).file; i++) await wait(50);
+    var ms = Math.round(performance.now() - t0); d.querySelector("#sendSet").click(); var now = !!got; for (i = 0; i < 100 && !got; i++) await wait(50);
+    if (now) first++; var s = document.createElement("section"), im = new Image(), p = document.createElement("p"); im.src = URL.createObjectURL(got.files[0]); await im.decode();
+    p.textContent = got.text + "\n\n[" + im.naturalWidth + " × " + im.naturalHeight + ", " + Math.round(got.files[0].size / 1024) + " KB, " + got.files[0].name + ", ready after " + ms + " ms" + (now ? "" : ", NOT READY AT THE TAP") + "]"; s.append(im, p); out.append(s); f.remove();
+  }
+  if (old === null) localStorage.removeItem("versetiles.lang"); else localStorage.setItem("versetiles.lang", old); localStorage.removeItem("versetiles.last");
+  document.getElementById("sum").textContent = first + " of " + n + " pictures were ready at the tap";
+})();
+</script></body></html>

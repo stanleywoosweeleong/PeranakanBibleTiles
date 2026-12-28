@@ -37,12 +37,12 @@
       $("#order").closest("details").open = true; check(d, at + "tiles in the set");
       for (var l of ["row", "wall", "square"]) { tap('[data-l="' + l + '"]'); check(d, at + l); }
       for (var p of ["b", "c", "v"]) { tap('[data-open="' + p + '"]'); check(d, at + "picker " + p); if (p === "b") { tap('[data-tab="1"]'); check(d, at + "picker NT"); } tap("[data-shut]"); }
-      tap('.nav [data-page="read"]'); check(d, at + "look up"); $("#bookPick").open = $("#skipPick").open = true; await wait(25); check(d, at + "look up lists"); tap('#keys [data-d="1"]'); tap('#keys [data-d="9"]'); check(d, at + "look up chapter");
+      tap('.nav [data-page="read"]'); check(d, at + "look up"); $("#bookPick").open = $("#kindPick").open = true; await wait(25); check(d, at + "look up lists"); tap('#keys [data-d="1"]'); tap('#keys [data-d="9"]'); check(d, at + "look up chapter");
       for (var k of [1, 1, 9, 1, 0, 5]) tap('#keys [data-d="' + k + '"]'); check(d, at + "look up answer");
       tap('.nav [data-page="play"]'); check(d, at + "game"); tap('[data-do="start"]'); check(d, at + "game count"); d.querySelectorAll(".three button").forEach(function (x, i) { if (i === 0) x.click(); }); check(d, at + "game tapped");
       tap(".creedgo"); check(d, at + "creed"); tap('.nav [data-page="key"]'); check(d, at + "key"); d.querySelectorAll("#p-key details").forEach(function (x) { x.open = true; }); await wait(40); check(d, at + "key open");
       for (var s of ["#langBtn", "#shareBtn"]) { tap(s); $("#shareMore").hidden = false; $("#shareStatus").textContent = w.eval("T")[L[a]].shareHint; check(d, at + s); tap(".sheet:not([hidden]) [data-close]"); }
-      tap('.nav [data-page="make"]'); tap("#savePic"); for (var c = 0; c < 40 && $("#saveDlg").hidden; c++) await wait(100); await wait(60); $("#saveShare").hidden = false; check(d, at + "save"); tap("#saveDlg [data-close]");
+      tap('.nav [data-page="make"]'); $("#sendNote").hidden = $("#sendAlone").hidden = false; ["waCopied", "waSaved", "waFail"].forEach(function (k) { $("#sendNote").textContent = w.eval("t." + k); check(d, at + "send " + k); }); tap("#savePic"); for (var c = 0; c < 40 && $("#saveDlg").hidden; c++) await wait(100); await wait(60); $("#saveShare").hidden = false; check(d, at + "save"); tap("#saveDlg [data-close]");
       $("#toast").hidden = false; check(d, at + "update line"); $("#toast").hidden = true; $("#first").hidden = false; check(d, at + "first"); f.remove();
     }
     sum.textContent = bad ? bad + " of " + n + " views are too wide" : "PASS: " + n + " views, nothing wider than its frame";
