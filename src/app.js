@@ -684,6 +684,7 @@ var picks = null;
 function save(list, from, at) {
   picks = list; $("#savePick").hidden = list.length < 2;
   $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
+  $("#saveTitle").textContent = from && from.id === "savePrint" ? t.savePrint : t.saveTitle;     /* the window says what the button said */
   openD($("#saveDlg"), from); showPick(at || 0);
 }
 function showPick(i) {
