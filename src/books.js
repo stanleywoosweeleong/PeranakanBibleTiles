@@ -189,11 +189,11 @@ EM[35] = () => { /* Habakkuk: feet like hinds' feet, 3:19 */
 EM[36] = () => { /* Zephaniah: searching with candles, 1:12 */
   const m = el("M0 -24V-32", "none", line(C.gold, 2)) + el("M-9 -36H9L7 -31H-7Z", GO, p1) + el("M-9 -36L-18 -46V-62L-9 -72H9L18 -62V-46L9 -36Z", "#FBE7A8", P) + el("M-9 -36L-18 -46V-62L-9 -72L-6 -62V-46ZM9 -36L18 -46V-62L9 -72L6 -62V-46Z", RE, p1) + el("M-3 -39H3V-50H-3Z", WH, line(C.ochre, .9)) + at(0, -50, sc(.33, flame)) + el("M-11 -72H11L7 -79H-7Z", GO, p1) + circ(0, -82.500, 3.300, C.gold, p1) + both(el("M18 -46V-38", "none", line(C.gold, 1.400)) + circ(18, -36, 2.200, C.red));
   return frame("url(#e-dusk)", "#2C2350", ring(24, el(pt(26, 42, 1.700), "#F4D25C")) + D(at(0, -30, el("M-6 0H6V-24H-6Z", WH, P) + el("M-6 -18C-3 -15 -3 -11 0 -12", "none", line(C.peri, 1.300)) + at(0, -24, sc(.48, flame))) + el("M-12 -30H12C11 -24 6 -22 0 -22C-6 -22 -11 -24 -12 -30Z", GO, p1)) + A(m) + star(8, 21, 12, GO, P) + circ(0, 0, 7.500, C.maroon, P), 1, 2); };
-EM[37] = () => { /* Haggai: bring wood, and build the house, 1:8 */
-  const W = "#B5732F", beam = (x) => el(`M${x - 9} -84H${x + 9}V84H${x - 9}Z`, W, P) + el(`M${x - 3.500} -80C${x - 1} -50 ${x - 6} -20 ${x - 3} 10S${x - 5} 60 ${x - 3.500} 80M${x + 4} -80C${x + 2} -40 ${x + 6} 0 ${x + 3} 40S${x + 5} 70 ${x + 4} 80`, "none", line("#E2AE6A", 1.300));
-  const log = circ(0, 0, 14, "#7A4518", P) + circ(0, 0, 11, "#EBC48A") + [8, 5, 2].map(r => circ(0, 0, r, "none", line("#A8692C", 1.300))).join("");
-  const v = beam(-36) + beam(36), over = (x, y) => el(`M${x - 11} ${y - 9}H${x + 11}V${y + 9}H${x - 11}Z`, W) + el(`M${x - 11} ${y - 9}H${x + 11}M${x - 11} ${y + 9}H${x + 11}`, "none", P) + el(`M${x - 11} ${y - 3}H${x + 11}M${x - 11} ${y + 4}H${x + 11}`, "none", line("#E2AE6A", 1.300));
-  return frame("url(#e-sage)", C.forest, `<g transform="rotate(90)">${v}</g>` + v + over(-36, -36) + over(36, 36) + D(at(0, -51, circ(0, 0, 4, C.gold, p1))) + A(at(0, -64, log) + both(at(0, -46, leaf(0, 0, 0) && ""))) + A(both(at(4, -24, leaf(0, 16, 4.500), 60))) + heart8(RE, C.gold, C.maroon), 1, 0); };
+EM[37] = () => { /* Haggai: wood to build the house, Haggai 1:8 */
+    const W = "#C98238", K = "#6B3A14", w = line(C.pale, 1.8), log = (x, y, r) => circ(x, y, r, K, line(C.pale, 1.4)) + circ(x, y, r * .74, "#F0C488") + circ(x, y, r * .36, "none", line(W, 1.5));
+    const post = both(el("M17 -30H25V-60H17Z", W, w)), roof = both(el("M-1 -89L39 -58L33 -50L-1 -77Z", W, w)) + el("M0 -88L4 -84L0 -76L-4 -84Z", C.gold, p1);
+    const house = el("M-17 -30V-60L0 -74L17 -60V-30Z", "#8E1F38") + post + log(-8, -38, 7.6) + log(8, -38, 7.6) + log(0, -51.500, 7.6) + roof + el("M-29 -31H29V-24.500H-29Z", W, w);
+    return frame(C.cream, C.forest, ring(4, leaf(20, 62, 8) + both(at(0, -34, leaf(0, 25, 5.500), 52)) + at(0, -64, bloom(5, 10, RO, C.gold)), 45) + ring(4, house) + `<g transform="scale(.92)">${heart8(RE, C.gold, C.maroon)}</g>`, 0, 0); };
 EM[38] = () => { /* Zechariah: the lampstand and the olive trees, 4:2 */
   const arc = r => `M${-r} -66A${r} ${r} 0 0 0 ${r} -66`, d = [8.500, 17, 25.500].map(arc).join("") + "M0 -66V-20", tip = x => at(x, -66, el("M-3.600 0H3.600L2.600 -4H-2.600Z", GO, line(C.pale, .9)) + at(0, -4, sc(.23, flame)));
   const m = el(d, "none", line(C.pale, 6.200)) + el(d, "none", line(C.gold, 3.700)) + [-25.500, -17, -8.500, 0, 8.500, 17, 25.500].map(tip).join("") + [-40.500, -49, -57.500].map(y => circ(0, y, 3.200, C.ochre, line(C.pale, .9))).join("");
@@ -232,9 +232,11 @@ EM[49] = () => { /* Ephesians: the shield of faith and the sword of the Spirit, 
 EM[50] = () => { /* Philippians: the prize of the high calling, 3:14 */
   const n = 18;
   return frame("url(#e-pink)", C.maroon, circ(0, 0, 62, "none", line(C.forest, 3)) + Array.from({ length: n }, (_, i) => `<g transform="rotate(${f(i * 360 / n)})">${at(0, -62, leaf(0, 24, 6.500), 48) + at(0, -62, leaf(0, 21, 6, "#5E9478"), 130)}</g>`).join("") + D(at(0, -64, el("M-9 -3L-14 14L-6 10L0 17L6 10L14 14L9 -3Z", RE, P) + bloom(8, 11, GO, C.maroon))) + ring(8, at(0, -62, circ(0, 0, 4.200, "url(#e-ruby)", p1)), 22.5) + star(8, 44, 25, GO, P) + ring(8, el("M0 0L0 -42", "none", line(C.ochre, 1.300))) + circ(0, 0, 21, C.maroon, P) + sc(.94, heart8(WH, C.gold, C.maroon)), 1, 0); };
-EM[51] = () => { /* Colossians: put on love, 3:14. The robe is cut like a kebaya */
-  const k = el("M-7 -83C-3 -79 3 -79 7 -83L32 -74L29 -60L14 -63C12 -53 14 -43 19 -34C11 -37 5 -34 0 -28C-5 -34 -11 -37 -19 -34C-14 -43 -12 -53 -14 -63L-29 -60L-32 -74Z", WH, line(C.maroon, 1.800)) + el("M-7 -83C-5 -68 -3 -48 0 -28C3 -48 5 -68 7 -83", RO, line(C.red, 2.200)) + el("M-19 -34C-11 -37 -5 -34 0 -28C5 -34 11 -37 19 -34M31 -74L28.500 -60M-31 -74L-28.500 -60", "none", line(C.red, 3.200)) + [-71, -61, -51].map(y => circ(0, y, 2.200, C.gold, line(C.ochre, .8))).join("") + both(at(11, -69, bloom(5, 4.500, RE)) + at(9.500, -45, bloom(5, 5, RE)) + at(21, -69, bloom(4, 3, NA)) + at(9, -57, leaf(0, 7, 2)));
-  return frame("url(#e-sea)", C.navy, D(leaf(24, 50, 7) + both(at(0, -36, leaf(0, 22, 5), 52)) + at(0, -66, heart(.95))) + A(k) + heart8(GO, C.maroon, C.gold), 1, 4); };
+EM[51] = () => { /* Colossians: putting on love, Colossians 3:14. Four cloaks open like petals, each over a heart */
+    const hem = "M-39 -75Q-34 -87 -26 -80Q-20 -90 -13 -84", side = el("M-1 -23C-10 -23 -15 -28 -17 -35C-21 -49 -33 -58 -39 -75Q-34 -87 -26 -80Q-20 -90 -13 -84C-21 -70 -20 -52 -2 -35Z", RO, line(C.pale, 1.8)) + el(hem, "none", line(C.gold, 3.200)) + el("M-12 -34C-18 -48 -26 -60 -30 -71", "none", line("#B94A63", 1.500));
+    const heart = el("M0 -83C-4 -74 -18 -69 -17 -57C-16 -47 -4 -46 0 -54C4 -46 16 -47 17 -57C18 -69 4 -74 0 -83Z", "#CB2C40", line(C.pale, 1.8));
+    const cloak = el("M-3 -28C-22 -46 -26 -66 -15 -85H15C26 -66 22 -46 3 -28Z", "#F7EEDD") + heart + both(side) + circ(0, -30, 5, C.gold, line(C.pale, 1.500));
+    return frame("url(#e-sea)", C.navy, ring(4, leaf(22, 60, 7.500) + at(0, -65, bloom(5, 9.500, WH, C.maroon)), 45) + ring(4, cloak) + `<g transform="scale(.92)">${heart8(GO, C.maroon, C.gold)}</g>`, 1, 4); };
 /* Thessalonians: the Lord descending with the trump of God, and the clouds, 1 Thessalonians 4:16, 2 Thessalonians 2:1 */
 const thess = (g, e, k, cc) => { const t = el("M-2.400 -20H2.400L3 -66C4 -74 9 -80 15 -84C6 -87 -6 -87 -15 -84C-9 -80 -4 -74 -3 -66Z", GO, P) + el("M-15 -84C-6 -87 6 -87 15 -84C6 -81 -6 -81 -15 -84Z", C.ochre, p1) + el("M3 -61H23L18 -51L23 -41H3Z", RE, P) + at(11, -51, star(5, 5, 2.200, C.gold, "")) + circ(0, -34, 3.800, C.ochre, p1) + circ(0, -64, 3.800, C.ochre, p1) + at(-15, -58, sc(.44, cloud(WH, e)));
   return frame(g, e, count(k) + A(t) + hub6(GO, C.maroon), 1, cc); };
@@ -280,20 +282,16 @@ const cloth = (c, body) => `<g clip-path="url(#e-clip)"><path d="M-100 -100H100V
 const qb = (a, b, c, t) => [0, 1].map(i => (1 - t) * (1 - t) * a[i] + 2 * t * (1 - t) * b[i] + t * t * c[i]);
 const posy = (r, c, m) => ring(5, el(rd(r * .15, r, r * .5), c, line(C.pale, .9))) + circ(0, 0, r * .28, m);
 const WEAR = {
-  kebaya: () => { /* the lace hem of a kebaya falling over a batik sarong, the front closed by three linked brooches */
-    const V = "#A9BC9C", H = "#8FA583", a = [100, 26], b = [46, 28], c = [15, 70], eye = (r = 8.600) => circ(0, 0, r, C.pale) + ring(6, el(pt(r * .28, r * .82, r * .19), H));
-    const front = el("M3 -101C4 -50 6 10 15 70Q46 28 101 26V-101Z", V, line(V, .8));
-    let hem = "", up = ""; for (let i = 0; i < 8; i++) { const p = qb(a, b, c, i / 7); hem += at(p[0], p[1], eye()); }
-    [48, 32, 16, 0, -16, -32, -48, -64, -80, -96].forEach(y => { up += at(8.500 + (y + 100) * .032, y, eye(6.600)); });
-    const w = el("M30 42C22 14 34 -8 56 -22C74 -34 82 -52 78 -74M40 -8C30 -22 30 -36 40 -48M66 -30C82 -28 92 -20 96 -8M44 18C56 20 70 14 78 4", "none", line(C.pale, 2.200));
-    const lv = [[27, 22, -60], [31, 8, 60], [48, -16, -70], [60, -24, 110], [80, -58, -80], [79, -48, 70], [33, -28, 70], [86, -24, 20], [60, 18, 140]].map(([x, y, r]) => at(x, y, el(pt(0, 15, 4.600), C.pale), r)).join("");
-    const fl = (x, y, r, k) => at(x, y, ring(5, el(rd(r * .12, r, r * .5), k || C.pale, line(k ? C.pale : V, 1))) + circ(0, 0, r * .28, k ? C.maroon : "#D9A93A"));
-    const blooms = fl(56, -20, 13, RO) + fl(42, -54, 10) + fl(77, -80, 12, RO) + fl(80, 2, 10) + fl(95, -56, 7) + fl(56, -88, 6.500) + fl(95, -4, 6) + fl(33, -80, 6);
-    let dots = ""; for (let i = -10; i <= 10; i++) for (let j = 2; j <= 10; j++) dots += `M${i * 10 + (j % 2 ? 5 : 0)} ${j * 10}h.1`;
-    const under = el(dots, "none", 'stroke="#A8475C" stroke-width="2.200" stroke-linecap="round"') + both(fl(66, 60, 11, OR) + fl(97, 84, 9, RO) + fl(40, 88, 8, RO) + at(66, 60, leaf(10, 26, 5), 130) + at(66, 60, leaf(10, 24, 5), -140) + at(66, 60, leaf(10, 24, 5), 60) + at(40, 88, leaf(7, 20, 4), 100)) + fl(0, 86, 9, OR);
-    const pin = r => star(8, r, r * .55, GO, line(C.ochre, .9)) + ring(8, circ(0, -r * .62, r * .1, C.pale)) + circ(0, 0, r * .36, "url(#e-ruby)", line(C.pale, .8));
-    const chain = el("M0 -70C-9 -52 -9 -46 0 -30C9 -14 9 -8 0 8", "none", 'stroke="#EDC234" stroke-width="2.600" stroke-linecap="round" stroke-dasharray=".1 3.800"');
-    return cloth("#7B1831", under + both(front + w + lv + blooms + hem + up) + el("M0 -100V60", "none", line("#7B1831", 2)) + chain + at(0, -72, pin(14)) + at(0, -31, pin(12)) + at(0, 8, pin(10.500))); },
+  kebaya: () => { /* the lace edge of a kebaya falling over a batik sarong, the front closed by three linked brooches. Few and large shapes, so it stays calm when small */
+    const V = "#A9BC9C", a = [102, 20], b = [44, 24], c = [17, 74], eye = r => circ(0, 0, r, C.pale) + ring(5, el(rd(r * .16, r * .74, r * .36), "#8FA583"));
+    const front = el("M7 -101C8 -50 9 14 17 74Q44 24 102 20V-101Z", V);
+    let hem = "", up = ""; for (let i = 0; i < 7; i++) { const p = qb(a, b, c, i / 6); hem += at(p[0], p[1], eye(12)); }
+    [52, 30, 8, -14, -36, -58, -80, -102].forEach(y => { up += at(13 + (y + 100) * .026, y, eye(10)); });
+    const spray = el("M26 8C30 -14 46 -26 58 -44C66 -56 68 -70 64 -84M50 -32C66 -28 80 -32 88 -44", "none", line(C.pale, 3)) + [[34, -6, -62, 21], [39, -16, 62, 22], [63, -56, -62, 19], [66, -72, 62, 19], [72, -31, 150, 19]].map(([x, y, r, l]) => at(x, y, el(pt(0, l, 6.500), C.pale), r)).join("") +
+      at(59, -40, posy(20, RO, C.maroon)) + at(62, -88, posy(13, "#FFFAF0", "#D9A93A")) + at(90, -50, posy(13, "#FFFAF0", "#D9A93A"));
+    const under = both(at(64, 62, leaf(12, 32, 7), 118) + at(64, 62, leaf(12, 32, 7), -118) + at(64, 62, posy(17, OR, C.maroon)));
+    const pin = r => star(8, r, r * .62, GO, line(C.ochre, 1)) + circ(0, 0, r * .42, "url(#e-ruby)", line(C.pale, 1.200));
+    return cloth("#7B1831", under + both(front + spray + hem + up) + el("M0 -72V14", "none", line(C.gold, 2.600)) + at(0, -72, pin(16)) + at(0, -29, pin(14)) + at(0, 14, pin(12))); },
   kerosang: () => { /* brooches of gold leaf and turquoise, linked by their chain */
     const ch = (d) => el(d, "none", `stroke="${C.ochre}" stroke-width="1.200"`) + el(d, "none", `stroke="${C.gold}" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.100 4.600"`);
     const net = ring(4, ch("M0 -100C14 -84 30 -66 50 -50C66 -30 84 -14 100 0") + ch("M0 0C14 -16 30 -34 50 -50C66 -66 84 -84 100 -100"));

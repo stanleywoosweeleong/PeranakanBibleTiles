@@ -34,7 +34,7 @@
 2. No frame, no beads along the sides, no single flower in the middle: those belong to the numerals.
 3. Two quiet grounds, the church's maroon and green, so the numerals stay the brightest things in the set.
 4. The kebaya tile is the one that shows dress plainly. It has a top and a bottom. The others can be turned, except the belt and the sarong, which have a direction.
-5. Tried and dropped: a four-way kebaya that looked like a starfish when small, and a checked cloth that looked Scottish.
+5. Redrawn 28 Dec 2026 with fewer, larger shapes, because it was too busy inside a whole verse. Tried and dropped: a four-way kebaya that looked like a starfish when small, and a checked cloth that looked Scottish.
 
 ## Not checked
 - The Chinese names were matched to one Taiwanese article only [20]. Malaysian papers may write kebaya differently.

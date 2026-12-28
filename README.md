@@ -11,6 +11,8 @@ Turns any Bible verse into nine Peranakan-style tiles, and reads the tiles back.
 
 **The Read screen** asks one question at a time: the two gold tiles, the maroon ones, the blue ones. It takes only a tile that can still lead to a real verse and says why when it refuses one. A row ends by itself when nothing more could follow; otherwise the reader says so with the "No more" button, because only the wall can tell verse 1 from verse 16.
 
+**The Play screen** is the Read screen with the wall on it: the same steps and code, with plain numbers to tap, so the player has to count petals. A wrong answer is never entered; the tile comes up large with its petals numbered. Easy marks the tile to read and ends each row by itself; Medium and Hard leave both to the player, and every second Hard set hangs as a whole wall. Three sets lead to the next level. The 36 verses are in `ROUNDS` in `src/app.js`; level and count stay on the phone.
+
 **Drawing on the screen:** every tile is an `img` that holds its own colours. Never put a tile into the page as inline SVG: gradients are looked up by name across the whole page, and an iPhone paints nothing when the drawing that holds the name is on a hidden screen (seen 28 Dec 2026). `tests/app-test.js` checks this.
 
 **Build:** `python3 build.py` (needs `segno`). `tools/make_text.py` rebuilds `text/`, `tools/make_art.js` the icons and the 110 printer files in `tiles/`, `tools/make_samples.js` the pictures in `samples/`.
