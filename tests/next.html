@@ -109,7 +109,8 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
    app: the picture on the left, the name and one short line beside it, as wide as the tile of the verse's heart below it.
    One row is too long for that width and hangs under its words. The top 8px slide under the header when the row stays */
 .mini{position:sticky;top:calc(var(--top) - 8px);z-index:6;margin-top:-12px;padding:12px 0 4px;background:var(--card);border-radius:12px 12px 0 0;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}
-.mini button{display:block;width:100%;border:0;padding:0;background:none}.mini img{display:block;width:100%;height:auto;animation:seen .45s}
+/* the picture has a pale edge of its own; without it the tiles start where the text and the other tiles do */
+.mini button{display:block;width:calc(100% + 4px);margin:-2px;border:0;padding:0;background:none}.mini img{display:block;width:100%;height:auto;animation:seen .45s}
 .mini.wide{grid-template-columns:1fr;gap:8px}.mini.wide button{order:1}
 @keyframes seen{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.mini img{animation:none}}
 .change{--more:var(--mini,92px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
