@@ -368,9 +368,9 @@ function versesOf(id) {
 function canFind(id) { return /^[dvq]-/.test(id) && id !== "ps"; }
 /* the words of a verse, with the words that chose the tile marked where they are the words on the screen */
 function marked(id, x, b, c, v) {
-  if (x.avb || lang === "zh") return esc(x.text);
+  if ((x.avb || lang === "zh") && id[0] !== "d") return esc(x.text);
   var k = id.slice(2), a = [], w, i, out = "", from = 0;
-  if (id[0] === "d") a = WORDLIST.spots(x.text, k);
+  if (id[0] === "d") a = x.avb ? ZHWORDS.spotsMs(x.text, k) : (lang === "zh" ? ZHWORDS : WORDLIST).spots(x.text, k);
   else if (MATCH.may(x.text, k)) { w = MATCH.read(x.text).filter(function (y) { return y.value === k; })[0]; i = w ? x.text.toLowerCase().indexOf(w.word.toLowerCase()) : -1; if (i >= 0) a = [[i, w.word.length]]; }
   a.forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
   return out + esc(x.text.slice(from));
