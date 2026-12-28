@@ -94,12 +94,12 @@ Made by `tools/make_local_notes.js`. Drawings: `src/local.js`. Sources: `notes/p
 | Love | stays | Four hearts, with the bunga raya between them |  | cross stitch |
 | Joy | stays | The desert in bloom, like the rose |  | cross stitch |
 | Peace | stays | Two doves and an olive branch |  | cross stitch |
-| Patience | stays | First the blade, then the ear, then the full corn in the ear, drawn as rice, because the seed grows in its own time |  | cross stitch |
+| Patience | stays | Rice in the ear: first the blade, then the ear, then the full corn, because the seed grows in its own time |  | cross stitch |
 | Kindness | stays | The oil and wine the Samaritan poured on a stranger’s wounds |  | cross stitch |
 | Goodness | stays | The honeycomb, because we can taste and see that the Lord is good |  | cross stitch |
 | Faithfulness | stays | The bow in the cloud, sign of the promise God keeps |  | as before |
 | Gentleness | stays | The bruised reed that he will not break |  | cross stitch |
-| Self-control | **local** | The door of the lips, kept shut, drawn as the half doors of a Peranakan house |  | cross stitch |
+| Self-control | **local** | The half doors of a Peranakan house, shut, like the door of the lips |  | cross stitch |
 | Grace | stays | The fountain of life, given freely |  | porcelain sprays |
 | Mercy | stays | The sunrise, because his mercies are new every morning |  | porcelain sprays |
 | Forgiveness | stays | Snow on scarlet, because sins like scarlet become white as snow |  | porcelain sprays |
@@ -111,17 +111,17 @@ Made by `tools/make_local_notes.js`. Drawings: `src/local.js`. Sources: `notes/p
 | Holiness | stays | White lilies, a church sign of purity |  | batik with a scalloped border |
 | Justice | stays | Scales over a mighty stream |  | as before |
 | Humility | **local** | The semalu, the small plant that folds and bows when it is touched |  | batik with a scalloped border |
-| Service | **local** | The basin and the towel, for washing one another’s feet. The basin is Nyonya porcelain |  | batik with a scalloped border |
+| Service | **local** | A basin of Nyonya porcelain and a towel, for washing one another’s feet |  | batik with a scalloped border |
 | Sacrifice | stays | The crown of thorns on the cross |  | as before |
-| Obedience | **local** | The house built on the rock, by one who hears the words of Jesus and does them, drawn as a Malacca town house |  | batik with a scalloped border |
+| Obedience | **local** | A Malacca town house built on the rock, by one who hears the words of Jesus and does them |  | batik with a scalloped border |
 | Courage | stays | A shield, because the Lord is my strength and my shield |  | batik with a scalloped border |
-| Wisdom | stays | A ruby, because wisdom is worth more, set like a Nyonya brooch |  | batik with a scalloped border |
+| Wisdom | stays | A ruby set like a Nyonya brooch, because wisdom is worth more |  | batik with a scalloped border |
 | Faith | stays | A cross |  | kebaya lace |
 | Prayer | stays | Incense rising, as prayers rise to God |  | kebaya lace |
 | Worship | stays | Palm branches, held before the throne of God |  | kebaya lace |
 | Thankfulness | **local** | The basket of firstfruits, rice and mangosteens, given back to God |  | kebaya lace |
 | Caring | stays | Wings over a flower, because under his wings we may trust |  | kebaya lace |
-| Generosity | **local** | Good measure, pressed down, shaken together and running over: rice in a Nyonya bowl |  | kebaya lace |
+| Generosity | **local** | Rice in a Nyonya bowl: good measure, pressed down, shaken together and running over |  | kebaya lace |
 | Unity | stays | Strips woven into one, like a mat |  | kebaya lace |
 | Mission | stays | The light of the cross, going out over all the seas |  | kebaya lace |
 

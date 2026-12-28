@@ -15,12 +15,12 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Love | 爱 | Kasih | Four hearts, with the bunga raya between them | church tradition | 1 John 4:19 | John 3:16, 1 Corinthians 13:13, Jeremiah 31:3 |
 | Joy | 喜乐 | Sukacita | The desert in bloom, like the rose | Isaiah 35:1 | Philippians 4:4 | Isaiah 35:1, Nehemiah 8:10, Luke 2:10 |
 | Peace | 平安 | Damai | Two doves and an olive branch | Genesis 8:11 | John 14:27 | Philippians 4:7, Isaiah 26:3, Genesis 8:11 |
-| Patience | 忍耐 | Kesabaran | First the blade, then the ear, then the full corn in the ear, drawn as rice, because the seed grows in its own time | Mark 4:28 | Luke 8:15 | James 1:4, Romans 8:25, Psalm 40:1 |
+| Patience | 忍耐 | Kesabaran | Rice in the ear: first the blade, then the ear, then the full corn, because the seed grows in its own time | Mark 4:28 | Luke 8:15 | James 1:4, Romans 8:25, Psalm 40:1 |
 | Kindness | 恩慈 | Budi baik | The oil and wine the Samaritan poured on a stranger’s wounds | Luke 10:34 | Ephesians 4:32 | Luke 10:34, Proverbs 31:26, Colossians 3:12 |
 | Goodness | 良善 | Kebaikan | The honeycomb, because we can taste and see that the Lord is good | Psalm 34:8 | Psalm 34:8 | Psalm 23:6, Romans 12:21, Galatians 6:10 |
 | Faithfulness | 信实 | Kesetiaan | The bow in the cloud, sign of the promise God keeps | Genesis 9:16 | Deuteronomy 7:9 | Genesis 9:16, 1 Corinthians 1:9, 1 Thessalonians 5:24 |
 | Gentleness | 温柔 | Lemah lembut | The bruised reed that he will not break | Isaiah 42:3 | Matthew 11:29 | Isaiah 42:3, Matthew 5:5, Proverbs 15:1 |
-| Self-control | 节制 | Penguasaan diri | The door of the lips, kept shut, drawn as the half doors of a Peranakan house | Psalm 141:3 | Proverbs 16:32 | Psalm 141:3, 1 Corinthians 9:25, 2 Peter 1:6 |
+| Self-control | 节制 | Penguasaan diri | The half doors of a Peranakan house, shut, like the door of the lips | Psalm 141:3 | Proverbs 16:32 | Psalm 141:3, 1 Corinthians 9:25, 2 Peter 1:6 |
 
 ## What God gives us
 
@@ -42,11 +42,11 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Holiness | 圣洁 | Kekudusan | White lilies, a church sign of purity | church tradition | 1 Peter 1:16 | Psalm 24:3, Isaiah 6:3, Hebrews 12:14 |
 | Justice | 公义 | Keadilan | Scales over a mighty stream | Amos 5:24 | Amos 5:24 | Micah 6:8, Isaiah 1:17, Matthew 5:6 |
 | Humility | 谦卑 | Kerendahan hati | The semalu, the small plant that folds and bows when it is touched | this app’s own | Philippians 2:3 | Philippians 2:8, Matthew 18:4, James 4:10 |
-| Service | 服事 | Pelayanan | The basin and the towel, for washing one another’s feet. The basin is Nyonya porcelain | John 13:4 | John 13:14 | Mark 10:45, Galatians 5:13, Joshua 24:15 |
+| Service | 服事 | Pelayanan | A basin of Nyonya porcelain and a towel, for washing one another’s feet | John 13:4 | John 13:14 | Mark 10:45, Galatians 5:13, Joshua 24:15 |
 | Sacrifice | 舍己 | Pengorbanan | The crown of thorns on the cross | John 19:2 | Ephesians 5:2 | John 19:2, John 15:13, Romans 12:1 |
-| Obedience | 顺服 | Ketaatan | The house built on the rock, by one who hears the words of Jesus and does them, drawn as a Malacca town house | Matthew 7:24 | John 14:15 | Psalm 119:35, 1 Samuel 15:22, Matthew 7:24 |
+| Obedience | 顺服 | Ketaatan | A Malacca town house built on the rock, by one who hears the words of Jesus and does them | Matthew 7:24 | John 14:15 | Psalm 119:35, 1 Samuel 15:22, Matthew 7:24 |
 | Courage | 勇敢 | Keberanian | A shield, because the Lord is my strength and my shield | Psalm 28:7 | Joshua 1:9 | Psalm 28:7, Isaiah 41:10, 2 Timothy 1:7 |
-| Wisdom | 智慧 | Hikmat | A ruby, because wisdom is worth more, set like a Nyonya brooch | Proverbs 3:15 | James 1:5 | Proverbs 3:15, Proverbs 9:10, Proverbs 2:6 |
+| Wisdom | 智慧 | Hikmat | A ruby set like a Nyonya brooch, because wisdom is worth more | Proverbs 3:15 | James 1:5 | Proverbs 3:15, Proverbs 9:10, Proverbs 2:6 |
 
 ## Living with God and one another
 
@@ -57,6 +57,6 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Worship | 敬拜 | Penyembahan | Palm branches, held before the throne of God | Revelation 7:9 | Psalm 95:6 | Revelation 7:9, John 4:24, Psalm 150:6 |
 | Thankfulness | 感恩 | Kesyukuran | The basket of firstfruits, rice and mangosteens, given back to God | Deuteronomy 26:2 | 1 Thessalonians 5:18 | Deuteronomy 26:10, Psalm 100:4, Psalm 107:1 |
 | Caring | 关怀 | Prihatin | Wings over a flower, because under his wings we may trust | Psalm 91:4 | 1 Peter 5:7 | Psalm 91:4, Galatians 6:2, Luke 10:34 |
-| Generosity | 慷慨 | Kemurahan hati | Good measure, pressed down, shaken together and running over: rice in a Nyonya bowl | Luke 6:38 | 2 Corinthians 9:7 | 2 Corinthians 9:6, Luke 6:38, Acts 20:35 |
+| Generosity | 慷慨 | Kemurahan hati | Rice in a Nyonya bowl: good measure, pressed down, shaken together and running over | Luke 6:38 | 2 Corinthians 9:7 | 2 Corinthians 9:6, Luke 6:38, Acts 20:35 |
 | Unity | 合一 | Kesatuan | Strips woven into one, like a mat | Colossians 2:2 | Psalm 133:1 | Colossians 2:2, Ephesians 4:3, John 17:21 |
 | Mission | 宣教 | Misi | The light of the cross, going out over all the seas | Acts 1:8 | Acts 1:8 | Matthew 4:19, Isaiah 52:7, Isaiah 6:8 |
