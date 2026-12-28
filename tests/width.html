@@ -24,7 +24,7 @@
     });
     n++; if (faults.length) { bad++; var k = faults.slice(0, 3).join("; "); if (!seen[k]) { seen[k] = 1; out.textContent += at + ": " + k + "\n"; } }
   }
-  try {
+  try { await wait(1500);
     for (var a = 0; a < L.length; a++) for (var b = 0; b < W.length; b++) for (var z = 0; z < 3; z++) {
       localStorage.setItem(KEYS[0], L[a]); localStorage.setItem(KEYS[1], z); localStorage.setItem(KEYS[3], "1.1.0.1.0");
       var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + start + "#v-19-119-105-auto-square"; document.body.appendChild(f);
