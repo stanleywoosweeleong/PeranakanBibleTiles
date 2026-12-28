@@ -42,7 +42,7 @@ def page(preview):
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1{'' if preview else ', viewport-fit=cover'}">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no{'' if preview else ', viewport-fit=cover'}">
 <title>Verse Tiles</title>
 {search}<meta name="description" content="{DESC}">
 {links}</head>
