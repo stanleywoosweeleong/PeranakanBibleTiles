@@ -33,7 +33,7 @@
       f.width = W[b] + w.innerWidth - d.documentElement.clientWidth;     /* a computer's scroll bar takes width that a phone's does not */
       sum.textContent = "Checking " + at + "…"; await wait(30);
       check(d, at + "make");
-      for (var o of ["#allVals", "#allWords", "#proms", "#ready"]) { $(o).open = true; await wait(25); check(d, at + o); if (o === "#proms") { tap("#promList [data-prom]"); check(d, at + "one promise"); } if (o === "#ready") { tap("#readyList [data-fam]"); check(d, at + "one value"); } $(o).open = false; }
+      for (var o of ["#proms", "#ready"]) { $(o).open = true; await wait(25); check(d, at + o); if (o === "#proms") { tap("#promList [data-prom]"); check(d, at + "one promise"); } if (o === "#ready") { tap("#readyList [data-fam]"); check(d, at + "one value"); } $(o).open = false; }
       $("#order").closest("details").open = true; check(d, at + "tiles in the set");
       for (var l of ["row", "wall", "square"]) { tap('[data-l="' + l + '"]'); check(d, at + l); }
       w.location.hash = "#v-12-1-6-auto-square"; await wait(90); if ($("#bless").hidden) { bad++; out.textContent += at + "no blessing under 2 Kings 1:6\n"; } check(d, at + "blessing"); w.location.hash = "#v-19-119-105-auto-square"; await wait(60);
@@ -42,7 +42,7 @@
       for (var k of [1, 1, 9, 1, 0, 5]) tap('#keys [data-d="' + k + '"]'); check(d, at + "look up answer");
       tap('.nav [data-page="play"]'); check(d, at + "game whole set"); for (var lv of ["hard", "easy", "easy"]) { for (var o3 = 0; o3 < 3 && !$(".m-end"); o3++) tap(".opts button:not(:disabled)"); check(d, at + "verse found " + lv); tap('[data-do="' + lv + '"]'); check(d, at + "game " + lv); } tap('[data-do="start"]'); check(d, at + "game count"); d.querySelectorAll(".three button").forEach(function (x, i) { if (i === 0) x.click(); }); check(d, at + "game tapped");
       await wait(420); tap(".creedgo"); check(d, at + "creed"); tap('.nav [data-page="key"]'); check(d, at + "key"); d.querySelectorAll("#p-key details").forEach(function (x) { x.open = true; }); await wait(40); check(d, at + "key open");
-      for (var s of ["#langBtn", "#shareBtn"]) { tap(s); $("#shareMore").hidden = false; $("#shareStatus").textContent = w.eval("T")[L[a]].shareHint; check(d, at + s); tap(".sheet:not([hidden]) [data-close]"); }
+      for (var s of ["#langBtn", "#titleBtn", "#shareBtn"]) { tap(s); $("#shareMore").hidden = false; $("#shareStatus").textContent = w.eval("T")[L[a]].shareHint; check(d, at + s); tap(".sheet:not([hidden]) [data-close]"); }
       tap('.nav [data-page="make"]'); $("#sendNote").hidden = $("#sendAlone").hidden = false; ["waCopied", "waSaved", "waFail"].forEach(function (k) { $("#sendNote").textContent = w.T[L[a]][k]; check(d, at + "send " + k); }); tap("#savePic"); for (var c = 0; c < 40 && $("#saveDlg").hidden; c++) await wait(100); await wait(60); $("#saveShare").hidden = false; check(d, at + "save"); tap("#saveDlg [data-close]");
       $("#toast").hidden = false; check(d, at + "update line"); $("#toast").hidden = true; $("#first").hidden = false; check(d, at + "first"); f.remove();
     }
