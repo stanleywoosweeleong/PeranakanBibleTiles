@@ -1,246 +1,252 @@
-# What is Peranakan in each tile, and what stays as Scripture has it
+# What makes each tile Peranakan, and what stays as Scripture has it
 
-The owner, 28 December 2026: "Since you have understood the concept, please proceed to do all if not most. Only those strictly should be the Scriptures that hard to be localised stays."
+The owner, 28 December 2026: "Since you have understood the concept, please proceed to do all if not most. Only those strictly should be the Scriptures that hard to be localised stays." And, of the first localised set: "We are trying to avoid  simply putting some drawings on the tile and call it a day. Real Peranakan descendants will know it."
 
-Made by `tools/make_local_notes.js`. Drawings: `src/local.js`. Sources: `notes/peranakan-research.md`, "Localising".
+Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`, `src/weave-*.js`. Sources: `notes/peranakan-research.md`. How a pattern is built: `notes/church-design-standard.md`, "Pattern, not picture".
 
 ## The rules
-1. **Stays**: the object Scripture itself fixes. The cross, the crown of thorns, the ark, the tables of stone, the altar, the temple, the priest's breastplate, the lampstand, the lamp, the horn of oil, Ruth's sheaf, the vine, the olive, the fig.
-2. **Local setting**: the object stays, the flowers and the border round it are local.
-3. **Local object**: Scripture names a kind of thing every home has (table, cup, house, door, robe, field), so it is drawn as a Peranakan home has it.
-4. Number tiles keep their petals, beads and bars. A quarter jasmine in every corner is the only change.
-5. Plants that Scripture names in that book stay: palm (Exodus, Joshua), lily (Song of Solomon, Hosea, Matthew), pomegranate (temple and priest), grapes, olive and wheat.
-6. Never used, however Peranakan: dragon, phoenix, qilin, lion knob, lotus, bat, ribbons and coins, double happiness, altar piece. Peony is left out as a sign because it stands for wealth and rank. The tight golden flower first drawn for cempaka, and an open torch ginger, looked like a lotus and were redrawn.
+1. **The build is Peranakan.** One small piece is drawn, mirrored and turned, so the tile is even on all four sides, and a quarter jasmine in each corner closes into a flower when four tiles meet.
+2. **Stays**: the object Scripture itself fixes: the cross, the crown of thorns, the ark, the tables of stone, the altar, the lampstand, the horn of oil, the vine, the olive, the fig.
+3. **Local object**: Scripture names a kind of thing every home has, so it is drawn as a Baba Nyonya home has it: the town house by its fanlights, shutters and roof tile ends, the half doors, the covered jar, the kendi, the Nyonya cup and plate, the kerosang, rice.
+4. Plants: bunga raya, jasmine, mangosteen, rice, semalu and others that grow here, beside the plants a book of the Bible names.
+5. Number tiles keep their petals, beads and bars.
+6. Never used, however Peranakan: dragon, phoenix, qilin, lion knob, lotus, bat, ribbons and coins, double happiness, altar piece, peony.
 7. Only what a source shows is called Peranakan in the app. Cempaka, bunga telang, bunga kantan, semalu, mangosteen and rice are called local plants, no more.
 
-27 signs are local objects; 183 stay, nearly all in a local setting. The 30 numbers, 5 pieces of clothing and the plain tile make up the 246.
+12 tiles are not even on all four sides; the last column says why.
 
 ## The 66 books
 
-| Tile | Sign | What it is | Plant round it | Border |
-|---|---|---|---|---|
-| Genesis | stays | The tree of life | mangosteen (local) | carved timber screen |
-| Exodus | stays | The sea divided | palm (kept) | carved timber screen |
-| Leviticus | stays | The altar fire that never goes out | flame (kept) | carved timber screen |
-| Numbers | stays | Aaron’s rod in flower | jasmine (local) | carved timber screen |
-| Deuteronomy | stays | The two tables of stone | wheat (kept) | carved timber screen |
-| Joshua | stays | Twelve stones from the Jordan | palm (kept) | porcelain sprays |
-| Judges | stays | Samson’s two pillars | grapes (kept) | porcelain sprays |
-| Ruth | stays | Ruth’s sheaf of grain | wheat (kept) | porcelain sprays |
-| 1 Samuel | stays | The horn of oil for David | olive (kept) | porcelain sprays |
-| 2 Samuel | stays | The horn of oil for David | olive (kept) | porcelain sprays |
-| 1 Kings | stays | The king’s crown | lily (kept) | porcelain sprays |
-| 2 Kings | stays | The king’s crown | lily (kept) | porcelain sprays |
-| 1 Chronicles | stays | Solomon’s temple | pomegranate (kept) | porcelain sprays |
-| 2 Chronicles | stays | Solomon’s temple | pomegranate (kept) | porcelain sprays |
-| Ezra | stays | The scroll of the law | cempaka (local) | porcelain sprays |
-| Nehemiah | stays | The wall of Jerusalem, finished | olive (kept) | porcelain sprays |
-| Esther | stays | The golden sceptre | bunga raya (local) | porcelain sprays |
-| Job | stays | Gold tried in the fire | bunga raya (local) | cross stitch and beadwork roses |
-| Psalms | stays | The harp | palm (kept) | cross stitch and beadwork roses |
-| Proverbs | stays | Apples of gold in pictures of silver | cempaka (local) | cross stitch and beadwork roses |
-| Ecclesiastes | stays | Bread cast upon the waters | rice in ear (local) | cross stitch and beadwork roses |
-| Song of Solomon | stays | The pomegranate | lily (kept) | cross stitch and beadwork roses |
-| Isaiah | stays | The new branch from the stem of Jesse | rose of the kebaya (local) | batik with a scalloped sarong border |
-| Jeremiah | stays | The vessel on the potter’s wheel | bunga telang (local) | batik with a scalloped sarong border |
-| Lamentations | stays | Tears that run down like water | water drop (kept) | batik with a scalloped sarong border |
-| Ezekiel | stays | The river from the house of the Lord | leaf (kept) | batik with a scalloped sarong border |
-| Daniel | **local** | The windows open toward Jerusalem | cempaka (local) | batik with a scalloped sarong border |
-| Hosea | stays | Bands of love | lily (kept) | batik with a scalloped sarong border |
-| Joel | stays | The Spirit poured out | pomegranate (kept) | batik with a scalloped sarong border |
-| Amos | stays | The plumbline | grapes (kept) | batik with a scalloped sarong border |
-| Obadiah | stays | The high place among the stars | bunga telang (local) | batik with a scalloped sarong border |
-| Jonah | stays | The great fish | leaf (kept) | batik with a scalloped sarong border |
-| Micah | stays | Justice and mercy | grapes (kept) | batik with a scalloped sarong border |
-| Nahum | stays | The strong hold | cempaka (local) | batik with a scalloped sarong border |
-| Habakkuk | stays | The bare fig tree, and still joy in the Lord | olive (kept) | batik with a scalloped sarong border |
-| Zephaniah | stays | The lamp that searches Jerusalem | jasmine (local) | batik with a scalloped sarong border |
-| Haggai | stays | The signet ring | pomegranate (kept) | batik with a scalloped sarong border |
-| Zechariah | stays | The gold lampstand and olive trees | olive (kept) | batik with a scalloped sarong border |
-| Malachi | stays | The windows of heaven opened | grapes (kept) | batik with a scalloped sarong border |
-| Matthew | stays | The star of Bethlehem | lily (kept) | kebaya lace |
-| Mark | stays | The boat on the calmed sea | rice in ear (local) | kebaya lace |
-| Luke | stays | The stone rolled away | jasmine (local) | kebaya lace |
-| John | stays | The vine | grapes (kept) | kebaya lace |
-| Acts | stays | Tongues of fire | flame (kept) | kebaya lace |
-| Romans | stays | The road to the cross | olive (kept) | slanting bands of a sarong |
-| 1 Corinthians | stays | The mirror | bunga raya (local) | slanting bands of a sarong |
-| 2 Corinthians | stays | The mirror | bunga raya (local) | slanting bands of a sarong |
-| Galatians | stays | The fruit of the Spirit | mangosteen (local) | slanting bands of a sarong |
-| Ephesians | stays | The sword of the Spirit | cempaka (local) | slanting bands of a sarong |
-| Philippians | stays | The prize | palm (kept) | slanting bands of a sarong |
-| Colossians | stays | Rooted in Christ | bunga telang (local) | slanting bands of a sarong |
-| 1 Thessalonians | stays | The Lord coming, with a trumpet | jasmine (local) | slanting bands of a sarong |
-| 2 Thessalonians | stays | The Lord coming, with a trumpet | jasmine (local) | slanting bands of a sarong |
-| 1 Timothy | stays | The young pastor’s staff | rice in ear (local) | slanting bands of a sarong |
-| 2 Timothy | stays | The young pastor’s staff | rice in ear (local) | slanting bands of a sarong |
-| Titus | **local** | Washed clean | water drop (kept) | slanting bands of a sarong |
-| Philemon | stays | The letter in Paul’s own hand | rose of the kebaya (local) | slanting bands of a sarong |
-| Hebrews | stays | The new way through the veil | pomegranate (kept) | slanting bands of a sarong |
-| James | stays | The early and the latter rain | rice in ear (local) | slanting bands of a sarong |
-| 1 Peter | stays | The chief corner stone | bunga raya (local) | slanting bands of a sarong |
-| 2 Peter | stays | The chief corner stone | bunga raya (local) | slanting bands of a sarong |
-| 1 John | stays | God is love | rose of the kebaya (local) | slanting bands of a sarong |
-| 2 John | stays | God is love | rose of the kebaya (local) | slanting bands of a sarong |
-| 3 John | stays | God is love | rose of the kebaya (local) | slanting bands of a sarong |
-| Jude | stays | Wandering stars and wild waves | cempaka (local) | slanting bands of a sarong |
-| Revelation | stays | Alpha and Omega | leaf (kept) | batik |
+| Tile | What it is | How it is built |
+|---|---|---|
+| Genesis | The tree of life | even on four sides |
+| Exodus | The sea divided | even on four sides |
+| Leviticus | The altar fire that never goes out | even on four sides |
+| Numbers | Aaron’s rod in flower | even on four sides |
+| Deuteronomy | The two tables of stone | even on four sides |
+| Joshua | Twelve stones from the Jordan | even on four sides |
+| Judges | Samson’s two pillars | even on four sides |
+| Ruth | Ruth’s sheaf of grain | even on four sides |
+| 1 Samuel | The horn of oil for David | even on four sides |
+| 2 Samuel | The horn of oil for David | even on four sides |
+| 1 Kings | The king’s crown | even on four sides |
+| 2 Kings | The king’s crown | even on four sides |
+| 1 Chronicles | Solomon’s temple | even on four sides |
+| 2 Chronicles | Solomon’s temple | even on four sides |
+| Ezra | The scroll of the law | even on four sides |
+| Nehemiah | The wall of Jerusalem, finished | even on four sides |
+| Esther | The golden sceptre | even on four sides |
+| Job | Gold tried in the fire | even on four sides |
+| Psalms | The harp | even on four sides |
+| Proverbs | Apples of gold in pictures of silver | even on four sides |
+| Ecclesiastes | Bread cast upon the waters | even on four sides |
+| Song of Solomon | The pomegranate | even on four sides |
+| Isaiah | The new branch from the stem of Jesse | even on four sides |
+| Jeremiah | The vessel on the potter’s wheel | even on four sides |
+| Lamentations | Tears that run down like water | even on four sides |
+| Ezekiel | The river from the house of the Lord | even on four sides |
+| Daniel | The windows open toward Jerusalem | even on four sides |
+| Hosea | Bands of love | even on four sides |
+| Joel | The Spirit poured out | one centre: the dove comes down |
+| Amos | The plumbline | even on four sides |
+| Obadiah | The high place among the stars | even on four sides |
+| Jonah | The great fish | even on four sides |
+| Micah | Justice and mercy | even on four sides |
+| Nahum | The strong hold | even on four sides |
+| Habakkuk | The bare fig tree, and still joy in the Lord | even on four sides |
+| Zephaniah | The lamp that searches Jerusalem | even on four sides |
+| Haggai | The signet ring | even on four sides |
+| Zechariah | The gold lampstand and olive trees | even on four sides |
+| Malachi | The windows of heaven opened | even on four sides |
+| Matthew | The star of Bethlehem | even on four sides |
+| Mark | The boat on the calmed sea | even on four sides |
+| Luke | The stone rolled away | even on four sides |
+| John | The vine | even on four sides |
+| Acts | Tongues of fire | even on four sides |
+| Romans | The road to the cross | one centre: the cross stands upright |
+| 1 Corinthians | The mirror | even on four sides |
+| 2 Corinthians | The mirror | even on four sides |
+| Galatians | The fruit of the Spirit | even on four sides |
+| Ephesians | The sword of the Spirit | even on four sides |
+| Philippians | The prize | even on four sides |
+| Colossians | Rooted in Christ | even on four sides |
+| 1 Thessalonians | The Lord coming, with a trumpet | even on four sides |
+| 2 Thessalonians | The Lord coming, with a trumpet | even on four sides |
+| 1 Timothy | The young pastor’s staff | even on four sides |
+| 2 Timothy | The young pastor’s staff | even on four sides |
+| Titus | Washed clean | even on four sides |
+| Philemon | The letter in Paul’s own hand | even on four sides |
+| Hebrews | The new way through the veil | even on four sides |
+| James | The early and the latter rain | even on four sides |
+| 1 Peter | The chief corner stone | even on four sides |
+| 2 Peter | The chief corner stone | even on four sides |
+| 1 John | God is love | even on four sides |
+| 2 John | God is love | even on four sides |
+| 3 John | God is love | even on four sides |
+| Jude | Wandering stars and wild waves | even on four sides |
+| Revelation | Alpha and Omega | one centre: one Alpha and Omega |
 
-## The 33 values and the Trinity
+## The values, the Trinity and the way of salvation
 
-| Tile | Sign | What it is | Plant round it | Border |
-|---|---|---|---|---|
-| The Trinity | stays | Three equal rings, linked so that none can be taken away, with one light |  | as before |
-| Love | stays | Four hearts, with the bunga raya between them |  | cross stitch |
-| Joy | stays | The desert in bloom, like the rose |  | cross stitch |
-| Peace | stays | Two doves and an olive branch |  | cross stitch |
-| Patience | stays | Rice in the ear: first the blade, then the ear, then the full corn, because the seed grows in its own time |  | cross stitch |
-| Kindness | stays | The oil and wine the Samaritan poured on a stranger’s wounds |  | cross stitch |
-| Goodness | stays | The honeycomb, because we can taste and see that the Lord is good |  | cross stitch |
-| Faithfulness | stays | The bow in the cloud, sign of the promise God keeps |  | as before |
-| Gentleness | stays | The bruised reed that he will not break |  | cross stitch |
-| Self-control | **local** | The half doors of a Peranakan house, shut, like the door of the lips |  | cross stitch |
-| Grace | stays | The fountain of life, given freely |  | porcelain sprays |
-| Mercy | stays | The sunrise, because his mercies are new every morning |  | porcelain sprays |
-| Forgiveness | stays | Snow on scarlet, because sins like scarlet become white as snow |  | porcelain sprays |
-| Hope | stays | Four anchors, to hold the soul steady |  | porcelain sprays |
-| Healing | stays | The tree of life, with twelve fruits and healing leaves |  | porcelain sprays |
-| Light | stays | A lamp on its stand, giving light to all in the house |  | as before |
-| Truth | stays | A pillar, because God’s church is the pillar and ground of the truth |  | porcelain sprays |
-| The Word | stays | An open Bible, among the heart-shaped leaves of the plant called Heart of Jesus |  | as before |
-| Holiness | stays | White lilies, a church sign of purity |  | batik with a scalloped border |
-| Justice | stays | Scales over a mighty stream |  | as before |
-| Humility | **local** | The semalu, the small plant that folds and bows when it is touched |  | batik with a scalloped border |
-| Service | **local** | A basin of Nyonya porcelain and a towel, for washing one another’s feet |  | batik with a scalloped border |
-| Sacrifice | stays | The crown of thorns on the cross |  | as before |
-| Obedience | **local** | A Malacca town house built on the rock, by one who hears the words of Jesus and does them |  | batik with a scalloped border |
-| Courage | stays | A shield, because the Lord is my strength and my shield |  | batik with a scalloped border |
-| Wisdom | stays | A ruby set like a Nyonya brooch, because wisdom is worth more |  | batik with a scalloped border |
-| Faith | stays | A cross |  | kebaya lace |
-| Prayer | stays | Incense rising, as prayers rise to God |  | kebaya lace |
-| Worship | stays | Palm branches, held before the throne of God |  | kebaya lace |
-| Thankfulness | **local** | The basket of firstfruits, rice and mangosteens, given back to God |  | kebaya lace |
-| Caring | stays | Wings over a flower, because under his wings we may trust |  | kebaya lace |
-| Generosity | **local** | Rice in a Nyonya bowl: good measure, pressed down, shaken together and running over |  | kebaya lace |
-| Unity | stays | Strips woven into one, like a mat |  | kebaya lace |
-| Mission | stays | The light of the cross, going out over all the seas |  | kebaya lace |
+| Tile | What it is | How it is built |
+|---|---|---|
+| The Trinity | Three equal rings, linked so that none can be taken away, with one light | one centre: three equal rings, so it turns by thirds |
+| Love | Four hearts, with the bunga raya between them | even on four sides |
+| Joy | The desert in bloom, like the rose | even on four sides |
+| Peace | Four white doves among olive branches | even on four sides |
+| Patience | Rice in the ear: first the blade, then the ear, then the full corn, because the seed grows in its own time | even on four sides |
+| Kindness | The oil and wine the Samaritan poured on a stranger’s wounds | even on four sides |
+| Goodness | The honeycomb, because we can taste and see that the Lord is good | even on four sides |
+| Faithfulness | The bow in the cloud, sign of the promise God keeps | even on four sides |
+| Gentleness | The bruised reed that he will not break | even on four sides |
+| Self-control | Four carved doors, shut and barred, like the door of the lips | even on four sides |
+| Grace | The fountain of life, given freely | even on four sides |
+| Mercy | The sunrise, because his mercies are new every morning | even on four sides |
+| Forgiveness | Snow on scarlet, because sins like scarlet become white as snow | even on four sides |
+| Hope | Four anchors, to hold the soul steady | even on four sides |
+| Healing | The tree of life, with twelve fruits and healing leaves | even on four sides |
+| Light | A lamp on its stand, giving light to all in the house | even on four sides |
+| Truth | A pillar, because God’s church is the pillar and ground of the truth | even on four sides |
+| The Word | An open Bible, among the heart-shaped leaves of the plant called Heart of Jesus | even on four sides |
+| Holiness | White lilies, a church sign of purity | even on four sides |
+| Justice | Scales over a mighty stream | even on four sides |
+| Humility | The semalu, the small plant that folds and bows when it is touched | even on four sides |
+| Service | A basin of Nyonya porcelain inside the border of a towel, for washing one another’s feet | even on four sides |
+| Sacrifice | The crown of thorns on the cross | one centre: the cross stands upright |
+| Obedience | A Malacca town house built on the rock, by one who hears the words of Jesus and does them | even on four sides |
+| Courage | A shield, because the Lord is my strength and my shield | even on four sides |
+| Wisdom | A ruby set like a Nyonya brooch, because wisdom is worth more | even on four sides |
+| Faith | A cross | one centre: the cross stands upright |
+| Prayer | Incense rising, as prayers rise to God | even on four sides |
+| Worship | Crowns cast down before the throne of God, among palm branches | even on four sides |
+| Thankfulness | The basket of firstfruits, rice and mangosteens, given back to God | even on four sides |
+| Caring | Wings over a flower, because under his wings we may trust | even on four sides |
+| Generosity | Rice in a Nyonya bowl: good measure, pressed down, shaken together and running over | even on four sides |
+| Unity | Strips woven into one, like a mat | one centre: a true weave turns but cannot mirror |
+| Mission | The light of the cross, going out over all the seas | one centre: the cross stands upright |
+| Sin | A perfect pattern with one part broken. The break is meant, for all have come short of the glory of God | one centre: broken on purpose |
+| Death | The flower that fades, for all flesh is as grass | even on four sides |
+| Judgment | The books, opened before the great white throne | one centre: one throne |
+| Atonement | A Peranakan door, its lintel and two posts marked with the blood of the lamb, and hyssop beside it | even on four sides |
+| Repentance | The road that turns round and comes home to the father’s house | even on four sides |
+| Redemption | The broken chain, for he brake their bands in sunder | even on four sides |
 
 ## The 80 words
 
-| Tile | Sign | What it is | Plant round it | Border |
-|---|---|---|---|---|
-| Heaven | stays | the thing itself | cempaka (local) | batik bamboo shoots |
-| Sun and morning | stays | the thing itself | bunga raya (local) | batik bamboo shoots |
-| Moon | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| Star | stays | the thing itself | cempaka (local) | batik bamboo shoots |
-| Light | stays | the thing itself | flame (kept) | batik bamboo shoots |
-| Night and darkness | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| Cloud | stays | the thing itself | water drop (kept) | batik bamboo shoots |
-| Wind | stays | the thing itself | bunga telang (local) | batik bamboo shoots |
-| Rain and dew | stays | the thing itself | water drop (kept) | batik bamboo shoots |
-| Fire | stays | the thing itself | flame (kept) | batik bamboo shoots |
-| Water | stays | the thing itself | water drop (kept) | batik bamboo shoots |
-| River | stays | the thing itself | leaf (kept) | batik bamboo shoots |
-| Well and spring | stays | the thing itself | water drop (kept) | batik bamboo shoots |
-| Sea | stays | the thing itself | water drop (kept) | batik bamboo shoots |
-| Ship | stays | the thing itself | bunga telang (local) | batik bamboo shoots |
-| Net and fish | stays | the thing itself | water drop (kept) | batik bamboo shoots |
-| Mountain | stays | the thing itself | bunga telang (local) | batik bamboo shoots |
-| Rock and stone | stays | the thing itself | bunga kantan (local) | batik bamboo shoots |
-| Wilderness | stays | the thing itself | palm (kept) | batik bamboo shoots |
-| Valley | stays | the thing itself | lily (kept) | batik bamboo shoots |
-| Way and path | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| Field | **local** | Rice fields, John 4:35 | rice in ear (local) | batik bamboo shoots |
-| Pasture | stays | the thing itself | bunga raya (local) | batik bamboo shoots |
-| Garden | stays | the thing itself | bunga raya (local) | batik bamboo shoots |
-| Seed | stays | the thing itself | rice in ear (local) | batik bamboo shoots |
-| Tree | stays | the thing itself | mangosteen (local) | batik bamboo shoots |
-| Vine | stays | the thing itself | grapes (kept) | batik bamboo shoots |
-| Olive and oil | stays | the thing itself | olive (kept) | batik bamboo shoots |
-| Fig | stays | the thing itself | leaf (kept) | batik bamboo shoots |
-| Fruit | **local** | Mangosteens, whole and opened, John 15:5 | mangosteen (local) | batik bamboo shoots |
-| Flower and grass | **local** | The bunga raya, which opens for a day, Isaiah 40:8 | bunga raya (local) | batik bamboo shoots |
-| Harvest | **local** | A sheaf of rice, Psalm 126:6 | rice in ear (local) | batik bamboo shoots |
-| Leaf | stays | the thing itself |  | batik bamboo shoots |
-| Thorns | stays | the thing itself | rose of the kebaya (local) | batik bamboo shoots |
-| Bread | **local** | Bread on a Nyonya plate, John 6:35 | wheat (kept) | batik bamboo shoots |
-| Cup | **local** | A cup of Nyonya porcelain, Psalm 23:5 | grapes (kept) | batik bamboo shoots |
-| Milk and honey | stays | the thing itself | bunga raya (local) | batik bamboo shoots |
-| Salt | stays | the thing itself | bunga telang (local) | batik bamboo shoots |
-| Table and feast | **local** | Tok panjang, the long table, laid for a feast, Psalm 23:5 | bunga kantan (local) | batik bamboo shoots |
-| House of the Lord | stays | the thing itself | pomegranate (kept) | batik bamboo shoots |
-| Altar and offering | stays | the thing itself | flame (kept) | batik bamboo shoots |
-| Ark of the covenant | stays | the thing itself | pomegranate (kept) | batik bamboo shoots |
-| Priest | stays | The breastplate with twelve stones, Exodus 28:21 | pomegranate (kept) | batik bamboo shoots |
-| Lamp | stays | the thing itself | flame (kept) | batik bamboo shoots |
-| Trumpet | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| Song and harp | stays | the thing itself | palm (kept) | batik bamboo shoots |
-| Book and writing | stays | the thing itself | bunga telang (local) | batik bamboo shoots |
-| Robe and garment | **local** | Baju panjang, the long Nyonya robe, Isaiah 61:10 | rose of the kebaya (local) | batik bamboo shoots |
-| King and crown | stays | the thing itself | bunga raya (local) | batik bamboo shoots |
-| Throne | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| Sword | stays | the thing itself | olive (kept) | batik bamboo shoots |
-| Shield and refuge | stays | the thing itself | cempaka (local) | batik bamboo shoots |
-| Strength | stays | A strong tower, Proverbs 18:10 | palm (kept) | batik bamboo shoots |
-| Yoke | stays | the thing itself | rice in ear (local) | batik bamboo shoots |
-| Gold and silver | stays | the thing itself | cempaka (local) | batik bamboo shoots |
-| Jewel and pearl | **local** | A pearl set in a kerosang, the Nyonya brooch, Matthew 13:46 | jasmine (local) | batik bamboo shoots |
-| Seal and ring | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| City and wall | stays | the thing itself | palm (kept) | batik bamboo shoots |
-| Gate and door | **local** | Pintu pagar, the half doors of a Peranakan house, John 10:9 | rose of the kebaya (local) | batik bamboo shoots |
-| House and builder | **local** | A Malacca town house, Psalm 127:1 | bunga kantan (local) | batik bamboo shoots |
-| Tent | stays | the thing itself | palm (kept) | batik bamboo shoots |
-| Shepherd and flock | stays | the thing itself | leaf (kept) | batik bamboo shoots |
-| Father | stays | A great tree with a young one beside it | mangosteen (local) | batik bamboo shoots |
-| Children | stays | Olive plants round the table, Psalm 128:3 | olive (kept) | batik bamboo shoots |
-| Brothers and sisters | stays | A threefold cord, Ecclesiastes 4:12 | bunga raya (local) | batik bamboo shoots |
-| People | stays | The twelve stones of Gilgal, one for each tribe, Joshua 4:20 | rice in ear (local) | batik bamboo shoots |
-| Servant | stays | The towel, John 13:4 | water drop (kept) | batik bamboo shoots |
-| Name | stays | The white stone with a new name, Revelation 2:17 | cempaka (local) | batik bamboo shoots |
-| Word and voice | stays | Apples of gold in a silver dish, Proverbs 25:11 | cempaka (local) | batik bamboo shoots |
-| Good news | stays | The star over Bethlehem, Luke 2:10 | jasmine (local) | batik bamboo shoots |
-| Heart | stays | the thing itself |  | batik bamboo shoots |
-| Life | stays | the thing itself | bunga telang (local) | batik bamboo shoots |
-| Rest | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| Work | stays | The potter’s wheel, Jeremiah 18:3 | rice in ear (local) | batik bamboo shoots |
-| Tears | stays | The vessel that keeps our tears, Psalm 56:8 | water drop (kept) | batik bamboo shoots |
-| Healing | **local** | Balm in a covered Nyonya jar, Jeremiah 8:22 | leaf (kept) | batik bamboo shoots |
-| Washing | **local** | A basin of Nyonya porcelain, Psalm 51:2 | water drop (kept) | batik bamboo shoots |
-| Wings | stays | the thing itself | bunga telang (local) | batik bamboo shoots |
-| Grave and rising | stays | the thing itself | jasmine (local) | batik bamboo shoots |
-| Cross | stays | the thing itself | rose of the kebaya (local) | batik bamboo shoots |
+| Tile | What it is | How it is built |
+|---|---|---|
+| Heaven | the thing itself | even on four sides |
+| Sun and morning | the thing itself | even on four sides |
+| Moon | the thing itself | even on four sides |
+| Star | the thing itself | even on four sides |
+| Light | the thing itself | even on four sides |
+| Night and darkness | the thing itself | even on four sides |
+| Cloud | the thing itself | even on four sides |
+| Wind | the thing itself | even on four sides |
+| Rain and dew | the thing itself | even on four sides |
+| Fire | the thing itself | even on four sides |
+| Water | the thing itself | even on four sides |
+| River | the thing itself | even on four sides |
+| Well and spring | the thing itself | even on four sides |
+| Sea | the thing itself | even on four sides |
+| Ship | the thing itself | even on four sides |
+| Net and fish | the thing itself | even on four sides |
+| Mountain | the thing itself | even on four sides |
+| Rock and stone | the thing itself | even on four sides |
+| Wilderness | the thing itself | even on four sides |
+| Valley | the thing itself | even on four sides |
+| Way and path | the thing itself | even on four sides |
+| Field | Rice fields, John 4:35 | even on four sides |
+| Pasture | the thing itself | even on four sides |
+| Garden | the thing itself | even on four sides |
+| Seed | the thing itself | even on four sides |
+| Tree | the thing itself | even on four sides |
+| Vine | the thing itself | even on four sides |
+| Olive and oil | the thing itself | even on four sides |
+| Fig | the thing itself | even on four sides |
+| Fruit | Mangosteens, whole and opened, John 15:5 | even on four sides |
+| Flower and grass | The bunga raya, which opens for a day, Isaiah 40:8 | even on four sides |
+| Harvest | A sheaf of rice, Psalm 126:6 | even on four sides |
+| Leaf | the thing itself | even on four sides |
+| Thorns | the thing itself | even on four sides |
+| Bread | Bread on a Nyonya plate, John 6:35 | even on four sides |
+| Cup | A cup of Nyonya porcelain, Psalm 23:5 | even on four sides |
+| Milk and honey | the thing itself | even on four sides |
+| Salt | the thing itself | even on four sides |
+| Table and feast | Tok panjang, the long table, laid for a feast, Psalm 23:5 | even on four sides |
+| House of the Lord | the thing itself | even on four sides |
+| Altar and offering | the thing itself | even on four sides |
+| Ark of the covenant | the thing itself | even on four sides |
+| Priest | The breastplate with twelve stones, Exodus 28:21 | even on four sides |
+| Lamp | the thing itself | even on four sides |
+| Trumpet | the thing itself | even on four sides |
+| Song and harp | the thing itself | even on four sides |
+| Book and writing | the thing itself | even on four sides |
+| Robe and garment | Baju panjang, the long Nyonya robe, Isaiah 61:10 | even on four sides |
+| King and crown | the thing itself | even on four sides |
+| Throne | the thing itself | even on four sides |
+| Sword | the thing itself | even on four sides |
+| Shield and refuge | the thing itself | even on four sides |
+| Strength | A strong tower, Proverbs 18:10 | even on four sides |
+| Yoke | the thing itself | even on four sides |
+| Gold and silver | the thing itself | even on four sides |
+| Jewel and pearl | A pearl set in a kerosang, the Nyonya brooch, Matthew 13:46 | even on four sides |
+| Seal and ring | the thing itself | even on four sides |
+| City and wall | the thing itself | even on four sides |
+| Gate and door | Pintu pagar, the half doors of a Peranakan house, John 10:9 | even on four sides |
+| House and builder | A Malacca town house, Psalm 127:1 | even on four sides |
+| Tent | the thing itself | even on four sides |
+| Shepherd and flock | the thing itself | even on four sides |
+| Father | A great tree with a young one beside it | even on four sides |
+| Children | Olive plants round the table, Psalm 128:3 | even on four sides |
+| Brothers and sisters | A threefold cord, Ecclesiastes 4:12 | even on four sides |
+| People | The palm branches of the great multitude, Revelation 7:9 | even on four sides |
+| Servant | The towel, John 13:4 | even on four sides |
+| Name | The white stone with a new name, Revelation 2:17 | even on four sides |
+| Word and voice | The golden bell on the priest’s robe, whose sound is heard, Exodus 28:35 | even on four sides |
+| Good news | A kendi of cold water, as good news from a far country, Proverbs 25:25 | even on four sides |
+| Heart | the thing itself | even on four sides |
+| Life | the thing itself | even on four sides |
+| Rest | the thing itself | even on four sides |
+| Work | Needle and thread, as in a Nyonya’s embroidery, Proverbs 31:13 | even on four sides |
+| Tears | The vessel that keeps our tears, Psalm 56:8 | even on four sides |
+| Healing | Balm in a covered Nyonya jar, Jeremiah 8:22 | even on four sides |
+| Washing | A basin of Nyonya porcelain, and hyssop, Psalm 51:7 | even on four sides |
+| Wings | the thing itself | even on four sides |
+| Grave and rising | the thing itself | even on four sides |
+| Cross | the thing itself | one centre: the cross stands upright |
 
 ## The 30 promises
 
-| Tile | Sign | What it is | Plant round it | Border |
-|---|---|---|---|---|
-| I am with you | stays | as Scripture has it | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| Rest for the weary | stays | as Scripture has it | bunga telang (local) | the bow, Genesis 9:13 (kept) |
-| New strength | stays | as Scripture has it | cempaka (local) | the bow, Genesis 9:13 (kept) |
-| He will guide you | stays | as Scripture has it | bunga telang (local) | the bow, Genesis 9:13 (kept) |
-| Daily needs | stays | as Scripture has it | rice in ear (local) | the bow, Genesis 9:13 (kept) |
-| He will keep you | stays | as Scripture has it | cempaka (local) | the bow, Genesis 9:13 (kept) |
-| Answered prayer | **local** | pintu pagar standing open | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| A way out of temptation | stays | as Scripture has it | cempaka (local) | the bow, Genesis 9:13 (kept) |
-| All things for good | stays | as Scripture has it | bunga telang (local) | the bow, Genesis 9:13 (kept) |
-| Comfort | **local** | balm in a covered Nyonya jar | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| Carried in old age | stays | as Scripture has it | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| We shall reap | **local** | a sheaf of rice | rice in ear (local) | the bow, Genesis 9:13 (kept) |
-| A new heart | stays | as Scripture has it | bunga raya (local) | the bow, Genesis 9:13 (kept) |
-| Children of God | **local** | baju panjang, the long robe | rose of the kebaya (local) | the bow, Genesis 9:13 (kept) |
-| The Holy Spirit | stays | as Scripture has it | olive (kept) | the bow, Genesis 9:13 (kept) |
-| The work finished | stays | as Scripture has it | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| Never separated | stays | as Scripture has it | rose of the kebaya (local) | the bow, Genesis 9:13 (kept) |
-| Eternal life | stays | as Scripture has it | mangosteen (local) | the bow, Genesis 9:13 (kept) |
-| Resurrection | stays | as Scripture has it | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| Christ will return | stays | as Scripture has it | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| The crown of life | stays | as Scripture has it | palm (kept) | the bow, Genesis 9:13 (kept) |
-| New heaven and earth | stays | as Scripture has it | palm (kept) | the bow, Genesis 9:13 (kept) |
-| No more tears | stays | as Scripture has it | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| The bow in the cloud | stays | as Scripture has it | olive (kept) | the bow, Genesis 9:13 (kept) |
-| Seedtime and harvest | **local** | rice fields under the sun | rice in ear (local) | the bow, Genesis 9:13 (kept) |
-| All families blessed | stays | as Scripture has it | cempaka (local) | the bow, Genesis 9:13 (kept) |
-| A throne for ever | stays | as Scripture has it | jasmine (local) | the bow, Genesis 9:13 (kept) |
-| A future | stays | as Scripture has it | bunga telang (local) | the bow, Genesis 9:13 (kept) |
-| Lost years restored | **local** | grapes and wheat in a Nyonya bowl | grapes (kept) | the bow, Genesis 9:13 (kept) |
-| His word will not fail | stays | as Scripture has it | rice in ear (local) | the bow, Genesis 9:13 (kept) |
+| Tile | What it is | How it is built |
+|---|---|---|
+| I am with you | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Rest for the weary | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| New strength | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| He will guide you | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Daily needs | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| He will keep you | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Answered prayer | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| A way out of temptation | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| All things for good | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Comfort | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Carried in old age | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| We shall reap | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| A new heart | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Children of God | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| The Holy Spirit | its sign in the field, the bow of Genesis 9:13 in the corners | one centre: the dove comes down |
+| The work finished | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Never separated | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Eternal life | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Resurrection | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Christ will return | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| The crown of life | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| New heaven and earth | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| No more tears | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| The bow in the cloud | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Seedtime and harvest | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| All families blessed | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| A throne for ever | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| A future | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| Lost years restored | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |
+| His word will not fail | its sign in the field, the bow of Genesis 9:13 in the corners | even on four sides |

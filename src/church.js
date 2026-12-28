@@ -4,10 +4,10 @@
    Every id starts with the tile's own name, so any number of tiles can share one picture. Standard: notes/church-design-standard.md */
 (function (root) {
 "use strict";
-const need=(n,f)=>root[n]||require(f),BOOK=need('BOOKART','./books.js'),VAL=need('VALUEART','./values.js'),WORD=need('WORDART','./words.js'),PROM=need('PROMISEART','./promises.js'),LOCAL=need('LOCALART','./local.js');
+const need=(n,f)=>root[n]||require(f),BOOK=need('BOOKART','./books.js'),VAL=need('VALUEART','./values.js'),WORD=need('WORDART','./words.js'),PROM=need('PROMISEART','./promises.js'),LOCAL=need('LOCALART','./local.js'),PATTERN=root.PATTERNART||(typeof require==='function'?require('./pattern.js'):null),PARTSOF=root.TILEPARTS||(typeof require==='function'?require('./parts.js'):null);
 const r1=n=>String(Math.round(n*10)/10),D=Math.PI/180;
 const C={yel:'#F6DB3C',yelL:'#FDF3A2',yelD:'#E3BE22',mar:'#6B2231',jade:'#5E9C86',marD:'#571A28',red:'#CF3A52',sage:'#94A78C',sageL:'#B4C2A9',green:'#235C4E',greenL:'#3B8A73',slate:'#50685F',cream:'#F8E3C3',sky:'#6CCFDB',navy:'#27356C',peri:'#8E99DD',cel:'#C9DBAF',white:'#FBF8F3',earth:'#8A5A35',lil:'#8E78C2',lilL:'#D9CDF0'};
-const G={jade:['#6CAE97','#5E9C86'],grape:['#7A5A9C','#43285E'],red:[C.red,C.mar],rose:['#E86F80',C.red],yel:[C.yelL,C.yel],gold:[C.yel,C.yelD],green:[C.greenL,C.green],sage:[C.sageL,C.sage],sage2:[C.sage,'#71886B'],navy:['#3D4E93',C.navy],peri:['#B7BFF0',C.peri],lil:[C.lilL,C.lil],white:['#FFFFFF','#FAF6F2'],earth:['#B9824F',C.earth],sky:['#A8E4EA',C.sky],mar:['#8A3041',C.mar],honey:['#F8C465','#E08A2A'],crust:['#D99A4E','#9C5A24'],pink:['#F9C9D2','#EC92A6'],mint:['#CDEBD9','#8FCDB2']};
+const G={jade:['#6CAE97','#5E9C86'],grape:['#7A5A9C','#43285E'],red:[C.red,C.mar],rose:['#E86F80',C.red],yel:[C.yelL,C.yel],gold:[C.yel,C.yelD],green:[C.greenL,C.green],sage:[C.sageL,C.sage],sage2:[C.sage,'#71886B'],navy:['#3D4E93',C.navy],peri:['#B7BFF0',C.peri],lil:[C.lilL,C.lil],white:['#FFFFFF','#FAF6F2'],earth:['#B9824F',C.earth],sky:['#A8E4EA',C.sky],teal:['#5BB5C4','#1F7F96'],silver:['#F4F6F5','#B4C1C4'],slate2:['#5A6B78','#34434F'],dust:['#CDB79C','#9C8468'],rosy:['#D9A5A0','#A9716E'],mar:['#8A3041',C.mar],honey:['#F8C465','#E08A2A'],crust:['#D99A4E','#9C5A24'],pink:['#F9C9D2','#EC92A6'],mint:['#CDEBD9','#8FCDB2']};
 const defs=(id,used)=>'<defs>'+Object.keys(G).filter(k=>used[k]).map(k=>`<radialGradient id="${id}${k}" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="${G[k][0]}"/><stop offset="1" stop-color="${G[k][1]}"/></radialGradient>`).join('')+'</defs>';
 let ID='t',gn=0;const F=k=>G[k]?`url(#${ID}${k})`:C[k]||k;
 const IV='#F3E6CC';
@@ -64,7 +64,7 @@ T.light=()=>box(100,'yel')+P(FB(91,37,58),'navy')+P(FB(87,35,56),'white')+S(FB(8
 /* Life, a word tile: four blossoms opening from one root */
 const sprig=()=>S('M0 0V-26','green',3)+MX(P('M0 -9C5 -20 14 -23 23 -20C20 -11 10 -6 0 -9Z','green',rim(1))+P('M0 -18C4 -27 11 -31 18 -30C17 -22 9 -16 0 -18Z','greenL',rim(1)))+at(P('M0 0C-12 -3 -15 -14 -11 -23C-7 -21 -5 -18 -4 -16C-3 -21 -1 -24 0 -26C1 -24 3 -21 4 -16C5 -18 7 -21 11 -23C15 -14 12 -3 0 0Z','red',rim(1.2))+P(pet(16,4),'rose'),0,-25,0,1.05);
 
-C.gold=C.yelD;const c4=(s,d=94,k=1)=>R4(at(s,-d,-d,135,k)),fan=(f,L=22,w=6.4)=>P(pet(L,w),f)+MX(at(P(pet(L*.78,w*.8),f),0,0,46)),dg=s=>R4(s,45),pt=(r,a)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
+C.gold=C.yelD;Object.assign(C,{honey:'#F0AE45',crust:'#B97A3A',teal:'#3494A8',silver:'#C3CFD2',pink:'#F2A9B8',mint:'#A9DCC4',grape:'#5F4080',rose:'#E86F80',sage2:'#829A78',iron:'#56636B'});const c4=(s,d=94,k=1)=>R4(at(s,-d,-d,135,k)),fan=(f,L=22,w=6.4)=>P(pet(L,w),f)+MX(at(P(pet(L*.78,w*.8),f),0,0,46)),dg=s=>R4(s,45),pt=(r,a)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
 /* the craft of a frame: the repeat on its ground, and the edge of its white field (local.js) */
 let TX='',ED='';const LOC=LOCAL({P,S,O,at,rep,R4,MX,rim,pet,round,FA,FB,C,r1,stroke,pt:(r,a)=>pt(r,a),leaf:(...a)=>leaf(...a),rose:(...a)=>rose(...a),dg:x=>dg(x),wheat:()=>wheat(),uid:k=>ID+k});
 const craft=(t='',e='')=>{TX=t;ED=e},gd=g=>box(100,g)+LOC.tex(TX),ln=(d,l)=>S(d,l,2.5),ring=r=>`M0 ${-r}A${r} ${r} 0 1 1 -.1 ${-r}Z`;
@@ -178,14 +178,15 @@ function promise(id){craft();const [bg,pl]=PR[id].split(' '),[mk,ks]=PL[pl],i=ID
 const plain=()=>box(100,'sage')+S('M-91 -91H91V91H-91Z','cel',1.6)+R4(at(P(pet(15,5),'cel'),-86,-86,135));
 /* the four families of values: beadwork, porcelain sprays, batik, kebaya lace */
 const VC={};[['love joy peace patience kindness goodness gentle control','cross'],['grace mercy forgive hope healing truth','sprig'],['holy humble service obey courage wisdom','batik','scallop'],['faith prayer worship thanks caring giving unity mission','','lace']].forEach(([a,...c])=>a.split(' ').forEach(k=>VC[k]=c));
-function draw(id){const k=id[0],r=id.slice(2);
+let PAT=null;const pats=()=>PAT=PAT||PATTERN({P,S,O,at,R4,MX,dg,rim,pet,round,leaf,rose,FA,FB,C,F,r1,stroke,box,fan,drops,c4,dot,LOC,grapeBunch:grapes,vineleaf,heart,star8,drop,palm,calad,passion,anchor,lily,olive,PARTSOF,VAL,BOOK,bow:bowCorner});
+function draw(id){if(API.patterns&&PATTERN&&pats()[id])return pats()[id]();const k=id[0],r=id.slice(2);
  if(/^[bce]\d$/.test(id))return num(k,+id[1]);if(k==='k')return book(+id.slice(1));if(k==='v'){craft(...VC[r]||[]);return (T[r]&&!V[r]?T[r]:V[r])()}if(k==='d')return word(r);if(k==='q')return promise(r);if(id==='ps')return plain()}
 /* a drawing that is used twice in one tile keeps its outline once: no id may stand twice */
 function once(b){const seen={};return b.replace(/<clipPath id="([^"]+)">.*?<\/clipPath>|<g id="([^"]+)">/g,(m,a,g)=>{const k=a||g;if(seen[k])return a?'':'<g>';seen[k]=1;return m})}
-function art(id){if(id[0]==='w')return BOOK.wear(id.slice(2));ID='c'+id.replace(/\W/g,'')+'_';gn=0;const b=once(draw(id)),used={};b.replace(/url\(#(\w+?_)([a-z]+2?)\)/gi,(m,a,c)=>{if(G[c]&&a===ID)used[c]=1});return defs(ID,used)+b}
+function art(id){if(id[0]==='w'&&!(API.patterns&&PATTERN&&pats()[id]))return BOOK.wear(id.slice(2));ID='c'+id.replace(/\W/g,'')+'_';gn=0;const b=once(draw(id)),used={};b.replace(/url\(#(\w+?_)([a-z]+2?)\)/gi,(m,a,c)=>{if(G[c]&&a===ID)used[c]=1});return defs(ID,used)+b}
 /* a numeral's flower alone, on a white round field: for the Key and the game */
 function flowerAlone(n){ID='cf'+n+'_';gn=0;const b=once(O(0,0,71,'sage')+O(0,0,68,'white')+`<g transform="scale(1.42)">${flower(n)}</g>`),used={red:1,rose:1,white:1,sage:1,gold:1};return defs(ID,used)+b}
 
-const API={art,flower:flowerAlone,MORSE:MOR};
+const API={parts:()=>{ID='pp_';gn=0;const N=pats().parts,o={};Object.keys(N).forEach(k=>o[k]=N[k]());return o},partsDefs:()=>defs('pp_',Object.fromEntries(Object.keys(G).map(k=>[k,1]))),patterns:!(typeof process!=='undefined'&&(process.env||{}).PATTERNS==='0'),art,flower:flowerAlone,MORSE:MOR};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else root.CHURCH=API;
 })(typeof self!=="undefined"?self:this);

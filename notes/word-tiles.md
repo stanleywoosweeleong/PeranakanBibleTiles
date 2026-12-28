@@ -74,17 +74,17 @@ Made by `tools/make_notes.js` from `src/wordlist.js`. The app lays at most three
 | Grave and rising | 坟墓和复活 | Kubur dan kebangkitan |  |
 | Cross | 十字架 | Salib |  |
 | Healing | 医治 | Penyembuhan | Balm in a covered Nyonya jar, Jeremiah 8:22 |
-| Washing | 洗净 | Pembasuhan | A basin of Nyonya porcelain, Psalm 51:2 |
+| Washing | 洗净 | Pembasuhan | A basin of Nyonya porcelain, and hyssop, Psalm 51:7 |
 | Strength | 力量 | Kekuatan | A strong tower, Proverbs 18:10 |
 | Brothers and sisters | 弟兄姐妹 | Saudara-saudari | A threefold cord, Ecclesiastes 4:12 |
-| Good news | 福音 | Khabar baik | The star over Bethlehem, Luke 2:10 |
-| Work | 工作 | Kerja | The potter’s wheel, Jeremiah 18:3 |
+| Good news | 福音 | Khabar baik | A kendi of cold water, as good news from a far country, Proverbs 25:25 |
+| Work | 工作 | Kerja | Needle and thread, as in a Nyonya’s embroidery, Proverbs 31:13 |
 | Father | 父亲 | Bapa | A great tree with a young one beside it |
 | Children | 儿女 | Anak-anak | Olive plants round the table, Psalm 128:3 |
-| Word and voice | 话语和声音 | Perkataan dan suara | Apples of gold in a silver dish, Proverbs 25:11 |
+| Word and voice | 话语和声音 | Perkataan dan suara | The golden bell on the priest’s robe, whose sound is heard, Exodus 28:35 |
 | Name | 名 | Nama | The white stone with a new name, Revelation 2:17 |
 | Servant | 仆人 | Hamba | The towel, John 13:4 |
 | Priest | 祭司 | Imam | The breastplate with twelve stones, Exodus 28:21 |
-| People | 百姓 | Umat dan bangsa | The twelve stones of Gilgal, one for each tribe, Joshua 4:20 |
+| People | 百姓 | Umat dan bangsa | The palm branches of the great multitude, Revelation 7:9 |
 
 "Hand" has no tile: in the King James text it is mostly part of a saying ("at hand", "into the hand of"), and a hand sign is used by other faiths. "Day" shares the tile Sun and morning.

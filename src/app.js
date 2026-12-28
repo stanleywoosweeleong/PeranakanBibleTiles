@@ -89,6 +89,7 @@ function drawMake() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
   $("#valB").textContent = soft(names[S.b - 1]); $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
+  $("#hope").innerHTML = hopeBox(v); $("#hope").hidden = !MATCH.HOPE[v];
   drawWords();
   $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? "" : t.noVal; $("#why").hidden = !$("#why").textContent;
   /* the others that fit this verse, at most three; every value stays one tap further, by group */
@@ -203,15 +204,22 @@ function buildStatic() {
   $("#skips").innerHTML = $("#skips2").innerHTML = "";
   $("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(t.shareMsg + " " + APP_URL);
 }
+/* Sin, Death and Judgment never stand alone: a verse of hope is named beside each, with its words, and one tap opens it */
+function hopeBox(k) {
+  var r = MATCH.HOPE[k]; if (!r) return "";
+  var x = verseText(r[0], r[1], r[2]);
+  return '<button type="button" class="hope" data-go="' + r.join("-") + '"><span><b>' + esc(t.hopeV) + '</b><span class="at">' + esc(refName(r[0], r[1], r[2])) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>";
+}
+document.addEventListener("click", function (e) { var x = e.target.closest("button.hope"); if (!x) return; var r = x.dataset.go.split("-"); if (page !== "make") visit("make"); go(+r[0], +r[1], +r[2]); up(); });
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
-  return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + "<br>" + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</p></div>";
+  return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + "<br>" + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</p></div>" + hopeBox(k);
 }
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
 function readyShow() {
-  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + '</p></div><div class="grid2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: VT.VALUES.length })) + "</button>" :
+  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: VT.VALUES.length })) + "</button>" :
     grouped(function (k) { return '<button type="button" data-fam="' + k + '">' + pic("v-" + k) + esc(soft(t.v[k])) + "</button>"; });
 }
 /* a promise first, then its verses; prom is the promise being looked at */

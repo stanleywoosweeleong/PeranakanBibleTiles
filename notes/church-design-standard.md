@@ -35,3 +35,20 @@ Left out: names of devotion to a saint, and Rose of Sharon as a fixed plant, bec
 
 ## Peranakan, since 28 December 2026
 The owner asked for every tile to be localised, Malacca first. The composition above stays; the plants, the things of the home and the borders became Peranakan. See `localising.md`.
+
+## Pattern, not picture (28 December 2026)
+The owner, after the Peranakan set went live: "I thought many of the Peranakan tiles are in Symmetric but the grape is clearly now. We are trying to avoid  simply putting some drawings on the tile and call it a day. Real Peranakan descendants will know it." ("now" read as "not".)
+
+Measured with `tools/check_symmetry.js`: besides the numbers only about 20 of the tiles were even on all four sides. The rest were one picture in a ring.
+
+How the real ones are built (Malacca-made tiles in Garland Magazine; Science Centre Singapore on mirror and turning symmetry; the church's own four tiles):
+1. One small piece is drawn, mirrored, and turned four times. The tile looks the same from every side.
+2. The sign is the pattern. It fills the field up to the frame. No picture in a ring, no scene, no ground line or sky.
+3. Stems, scrolls and leaves join sign to sign, so nothing floats alone.
+4. A corner carries a quarter flower that closes when four tiles are laid together.
+5. Petals lie evenly, every second one on top, so nothing seems to spin.
+6. A thing that Scripture makes one (the cross, the Trinity) keeps the centre, and the pattern grows round it.
+Drawn in `src/pattern.js`, `src/parts.js` and `src/weave-*.js`. The owner answered the samples on 28 December 2026: "Yes, redraw them all". All 252 tiles are drawn this way and the app shows them; `PATTERNS=0` shows the set before.
+7. Four pictures turned round a centre are still pictures. Take a thing by its parts: the house by its fanlights, shutters and roof tile ends; the cups by one shared rim; the ship by sails on one keel with waves curling between.
+8. Few shapes, drawn large, with air round them. Look at the whole verse at phone size before calling a tile done.
+9. Every tile carries the same quarter jasmine in its corners, slim petals lying apart, seen from above. No cupped, layered petals in a corner: laid together they look like a lotus.

@@ -7,8 +7,8 @@ async function boot(lang,hash,broken){const errs=[],vc=new VirtualConsole();vc.o
     if(broken)w.History.prototype.pushState=w.History.prototype.replaceState=()=>{throw new Error('blocked')};
     w.fetch=async u=>({ok:true,text:async()=>fs.readFileSync(path.join(root,u),'utf8')});w.localStorage.setItem('versetiles.lang',lang)}}).window;await wait(500);
   const q=s=>w.document.querySelector(s);return{w,errs,q,click:s=>q(s).click(),on:()=>w.document.querySelector('.page:not([hidden])').id.slice(2),ref:()=>q('#ref').textContent}}
-const swipe=async p=>{p.w.history.back();await wait(30)};
-(async()=>{for(const l of ['en','zh','ms']){const X=T[l];let p=await boot(l);const first=p.ref();
+const swipe=async p=>{p.w.history.back();await wait(+process.env.W||120)};
+(async()=>{for(const l of (process.env.ONLY||"en zh ms").split(" ")){const X=T[l];let p=await boot(l);const first=p.ref();
   {const ids=[...p.w.document.querySelectorAll('[id]')].map(x=>x.id).filter(x=>!/^#/.test(x)),two=ids.filter((x,i)=>ids.indexOf(x)!==i);ok(!two.length,l+' every id once '+two)}
   p.w.scrollTo(0,640);p.click('.creedgo');ok(p.on()==='creed'&&p.w.scrollY===0&&p.w.location.hash==='#creed',l+' Creed opens at its top');
   ok(p.q('#goBack').textContent.includes(X.back)&&p.q('.bar h2').textContent===X.creedName,l+' Back stands beside the title');
