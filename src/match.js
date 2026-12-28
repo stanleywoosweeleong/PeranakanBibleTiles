@@ -134,6 +134,10 @@ function read(s) {
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
 var SIGN = { joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", humble: "22.2.1", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.7.9", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
-return { READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
+/* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
+   the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */
+var SPIRIT = /\bHoly Ghost\b|\bSpirit\b|\bholy spirit\b|\bspirit of (?:God|the LORD|the Lord)\b/, NOTSPIRIT = /God is a Spirit|departed from|blasphem|to lie to|to tempt the Spirit|resist the|done despite|vexed his|bear record in heaven|having not the Spirit|offered them money|[Ww]hich way went/;
+function spirit(s) { return SPIRIT.test(s) && !NOTSPIRIT.test(s); }
+return { spirit: spirit, READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = MATCH;

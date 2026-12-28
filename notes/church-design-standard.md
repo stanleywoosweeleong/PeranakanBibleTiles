@@ -2,6 +2,8 @@
 
 The owner, 28 December 2026: "the church has endorsed their original designs and even renovated part of the building for this purpose, so we are trying to match it closely and creating new unique tiles."
 
+He added: "Many of your designs are excellent, hopefully you will be able to get them 'merge' into the new directive." So today's signs stay, with their verses, their raised ivory lines and soft glaze, on a light ground and in the church's clear colours. A sign that works only once (Nehemiah's wall, the cross with the crown of thorns, the lamp) keeps the centre, and the church's frame, scrolls and corners carry the pattern; the others stand four times round a centre.
+
 Read from his photos of the four tiles, the stairs, the wall and the doors, at full size. New tiles should look as if the same designer made them. They are new drawings: never trace or copy the church's four.
 
 1. **Four times round a centre.** The sign stands four times, on the sides or on the corners, turned a quarter each time, always pointing outward from a small centre. A single flower may take the centre itself. Nothing seems to spin, and no ring of many equal rays.
@@ -9,7 +11,7 @@ Read from his photos of the four tiles, the stairs, the wall and the doors, at f
 3. **Colours.** Yellow F6DB3C, maroon 6B2231 to red CF3A52, sage 94A78C, deep green 235C4E, slate green 50685F, cream F8E3C3, white FBF8F3, navy 27356C with periwinkle 8E99DD, pale celery C9DBAF. Sky blue 6CCFDB only as a small touch or a thin line. Two or three strong colours to a tile.
 4. **The whole square is used.** A broad coloured border or four coloured corners, then a shaped field inside: hollow corners, a quatrefoil with small steps, a cut-corner square, or one circle. One thin line runs inside the edge of the field.
 5. **Corners** hold a small thing of their own: three drops in green, a leaf pair with a yellow bead, or a fan of thin rays.
-6. **Soft light in flat shapes.** Each shape is flat with a clean edge and glows from its own middle: bright red to maroon, light green to deep green. No bevels, no cast shadows, no outlines but a thin white gap between shapes.
+6. **Soft light in flat shapes.** Each shape is flat with a clean edge and glows from its own middle: bright red to maroon, light green to deep green. A thin raised ivory line goes round the main shapes, as in today's tiles. No bevels and no cast shadows.
 7. **Fillers** are scrolls with a rolled head, small round beads, single drops and leaves. They keep clear of the sign.
 8. **Plain tiles belong to the pattern.** On the church's wall about half the places are plain maroon or plain sage, on a white joint, stepping down in diagonals. A whole verse is laid the same way: number and sign tiles together, plain tiles round them and in the free places.
 9. **The code stays readable.** Petals count the number. The beads and bars stand in the border on all four sides: maroon on yellow for the book, cream on maroon for the chapter, white on navy for the verse.

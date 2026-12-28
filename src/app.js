@@ -41,10 +41,12 @@ function verseText(b, c, v) {
 function autoValue(b, c, v) {
   var hand = MATCH.HAND[[b, c, v].join("-")] || [], found = TEXT.kjv ? MATCH.read(TEXT.kjv[index(b, c, v)]) : [], list = hand.slice(), said = {};
   found.forEach(function (x) { said[x.value] = x.word; if (list.indexOf(x.value) < 0) list.push(x.value); });
-  function why(k) { return t.q[k] ? t.whyProm : hand.indexOf(k) >= 0 ? t.whySet : said[k] ? fill(t.whyWord, { w: said[k] }) : t.whyPick; }
+  var kjv = TEXT.kjv ? TEXT.kjv[index(b, c, v)] : "";
+  function why(k) { return k === "spirit" && !promiseHere(k, b, c, v) ? (MATCH.spirit(kjv) ? t.whySpirit : t.whyPick) : t.q[k] ? t.whyProm : hand.indexOf(k) >= 0 ? t.whySet : said[k] ? fill(t.whyWord, { w: said[k] }) : t.whyPick; }
   /* a promise tile is offered only for the verses that hold the promise; the key verse of a value keeps its value first */
   var p = VT.PROMISES.filter(function (k) { return PROMISEART.AT[k].some(function (r) { return r[0] === b && r[1] === c && r[2] === v; }); })[0];
   if (p) list.splice(list.length && READY[list[0]] && READY[list[0]][0].join() === [b, c, v].join() ? 1 : 0, 0, p);
+  if (list.indexOf("spirit") < 0 && MATCH.spirit(kjv) && !WORDLIST.hard(kjv)) list.push("spirit");
   return list.length ? { value: list[0], why: why(list[0]), list: list, says: why } : { value: "word", why: TEXT.kjv ? t.whyNone : "", list: ["word"], says: function (k) { return k === "word" ? t.whyNone : t.whyPick; } };
 }
 /* the name and the meaning of what stands in the heart of the verse: a value or a promise */
@@ -77,7 +79,7 @@ function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v
 function drawMake() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
   $("#valB").textContent = names[S.b - 1]; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
-  $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(t.q[v] ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
+  $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   drawWords();
   $("#why").textContent = VT.hasValue(S.c, S.v) || S.layout === "wall" ? "" : t.noVal; $("#why").hidden = !$("#why").textContent;
   /* the others that fit this verse, at most three; every value stays one tap further, by group */
@@ -86,13 +88,13 @@ function drawMake() {
   $("#vals").innerHTML = more.map(valButton).join("");
   $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
-  $("#ref").textContent = name;
+  $("#ref").textContent = name; drawSides();
   $("#setpic").innerHTML = setPic(r, null, name);
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#vsrc").textContent = x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
-  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(t.q[v] ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: t.v[v], d: t.vd[v] })) + "</span></p>" : "");
+  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
   var worn = Object.keys(count).filter(function (id) { return id[0] === "w"; });
   if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
@@ -107,7 +109,7 @@ function hash(v) { return "v-" + [S.b, S.c, S.v, v || S.value || "auto", S.layou
 function promiseHere(k, b, c, v) { return VT.PROMISES.indexOf(k) >= 0 && PROMISEART.AT[k].some(function (r) { return r.join() === [b, c, v].join(); }); }
 function fromHash(h) {
   var m = /^#?v-(\d+)-(\d+)-(\d+)-([a-z]+)-([a-z]+)(?:-([a-z.]+))?$/.exec(h || ""); if (!m || !valid(+m[1], +m[2], +m[3])) return false;
-  S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 && !promiseHere(m[4], +m[1], +m[2], +m[3]) ? null : m[4], words: m[6] ? m[6].split(".").filter(function (k, i, a) { return VT.WORDS.indexOf(k) >= 0 && a.indexOf(k) === i; }).slice(0, 6) : null, layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
+  S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 && m[4] !== "spirit" && !promiseHere(m[4], +m[1], +m[2], +m[3]) ? null : m[4], words: m[6] ? m[6].split(".").filter(function (k, i, a) { return VT.WORDS.indexOf(k) >= 0 && a.indexOf(k) === i; }).slice(0, 6) : null, layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
 }
 function valButton(k) { return '<button type="button" data-v="' + k + '">' + pic(VT.heart(k)) + esc(soft(nm(k))) + "</button>"; }
 /* the words of this verse as buttons: pressed ones are in the set. A word the person added from the full list stays shown. */
@@ -128,6 +130,19 @@ function toggleWord(k) {
 }
 /* all values in their groups; b makes one button */
 function grouped(b) { return VT.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.g[i]) + '</div><div class="vals">' + g.map(b).join("") + "</div>"; }).join(""); }
+/* the verse before or after, across chapters and books; null at Genesis 1:1 and Revelation 22:21 */
+function beside(d) {
+  var b = S.b, c = S.c, v = S.v + d;
+  if (v < 1) { c--; if (c < 1) { b--; if (b < 1) return null; c = COUNTS[b - 1].length; } v = COUNTS[b - 1][c - 1]; }
+  else if (v > COUNTS[b - 1][c - 1]) { v = 1; c++; if (c > COUNTS[b - 1].length) { c = 1; b++; if (b > 66) return null; } }
+  return [b, c, v];
+}
+/* the heading keeps its place on the screen, though the card above it may grow or shrink */
+function step(d) {
+  var r = beside(d); if (!r) return false;
+  var y = $("#ref").getBoundingClientRect().top; go(r[0], r[1], r[2]); window.scrollBy(0, $("#ref").getBoundingClientRect().top - y); return true;
+}
+function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = n; x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
 function go(b, c, v) { S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */
@@ -216,6 +231,24 @@ function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists();
 function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); if (G) drawPlay(); }); }
 function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
 $$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
+$("#prevV").onclick = function () { step(-1); }; $("#nextV").onclick = function () { step(1); };
+/* a sideways swipe on the picture. It never blocks scrolling, starts away from the screen's edge (the phone's own swipe back) and moves one verse at a time */
+(function () {
+  var f = $("#setpic"), a = null, dx = 0;
+  function shift(x) { var i = f.querySelector("img"); if (i) { i.style.transform = x ? "translateX(" + x + "px)" : ""; i.style.opacity = x ? .75 : ""; } }
+  function end(e) {
+    if (!a) return; var s = a, x = dx, n = e.type === "touchend" && s.side && Math.abs(x) > 45 ? (x < 0 ? 1 : -1) : 0; a = null; dx = 0;
+    if (n && step(n)) { store.set("swiped", "1"); $("#swipeNote").hidden = true; return; }
+    f.classList.add("back"); shift(0); setTimeout(function () { f.classList.remove("back"); }, 200);
+  }
+  f.addEventListener("touchstart", function (e) { var p = e.touches[0]; if (e.touches.length > 1) { a = null; dx = 0; shift(0); return; } a = p.clientX < 24 || p.clientX > innerWidth - 24 ? null : { x: p.clientX, y: p.clientY, side: 0 }; dx = 0; }, { passive: true });
+  f.addEventListener("touchmove", function (e) {
+    if (!a) return; var p = e.touches[0], x = p.clientX - a.x, y = p.clientY - a.y;
+    if (!a.side) { if (Math.abs(y) > 10 && Math.abs(y) > Math.abs(x) * .7) { a = null; return; } if (Math.abs(x) < 10) return; a.side = 1; }
+    dx = x; shift(beside(x < 0 ? 1 : -1) ? x * .6 : x * .15);
+  }, { passive: true });
+  f.addEventListener("touchend", end); f.addEventListener("touchcancel", end);
+})();
 $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
 $("#allGrid").onclick = function (e) { var x = e.target.closest("[data-v]"); if (x) { S.value = x.dataset.v; $("#allVals").open = false; drawMake(); $("#lValue").scrollIntoView({ block: "start" }); } };
 $("#words").onclick = $("#wordGrid").onclick = function (e) { var x = e.target.closest("[data-w]"); if (x) toggleWord(x.dataset.w); };
