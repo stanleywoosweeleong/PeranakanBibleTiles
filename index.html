@@ -101,19 +101,27 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .tl img{margin-bottom:3px}
 
 /* read */
-.slots{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px;align-items:stretch}
-.slot{display:flex;flex-direction:column;align-items:center;gap:5px;border:2.5px solid var(--line);border-radius:10px;background:#fff;padding:6px 4px;text-align:center;line-height:1.2;color:var(--ink)}
-.s-b{border-color:var(--gold)}.s-c{border-color:var(--maroon)}.s-e{border-color:var(--navy)}
-.slot[aria-current]{background:#FBE9D3;box-shadow:0 0 0 2.5px var(--ink)}
-.slot span:first-child{font-size:min(.94rem,19px);font-weight:600}
-.slot b{font-size:min(1.12rem,19px);min-height:1.2em;overflow-wrap:anywhere;hyphens:manual;max-width:100%}
-.got{display:flex;align-items:center;justify-content:center;gap:3px;width:100%}
-.got>*{flex:0 1 36px;max-width:36px;aspect-ratio:1}
-.got .hole{border:2.5px dashed #A08C6E;border-radius:5px}
-.slot[aria-current] .hole{border-color:var(--ink)}
+.found{background:var(--sage);background:linear-gradient(#A9B59C,#8C9C80);border-radius:12px;padding:7px;display:grid;gap:3px;box-shadow:inset 0 2px 8px rgba(43,17,24,.28)}
+.slot{--w:min(14.5vw,72px);display:grid;grid-template-columns:repeat(3,var(--w)) 1fr;gap:4px;align-items:center;border:0;background:none;padding:3px;border-radius:9px;text-align:left;line-height:1.2;color:var(--ink);width:100%}
+.slot:disabled{opacity:1}
+.slot[aria-current]{background:#FFFCF5;box-shadow:0 0 0 3px var(--ink)}
+.s-b{--f:var(--gold);border-color:var(--gold)}.s-c{--f:var(--maroon);border-color:var(--maroon)}.s-e{--f:var(--navy);border-color:var(--navy)}
+.got{display:contents}
+.got>*{aspect-ratio:1;width:100%;display:grid;place-items:center;font-style:normal}
+.hole{border:min(1.5vw,7px) solid var(--f);background:#F7EEDD;font-weight:700;font-size:min(1.5rem,30px);color:#7A6A58}
+.hole.now{animation:here 1.3s ease-in-out infinite alternate;color:var(--ink)}
+@keyframes here{from{box-shadow:0 0 0 0 var(--ink)}to{box-shadow:0 0 0 4px var(--ink)}}
+.found .cap{font-weight:700;line-height:1.2;padding:0 0 3px 6px}.slot[aria-current] .rest{background:#EFE6D3}.rest{background:rgba(255,252,245,.42);border:1.5px solid rgba(255,252,245,.8)}
+.slot .is{padding-left:8px;display:grid;gap:1px;min-width:0}
+.slot .is span{font-size:min(1rem,20px);font-weight:600}
+.slot .is b{font-size:min(1.25rem,23px);overflow-wrap:anywhere;hyphens:manual}
+.lead{font-size:1.05rem}
+.none{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.none .b{flex:1 1 7em}
+@media(prefers-reduced-motion:reduce){.hole.now{animation:none;box-shadow:0 0 0 4px var(--ink)}}
 .ask{display:grid;gap:2px}
 .ask b{font-size:1.25rem;line-height:1.3;color:var(--maroon)}
-.ask .warn{background:#FFF;border:2.5px solid #B3261E;border-radius:8px;padding:8px 10px;margin-top:4px;font-weight:600}
+.ask p:empty{display:none}.ask .warn{background:#FFF;border:2.5px solid #B3261E;border-radius:8px;padding:8px 10px;margin-top:4px;font-weight:600}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .keys button{border:0;background:none;padding:0;font-weight:700;font-size:min(1.2rem,24px);line-height:1.3}
 .keys button[aria-disabled=true]{opacity:.28}
@@ -127,6 +135,11 @@ html[data-page=play] main{padding:10px 12px 0}
 .play{gap:10px;max-width:520px;margin:0 auto;min-height:calc(100vh - 148px)}
 @supports(height:100dvh){.play{min-height:calc(100dvh - 148px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
 .play h2{font-size:min(1.35rem,28px);text-align:center;text-wrap:balance}
+/* the game has a room of its own, so it never looks like the look-up screen */
+html[data-page=play] body{background:#123A2E}
+.play h2,.play .q b,.play .say,.play .end,.play .end h3,.play .foot{color:#FFF6E2}
+.play .say.tell{color:var(--ink)}.play .say.yes{color:#F6D667}
+.play .go{background:var(--gold);border-color:var(--gold);color:var(--ink)}.play .go.alt{background:#FFFCF5;border-color:#FFFCF5}
 .play .go{width:100%;min-height:56px;font-size:min(1.15rem,24px)}
 .prog{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:7px}
 .prog div{border:2.5px solid;border-radius:10px;background:#fff;padding:4px 4px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px}
@@ -149,11 +162,11 @@ html[data-page=play] main{padding:10px 12px 0}
 .q b{font-size:min(1.4rem,29px);line-height:1.25;color:var(--maroon)}
 .say{text-align:center;line-height:1.35;font-weight:600}
 .say.tell{background:#fff;border:2.5px solid var(--gold);border-radius:8px;padding:5px 8px}
-.say.yes{color:var(--green);font-weight:700}
+.say.yes{font-weight:700}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .three button{min-height:62px;border:2.5px solid var(--maroon);border-radius:12px;background:#fff;font-weight:700;font-size:min(1.8rem,36px);line-height:1}
 .three button:disabled{opacity:.3}
-.three .ok{background:var(--green);border-color:var(--green);color:#fff}
+.three .ok{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .opts{display:grid;gap:8px}
 .opts button{border:2.5px solid var(--maroon);border-radius:12px;background:#fff;padding:6px 14px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.2;text-align:left}
 .opts button b{font-size:min(1.3rem,23px)}.opts button span{font-size:min(1rem,19px);font-weight:600;white-space:nowrap}
@@ -268,14 +281,16 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
   <section class="page" id="p-read" hidden>
     <h2 data-t="readTitle"></h2>
-    <div class="slots" id="slots"></div>
+    <p class="lead" id="readHow" data-t="readHow"></p>
+    <div class="found" id="slots"></div>
     <div class="ask" id="ask" role="status"><b id="askNow"></b><p id="askNote"></p></div>
     <div class="keys" id="keys"></div>
     <button type="button" class="go" id="enough" hidden></button>
     <div class="card stack" id="answer" aria-live="polite" hidden></div>
     <div class="act"><button type="button" class="go alt" id="undo" data-t="undo"></button><button type="button" class="go alt" id="clear" data-t="clear"></button></div>
+    <div class="none" id="noTiles"><b data-t="noTiles"></b><button type="button" class="b" data-page="make" data-t="noMake"></button><button type="button" class="b" data-page="play" data-t="noPlay"></button></div>
     <details class="card" id="bookPick"><summary data-t="pickPic"></summary><div id="bookGrid"></div></details>
-    <details class="card" id="skipPick"><summary data-t="skipWhich"></summary><p data-t="skipWhy"></p><div class="skips" id="skips"></div></details>
+    <details class="card" id="skipPick"><summary data-t="skipWhich"></summary><p data-t="skipWhy"></p><p data-t="lineRule"></p><div class="skips" id="skips"></div></details>
   </section>
 
   <section class="page play" id="p-play" hidden></section>
@@ -303,7 +318,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
 <nav class="nav">
   <button type="button" data-page="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M17 13.5v7M13.5 17h7"/></svg><span data-t="navMake"></span></button>
-  <button type="button" data-page="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3.200"/></svg><span data-t="navRead"></span></button>
+  <button type="button" data-page="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.500 15.500L21.500 21.500" stroke-width="3"/><path d="M7.200 7.200h5.600v5.600H7.200z" stroke-width="1.800"/></svg><span data-t="navRead"></span></button>
   <button type="button" data-page="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M9.500 7.500l7 4.500-7 4.500z"/></svg><span data-t="navPlay"></span></button>
   <button type="button" data-page="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M11.700 11.700L21 21M17 17l2.500-2.500M14 14l2-2"/></svg><span data-t="navKey"></span></button>
 </nav>
@@ -357,7 +372,7 @@ var BOOKS = {
 var T = {
 en: {
   html: "en", code: "EN", app: "Verse Tiles", tag: "Every Bible verse as nine tiles",
-  navMake: "Make", navRead: "Read", navKey: "Key", size: "Text size", share: "Share", close: "Close",
+  navMake: "Make", navRead: "Look up", navKey: "Key", size: "Text size", share: "Share", close: "Close",
   book: "Book", chapter: "Chapter", verse: "Verse", ot: "Old Testament", nt: "New Testament",
   value: "Heart of the verse", layout: "Layout", square: "Square", row: "One row", wall: "Wall",
   ready: "Verses to start from", loading: "Loading the verse…", textFail: "The verse text could not load. Open the app once with internet and it stays on your phone. The tiles are still correct.",
@@ -367,17 +382,17 @@ en: {
   sendMsg: "{ref} in tiles", merged: "The Chinese Union Version joins this verse to another one, so both are shown.", src: "King James Version",
   saveTitle: "Save", saveHint: "Press and hold the picture to save it, or use the button.", save: "Save file", shareFile: "Share", saved: "Saved.", saveFail: "This browser would not save the file. Press and hold the picture instead.", making: "Drawing…",
   printHint: "This is a line drawing file (SVG). It stays sharp at any tile size, and a tile printer can open it.",
-  navPlay: "Play", pTitle: "Find the hidden verse", pStart: "A Bible verse is hidden in these tiles", pHow: "Count petals, one tile at a time, to find its book, chapter and verse.", pGo: "Start",
+  navPlay: "Play", pTitle: "Game: find the hidden verse", pStart: "A game: a Bible verse is hidden in these tiles", pHow: "Count petals, one tile at a time, to find its book, chapter and verse.", pGo: "Start",
   pAsk: "How many petals?", pTap: "Count them, then tap the number.", pB: "Gold tiles give the book.", pC: "Maroon tiles give the chapter.", pE: "Blue tiles give the verse.", p0: "An empty ring is 0.", p1: "A tulip is 1.", p2: "Two leaves are 2.",
   pYes: "Yes, {n}!", pNo: "Not quite. Count {n}, then tap {d}.", pNo0: "Not quite. The ring is empty, so tap 0.", pNo1: "Not quite. A tulip is 1, so tap 1.", pBook: "Book {n} of the Bible is {name}", pNext: "Next: the chapter",
-  pWon: "You found it!", pMore: "Find another", pHard: "A harder one", pEasy: "An easier one", pTally: "Verses found: {n}", pWhich: "Which verse is hidden here?",
-  pNotB: "The gold tiles say {a}, not {b}. Try again.", pNotC: "The maroon tiles say {a}, not {b}. Try again.", pNotE: "The blue tiles say {a}, not {b}. Try again.", pBookNo: "Book number", pJoin: "{a} and {b} side by side make {n}.", pBk: "book {n}", pMatch: "Count the petals, then tap the verse that matches.", pFrame: "Count only the flowers in a dotted frame. Tap a tile to see it bigger.", pCount: "Count the petals.", pBack: "Tap the tile to go back.", pDeco: "This tile is not a number.", gTile: "Tile {n}",
-  readTitle: "Read a set of tiles", skip: "Skip these. They are clothing and have no number.", undo: "Undo", clear: "Start again",
-  askB1: "Tap the gold tile on the left.", askB2: "Tap the other gold tile, on the right.", askC1: "Now the maroon tile. Start from the left.", askC2: "If there is another maroon tile, tap it.", askE1: "Now the blue tile. Start from the left.", askE2: "If there is another blue tile, tap it.",
+  pWon: "You found it!", pMore: "Find another", pHard: "A harder one", pEasy: "An easier one", pTally: "Verses found: {n}", pWhich: "Game: which verse is hidden here?",
+  pNotB: "The gold tiles say {a}, not {b}. Try again.", pNotC: "The maroon tiles say {a}, not {b}. Try again.", pNotE: "The blue tiles say {a}, not {b}. Try again.", pBookNo: "Book number", pJoin: "{a} and {b} side by side make {n}.", pBk: "book {n}", pMatch: "Count the petals on the bright tiles, then tap the verse that matches.", pFrame: "Count only the flowers in a dotted frame. Tap a tile to see it bigger.", pCount: "Count the petals.", pBack: "Tap the tile to go back.", pDeco: "This tile is not a number.", gTile: "Tile {n}",
+  readTitle: "Found tiles? Look up the verse", readHow: "On a wall, on a card or in a photo: tap what you see.", lineRule: "If all your tiles are in one line, read them from left to right.", yours: "Your tiles", noTiles: "No tiles with you?", noMake: "Make a set", noPlay: "Play a game", skip: "Skip these. They are clothing and have no number.", undo: "Undo", clear: "Start again",
+  askB1: "Which gold tile do you see on the left?", askB2: "Which gold tile do you see on the right?", askC1: "Which maroon tile do you see first, from the left?", askC2: "Is there another maroon tile? Tap it.", askE1: "Which blue tile do you see first, from the left?", askE2: "Is there another blue tile? Tap it.",
   oneCh: "{name} has only one chapter.", endC: "No more maroon tiles", endE: "No more blue tiles",
   skipRule: "Skip any tile with no beads and bars along its edges.", skipWhich: "Which tiles do I skip?", skipWhy: "These have no beads and bars along their edges, so they are not numbers. The tile between the two gold ones is the book’s own sign.",
   pickPic: "Or find the book by the tile between the gold ones", badB: "No book has that number. The Bible has 66 books. Look at the gold tile again.", zero: "The first tile here is never the empty ring. Start with the tile on the left.", badC: "{name} has {m} chapters, so it is not that tile. Look again, or tap Book above to change it.", badE: "{ref} has {m} verses, so it is not that tile. Look again, or tap Chapter above to change it.",
-  openSet: "Show these tiles", fix: "Not right? Tap Book, Chapter or Verse above to read that part again.",
+  openSet: "Show these tiles", fix: "Not right? Tap a row on the wall above to read it again.",
   keyTitle: "The key", s1: "Look at the frame. Gold is the book, maroon is the chapter, blue is the verse.", s2: "Count the petals. That is the number. The empty ring is 0.", s3: "The two gold flowers give the book number. The tile between them is the book’s own sign.",
   morseTitle: "It is also real Morse code", morseText: "The beads and bars along each side spell the same number in Morse. Read the top side from left to right. All four sides are the same, so a tile laid any way up still reads correctly. The book tiles carry no Morse.",
   numbers: "The ten flowers", values: "The 33 value tiles", valuesHint: "A value tile sits beside the chapter number. In Psalms 100 to 150 it sits beside the verse number. It gives the heart of the verse and is not part of the number.", clothes: "The five clothing tiles", clothesHint: "They come from traditional Peranakan dress and fill the places the code leaves free. They have no frame and no Morse, so they are not part of the number. Each verse always gets the same piece.", plains: "A plain green tile is a rest. It appears only in the Wall layout.", books: "The 66 book tiles", series: "Books that come in a series share a sign. Count the red roses in each corner: one is the first book, two the second, three the third.", saveKey: "Save the key as a picture",
@@ -393,7 +408,7 @@ en: {
 },
 zh: {
   html: "zh-Hans", code: "中文", app: "经文花砖", tag: "每节经文，九块花砖",
-  navMake: "做花砖", navRead: "读花砖", navKey: "对照表", size: "字体大小", share: "分享", close: "关闭",
+  navMake: "做花砖", navRead: "查经文", navKey: "对照表", size: "字体大小", share: "分享", close: "关闭",
   book: "书卷", chapter: "章", verse: "节", ot: "旧约", nt: "新约",
   value: "经文的重点", layout: "排法", square: "方形", row: "一行", wall: "整面墙",
   ready: "可以先试这些经文", loading: "正在载入经文……", textFail: "经文载入不了。请先连网打开一次，之后就会留在手机里。花砖本身没有错。",
@@ -403,17 +418,17 @@ zh: {
   sendMsg: "花砖经文：{ref}", merged: "和合本把这一节和相邻的一节合在一起，所以两节一起显示。", src: "和合本",
   saveTitle: "保存", saveHint: "长按图片就能保存，也可以按下面的按钮。", save: "保存文件", shareFile: "分享", saved: "已保存。", saveFail: "这个浏览器保存不了文件，请长按图片保存。", making: "正在画……",
   printHint: "这是线条图文件（SVG），印多大都清楚，印花砖的厂家可以直接打开。",
-  navPlay: "玩花砖", pTitle: "找出隐藏的经文", pStart: "这组花砖里藏着一节经文", pHow: "一块一块地数花瓣，就能找出它的书卷、章和节。", pGo: "开始",
+  navPlay: "玩花砖", pTitle: "游戏：找出隐藏的经文", pStart: "游戏：这组花砖里藏着一节经文", pHow: "一块一块地数花瓣，就能找出它的书卷、章和节。", pGo: "开始",
   pAsk: "有几片花瓣？", pTap: "数一数，再点数字。", pB: "金框花砖告诉你是哪一卷书。", pC: "红框花砖告诉你是第几章。", pE: "蓝框花砖告诉你是第几节。", p0: "空圆圈是0。", p1: "一朵郁金香是1。", p2: "两片叶子是2。",
   pYes: "对，是{n}！", pNo: "不对。数一数：{n}，再点{d}。", pNo0: "不对。圆圈是空的，请点0。", pNo1: "不对。一朵郁金香是1，请点1。", pBook: "圣经第{n}卷是{name}", pNext: "接着找第几章",
-  pWon: "找到了！", pMore: "再找一节", pHard: "难一点的", pEasy: "容易一点的", pTally: "已经找到{n}节", pWhich: "这里藏着哪一节经文？",
-  pNotB: "金框花砖是{a}，不是{b}。再选一次。", pNotC: "红框花砖是{a}，不是{b}。再选一次。", pNotE: "蓝框花砖是{a}，不是{b}。再选一次。", pBookNo: "第几卷", pJoin: "{a}和{b}排在一起，就是{n}。", pBk: "第{n}卷", pMatch: "数花瓣，再点对得上的经文。", pFrame: "只数框边有圆点的花。点花砖可以放大。", pCount: "数一数花瓣。", pBack: "点花砖返回。", pDeco: "这块不是数字。", gTile: "第{n}块",
-  readTitle: "读一组花砖", skip: "这些跳过。它们是服饰，没有数字。", undo: "退一步", clear: "重新开始",
-  askB1: "点左边那块金框花砖。", askB2: "再点右边那块金框花砖。", askC1: "现在点红框花砖，从左边开始。", askC2: "还有红框花砖吗？有就点。", askE1: "现在点蓝框花砖，从左边开始。", askE2: "还有蓝框花砖吗？有就点。",
+  pWon: "找到了！", pMore: "再找一节", pHard: "难一点的", pEasy: "容易一点的", pTally: "已经找到{n}节", pWhich: "游戏：这里藏着哪一节经文？",
+  pNotB: "金框花砖是{a}，不是{b}。再选一次。", pNotC: "红框花砖是{a}，不是{b}。再选一次。", pNotE: "蓝框花砖是{a}，不是{b}。再选一次。", pBookNo: "第几卷", pJoin: "{a}和{b}排在一起，就是{n}。", pBk: "第{n}卷", pMatch: "数一数清楚的那几块花砖有几片花瓣，再点对得上的经文。", pFrame: "只数框边有圆点的花。点花砖可以放大。", pCount: "数一数花瓣。", pBack: "点花砖返回。", pDeco: "这块不是数字。", gTile: "第{n}块",
+  readTitle: "看到一组花砖？来查是哪节经文", readHow: "在墙上、卡片上或照片里，看到什么就点什么。", lineRule: "如果您的花砖排成一行，就从左到右读。", yours: "您的花砖", noTiles: "手边没有花砖？", noMake: "做一组", noPlay: "玩游戏", skip: "这些跳过。它们是服饰，没有数字。", undo: "退一步", clear: "重新开始",
+  askB1: "您看到左边是哪一块金框花砖？", askB2: "您看到右边是哪一块金框花砖？", askC1: "从左边起，您先看到哪一块红框花砖？", askC2: "还有红框花砖吗？有就点。", askE1: "从左边起，您先看到哪一块蓝框花砖？", askE2: "还有蓝框花砖吗？有就点。",
   oneCh: "{name}只有一章。", endC: "没有红框花砖了", endE: "没有蓝框花砖了",
   skipRule: "四边没有圆点和长条的花砖，都跳过。", skipWhich: "哪些花砖要跳过？", skipWhy: "这些花砖的四边没有圆点和长条，所以不是数字。两块金框花砖中间的那块，是这卷书自己的记号。",
   pickPic: "也可以用两块金框中间的花砖来找书卷", badB: "没有这个号码的书卷。圣经共有66卷，请再看一次金框花砖。", zero: "这里的第一块不会是空圆圈。请从左边那块开始。", badC: "{name}共有{m}章，所以不是这块。请再看一次，或者点上面的“书卷”重选。", badE: "{ref}共有{m}节，所以不是这块。请再看一次，或者点上面的“章”重选。",
-  openSet: "显示这组花砖", fix: "不对吗？点上面的书卷、章或节，就能重读那一部分。",
+  openSet: "显示这组花砖", fix: "不对吗？点上面墙上的那一行，就能重读。",
   keyTitle: "对照表", s1: "看边框。金框是书卷，红框是章，蓝框是节。", s2: "数花瓣。有几片花瓣就是几。空圆圈是0。", s3: "两朵金框的花是书卷的号码，中间那块是这卷书自己的记号。",
   morseTitle: "它也是真的摩斯密码", morseText: "四边的圆点和长条，用摩斯密码写出同一个数字。请从左到右读最上面的一边。四边都一样，所以花砖怎么转，读出来都对。书卷花砖没有摩斯密码。",
   numbers: "十朵花", values: "33块主题砖", valuesHint: "主题砖放在章的数字旁边；诗篇100到150篇，就放在节的数字旁边。它表达经文的重点，不算在数字里。", clothes: "五块服饰花砖", clothesHint: "图案取自传统的娘惹服饰，用来补密码留下的空位。它们没有边框，也没有摩斯密码，所以不算在数字里。同一节经文，每次都是同一款。", plains: "纯绿的花砖是停顿，只出现在“整面墙”的排法里。", books: "66卷书的花砖", series: "同一系列的书卷用同一个记号。数一数每个角的红玫瑰：一朵是第一本，两朵是第二本，三朵是第三本。", saveKey: "把对照表存成图片",
@@ -429,7 +444,7 @@ zh: {
 },
 ms: {
   html: "ms", code: "BM", app: "Jubin Ayat", tag: "Setiap ayat Alkitab, sembilan jubin",
-  navMake: "Buat", navRead: "Baca", navKey: "Kunci", size: "Saiz teks", share: "Kongsi", close: "Tutup",
+  navMake: "Buat", navRead: "Cari ayat", navKey: "Kunci", size: "Saiz teks", share: "Kongsi", close: "Tutup",
   book: "Kitab", chapter: "Bab", verse: "Ayat", ot: "Perjanjian Lama", nt: "Perjanjian Baru",
   value: "Inti ayat", layout: "Susunan", square: "Segi empat", row: "Satu baris", wall: "Dinding",
   ready: "Ayat untuk bermula", loading: "Memuatkan ayat…", textFail: "Teks ayat tidak dapat dimuatkan. Buka aplikasi ini sekali dengan internet dan teks akan kekal dalam telefon. Jubinnya tetap betul.",
@@ -439,17 +454,17 @@ ms: {
   sendMsg: "{ref} dalam jubin", merged: "Versi Cina menggabungkan ayat ini dengan ayat bersebelahan, jadi kedua-duanya ditunjukkan.", src: "King James Version. Kami tidak menemui Alkitab Melayu lengkap yang bebas dicetak semula, jadi sila baca ayat ini dalam Alkitab anda.",
   saveTitle: "Simpan", saveHint: "Tekan lama pada gambar untuk menyimpannya, atau guna butang di bawah.", save: "Simpan fail", shareFile: "Kongsi", saved: "Disimpan.", saveFail: "Pelayar ini tidak dapat menyimpan fail. Tekan lama pada gambar.", making: "Sedang melukis…",
   printHint: "Ini fail lukisan garis (SVG). Ia kekal tajam pada semua saiz, dan pencetak jubin boleh membukanya.",
-  navPlay: "Main", pTitle: "Cari ayat yang tersembunyi", pStart: "Ada ayat Alkitab tersembunyi di sini", pHow: "Kira kelopak, satu jubin demi satu jubin, untuk mencari kitab, bab dan ayatnya.", pGo: "Mula",
+  navPlay: "Main", pTitle: "Permainan: cari ayat tersembunyi", pStart: "Permainan: ada ayat tersembunyi di sini", pHow: "Kira kelopak, satu jubin demi satu jubin, untuk mencari kitab, bab dan ayatnya.", pGo: "Mula",
   pAsk: "Berapa kelopak?", pTap: "Kira, kemudian ketik nombornya.", pB: "Jubin emas menunjukkan kitab.", pC: "Jubin merah menunjukkan bab.", pE: "Jubin biru menunjukkan ayat.", p0: "Gelang kosong ialah 0.", p1: "Sekuntum tulip ialah 1.", p2: "Dua helai daun ialah 2.",
   pYes: "Ya, {n}!", pNo: "Belum tepat. Kira {n}, kemudian ketik {d}.", pNo0: "Belum tepat. Gelang ini kosong, jadi ketik 0.", pNo1: "Belum tepat. Sekuntum tulip ialah 1, jadi ketik 1.", pBook: "Kitab ke-{n} dalam Alkitab ialah {name}", pNext: "Seterusnya: bab",
-  pWon: "Anda sudah menemuinya!", pMore: "Cari satu lagi", pHard: "Lebih sukar", pEasy: "Lebih mudah", pTally: "Ayat yang ditemui: {n}", pWhich: "Ayat manakah tersembunyi di sini?",
-  pNotB: "Jubin emas menunjukkan {a}, bukan {b}. Cuba lagi.", pNotC: "Jubin merah menunjukkan {a}, bukan {b}. Cuba lagi.", pNotE: "Jubin biru menunjukkan {a}, bukan {b}. Cuba lagi.", pBookNo: "Nombor kitab", pJoin: "{a} dan {b} bersebelahan menjadi {n}.", pBk: "kitab {n}", pMatch: "Kira kelopak, kemudian ketik ayat yang sepadan.", pFrame: "Kira hanya bunga dalam bingkai berbintik. Ketik jubin untuk membesarkannya.", pCount: "Kira kelopaknya.", pBack: "Ketik jubin untuk kembali.", pDeco: "Jubin ini bukan nombor.", gTile: "Jubin {n}",
-  readTitle: "Baca satu set jubin", skip: "Langkau yang ini. Ia pakaian dan tiada nombor.", undo: "Undur", clear: "Mula semula",
-  askB1: "Ketik jubin emas di sebelah kiri.", askB2: "Ketik jubin emas yang satu lagi, di sebelah kanan.", askC1: "Sekarang jubin merah. Mula dari kiri.", askC2: "Jika ada jubin merah lagi, ketik jubin itu.", askE1: "Sekarang jubin biru. Mula dari kiri.", askE2: "Jika ada jubin biru lagi, ketik jubin itu.",
+  pWon: "Anda sudah menemuinya!", pMore: "Cari satu lagi", pHard: "Lebih sukar", pEasy: "Lebih mudah", pTally: "Ayat yang ditemui: {n}", pWhich: "Permainan: ayat mana tersembunyi di sini?",
+  pNotB: "Jubin emas menunjukkan {a}, bukan {b}. Cuba lagi.", pNotC: "Jubin merah menunjukkan {a}, bukan {b}. Cuba lagi.", pNotE: "Jubin biru menunjukkan {a}, bukan {b}. Cuba lagi.", pBookNo: "Nombor kitab", pJoin: "{a} dan {b} bersebelahan menjadi {n}.", pBk: "kitab {n}", pMatch: "Kira kelopak pada jubin yang terang, kemudian ketik ayat yang sepadan.", pFrame: "Kira hanya bunga dalam bingkai berbintik. Ketik jubin untuk membesarkannya.", pCount: "Kira kelopaknya.", pBack: "Ketik jubin untuk kembali.", pDeco: "Jubin ini bukan nombor.", gTile: "Jubin {n}",
+  readTitle: "Jumpa jubin ayat? Cari ayatnya", readHow: "Di dinding, pada kad atau dalam gambar: ketik apa yang anda nampak.", lineRule: "Jika semua jubin anda dalam satu baris, baca dari kiri ke kanan.", yours: "Jubin anda", noTiles: "Tiada jubin?", noMake: "Buat satu set", noPlay: "Main permainan", skip: "Langkau yang ini. Ia pakaian dan tiada nombor.", undo: "Undur", clear: "Mula semula",
+  askB1: "Jubin emas yang mana anda nampak di kiri?", askB2: "Jubin emas yang mana anda nampak di kanan?", askC1: "Dari kiri, jubin merah yang mana anda nampak dahulu?", askC2: "Ada jubin merah lagi? Ketik jubin itu.", askE1: "Dari kiri, jubin biru yang mana anda nampak dahulu?", askE2: "Ada jubin biru lagi? Ketik jubin itu.",
   oneCh: "{name} hanya ada satu bab.", endC: "Tiada jubin merah lagi", endE: "Tiada jubin biru lagi",
   skipRule: "Langkau jubin yang tiada manik dan bar di tepinya.", skipWhich: "Jubin mana yang dilangkau?", skipWhy: "Jubin ini tiada manik dan bar di tepinya, jadi ia bukan nombor. Jubin di antara dua jubin emas ialah lambang kitab itu.",
   pickPic: "Atau cari kitab melalui jubin di antara dua jubin emas", badB: "Tiada kitab dengan nombor itu. Alkitab ada 66 kitab. Lihat semula jubin emas.", zero: "Jubin pertama di sini bukan gelang kosong. Mulakan dengan jubin di sebelah kiri.", badC: "{name} ada {m} bab, jadi bukan jubin itu. Lihat semula, atau ketik Kitab di atas untuk menukarnya.", badE: "{ref} ada {m} ayat, jadi bukan jubin itu. Lihat semula, atau ketik Bab di atas untuk menukarnya.",
-  openSet: "Tunjukkan jubin ini", fix: "Tidak betul? Ketik Kitab, Bab atau Ayat di atas untuk membaca bahagian itu semula.",
+  openSet: "Tunjukkan jubin ini", fix: "Tidak betul? Ketik baris pada dinding di atas untuk membacanya semula.",
   keyTitle: "Kunci", s1: "Lihat bingkai. Emas ialah kitab, merah ialah bab, biru ialah ayat.", s2: "Kira kelopak bunga. Itulah nombornya. Gelang kosong ialah 0.", s3: "Dua bunga berbingkai emas memberi nombor kitab. Jubin di antaranya ialah lambang kitab itu.",
   morseTitle: "Ia juga kod Morse sebenar", morseText: "Manik dan bar di setiap sisi mengeja nombor yang sama dalam kod Morse. Baca sisi atas dari kiri ke kanan. Keempat-empat sisi sama, jadi jubin yang dipusing tetap dibaca dengan betul. Jubin kitab tiada kod Morse.",
   numbers: "Sepuluh bunga", values: "33 jubin nilai", valuesHint: "Jubin nilai terletak di sebelah nombor bab. Dalam Mazmur 100 hingga 150, ia terletak di sebelah nombor ayat. Ia menunjukkan inti ayat dan bukan sebahagian daripada nombor.", clothes: "Lima jubin pakaian", clothesHint: "Coraknya daripada pakaian tradisional Peranakan dan mengisi tempat yang dibiarkan kosong oleh kod. Ia tiada bingkai dan tiada kod Morse, jadi ia bukan sebahagian daripada nombor. Setiap ayat sentiasa mendapat jubin yang sama.", plains: "Jubin hijau kosong ialah tanda berhenti. Ia hanya muncul dalam susunan Dinding.", books: "Jubin 66 kitab", series: "Kitab yang bersiri berkongsi satu lambang. Kira bunga ros merah di setiap sudut: satu ialah kitab pertama, dua kitab kedua, tiga kitab ketiga.", saveKey: "Simpan kunci sebagai gambar",
@@ -1587,19 +1602,23 @@ function why(p, s) {
 }
 function drawRead() {
   var some = !!(READ.b || READ.c || READ.e), more = !!(part && part !== "b" && READ[part] && another(part));
-  $("#slots").innerHTML = ORDER.map(function (p) {
-    var on = p === part, d = READ[p].split("").filter(String), box = '<i class="hole"></i>', s = d.map(function (x) { return pic(p + x); }), whole = p === "b" && d.length === 2;
-    if (whole) s.splice(1, 0, bookPic(+READ.b));
-    if (p === "b") while (!whole && s.length < 2) s.push(box); else if (!d.length || (on && more)) s.push(box);
-    var val = p === "b" ? (whole ? soft(names[READ.b - 1]) : "") : READ[p];
-    return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + "><span>" + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + '</span><span class="got">' + s.join("") + "</span><b>" + esc(val) + "</b></button>";
+  $("#slots").innerHTML = '<p class="cap">' + esc(t.yours) + "</p>" + ORDER.map(function (p) {
+    /* the row as it hangs: one number sits in the middle, two leave the middle free, and the place now asked for is marked */
+    var on = p === part, d = READ[p].split("").filter(String), t3 = d.map(function (x) { return pic(p + x); }), now = '<i class="hole now"></i>', later = '<i class="hole"></i>', free = '<i class="rest"></i>', q = on && !(p === "b" && d.length === 2), s, val;
+    if (p === "b") s = [t3[0] || (q ? now : later), d.length === 2 ? bookPic(+READ.b) : free, t3[1] || (q && d.length ? now : later)];
+    else if (!d.length) s = on ? [now, later, later] : [later, later, later];
+    else if (on && more) s = d.length === 1 ? [t3[0], free, now] : [t3[0], t3[1], now];
+    else s = d.length === 1 ? [free, t3[0], free] : d.length === 2 ? [t3[0], free, t3[1]] : t3;
+    val = p === "b" ? (d.length === 2 ? soft(names[READ.b - 1]) : "") : READ[p];
+    return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + '><span class="got">' + s.join("") + '</span><span class="is"><span>' + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + "</span><b>" + esc(val) + "</b></span></button>";
   }).join("");
+  $("#readHow").hidden = $("#noTiles").hidden = some;
   $("#undo").disabled = !PAST.length; $("#clear").disabled = !some;
   $("#ask").hidden = $("#keys").hidden = $("#skipPick").hidden = !part; $("#answer").hidden = !!part;
   $("#bookPick").hidden = part !== "b"; $("#enough").hidden = !more;
   if (part) {
     $("#askNow").textContent = part === "b" ? (READ.b ? t.askB2 : t.askB1) : READ[part] ? (part === "c" ? t.askC2 : t.askE2) : part === "c" ? t.askC1 : (COUNTS[READ.b - 1].length === 1 ? fill(t.oneCh, { name: names[READ.b - 1] }) + (lang === "zh" ? "" : " ") : "") + t.askE1;
-    $("#askNote").textContent = warn || t.skipRule; $("#askNote").className = warn ? "warn" : "";
+    $("#askNote").textContent = warn || (part === "b" ? "" : t.skipRule); $("#askNote").className = warn ? "warn" : "";
     if (more) $("#enough").textContent = part === "c" ? t.endC : t.endE;
     var k = $("#keys"); if (k.dataset.p !== part) { k.dataset.p = part; k.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '">' + pic(part + d) + d + "</button>"; }).join(""); }
     $$("#keys [data-d]").forEach(function (x) { x.setAttribute("aria-disabled", !can(part, READ[part] + x.dataset.d)); });

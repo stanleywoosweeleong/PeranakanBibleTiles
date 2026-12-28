@@ -208,19 +208,23 @@ function why(p, s) {
 }
 function drawRead() {
   var some = !!(READ.b || READ.c || READ.e), more = !!(part && part !== "b" && READ[part] && another(part));
-  $("#slots").innerHTML = ORDER.map(function (p) {
-    var on = p === part, d = READ[p].split("").filter(String), box = '<i class="hole"></i>', s = d.map(function (x) { return pic(p + x); }), whole = p === "b" && d.length === 2;
-    if (whole) s.splice(1, 0, bookPic(+READ.b));
-    if (p === "b") while (!whole && s.length < 2) s.push(box); else if (!d.length || (on && more)) s.push(box);
-    var val = p === "b" ? (whole ? soft(names[READ.b - 1]) : "") : READ[p];
-    return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + "><span>" + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + '</span><span class="got">' + s.join("") + "</span><b>" + esc(val) + "</b></button>";
+  $("#slots").innerHTML = '<p class="cap">' + esc(t.yours) + "</p>" + ORDER.map(function (p) {
+    /* the row as it hangs: one number sits in the middle, two leave the middle free, and the place now asked for is marked */
+    var on = p === part, d = READ[p].split("").filter(String), t3 = d.map(function (x) { return pic(p + x); }), now = '<i class="hole now"></i>', later = '<i class="hole"></i>', free = '<i class="rest"></i>', q = on && !(p === "b" && d.length === 2), s, val;
+    if (p === "b") s = [t3[0] || (q ? now : later), d.length === 2 ? bookPic(+READ.b) : free, t3[1] || (q && d.length ? now : later)];
+    else if (!d.length) s = on ? [now, later, later] : [later, later, later];
+    else if (on && more) s = d.length === 1 ? [t3[0], free, now] : [t3[0], t3[1], now];
+    else s = d.length === 1 ? [free, t3[0], free] : d.length === 2 ? [t3[0], free, t3[1]] : t3;
+    val = p === "b" ? (d.length === 2 ? soft(names[READ.b - 1]) : "") : READ[p];
+    return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + '><span class="got">' + s.join("") + '</span><span class="is"><span>' + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + "</span><b>" + esc(val) + "</b></span></button>";
   }).join("");
+  $("#readHow").hidden = $("#noTiles").hidden = some;
   $("#undo").disabled = !PAST.length; $("#clear").disabled = !some;
   $("#ask").hidden = $("#keys").hidden = $("#skipPick").hidden = !part; $("#answer").hidden = !!part;
   $("#bookPick").hidden = part !== "b"; $("#enough").hidden = !more;
   if (part) {
     $("#askNow").textContent = part === "b" ? (READ.b ? t.askB2 : t.askB1) : READ[part] ? (part === "c" ? t.askC2 : t.askE2) : part === "c" ? t.askC1 : (COUNTS[READ.b - 1].length === 1 ? fill(t.oneCh, { name: names[READ.b - 1] }) + (lang === "zh" ? "" : " ") : "") + t.askE1;
-    $("#askNote").textContent = warn || t.skipRule; $("#askNote").className = warn ? "warn" : "";
+    $("#askNote").textContent = warn || (part === "b" ? "" : t.skipRule); $("#askNote").className = warn ? "warn" : "";
     if (more) $("#enough").textContent = part === "c" ? t.endC : t.endE;
     var k = $("#keys"); if (k.dataset.p !== part) { k.dataset.p = part; k.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '">' + pic(part + d) + d + "</button>"; }).join(""); }
     $$("#keys [data-d]").forEach(function (x) { x.setAttribute("aria-disabled", !can(part, READ[part] + x.dataset.d)); });
