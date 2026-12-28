@@ -263,7 +263,8 @@ html[data-page=play] body{background:#123A2E}
 .qr-box svg{display:block;width:100%;height:auto}
 .wb-link{font-weight:700;color:var(--maroon);overflow-wrap:anywhere}
 .share-url{width:100%;padding:8px 10px;border-radius:8px;background:var(--bg);font:600 .88rem/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-#savePick .b{padding:6px 4px;font-size:min(1rem,4.7vw)}.savepic{display:block;max-width:100%;max-height:48vh;max-height:max(40dvh,min(62dvh,100dvh - 390px));border-radius:6px;border:1.5px solid var(--line)}
+/* the picture gives way, so the button always stands on the screen */
+#saveDlg .sheet-card>:not(img){flex:none}#savePick .b{padding:6px 4px;font-size:min(1rem,4.7vw)}.savepic{display:block;max-width:100%;flex:0 1 auto;min-height:150px;object-fit:contain;max-height:52vh;max-height:62dvh;border-radius:6px;border:1.5px solid var(--line)}
 .first{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 38%,#7F1829,#4A0A16);color:#FFFCF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
 .first img{width:min(360px,80vw,44vh);height:auto;display:block}.logo img{width:100%;height:100%;border-radius:4px}#plain{float:left;width:84px;margin:0 12px 4px 0}#plain img{display:block;width:100%;height:auto}
 .first h1{color:#FFFCF5;font-size:1.75rem;line-height:1.4}
@@ -3467,9 +3468,9 @@ var picks = null;
 function save(list, from, at) {
   picks = list; $("#savePick").hidden = list.length < 2;
   $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
-  openD($("#saveDlg"), from); choose(at || 0);
+  openD($("#saveDlg"), from); showPick(at || 0);
 }
-function choose(i) {
+function showPick(i) {
   var o = picks[i], im = $("#saveImg"), mine = job = {}, apple = isApple(), st = $("#saveStatus");
   $$("#savePick button").forEach(function (x, k) { x.setAttribute("aria-pressed", k === i); });
   $("#saveHint").textContent = o.say(false); st.textContent = t.making; im.alt = o.name; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
@@ -3483,7 +3484,7 @@ function choose(i) {
     var fr = new FileReader(); fr.onload = function () { if (job === mine) { im.src = fr.result; im.hidden = false; } }; fr.readAsDataURL(pic);
   }).catch(function (e) { console.warn(e); if (job === mine) st.textContent = t.saveFail; });
 }
-$("#savePick").onclick = function (e) { var x = e.target.closest("[data-pick]"); if (x && picks) { choose(+x.dataset.pick); if (picks[0].pick === "pickDoor") store.set("pic", x.dataset.pick); } };
+$("#savePick").onclick = function (e) { var x = e.target.closest("[data-pick]"); if (x && picks) { showPick(+x.dataset.pick); if (picks[0].pick === "pickDoor") store.set("pic", x.dataset.pick); } };
 var host = null;                                  /* the private preview page saves through its host */
 if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { host = d; }, function () { });
 $("#saveGo").onclick = function () {
@@ -3526,7 +3527,7 @@ function sendPicture() {
   mine.job.catch(function (e) { console.warn(e); if (sending === mine) sending = { key: "", file: null }; });
   return mine.job;
 }
-function getReady() { var can = canSend(); clearTimeout(sendTimer); sendSay(can ? "waPick" : ""); if (can) sendTimer = setTimeout(sendPicture, 700); }
+function getReady() { var can = canSend(); clearTimeout(sendTimer); sendSay(can ? "waPick" : ""); if (can) sendTimer = setTimeout(sendPicture, 600); }
 function send(alone) {
   var words = caption(), apple = isApple();
   function go(x) {
