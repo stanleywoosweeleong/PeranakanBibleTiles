@@ -3815,6 +3815,7 @@ function showPick(i) {
   $$("#savePick button").forEach(function (x, k) { x.setAttribute("aria-pressed", k === i); });
   $("#saveHint").textContent = o.say(false); saveSay(o.wait && o.wait() ? t.loading : t.making, true); im.alt = o.alt; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
   if (o.look) im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.look); im.hidden = !o.look;
+  var box = /viewBox="\S+ \S+ (\S+) (\S+)"/.exec(o.look || ""); im.style.minHeight = box && box[1] > 2 * box[2] ? "0" : "";     /* one long row: no empty frame above and below it */
   o.make().then(function (r) {
     if (job !== mine) return;
     mine.blob = r.blob; mine.name = o.name + (r.ext || o.ext); $("#saveGo").disabled = false; saveSay(r.warn ? t[r.warn] : "");
