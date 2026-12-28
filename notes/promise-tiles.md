@@ -22,7 +22,7 @@ Made by `tools/make_notes.js` from `src/promises.js`. Each was read in its chapt
 | The work finished | 必成全这工 | Kerja yang disempurnakan | Philippians 1:6, 1 Thessalonians 5:24 | To believers in Philippi: what God began in them, he will finish. |
 | Never separated | 永不隔绝 | Tidak terpisah | Romans 8:39, Romans 8:38 | To those who are in Christ Jesus. |
 | Eternal life | 永生 | Hidup yang kekal | John 10:28, 1 John 5:11, John 5:24 | To the sheep of Christ, who hear his voice and follow him. |
-| Resurrection | 复活 | Kebangkitan | John 11:25, John 6:40, 1 Corinthians 15:22 | To whoever believes in Jesus, first said to Martha at her brother’s grave. |
+| Resurrection | 复活 | Kebangkitan | John 11:25, John 6:40, 1 Corinthians 15:22, Romans 8:11 | To whoever believes in Jesus, first said to Martha at her brother’s grave. |
 | Christ will return | 主必再来 | Kristus akan datang lagi | John 14:3, Acts 1:11, Revelation 22:20 | To the disciples, on the night before the cross. |
 | The crown of life | 生命的冠冕 | Mahkota kehidupan | James 1:12, Revelation 2:10, 2 Timothy 4:8 | To those who endure temptation and love the Lord. |
 | New heaven and earth | 新天新地 | Langit dan bumi baharu | 2 Peter 3:13, Revelation 21:1, Isaiah 65:17 | To those who look for it, living in holiness. |

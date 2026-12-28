@@ -189,6 +189,16 @@ html[data-page=play] body{background:#123A2E}
 /* a tile that is not on the screen yet is not painted yet */
 .blist li,.vlist div{content-visibility:auto;contain-intrinsic-size:auto 100px}
 
+/* the Creed: a tile, the words of the line, its verse */
+.creedgo{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:6px 12px 6px 6px}
+.creedgo img{display:block;width:56px;height:56px;border-radius:4px}.creedgo i,#creedBack i{font-style:normal;font-size:1.7rem;line-height:.8}
+.creed{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.creed button{display:grid;grid-template-columns:min(29vw,132px) 1fr;gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
+.creed img{display:block;width:100%;height:auto;border-radius:4px}
+.creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
+.creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
+.creed p{padding:6px 4px 0}
+
 /* bottom bar */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px));font-size:16px}
 .nav button{border:0;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -247,9 +257,11 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <div class="lab" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
+      <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="stack">
+      <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span data-t="creedBack"></span></button>
       <h2 id="ref"></h2>
       <figure class="setpic" id="setpic"></figure>
       <p id="swipeNote" data-t="swipe"></p>
@@ -282,6 +294,13 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   </section>
 
   <section class="page play" id="p-play" hidden></section>
+
+  <section class="page" id="p-creed" hidden>
+    <h2 data-t="creedName"></h2>
+    <p class="lead" data-t="creedLead"></p>
+    <div class="stack" id="creed"></div>
+    <p data-t="creedSrc"></p>
+  </section>
 
   <section class="page" id="p-key" hidden>
     <h2 data-t="keyTitle"></h2>

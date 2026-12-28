@@ -215,6 +215,16 @@ html[data-page=play] body{background:#123A2E}
 /* a tile that is not on the screen yet is not painted yet */
 .blist li,.vlist div{content-visibility:auto;contain-intrinsic-size:auto 100px}
 
+/* the Creed: a tile, the words of the line, its verse */
+.creedgo{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:6px 12px 6px 6px}
+.creedgo img{display:block;width:56px;height:56px;border-radius:4px}.creedgo i,#creedBack i{font-style:normal;font-size:1.7rem;line-height:.8}
+.creed{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.creed button{display:grid;grid-template-columns:min(29vw,132px) 1fr;gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
+.creed img{display:block;width:100%;height:auto;border-radius:4px}
+.creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
+.creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
+.creed p{padding:6px 4px 0}
+
 /* bottom bar */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px));font-size:16px}
 .nav button{border:0;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -273,9 +283,11 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <div class="lab" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
+      <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="stack">
+      <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span data-t="creedBack"></span></button>
       <h2 id="ref"></h2>
       <figure class="setpic" id="setpic"></figure>
       <p id="swipeNote" data-t="swipe"></p>
@@ -308,6 +320,13 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   </section>
 
   <section class="page play" id="p-play" hidden></section>
+
+  <section class="page" id="p-creed" hidden>
+    <h2 data-t="creedName"></h2>
+    <p class="lead" data-t="creedLead"></p>
+    <div class="stack" id="creed"></div>
+    <p data-t="creedSrc"></p>
+  </section>
 
   <section class="page" id="p-key" hidden>
     <h2 data-t="keyTitle"></h2>
@@ -519,7 +538,10 @@ en: {
   rWord: "Jade green tiles: what the verse speaks of, in its order: {w}. They picture the verse and are not part of the number.", rProm: "A promise of God: {v}. {d}",
   whyProm: "This verse holds a promise of God.", whySpirit: "This verse speaks of the Holy Spirit.", spiritD: "A white dove, because the Spirit of God came down like a dove, Matthew 3:16", swipe: "Swipe the tiles left for the next verse, or right for the one before.", prevV: "Verse before", nextV: "Next verse", promFind: "Find a promise of God", promPick: "What do you need to hear today? Tap a promise.", promBack: "Show all {n} promises", promWho: "To whom: {w}",
   wordTitle: "The {n} word tiles", wordKey: "They hang above the numbers and show what the verse speaks of. They picture the verse and do not spell it, and they have no beads and bars. The number under each name is how many verses use the word.",
-  promTitle: "The {n} promises of God", promKey: "Every promise stands under the bow that God set in the cloud. The tile takes the place of the value tile, and only in a verse that holds the promise.", skipMore: "All jade green tiles, and all tiles with a rainbow, are skipped too."
+  promTitle: "The {n} promises of God", promKey: "Every promise stands under the bow that God set in the cloud. The tile takes the place of the value tile, and only in a verse that holds the promise.", skipMore: "All jade green tiles, and all tiles with a rainbow, are skipped too.",
+  creedName: "The Apostles’ Creed", creedLead: "What Christians believe, in 17 lines. Tap a line to see its verse in tiles.", creedParts: ["God the Father", "Jesus Christ, his Son", "The Holy Spirit"],
+  creedHell: "The word behind “hell” in this line and in Acts 2:31 means the place of the dead. Christians explain this line in more than one way.", creedCath: "“Catholick” means the whole church of Christ, everywhere and in every age.",
+  creedSrc: "Wording: the Book of Common Prayer, 1662, in its own spelling. The verses and tiles were chosen for this app.", creedBack: "Back to the Creed"
 },
 zh: {
   dg: ["天空", "水和地", "地里长的", "饮食", "敬拜", "王和国度", "人住的地方", "人和话语", "心和生命"],
@@ -531,7 +553,10 @@ zh: {
   rWord: "玉绿色花砖：经文说到的事物，按经文的次序：{w}。它们只画出经文的内容，不算在数字里。", rProm: "神的应许：{v}。{d}",
   whyProm: "这节经文里有神的应许。", whySpirit: "这节经文说到圣灵。", spiritD: "白色的鸽子，因为神的灵仿佛鸽子降下（马太福音3:16）", swipe: "在花砖上向左滑看下一节，向右滑看上一节。", prevV: "上一节", nextV: "下一节", promFind: "找一个神的应许", promPick: "今天您需要听见什么？点一个应许。", promBack: "再看全部{n}个应许", promWho: "给谁的应许：{w}",
   wordTitle: "{n}块字砖", wordKey: "字砖挂在数字上面，画出经文说到的事物。它们不拼字，四边也没有圆点和长条。名称下面的数字，是用到这个字的经文节数，照英文钦定本计算。",
-  promTitle: "神的{n}个应许", promKey: "每个应许都在神放在云彩中的虹下面。应许砖放在主题砖的位置，只用在真有这个应许的经文里。", skipMore: "所有玉绿色的花砖，和所有有虹的花砖，也都跳过。"
+  promTitle: "神的{n}个应许", promKey: "每个应许都在神放在云彩中的虹下面。应许砖放在主题砖的位置，只用在真有这个应许的经文里。", skipMore: "所有玉绿色的花砖，和所有有虹的花砖，也都跳过。",
+  creedName: "使徒信经", creedLead: "基督徒所信的，一共17句。点一句，就看见它的经文花砖。", creedParts: ["父神", "神的儿子耶稣基督", "圣灵"],
+  creedHell: "“阴间”是死人所在的地方，使徒行传2:31也用这个词。这一句，基督徒有不同的解释。", creedCath: "“公”是指基督的整个教会，不分地方和时代。",
+  creedSrc: "译文：中国基督教协会所用的《使徒信经》。信经里的“上帝”，就是下面经文里的“神”。经文和花砖是本软件选的。", creedBack: "回到使徒信经"
 },
 ms: {
   dg: ["Langit", "Air dan bumi", "Yang tumbuh", "Makanan dan minuman", "Penyembahan", "Raja dan kerajaan", "Tempat tinggal", "Orang dan perkataan", "Hati dan hidup"],
@@ -543,7 +568,10 @@ ms: {
   rWord: "Jubin hijau jed: perkara yang disebut ayat ini, mengikut susunannya: {w}. Ia menggambarkan ayat dan bukan sebahagian daripada nombor.", rProm: "Janji Tuhan: {v}. {d}",
   whyProm: "Ayat ini mengandungi janji Tuhan.", whySpirit: "Ayat ini menyebut tentang Roh Kudus.", spiritD: "Burung merpati putih, kerana Roh Tuhan turun seperti burung merpati, Matius 3:16", swipe: "Leret jubin ke kiri untuk ayat seterusnya, atau ke kanan untuk ayat sebelumnya.", prevV: "Ayat sebelumnya", nextV: "Ayat seterusnya", promFind: "Cari janji Tuhan", promPick: "Apa yang anda perlu dengar hari ini? Ketik satu janji.", promBack: "Lihat kesemua {n} janji", promWho: "Kepada siapa: {w}",
   wordTitle: "{n} jubin perkataan", wordKey: "Ia tergantung di atas nombor dan menunjukkan perkara yang disebut ayat itu. Ia menggambarkan ayat dan tidak mengejanya, dan tiada manik dan bar. Nombor di bawah setiap nama ialah bilangan ayat yang memakai perkataan itu dalam Alkitab Inggeris.",
-  promTitle: "{n} janji Tuhan", promKey: "Setiap janji berdiri di bawah pelangi yang Tuhan letakkan di awan. Jubin ini mengambil tempat jubin nilai, hanya dalam ayat yang mengandungi janji itu.", skipMore: "Semua jubin hijau jed dan semua jubin berpelangi juga dilangkau."
+  promTitle: "{n} janji Tuhan", promKey: "Setiap janji berdiri di bawah pelangi yang Tuhan letakkan di awan. Jubin ini mengambil tempat jubin nilai, hanya dalam ayat yang mengandungi janji itu.", skipMore: "Semua jubin hijau jed dan semua jubin berpelangi juga dilangkau.",
+  creedName: "Pengakuan Iman Rasuli", creedLead: "Apa yang dipercayai orang Kristian, dalam 17 baris. Ketik satu baris untuk melihat ayatnya dalam jubin.", creedParts: ["Bapa", "Yesus Kristus, Anak-Nya", "Roh Kudus"],
+  creedHell: "“Alam berzakh” di sini bermaksud tempat orang mati. Dalam Kisah Para Rasul 2:31, AVB menyebutnya “alam maut”. Orang Kristian menerangkan baris ini dengan lebih daripada satu cara.", creedCath: "“Katolika” bermaksud seluruh gereja Kristus, di semua tempat dan pada setiap zaman.",
+  creedSrc: "Susunan kata: Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, dengan ejaan asalnya. Ayat dan jubin dipilih untuk aplikasi ini.", creedBack: "Kembali ke Pengakuan Iman"
 }
 };
 ["en", "zh", "ms"].forEach(function (l) {
@@ -1544,12 +1572,28 @@ function art(id) { const t = new Tile("q" + id); t.ground("cream", { r: [40, 150
    To whom each was made, and what it asks, is in src/i18n-more.js. */
 const AT = { withthee: [[23, 43, 2], [58, 13, 5], [40, 28, 20], [5, 31, 8]], rest: [[40, 11, 28], [40, 11, 29], [58, 4, 9]], strength: [[23, 40, 31], [23, 40, 29]], guide: [[20, 3, 6], [19, 32, 8]], needs: [[40, 6, 33], [50, 4, 19], [19, 34, 10]], keep: [[19, 121, 7], [19, 121, 8], [53, 3, 3]], ask: [[40, 7, 7], [40, 7, 8], [24, 33, 3], [62, 5, 14]], wayout: [[46, 10, 13]], good: [[45, 8, 28], [1, 50, 20]], comfort: [[40, 5, 4], [23, 66, 13], [47, 1, 4]], oldage: [[23, 46, 4], [19, 92, 14]], reap: [[48, 6, 9], [19, 126, 5]],
   newheart: [[26, 36, 26], [24, 31, 33]], child: [[43, 1, 12], [62, 3, 1], [45, 8, 16]], spirit: [[43, 14, 16], [44, 2, 38], [42, 11, 13]], finish: [[50, 1, 6], [52, 5, 24]], never: [[45, 8, 39], [45, 8, 38]],
-  life: [[43, 10, 28], [62, 5, 11], [43, 5, 24]], risen: [[43, 11, 25], [43, 6, 40], [46, 15, 22]], again: [[43, 14, 3], [44, 1, 11], [66, 22, 20]], crown: [[59, 1, 12], [66, 2, 10], [55, 4, 8]], newearth: [[61, 3, 13], [66, 21, 1], [23, 65, 17]], notears: [[66, 21, 4], [23, 25, 8], [66, 7, 17]],
+  life: [[43, 10, 28], [62, 5, 11], [43, 5, 24]], risen: [[43, 11, 25], [43, 6, 40], [46, 15, 22], [45, 8, 11]], again: [[43, 14, 3], [44, 1, 11], [66, 22, 20]], crown: [[59, 1, 12], [66, 2, 10], [55, 4, 8]], newearth: [[61, 3, 13], [66, 21, 1], [23, 65, 17]], notears: [[66, 21, 4], [23, 25, 8], [66, 7, 17]],
   noah: [[1, 9, 13], [1, 9, 15]], season: [[1, 8, 22]], nations: [[1, 12, 3], [1, 22, 18], [48, 3, 8]], throne: [[10, 7, 16], [42, 1, 33], [23, 9, 7]], future: [[24, 29, 11], [24, 29, 13]], restore: [[29, 2, 25], [29, 2, 26]], sure: [[23, 55, 11], [42, 21, 33]] };
 const GROUPS = [["withthee", "rest", "strength", "guide", "needs", "keep", "ask", "wayout", "good", "comfort", "oldage", "reap"], ["newheart", "child", "spirit", "finish", "never"], ["life", "risen", "again", "crown", "newearth", "notears"], ["noah", "season", "nations", "throne", "future", "restore", "sure"]];
 const API = { ids: Object.keys(P), art, AT, GROUPS };
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.PROMISEART = API;
 })(typeof self !== "undefined" ? self : this);
+
+/* The Apostles' Creed, line by line: [tile, book, chapter, verse]. The tile stands in the set that opens when the line is tapped.
+   The words are copied, never translated or changed here:
+   en  Book of Common Prayer (1662), The Order for Morning Prayer, churchofengland.org
+   zh  the text used by the China Christian Council (中国基督教协会), zh.wikipedia.org 使徒信經 (simplified characters throughout)
+   ms  Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, in its own spelling, ibadat.wikidot.com
+   tests/creed-test.js puts the lines together again and compares them with the whole text. */
+var CREED = {
+  LINES: [["d-heaven", 1, 1, 1], ["v-love", 43, 3, 16], ["v-holy", 42, 1, 35], ["d-news", 40, 1, 23], ["v-sacrifice", 41, 15, 15], ["d-cross", 46, 15, 3], ["d-night", 44, 2, 31], ["d-tomb", 46, 15, 4], ["d-cloud", 44, 1, 9], ["d-throne", 58, 10, 12], ["v-justice", 55, 4, 1], ["q-spirit", 43, 14, 26], ["v-unity", 46, 12, 13], ["d-house", 49, 2, 19], ["v-forgive", 49, 1, 7], ["q-risen", 45, 8, 11], ["q-life", 43, 10, 28]],
+  /* the first line of each part, and the two lines that carry a note */
+  PARTS: [0, 1, 11], HELL: 6, CHURCH: 12,
+  en: ["I believe in God the Father Almighty, Maker of heaven and earth:", "And in Jesus Christ his only Son our Lord,", "Who was conceived by the Holy Ghost,", "Born of the Virgin Mary,", "Suffered under Pontius Pilate,", "Was crucified, dead, and buried:", "He descended into hell;", "The third day he rose again from the dead;", "He ascended into heaven,", "And sitteth on the right hand of God the Father Almighty;", "From thence he shall come to judge the quick and the dead.", "I believe in the Holy Ghost;", "The holy Catholick Church;", "The Communion of Saints;", "The Forgiveness of sins;", "The Resurrection of the body,", "And the Life everlasting. Amen."],
+  zh: ["我信上帝，全能的父，创造天地的主；", "我信我主耶稣基督，上帝独生的子；", "因圣灵成孕，", "由童贞女马利亚所生；", "在本丢彼拉多手下受难，", "被钉于十字架，受死，埋葬；", "降在阴间，", "第三天从死人中复活；", "升天，", "坐在全能父上帝的右边；", "将来必从那里降临，审判活人死人。", "我信圣灵；", "我信圣而公之教会；", "我信圣徒相通；", "我信罪得赦免；", "我信身体复活；", "我信永生。阿们。"],
+  ms: ["Aku perchaya akan Allah Bapa maha berkuasa, yang menjadikan langit dan bumi.", "Dan aku perchaya akan Isa Almaseh, Anak-nya yang tunggal, ia-itu Tuhan kita:", "yang sudah dikandong daripada Roh Alkudus,", "dan di-peranakkan oleh Anak Dara yang bernama Mariam;", "ia kena seksa di-bawah perentah Pontius Pilatus,", "dan di-salibkan sampai mati, lalu di-kuborkan:", "ia turun ka-alam berzakh:", "dan ia berbangkit pula pada hari yang ketiga,", "lalu naik ka-shorga,", "dan ia dudok di-sa-belah kanan Allah:", "dari sana ia akan datang kembali, hendak putuskan bichara atas orang, baik yang lagi hidup, baik yang sudah mati.", "Dan aku perchaya akan Roh Alkudus:", "dan Eklisia katolika yang kudus,", "dan akan persahabatan semua orang yang kudus,", "dan akan keampunan dosa,", "dan akan kebangkitan tuboh manusia,", "dan akan hidup yang kekal. Amin."]
+};
+if (typeof module !== "undefined" && module.exports) module.exports = CREED;
 
 /* Verse Tiles: the code (reference <-> tiles) and the tile artwork.
    Plain script: works in the page (window.VT) and in Node (module.exports).
@@ -2007,7 +2051,7 @@ function step(d) {
   var y = $("#ref").getBoundingClientRect().top; go(r[0], r[1], r[2]); window.scrollBy(0, $("#ref").getBoundingClientRect().top - y); return true;
 }
 function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = n; x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
-function go(b, c, v) { S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; openPick(null); drawMake(); }
+function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */
 var open = null, tab = null;
@@ -2046,7 +2090,7 @@ function buildStatic() {
   $("#allSum").textContent = fill(t.allVals, { n: VT.VALUES.length }); $("#allGrid").innerHTML = ""; $("#allWordSum").textContent = fill(t.allWords, { n: VT.WORDS.length }); $("#wordGrid").innerHTML = "";
   $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
   fam = prom = null; $("#readyList").innerHTML = $("#promList").innerHTML = "";
-  $("#logo").innerHTML = pic("v-love"); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
+  $("#creedPic").src = src("d-cross"); $("#logo").innerHTML = pic("v-love"); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
   $("#ks3").innerHTML = setPic([["b4", "k43", "b3"]], { pad: 0 }); $("#k43").textContent = "43 = " + names[42];
   $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + pic("f" + d) + d + morse(d) + "</div>"; }).join("");
   $("#blist").innerHTML = ""; $("#bookGrid").innerHTML = ""; lists();
@@ -2075,6 +2119,25 @@ function promShow() {
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); $("#ref").scrollIntoView({ block: "start" }); } };
 function wordGroups(b) { return WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals words">' + g.map(b).join("") + "</div>"; }).join(""); }
+/* the Apostles' Creed: every line with its tile and its verse; a tap opens the verse with that tile in the set */
+function drawCreed() {
+  if (page !== "creed") return;
+  var L = CREED[lang || "en"], old = lang === "zh" ? "zh-Hans" : t.html;
+  $("#creed").innerHTML = CREED.PARTS.map(function (from, p) {
+    var to = CREED.PARTS[p + 1] || L.length, out = "";
+    for (var i = from; i < to; i++) { var q = CREED.LINES[i], x = verseText(q[1], q[2], q[3]);
+      out += '<li><button type="button" data-line="' + i + '">' + pic(q[0]) + '<span><b lang="' + old + '">' + esc(L[i]) + '</b><span class="at">' + esc(refName(q[1], q[2], q[3])) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>" + (i === CREED.HELL ? "<p>" + esc(t.creedHell) + "</p>" : i === CREED.CHURCH ? "<p>" + esc(t.creedCath) + "</p>" : "") + "</li>"; }
+    return "<h3>" + esc(t.creedParts[p]) + '</h3><ul class="creed">' + out + "</ul>";
+  }).join("");
+}
+var fromCreed = null;
+$("#creed").onclick = function (e) {
+  var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i], k = q[0].slice(2);
+  show("make"); go(q[1], q[2], q[3]); fromCreed = i;
+  if (q[0][0] === "d") { if (wordsNow().indexOf(k) < 0) toggleWord(k); } else { S.value = k; drawMake(); }
+  $("#creedBack").hidden = false; $("#creedBack").scrollIntoView({ block: "start" });
+};
+$("#creedBack").onclick = function () { var i = fromCreed; show("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
   if ($("#allWords").open && !$("#wordGrid").firstChild) { var on = wordsNow(); $("#wordGrid").innerHTML = wordGroups(function (k) { return wordButton(k, on.indexOf(k) >= 0); }); }
@@ -2091,8 +2154,8 @@ function lists() {
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
 ["#bookPick", "#skipPick", "#allVals", "#ready", "#proms", "#allWords"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
-function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); if (G) drawPlay(); }
-function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); if (G) drawPlay(); }); }
+function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); if (G) drawPlay(); }
+function ensureText() { load("kjv").then(function () { return lang === "zh" ? load("cuv") : null; }).then(function () { drawMake(); drawRead(); drawCreed(); if (G) drawPlay(); }); }
 function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
 $$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
 $("#prevV").onclick = function () { step(-1); }; $("#nextV").onclick = function () { step(1); };
@@ -2292,7 +2355,7 @@ $("#p-play").onclick = function (e) {
 };
 
 /* ---------- pages, text size, dialogs ---------- */
-function show(p) { page = p; document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+function show(p) { page = p; document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === (p === "creed" ? "make" : p)) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
 $$("[data-page]").forEach(function (x) { x.onclick = function () { show(x.dataset.page); }; });
 function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
@@ -2359,9 +2422,9 @@ $("#saveKey").onclick = function () { save(KEYPIC(t, names, VT), 1800, "verse-ti
 if (T[lang] === undefined) lang = null;
 setSize();
 if (!fromHash(location.hash)) fromHash(store.get("last"));
-redraw(); show("make"); ensureText();
+redraw(); show(location.hash === "#creed" ? "creed" : "make"); ensureText();
 if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; }
-window.addEventListener("hashchange", function () { if (fromHash(location.hash)) { openPick(null); drawMake(); show("make"); } });
+window.addEventListener("hashchange", function () { if (location.hash === "#creed") show("creed"); else if (fromHash(location.hash)) { openPick(null); drawMake(); show("make"); } });
 
 /* offline use and updates; not in the private preview */
 if (!PREVIEW && "serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
