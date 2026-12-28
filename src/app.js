@@ -278,8 +278,11 @@ document.addEventListener("click", function (e) { var x = e.target.closest("butt
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
-  return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span></p></div>" + hopeBox(k);
+  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + hopeBox(k);
 }
+/* a row of the Key that opens the verses of its tile */
+function rowTo(id, h) { return '<button type="button" class="row" data-find="' + id + '">' + pic(id) + "<span>" + h + "</span></button>"; }
+function much(n) { return String(n).replace(/(\d)(?=\d{3}$)/, "$1,"); }
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
 function readyShow() {
@@ -321,20 +324,105 @@ function drawCreed() {
   }).join("") + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
   if (h !== creedNow) $("#creed").innerHTML = creedNow = h;     /* unchanged: the page keeps its pictures and its place */
 }
+/* the way back on a verse that another screen opened: a line of the Creed, or "find" for the verses of a tile; null: none */
 var fromCreed = null;
+function wayBack(x) { fromCreed = x; $("#backTo").textContent = x === "find" ? t.findBack : t.creedBack; $("#creedBack").hidden = x === null; }
 $("#creed").onclick = function (e) {
   var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i];
-  visit("make"); go(q[1], q[2], q[3]); fromCreed = i;
-  layTile(q[0]);
-  $("#creedBack").hidden = false;
+  visit("make"); go(q[1], q[2], q[3]);
+  layTile(q[0]); wayBack(i);
 };
-$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === (i === "find" ? "find" : "creed")) { goBack(); return; } if (i === "find") { findOpen(FIND.id); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+/* ---------- every verse with one tile, book by book ----------
+   A word tile: every verse whose King James words hold it, also where the app laid other tiles, or none because the verse is hard.
+   A value, a promise or a great day: the verses it fits, the same ones that offer it on Make. */
+var FIND = { id: "d-water", open: [] }, FOUND = {};
+function inVerse(id, k, b, c, v) {
+  var s = sense(b, c, v); if (id[0] === "d") return WORDLIST.spots(s, k).length > 0;
+  if ((MATCH.HAND[[b, c, v].join("-")] || []).indexOf(k) < 0 && !promiseHere(k, b, c, v) && !(k === "spirit" && MATCH.spirit(s)) && !MATCH.may(s, k)) return false;
+  return autoValue(b, c, v).list.indexOf(k) >= 0;
+}
+/* per book the verses, as [chapter, verse] */
+function versesOf(id) {
+  var key = lang + id, k = id.slice(2); if (FOUND[key]) return FOUND[key];
+  var out = COUNTS.map(function (chs, b) { var a = []; chs.forEach(function (n, c) { for (var v = 1; v <= n; v++) if (inVerse(id, k, b + 1, c + 1, v)) a.push([c + 1, v]); }); return a; });
+  return FOUND[key] = out;
+}
+function canFind(id) { return /^[dvq]-/.test(id) && id !== "ps"; }
+/* the words of a verse, with the words that chose the tile marked where they are the words on the screen */
+function marked(id, x, b, c, v) {
+  if (x.avb || lang === "zh") return esc(x.text);
+  var k = id.slice(2), a = [], w, i, out = "", from = 0;
+  if (id[0] === "d") a = WORDLIST.spots(x.text, k);
+  else if (MATCH.may(x.text, k)) { w = MATCH.read(x.text).filter(function (y) { return y.value === k; })[0]; i = w ? x.text.toLowerCase().indexOf(w.word.toLowerCase()) : -1; if (i >= 0) a = [[i, w.word.length]]; }
+  a.forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
+  return out + esc(x.text.slice(from));
+}
+function bookVerses(id, b) {
+  var last = "";
+  return versesOf(id)[b].map(function (r) {
+    var x = verseText(b + 1, r[0], r[1]), at = held(b + 1, r[0], r[1], x); if (x.merged && at === last) return ""; last = at;     /* joined verses stand once */
+    return '<button type="button" data-verse="' + [b + 1, r[0], r[1]].join("-") + '"><b>' + esc(at) + (x.avb ? " · AVB" : "") + '</b><span lang="' + vLang(x) + '">' + (x.state === "ok" ? marked(id, x, b + 1, r[0], r[1]) : esc(x.state === "failed" ? t.textFail : t.loading)) + "</span></button>";
+  }).join("");
+}
+var findNow = "";
+function drawFind() {
+  if (page !== "find") return;
+  var id = FIND.id, k = id.slice(2), day = VT.GROUPS[6].indexOf(k) >= 0 || k === "trinity";
+  var mean = id[0] === "d" ? t.ds[k] || "" : id[0] === "q" ? fill(t.promWho, { w: t.qw[k] }) : t.vd[k];
+  var why = id[0] === "d" ? t.findD : day ? t.findH : id[0] === "q" && k !== "spirit" ? t.findQ : t.findV, sum = "", h = "";
+  if (!TEXT.kjv) h = '<div class="card stack"><p role="status">' + esc(failed.kjv ? t.findNo : t.loading) + "</p>" + (failed.kjv ? '<button type="button" class="go" data-again="1">' + esc(t.again) + "</button>" : "") + "</div>";
+  else {
+    var all = versesOf(id), n = 0, books = 0; all.forEach(function (a) { n += a.length; if (a.length) books++; });
+    var v = n === 1 ? t.findOne : fill(t.findMany, { n: much(n) }); sum = fill(books === 1 ? t.findIn : t.findIns, { v: v, b: books });
+    if (FIND.open === null) FIND.open = n <= 12 || books === 1 ? all.map(function (a, i) { return a.length ? i : -1; }).filter(function (i) { return i >= 0; }) : [];
+    h = [[t.ot, 0, 39], [t.nt, 39, 66]].map(function (g) {
+      var s = ""; for (var b = g[1]; b < g[2]; b++) if (all[b].length) { var on = FIND.open.indexOf(b) >= 0; s += '<details data-book="' + b + '"' + (on ? " open" : "") + "><summary><b>" + esc(names[b]) + "</b>" + all[b].length + '</summary><div class="in">' + (on ? bookVerses(id, b) : "") + "</div></details>"; }
+      return s ? "<h3>" + esc(g[0]) + "</h3>" + s : "";
+    }).join("") + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
+  }
+  $("#findTile").innerHTML = '<div class="nowval">' + pic(id) + "<p><b>" + esc(tileName(id)) + "</b>" + esc(mean) + (sum ? '<span class="sum" role="status">' + esc(sum) + "</span>" : "") + "</p></div><p>" + esc(why) + '</p><button type="button" class="go alt" id="findPrint">' + esc(t.findPrint) + "</button>";
+  if (h !== findNow) $("#find").innerHTML = findNow = h;     /* unchanged: the page keeps its place */
+}
+/* a book is written only when it is opened, so the page comes at once however many verses there are */
+$("#find").addEventListener("toggle", function (e) {
+  var x = e.target, b = +x.dataset.book, i = FIND.open.indexOf(b), box = x.querySelector(".in");
+  if (x.open) { if (i < 0) FIND.open.push(b); if (!box.firstChild) box.innerHTML = bookVerses(FIND.id, b); }
+  else { if (i >= 0) FIND.open.splice(i, 1); if (x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "center" }); }
+  findNow = "";
+}, true);
+$("#find").addEventListener("click", function (e) {
+  var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); drawFind(); return; }
+  var r = x.dataset.verse.split("-").map(Number), id = FIND.id;
+  visit("make"); go(r[0], r[1], r[2]); laid(id); wayBack("find");
+});
+/* the verse opens with the tile in its set. A verse of killing or idols stays without word tiles, as everywhere; where six words are
+   laid already, the tile takes the place of the most common one */
+function laid(id) {
+  var k = id.slice(2), w = wordsNow(); if (id[0] !== "d") { layTile(id); return; }
+  if (w.indexOf(k) >= 0 || WORDLIST.hard(sense(S.b, S.c, S.v))) return;
+  if (w.length === 6) toggleWord(w.slice().sort(function (a, b) { return WORDLIST.MANY[b] - WORDLIST.MANY[a]; })[0]);
+  toggleWord(k);
+}
+/* There is one list of verses among the steps, not a chain of them: opened again from one of its verses, it takes its own step
+   again with the new tile, and the verse seen last stands on the Make screen before it */
+function findOpen(id) {
+  closeAll(); var next = { id: id, open: null };
+  for (var j = at - 1; j >= 0; j--) if (STEPS[j] && STEPS[j].p === "find") {
+    for (var i = j - 1; i >= 0; i--) if (STEPS[i].p === "make") { STEPS[i] = { p: "make", y: window.scrollY || 0, s: verseNow(), line: null }; break; }
+    STEPS[j] = { p: "find", y: 0, s: null, line: null, f: next }; leap(j); return;
+  }
+  if (page === "find") { FIND = next; findNow = ""; drawFind(); return; }
+  FIND = next; findNow = ""; visit("find");
+}
+document.addEventListener("click", function (e) { var x = e.target.closest("[data-find]"); if (x) findOpen(x.dataset.find); });
+$("#findTile").onclick = function (e) { var x = e.target.closest("#findPrint"); if (x) oneTile(FIND.id, x, true); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
   if ($("#great").open && !$("#greatList").firstChild) greatShow();
   if (page === "key" && !$("#qlist").firstChild) {
-    $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + pic("q-" + k) + "<p><b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span></p></div>"; }).join(""); }).join("");
-    $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return "<div>" + pic("d-" + k) + esc(t.d[k]) + "<small>" + String(WORDLIST.MANY[k]).replace(/(\d)(?=\d{3}$)/, "$1,") + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</div>"; }).join("") + "</div>"; }).join("");
+    $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + rowTo("q-" + k, "<b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span>") + "</div>"; }).join(""); }).join("");
+    $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-find="d-' + k + '">' + pic("d-" + k) + esc(t.d[k]) + "<small>" + much(WORDLIST.MANY[k]) + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</button>"; }).join("") + "</div>"; }).join("");
   }
   if (page === "key" && !$("#vlist").firstChild) { $("#tlist").innerHTML = valueLine("trinity"); $("#vlist").innerHTML = VT.GROUPS.slice(1).map(function (g, i) { return "<h4>" + esc(t.g[i + 1]) + "</h4>" + g.map(valueLine).join(""); }).join(""); }
   if ($("#ready").open && !$("#readyList").firstChild) readyShow();
@@ -345,8 +433,8 @@ function lists() {
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
 ["#bookPick", "#kindPick", "#ready", "#proms", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
-function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); if (G) drawPlay(); }
-function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); if (G) drawPlay(); }
+function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawFind(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
+function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawFind(); if (G) drawPlay(); }
 /* both files at once, and each is shown as it comes */
 function ensureText() { need().forEach(function (id) { if (!TEXT[id]) load(id).then(drawTexts); }); }
 window.addEventListener("online", retryNow);
@@ -568,7 +656,7 @@ $("#p-play").onclick = function (e) {
 
 /* ---------- pages, text size, dialogs ---------- */
 /* the Creed is none of the four screens of the bar, so none is marked there: every one of them leads out of it */
-function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
 $$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset.page !== "creed" || !twice()) turn(x.dataset.page); }; });
 /* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
    do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it.
@@ -577,7 +665,7 @@ $$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset
    Creed, Make is one step again, not three, and going round the four buttons never makes a chain to walk back through. */
 var STEPS = [], at = 0, hist = true, turned = 0;
 function verseNow() { return { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice() }; }
-function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? verseNow() : null, line: $("#creedBack").hidden ? null : fromCreed }; }
+function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? verseNow() : null, line: $("#creedBack").hidden ? null : fromCreed, f: page === "find" ? { id: FIND.id, open: FIND.open && FIND.open.slice() } : null }; }
 /* The screen changes at once; the phone's history follows, one move after the other, since it goes back only after a moment.
    So a quick second tap can never be undone by a move that was still on its way. */
 var MOVES = [], waits = null, rescue = 0;
@@ -587,8 +675,8 @@ function pump() {
 }
 /* the phone's history did not answer: the step that stands there takes the name of the screen that is shown */
 function late() { waits = null; MOVES.unshift({ how: "replaceState", state: stateNow(), url: urlNow() }); pump(); }
-function stateNow(win) { var o = { vt: 1, n: at, p: page, way: STEPS.slice(0, at) }; if (win) o.win = 1; return o; }
-function urlNow() { return location.pathname + location.search + (page === "creed" ? "#creed" : ""); }
+function stateNow(win) { var o = { vt: 1, n: at, p: page, way: STEPS.slice(0, at) }; if (page === "find") o.f = FIND; if (win) o.win = 1; return o; }
+function urlNow() { return location.pathname + location.search + (page === "creed" ? "#creed" : page === "find" ? "#tile-" + FIND.id : ""); }
 function mark(how, win) { MOVES.push({ how: how, state: stateNow(win), url: urlNow() }); pump(); }
 /* An open window is a step of its own too, so the phone's Back closes it, on the first screen as well. Closed by its cross, its
    step is left over (top = 2): the next screen or window takes its place, and a Back that meets it goes one further. */
@@ -610,7 +698,8 @@ function turn(p) {
 }
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
-  if (o.s) { S = o.s; openPick(null); drawMake(); fromCreed = o.line; $("#creedBack").hidden = o.line === null; }
+  if (o.s) { S = o.s; openPick(null); drawMake(); wayBack(o.line === undefined ? null : o.line); }
+  if (o.f) { FIND = o.f; findNow = ""; }
   show(o.p); fitMini(); fitRefs();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
@@ -620,7 +709,7 @@ function leap(j) { note(); var k = j - at - (top ? 1 : 0); top = 0; land(j, "mak
 function goBack() { if (at) leap(at - 1); else turn("make"); }
 /* Back in the Creed and the Creed's row on Make lie at the same place: the second tap of a double tap must not lead in again */
 function twice() { return Date.now() - turned < 400; }
-$("#goBack").onclick = function () { if (!twice()) goBack(); };
+$$(".back").forEach(function (x) { x.onclick = function () { if (!twice()) goBack(); }; });
 window.addEventListener("popstate", function (e) {
   var o = e.state, w = waits; if (!o || !o.vt) return;     /* an address typed by hand: hashchange below */
   if (w) { clearTimeout(rescue); waits = null; if (o.n === w.n && !o.win) { pump(); return; } }
@@ -681,10 +770,11 @@ function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), 
    On an iPhone a download link opens the phone's own file viewer over the app, and that offers whatever app it knows (a video editor, for an SVG).
    So wherever files can be shared, an iPhone gets only the share list (Save Image, Save to Files, Print), which closes back into the app. */
 var picks = null;
-function save(list, from, at) {
+function save(list, from, at, title, find) {
   picks = list; $("#savePick").hidden = list.length < 2;
   $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
-  $("#saveTitle").textContent = from && from.id === "savePrint" ? t.savePrint : t.saveTitle;     /* the window says what the button said */
+  $("#saveTitle").textContent = title || (from && from.id === "savePrint" ? t.savePrint : t.saveTitle);     /* the window says what the button said */
+  $("#saveFind").hidden = !find; $("#saveFind").dataset.find = find || "";
   openD($("#saveDlg"), from); showPick(at || 0);
 }
 function showPick(i) {
@@ -790,9 +880,13 @@ $("#savePic").onclick = function () {
     { pick: "pickTiles", alt: alt, name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, store.get("pic") === "1" ? 1 : 0);
 };
 $("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) })), this); };
-$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(prints(finest(function () { return VT.tileSVG(x.dataset.tile); }), 1, 1, "tile-" + VT.fileName(x.dataset.tile), t.oneTile, tileName(x.dataset.tile)), x); };
+$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) oneTile(x.dataset.tile, x); };
+/* one tile: to print, to save, and the way to its verses; here: that list is open already */
+function oneTile(id, from, here) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id)), from, 0, tileName(id), !here && canFind(id) ? id : ""); }
 $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pick: "", alt: t.keyTitle, name: "verse-tiles-key-" + (lang || "en"), ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, 1800) }], this); };
 
+/* the address of a tile's verses, such as #tile-d-water */
+function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if (!m || VT.allIds().indexOf(m[1]) < 0) return false; FIND = f && f.id === m[1] ? f : { id: m[1], open: null }; findNow = ""; return true; }
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
 setSize();
@@ -800,11 +894,11 @@ if (!fromHash(location.hash)) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }
 /* loaded again, for a new version too: the same screen, with the same steps behind it */
 var was = history.state && history.state.vt ? history.state : null; if (was) { at = was.n; STEPS = was.way || []; top = was.win ? 2 : 0; }
-redraw(); show(location.hash === "#creed" ? "creed" : was && was.p !== "creed" && $("#p-" + was.p) ? was.p : "make"); if (!top) mark("replaceState"); ensureText();
+var asked = tileAsked(was && was.f); redraw(); show(location.hash === "#creed" ? "creed" : asked ? "find" : was && was.p !== "creed" && $("#p-" + was.p) ? was.p : "make"); if (!top) mark("replaceState"); ensureText();
 if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; still(); }
 window.addEventListener("hashchange", function () {
   if (history.state && history.state.vt) return;     /* one of the app's own steps */
-  note(); if (location.hash === "#creed") show("creed"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
+  note(); if (location.hash === "#creed") show("creed"); else if (tileAsked()) show("find"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
   STEPS.length = ++at; mark("replaceState"); top = 0;
 });
 

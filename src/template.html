@@ -56,7 +56,7 @@ img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 #words button[aria-pressed=false] img{opacity:.38}
 .words button small,#dlist small{display:block;font-size:.88rem;font-weight:600}
-#dlist .vals>div{text-align:center;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;content-visibility:auto;contain-intrinsic-size:auto 150px}#dlist .vals img{margin-bottom:5px}
+#dlist .vals>button{text-align:center;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;content-visibility:auto;contain-intrinsic-size:auto 150px}#dlist .vals img{margin-bottom:5px}
 details{border-top:1.5px solid var(--line);padding-top:10px}
 details.card{border-top:1.5px solid var(--line);padding-top:12px}
 summary{font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
@@ -198,7 +198,12 @@ html[data-page=play] body{background:#123A2E}
 .vlist{display:grid;gap:10px}
 .vlist div,.blist li,.nowval,.steps>div,.two,.how p.pic{display:flow-root;overflow-wrap:anywhere}
 .vlist div>img,.blist li>img,.nowval>img{float:left;width:clamp(100px,34%,150px);height:auto;aspect-ratio:1;margin:0 12px 4px 0}
-.vlist b{display:block}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
+.vlist b{display:block}.vlist button.row{display:flow-root;width:100%;text-align:left;border:0;background:none;color:inherit;padding:0;font-weight:inherit;line-height:inherit;overflow-wrap:anywhere}.vlist .row>img{float:left;width:clamp(100px,34%,150px);height:auto;aspect-ratio:1;margin:0 12px 4px 0}
+/* every verse with one tile, book by book */
+#find details{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:4px 12px}#find h3{margin-top:6px}#find summary b{flex:1;min-width:0}#find details[open]{padding-bottom:12px}#find details[open]>summary{top:calc(var(--top) + 60px)}
+#find .in{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px}#find .in button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}#find .in b{display:block;color:var(--maroon)}
+.nowval .sum{display:block;font-weight:700;margin-top:4px}
+mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weight:700}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
 .blist{display:grid;grid-template-columns:1fr;gap:12px;padding:0;margin:0;list-style:none}
 .blist li{line-height:1.35}
 .blist b{display:block;color:var(--maroon);font-size:1.08rem}
@@ -210,7 +215,7 @@ html[data-page=play] body{background:#123A2E}
 .creedgo{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;text-align:left;width:100%;padding:4px 12px 4px 4px;font-size:min(1rem,5.2vw);color:var(--maroon);font-weight:700}
 /* on a verse opened from the Creed, the way back stands in that place */
 #creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
-.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{font-style:normal;font-size:1.7rem;line-height:.8}
+.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}
 .creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
 /* the tile stands large at the left, and the words use the whole card: beside the tile, then under it */
 .creed button{display:flow-root;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
@@ -265,7 +270,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
 <main>
   <section class="page" id="p-make">
-    <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span data-t="creedBack"></span></button>
+    <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span id="backTo"></span></button>
     <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
     <div class="refs">
       <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
@@ -329,10 +334,16 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <section class="page play" id="p-play" hidden></section>
 
   <section class="page" id="p-creed" hidden>
-    <div class="bar"><button type="button" class="b" id="goBack"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="creedName"></h2></div>
+    <div class="bar"><button type="button" class="b back" id="goBack"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="creedName"></h2></div>
     <p class="lead" data-t="creedLead"></p>
     <div class="stack" id="creed"></div>
     <p data-t="creedSrc"></p>
+  </section>
+
+  <section class="page" id="p-find" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="tileT"></h2></div>
+    <div class="card stack" id="findTile"></div>
+    <div class="stack" id="find"></div>
   </section>
 
   <section class="page" id="p-key" hidden>
@@ -345,11 +356,11 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="card stack"><h3 data-t="numbers"></h3><div class="flow" id="flow"></div><h3 data-t="morseTitle"></h3><p data-t="morseText"></p></div>
     <button type="button" class="go" id="saveKey" data-t="saveKey"></button>
     <div class="card stack"><h3 data-t="books"></h3><p data-t="series"></p><ul class="blist" id="blist"></ul></div>
-    <div class="card stack"><h3 data-t="trinTitle"></h3><p data-t="trinText"></p><div class="vlist" id="tlist"></div></div>
-    <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><div class="vlist" id="vlist"></div>
+    <div class="card stack"><h3 data-t="trinTitle"></h3><p data-t="trinText"></p><p data-t="findTap"></p><div class="vlist" id="tlist"></div></div>
+    <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><p data-t="findTap"></p><div class="vlist" id="vlist"></div>
     </div>
-    <div class="card stack"><h3 id="promTitle"></h3><p data-t="promKey"></p><div class="vlist" id="qlist"></div></div>
-    <div class="card stack"><h3 id="wordTitle"></h3><p data-t="wordKey"></p><div class="stack" id="dlist"></div></div>
+    <div class="card stack"><h3 id="promTitle"></h3><p data-t="promKey"></p><p data-t="findTap"></p><div class="vlist" id="qlist"></div></div>
+    <div class="card stack"><h3 id="wordTitle"></h3><p data-t="wordKey"></p><p data-t="findTap"></p><div class="stack" id="dlist"></div></div>
     <div class="card stack"><h3 data-t="clothes"></h3><p data-t="clothesHint"></p><div class="vlist" id="wlist"></div>
       <div class="two"><span id="plain"></span><p data-t="plains"></p></div></div>
     <details class="card"><summary data-t="whyTitle"></summary><p data-t="whyText"></p></details>
@@ -407,6 +418,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <p id="saveHint"></p>
   <button type="button" class="go" id="saveGo" data-t="save"></button>
   <button type="button" class="go alt" id="saveShare" data-t="shareFile" hidden></button>
+  <button type="button" class="go alt" id="saveFind" data-t="findAll" hidden></button>
   <p id="saveStatus" role="status" aria-live="polite"></p>
 </div></div>
 

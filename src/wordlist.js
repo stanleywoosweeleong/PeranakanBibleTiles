@@ -69,12 +69,18 @@ function read(text) {
   var s = text.replace(/’/g, "'");
   return ids.map(function (k) { var r = RE[k], q = r[1] ? s.replace(r[1], function (m) { return " ".repeat(m.length); }) : s; r[0].lastIndex = 0; var m = r[0].exec(q); return m && { id: k, word: m[0], at: m.index }; }).filter(Boolean).sort(function (a, b) { return a.at - b.at; });
 }
+/* where one family stands in the verse: [start, length] of each word, for the list of verses and its marks */
+function spots(text, k) {
+  var s = text.replace(/’/g, "'"), r = RE[k], out = [], m; if (s.search(r[0]) < 0) return out;
+  if (r[1]) s = s.replace(r[1], function (x) { return " ".repeat(x.length); });
+  r[0].lastIndex = 0; while ((m = r[0].exec(s))) out.push([m.index, m[0].length]); return out;
+}
 /* the words the app lays by itself: three, or six when the verse is that rich, always in the order of the verse */
 function pick(text) {
   var a = read(text); if (!a.length || API.hard(text)) return [];
   var n = a.length >= 6 ? 6 : 3;
   return a.slice().sort(function (x, y) { return MANY[x.id] - MANY[y.id]; }).slice(0, n).sort(function (x, y) { return x.at - y.at; }).map(function (x) { return x.id; });
 }
-var API = { ids: ids, GROUPS: G, read: read, pick: pick, HARD: HARD, hard: function (s) { return HARD.test(s.replace(NOTHARD, " ")); }, MANY: MANY };
+var API = { ids: ids, GROUPS: G, read: read, spots: spots, pick: pick, HARD: HARD, hard: function (s) { return HARD.test(s.replace(NOTHARD, " ")); }, MANY: MANY };
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.WORDLIST = API;
 })(typeof self !== "undefined" ? self : this);

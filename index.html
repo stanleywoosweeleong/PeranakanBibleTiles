@@ -82,7 +82,7 @@ img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 #words button[aria-pressed=false] img{opacity:.38}
 .words button small,#dlist small{display:block;font-size:.88rem;font-weight:600}
-#dlist .vals>div{text-align:center;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;content-visibility:auto;contain-intrinsic-size:auto 150px}#dlist .vals img{margin-bottom:5px}
+#dlist .vals>button{text-align:center;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;content-visibility:auto;contain-intrinsic-size:auto 150px}#dlist .vals img{margin-bottom:5px}
 details{border-top:1.5px solid var(--line);padding-top:10px}
 details.card{border-top:1.5px solid var(--line);padding-top:12px}
 summary{font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
@@ -224,7 +224,12 @@ html[data-page=play] body{background:#123A2E}
 .vlist{display:grid;gap:10px}
 .vlist div,.blist li,.nowval,.steps>div,.two,.how p.pic{display:flow-root;overflow-wrap:anywhere}
 .vlist div>img,.blist li>img,.nowval>img{float:left;width:clamp(100px,34%,150px);height:auto;aspect-ratio:1;margin:0 12px 4px 0}
-.vlist b{display:block}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
+.vlist b{display:block}.vlist button.row{display:flow-root;width:100%;text-align:left;border:0;background:none;color:inherit;padding:0;font-weight:inherit;line-height:inherit;overflow-wrap:anywhere}.vlist .row>img{float:left;width:clamp(100px,34%,150px);height:auto;aspect-ratio:1;margin:0 12px 4px 0}
+/* every verse with one tile, book by book */
+#find details{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:4px 12px}#find h3{margin-top:6px}#find summary b{flex:1;min-width:0}#find details[open]{padding-bottom:12px}#find details[open]>summary{top:calc(var(--top) + 60px)}
+#find .in{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px}#find .in button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}#find .in b{display:block;color:var(--maroon)}
+.nowval .sum{display:block;font-weight:700;margin-top:4px}
+mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weight:700}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
 .blist{display:grid;grid-template-columns:1fr;gap:12px;padding:0;margin:0;list-style:none}
 .blist li{line-height:1.35}
 .blist b{display:block;color:var(--maroon);font-size:1.08rem}
@@ -236,7 +241,7 @@ html[data-page=play] body{background:#123A2E}
 .creedgo{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;text-align:left;width:100%;padding:4px 12px 4px 4px;font-size:min(1rem,5.2vw);color:var(--maroon);font-weight:700}
 /* on a verse opened from the Creed, the way back stands in that place */
 #creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
-.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{font-style:normal;font-size:1.7rem;line-height:.8}
+.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}
 .creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
 /* the tile stands large at the left, and the words use the whole card: beside the tile, then under it */
 .creed button{display:flow-root;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
@@ -291,7 +296,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
 <main>
   <section class="page" id="p-make">
-    <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span data-t="creedBack"></span></button>
+    <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span id="backTo"></span></button>
     <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
     <div class="refs">
       <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
@@ -355,10 +360,16 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <section class="page play" id="p-play" hidden></section>
 
   <section class="page" id="p-creed" hidden>
-    <div class="bar"><button type="button" class="b" id="goBack"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="creedName"></h2></div>
+    <div class="bar"><button type="button" class="b back" id="goBack"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="creedName"></h2></div>
     <p class="lead" data-t="creedLead"></p>
     <div class="stack" id="creed"></div>
     <p data-t="creedSrc"></p>
+  </section>
+
+  <section class="page" id="p-find" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="tileT"></h2></div>
+    <div class="card stack" id="findTile"></div>
+    <div class="stack" id="find"></div>
   </section>
 
   <section class="page" id="p-key" hidden>
@@ -371,11 +382,11 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="card stack"><h3 data-t="numbers"></h3><div class="flow" id="flow"></div><h3 data-t="morseTitle"></h3><p data-t="morseText"></p></div>
     <button type="button" class="go" id="saveKey" data-t="saveKey"></button>
     <div class="card stack"><h3 data-t="books"></h3><p data-t="series"></p><ul class="blist" id="blist"></ul></div>
-    <div class="card stack"><h3 data-t="trinTitle"></h3><p data-t="trinText"></p><div class="vlist" id="tlist"></div></div>
-    <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><div class="vlist" id="vlist"></div>
+    <div class="card stack"><h3 data-t="trinTitle"></h3><p data-t="trinText"></p><p data-t="findTap"></p><div class="vlist" id="tlist"></div></div>
+    <div class="card stack"><h3 data-t="values"></h3><p data-t="valuesHint"></p><p data-t="findTap"></p><div class="vlist" id="vlist"></div>
     </div>
-    <div class="card stack"><h3 id="promTitle"></h3><p data-t="promKey"></p><div class="vlist" id="qlist"></div></div>
-    <div class="card stack"><h3 id="wordTitle"></h3><p data-t="wordKey"></p><div class="stack" id="dlist"></div></div>
+    <div class="card stack"><h3 id="promTitle"></h3><p data-t="promKey"></p><p data-t="findTap"></p><div class="vlist" id="qlist"></div></div>
+    <div class="card stack"><h3 id="wordTitle"></h3><p data-t="wordKey"></p><p data-t="findTap"></p><div class="stack" id="dlist"></div></div>
     <div class="card stack"><h3 data-t="clothes"></h3><p data-t="clothesHint"></p><div class="vlist" id="wlist"></div>
       <div class="two"><span id="plain"></span><p data-t="plains"></p></div></div>
     <details class="card"><summary data-t="whyTitle"></summary><p data-t="whyText"></p></details>
@@ -433,6 +444,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <p id="saveHint"></p>
   <button type="button" class="go" id="saveGo" data-t="save"></button>
   <button type="button" class="go alt" id="saveShare" data-t="shareFile" hidden></button>
+  <button type="button" class="go alt" id="saveFind" data-t="findAll" hidden></button>
   <p id="saveStatus" role="status" aria-live="polite"></p>
 </div></div>
 
@@ -458,7 +470,7 @@ en: {
   ready: "Verses to start from", loading: "Loading the verse…", textFail: "The verse text could not load. Once it comes, it stays on your phone. The tiles are still correct.",
   whyWord: "The verse says “{w}”.", whyNone: "It stands for faith, hope and love.", whyPick: "Your choice.", whySet: "Suggested for this verse.", others: "Other tiles that fit this verse", backVals: "Show all {n} again", keyVerse: "Key verse: {r}", trinTitle: "The Trinity", trinText: "Father, Son and Holy Spirit, one God. This is who God is and not a value, so the tile stands by itself. The app suggests it only for verses that speak of all three.", g: ["Father, Son and Holy Spirit", "The fruit of the Spirit", "What God gives us", "Becoming like Christ", "Living with God and one another", "The way of salvation", "The great days"], hopeV: "A verse of hope beside it", bless: "A blessing for you", blessTile: "The Word tile stands for faith, hope and love.",
   reads: "How this set reads", rBook: "Gold tiles: {d} is book {n}, {name}", rPic: "The tile between them is the sign of {name}: {m}", rVal: "Heart of the verse: {v}. {d}.", rWear: "Peranakan clothing, not part of the number: {w}", noVal: "Numbers fill all nine places here, so the value tile shows only in the Wall layout.", rCh: "Red tiles: chapter {n}", rVs: "Blue tiles: verse {n}",
-  savePic: "Save picture", savePrint: "Print tiles", sendSet: "Send on WhatsApp", order: "Tiles in this set ({n})", orderHint: "Tap a tile to print or save it on its own.",
+  savePic: "Save picture", savePrint: "Print tiles", sendSet: "Send on WhatsApp", order: "Tiles in this set ({n})", orderHint: "Tap a tile to print it, save it, or see every verse that has it.",
   waPick: "Choose WhatsApp in the list that opens.", waCopied: "The verse is copied too. If the words are missing under the picture, paste them there.", waMissing: "If the picture is missing, send it alone.", waAlone: "Send only the picture", waAgain: "The picture is ready now. Tap the green button once more.", waSaved: "The picture is saved on this device. WhatsApp opens with the verse: attach the picture there.", waFail: "The picture could not be handed over. Use Save picture, then attach it in WhatsApp.", merged: "The Chinese Union Version joins these verses, so they are shown together.", src: "King James Version", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
   pickDoor: "Door frame", pickTiles: "Tiles only", pickPdf: "To print (PDF)", pickSvg: "Tile printer (SVG)", shareSave: "Save or share", sharePrint: "Print or save", shareFail: "The list did not open. Please tap the button again.", picIos: "Tap the button, then choose Save Image.", pdfWait: "An A4 page, ready to print.", pdfHint: "An A4 page, ready to print. Each tile comes out {mm} × {mm} mm.", pdfIos: "Tap the button, then choose Print or Save to Files.", pdfNote: "Each tile {mm} × {mm} mm on A4 paper, printed at 100%", svgIos: "A line drawing for tile printers. An iPhone cannot show it. Tap the button, then send it or choose Save to Files.", oneTile: "Verse Tiles", srcShort: "King James Version",
   hopeC: "A verse of hope", again: "Try again", psName: "Plain green tile", inTiles: "{r} in tiles", waWait: "The words of the verse are still loading. They will go with the picture.", waNoWords: "The words of the verse could not load, so only the tiles and the reference go.", doorNo: "The door frame could not be drawn here, so these are the tiles alone.", doorNoText: "The words of the verse could not load, so these are the tiles without the door frame.",
@@ -496,7 +508,7 @@ zh: {
   ready: "可以先试这些经文", loading: "正在载入经文……", textFail: "经文载入不了。请连上网络，载入一次后就会留在手机里。花砖本身没有错。",
   whyWord: "英文经文里有“{w}”。", whyNone: "这块花砖代表信、望、爱。", whyPick: "这是您选的。", whySet: "这是为这节经文建议的。", others: "也适合这节经文的花砖", backVals: "再看全部{n}块", keyVerse: "主要经文：{r}", trinTitle: "三位一体", trinText: "圣父、圣子、圣灵，独一的神。这是说神是谁，不是一种品格，所以这块花砖自成一类。只有同时提到圣父、圣子、圣灵的经文，软件才会建议用它。", g: ["圣父、圣子、圣灵", "圣灵所结的果子", "神所赐的", "活出基督的样式", "与神同行，彼此相爱", "救恩之路", "福音里的大日子"], hopeV: "旁边有一节盼望的经文", bless: "给您的祝福", blessTile: "“神的话”这块花砖代表信、望、爱。",
   reads: "这组花砖怎么读", rBook: "金色花砖：{d}，第{n}卷，{name}", rPic: "中间那块是{name}的记号：{m}", rVal: "经文的重点：{v}。{d}。", rWear: "娘惹服饰，不算在数字里：{w}", noVal: "这一节的九个位置都放了数字，所以主题砖只出现在“整面墙”的排法里。", rCh: "红色花砖：第{n}章", rVs: "蓝色花砖：第{n}节",
-  savePic: "保存图片", savePrint: "打印花砖", sendSet: "用 WhatsApp 发送", order: "这组用到的花砖（{n}块）", orderHint: "点一块花砖，可以单独打印或保存。",
+  savePic: "保存图片", savePrint: "打印花砖", sendSet: "用 WhatsApp 发送", order: "这组用到的花砖（{n}块）", orderHint: "点一块花砖，可以打印、保存，或看有它的所有经文。",
   waPick: "在打开的列表里选 WhatsApp。", waCopied: "经文也已经复制。如果图片下面没有经文，就在那里粘贴。", waMissing: "如果图片没有出现，就单独发送图片。", waAlone: "只发送图片", waAgain: "图片准备好了，请再按一次绿色按钮。", waSaved: "图片已保存在这个设备上。WhatsApp 会带着经文打开，请在那里附上图片。", waFail: "图片发送不了。请先按“保存图片”，再到 WhatsApp 里附上。", merged: "和合本把这几节合在一起，所以一起显示。", src: "和合本", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
   pickDoor: "门框图", pickTiles: "只要花砖", pickPdf: "打印用（PDF）", pickSvg: "花砖厂用（SVG）", shareSave: "保存或分享", sharePrint: "打印或保存", shareFail: "列表没有打开，请再按一次按钮。", picIos: "点按钮，再选“存储图像”。", pdfWait: "一张 A4 纸，可以直接打印。", pdfHint: "一张 A4 纸，可以直接打印。每块花砖印出来是 {mm} × {mm} 毫米。", pdfIos: "点按钮，再选“打印”或“存储到文件”。", pdfNote: "用 A4 纸按 100% 打印，每块花砖 {mm} × {mm} 毫米", svgIos: "这是给花砖厂用的线条图，iPhone 打不开。点按钮，再发送给厂家，或选“存储到文件”。", oneTile: "经文花砖", srcShort: "和合本",
   hopeC: "盼望的经文", again: "再试一次", psName: "素绿花砖", inTiles: "{r}的花砖", waWait: "经文还在载入，会和图片一起发送。", waNoWords: "经文载入不了，所以只发送花砖和经文出处。", doorNo: "这里画不了门框，所以只有花砖。", doorNoText: "经文载入不了，所以只有花砖，没有门框。",
@@ -534,7 +546,7 @@ ms: {
   ready: "Ayat untuk bermula", loading: "Memuatkan ayat…", textFail: "Teks ayat tidak dapat dimuatkan. Sekali dimuatkan, ia kekal dalam telefon. Jubinnya tetap betul.",
   whyWord: "Ayat bahasa Inggeris menyebut “{w}”.", whyNone: "Ia melambangkan iman, harapan dan kasih.", whyPick: "Pilihan anda.", whySet: "Dicadangkan untuk ayat ini.", others: "Jubin lain yang sesuai dengan ayat ini", backVals: "Lihat kesemua {n} semula", keyVerse: "Ayat utama: {r}", trinTitle: "Tritunggal", trinText: "Bapa, Anak dan Roh Kudus, Tuhan yang esa. Ini tentang siapa Tuhan dan bukan satu nilai, jadi jubin ini berdiri sendiri. Aplikasi mencadangkannya hanya untuk ayat yang menyebut ketiga-tiganya.", g: ["Bapa, Anak dan Roh Kudus", "Buah Roh", "Pemberian Tuhan", "Menjadi serupa dengan Kristus", "Hidup bersama Tuhan dan sesama", "Jalan keselamatan", "Hari-hari besar"], hopeV: "Ayat pengharapan di sisinya", bless: "Berkat untuk anda", blessTile: "Jubin Firman melambangkan iman, harapan dan kasih.",
   reads: "Cara membaca set ini", rBook: "Jubin emas: {d} ialah kitab {n}, {name}", rPic: "Jubin di antaranya ialah lambang {name}: {m}", rVal: "Inti ayat: {v}. {d}.", rWear: "Pakaian Peranakan, bukan sebahagian daripada nombor: {w}", noVal: "Nombor mengisi kesembilan-sembilan tempat di sini, jadi jubin nilai hanya muncul dalam susunan Dinding.", rCh: "Jubin merah: bab {n}", rVs: "Jubin biru: ayat {n}",
-  savePic: "Simpan gambar", savePrint: "Cetak jubin", sendSet: "Hantar di WhatsApp", order: "Jubin dalam set ini ({n})", orderHint: "Ketik satu jubin untuk mencetak atau menyimpannya secara berasingan.",
+  savePic: "Simpan gambar", savePrint: "Cetak jubin", sendSet: "Hantar di WhatsApp", order: "Jubin dalam set ini ({n})", orderHint: "Ketik satu jubin untuk mencetaknya, menyimpannya, atau melihat semua ayatnya.",
   waPick: "Pilih WhatsApp dalam senarai yang dibuka.", waCopied: "Ayat ini turut disalin. Jika ayat tiada di bawah gambar, tampalkannya di situ.", waMissing: "Jika gambar tiada, hantar gambar sahaja.", waAlone: "Hantar gambar sahaja", waAgain: "Gambar sudah siap. Ketik butang hijau sekali lagi.", waSaved: "Gambar disimpan pada peranti ini. WhatsApp dibuka dengan ayat ini: lampirkan gambar di situ.", waFail: "Gambar tidak dapat dihantar. Guna Simpan gambar, kemudian lampirkannya dalam WhatsApp.", merged: "Versi Cina menggabungkan ayat-ayat ini, jadi semuanya ditunjukkan bersama.", src: "Bahasa Inggeris: King James Version. Ayat ini belum ada di sini dalam bahasa Melayu (AVB), jadi sila baca ayat ini dalam Alkitab anda.", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
   pickDoor: "Bingkai pintu", pickTiles: "Jubin sahaja", pickPdf: "Cetak (PDF)", pickSvg: "Pencetak jubin (SVG)", shareSave: "Simpan atau kongsi", sharePrint: "Cetak atau simpan", shareFail: "Senarai tidak dibuka. Sila ketik butang sekali lagi.", picIos: "Ketik butang, kemudian pilih Simpan Imej.", pdfWait: "Sehelai A4, sedia untuk dicetak.", pdfHint: "Sehelai A4, sedia untuk dicetak. Setiap jubin berukuran {mm} × {mm} mm.", pdfIos: "Ketik butang, kemudian pilih “Cetak” atau “Simpan ke Fail”.", pdfNote: "Setiap jubin {mm} × {mm} mm pada kertas A4, dicetak pada 100%", svgIos: "Lukisan garis untuk pencetak jubin. iPhone tidak dapat memaparkannya. Ketik butang, kemudian hantar atau pilih “Simpan ke Fail”.", oneTile: "Jubin Ayat", srcShort: "King James Version (bahasa Inggeris)",
   hopeC: "Ayat pengharapan", again: "Cuba lagi", psName: "Jubin hijau kosong", inTiles: "{r} dalam jubin", waWait: "Teks ayat masih dimuatkan. Ia akan dihantar bersama gambar.", waNoWords: "Teks ayat tidak dapat dimuatkan, jadi hanya jubin dan rujukannya dihantar.", doorNo: "Bingkai pintu tidak dapat dilukis di sini, jadi hanya jubin dipaparkan.", doorNoText: "Teks ayat tidak dapat dimuatkan, jadi hanya jubin dipaparkan tanpa bingkai pintu.",
@@ -587,7 +599,8 @@ en: {
   qw: ["To Israel, whom God had redeemed. Hebrews 13:5 gives the same promise to believers.", "To all who labour and are heavy laden: come to Christ, and take his yoke.", "To those who wait upon the Lord.", "To those who trust the Lord and acknowledge him in all their ways.", "To those who seek first the kingdom of God, and his righteousness.", "To those whose help comes from the Lord.", "To those who ask, seek and knock. 1 John 5:14 adds: according to his will.", "To the church in Corinth: God is faithful, and makes a way so that we can bear it.", "To those who love God and are called according to his purpose.", "To those who mourn.", "To the house of Israel, even to grey hairs.", "To those who do good and do not faint.", "To the house of Israel, when God cleanses them. Jeremiah 31:33 calls it the new covenant.", "To those who receive Christ and believe on his name.", "To the disciples of Jesus. Acts 2:38 to 39 passes the promise on to all whom God calls.", "To believers in Philippi: what God began in them, he will finish.", "To those who are in Christ Jesus.", "To the sheep of Christ, who hear his voice and follow him.", "To whoever believes in Jesus, first said to Martha at her brother’s grave.", "To the disciples, on the night before the cross.", "To those who endure temptation and love the Lord.", "To those who look for it, living in holiness.", "To God’s people, in the new heaven and the new earth.", "To Noah and every living creature on the earth.", "To all the earth, while it remains.", "To Abraham. Galatians 3:8 reads in it the good news for all nations.", "To David. Luke 1:32 to 33 gives it to Jesus.", "To the exiles in Babylon, after seventy years.", "To Judah, called to turn to the Lord with all the heart.", "Of every word that God sends out."],
   words: "Words of the verse", wordsNone: "No word tile clearly fits this verse. The code says it all.", wordsFail: "The word tiles could not load. The app asks for them again at the next verse.", wordsHard: "The app lays no word tile by itself in a verse as hard as this. You can add one.", wordsHint: "Tap to add or take away.", wordsMax: "Six is the most. Take one away first.",
   rWord: "Jade green tiles: what the verse speaks of, in its order: {w}. They picture the verse and are not part of the number.", rProm: "A promise of God: {v}. {d}",
-  whyProm: "This verse holds a promise of God.", whySpirit: "This verse speaks of the Holy Spirit.", spiritD: "A white dove, because the Spirit of God came down like a dove, Matthew 3:16", swipe: "Swipe the tiles left for the next verse, or right for the one before.", prevV: "Verse before", nextV: "Next verse", promFind: "Find a promise of God", promPick: "What do you need to hear today? Tap a promise.", promBack: "Show all {n} promises", greatT: "The great days of the Gospel", greatPick: "From the birth of Jesus to his return, in the order of the Gospel. Tap a day.", greatBack: "Show all the great days",
+  whyProm: "This verse holds a promise of God.", whySpirit: "This verse speaks of the Holy Spirit.", spiritD: "A white dove, because the Spirit of God came down like a dove, Matthew 3:16", swipe: "Swipe the tiles left for the next verse, or right for the one before.", prevV: "Verse before", nextV: "Next verse", promFind: "Find a promise of God", promPick: "What do you need to hear today? Tap a promise.", promBack: "Show all {n} promises", tileT: "Verses with this tile", findAll: "See every verse with this tile", findPrint: "Print or save this tile", findBack: "Back to the verses of this tile", findTap: "Tap a tile to see every verse that has it.", findOne: "1 verse", findMany: "{n} verses", findIn: "{v} in 1 book", findIns: "{v} in {b} books", findD: "Every verse where the King James Version has a word of this tile. The word is marked.", findV: "The verses this tile fits, by their meaning and by the words of the King James Version.", findH: "The verses this tile fits, chosen by their meaning.", findQ: "The verses that hold this promise.", findNo: "The Bible text is needed for this list, and it could not load.",
+  greatT: "The great days of the Gospel", greatPick: "From the birth of Jesus to his return, in the order of the Gospel. Tap a day.", greatBack: "Show all the great days",
   gd: { christmas: ["Christmas", "Jesus Christ is born in Bethlehem."], baptism: ["The baptism of Jesus", "The Spirit comes down like a dove, and the Father speaks from heaven."], palms: ["Palm Sunday", "Jesus rides into Jerusalem as King, and the people lay branches and garments in his way."], supper: ["The Lord’s Supper", "On the night he was betrayed, Jesus gives his disciples the bread and the cup, to remember him."], friday: ["Good Friday", "Jesus dies on the cross for our sins."], easter: ["Easter", "On the third day Jesus rises from the dead."], ascension: ["The Ascension", "Forty days after he rose, Jesus is taken up into heaven."], pentecost: ["Pentecost", "The Holy Spirit comes upon the disciples in Jerusalem."], again: ["Christ’s return", "Jesus will come again, as he promised."] }, promWho: "To whom: {w}",
   wordTitle: "The {n} word tiles", wordKey: "They hang above the numbers and show what the verse speaks of. They picture the verse and do not spell it, and they have no beads and bars. The number under each name is how many verses use the word.",
   promTitle: "The {n} promises of God", promKey: "A rainbow stands in every corner of a promise tile, because God set his bow in the cloud as the sign of his promise, Genesis 9:13. The tile takes the place of the value tile, and only in a verse that holds the promise.",
@@ -603,7 +616,8 @@ zh: {
   qw: ["给神所救赎的以色列。希伯来书13:5把同样的应许给信徒。", "给一切劳苦担重担的人：到基督这里来，负他的轭。", "给等候耶和华的人。", "给专心仰赖耶和华、在一切事上都认定他的人。", "给先求神的国和他的义的人。", "给从耶和华得帮助的人。", "给祈求、寻找、叩门的人。约翰一书5:14说：照他的旨意求。", "给哥林多教会：神是信实的，总要开一条出路，叫人能忍受得住。", "给爱神、按他旨意被召的人。", "给哀恸的人。", "给以色列家，直到发白的时候。", "给行善不丧志、不灰心的人。", "给以色列家，就是神洁净他们的时候。耶利米书31:33称它为新约。", "给接待基督、信他名的人。", "给耶稣的门徒。使徒行传2:38至39把应许给一切蒙神召来的人。", "给腓立比的信徒：神开始的工，他必完成。", "给在基督耶稣里的人。", "给听基督的声音、跟随他的羊。", "给一切信耶稣的人，最先在马大兄弟的坟墓前对她说的。", "给门徒，在主上十字架的前一夜。", "给忍受试探、爱主的人。", "给盼望这日子、过圣洁生活的人。", "给神的子民，在新天新地里。", "给挪亚和地上一切有生命的。", "给全地，只要地还存留。", "给亚伯拉罕。加拉太书3:8说，这就是给万国的福音。", "给大卫。路加福音1:32至33说，这国位赐给耶稣。", "给被掳到巴比伦的人，在七十年满了以后。", "给犹大，就是蒙召一心归向耶和华的人。", "神所说的每一句话。"],
   words: "经文里的字", wordsNone: "没有明显适合这一节的字砖，只看数字就够了。", wordsFail: "字砖载入不了。到下一节经文时，软件会再试一次。", wordsHard: "这节经文比较沉重，软件不会自己放字砖。您可以自己加。", wordsHint: "点一下加上或拿掉。", wordsMax: "最多六块。请先拿掉一块。",
   rWord: "玉绿色花砖：经文说到的事物，按经文的次序：{w}。它们只画出经文的内容，不算在数字里。", rProm: "神的应许：{v}。{d}",
-  whyProm: "这节经文里有神的应许。", whySpirit: "这节经文说到圣灵。", spiritD: "白色的鸽子，因为神的灵仿佛鸽子降下（马太福音3:16）", swipe: "在花砖上向左滑看下一节，向右滑看上一节。", prevV: "上一节", nextV: "下一节", promFind: "找一个神的应许", promPick: "今天您需要听见什么？点一个应许。", promBack: "再看全部{n}个应许", greatT: "福音里的大日子", greatPick: "从耶稣降生到他再来，照福音的次序。点一个日子。", greatBack: "再看所有的大日子",
+  whyProm: "这节经文里有神的应许。", whySpirit: "这节经文说到圣灵。", spiritD: "白色的鸽子，因为神的灵仿佛鸽子降下（马太福音3:16）", swipe: "在花砖上向左滑看下一节，向右滑看上一节。", prevV: "上一节", nextV: "下一节", promFind: "找一个神的应许", promPick: "今天您需要听见什么？点一个应许。", promBack: "再看全部{n}个应许", tileT: "有这块花砖的经文", findAll: "看有这块花砖的所有经文", findPrint: "打印或保存这块花砖", findBack: "返回这块花砖的经文", findTap: "点一块花砖，看有它的所有经文。", findOne: "1节经文", findMany: "{n}节经文", findIn: "1卷书里有{v}", findIns: "{b}卷书里有{v}", findD: "英文钦定本里用到这个字的每一节。中文的译法可能不同。", findV: "适合这块花砖的经文，按意思和英文钦定本的用词选出。", findH: "适合这块花砖的经文，按意思选出。", findQ: "有这个应许的经文。", findNo: "这份清单需要圣经经文，但是经文载入不了。",
+  greatT: "福音里的大日子", greatPick: "从耶稣降生到他再来，照福音的次序。点一个日子。", greatBack: "再看所有的大日子",
   gd: { christmas: ["圣诞节", "耶稣基督降生在伯利恒。"], baptism: ["耶稣受洗", "圣灵仿佛鸽子降下，天父从天上说话。"], palms: ["棕枝主日", "耶稣骑驴进耶路撒冷，百姓把衣服和树枝铺在路上，迎接他们的王。"], supper: ["圣餐", "耶稣被卖的那一夜，把饼和杯给门徒，叫他们记念他。"], friday: ["受难日", "耶稣为我们的罪死在十字架上。"], easter: ["复活节", "第三天，耶稣从死里复活。"], ascension: ["耶稣升天", "耶稣复活后四十天，被接到天上。"], pentecost: ["五旬节", "圣灵在耶路撒冷降临在门徒身上。"], again: ["基督再来", "耶稣必照他的应许再来。"] }, promWho: "给谁的应许：{w}",
   wordTitle: "{n}块字砖", wordKey: "字砖挂在数字上面，画出经文说到的事物。它们不拼字，四边也没有圆点和长条。名称下面的数字，是用到这个字的经文节数，照英文钦定本计算。",
   promTitle: "神的{n}个应许", promKey: "应许砖的四个角都有虹，因为神把虹放在云彩中，作立约的记号（创世记9:13）。应许砖放在主题砖的位置，只用在真有这个应许的经文里。",
@@ -619,7 +633,8 @@ ms: {
   qw: ["Kepada Israel yang telah ditebus Tuhan. Ibrani 13:5 memberikan janji yang sama kepada orang percaya.", "Kepada semua yang letih dan berbeban berat: datanglah kepada Kristus dan pikullah kuk-Nya.", "Kepada mereka yang menantikan Tuhan.", "Kepada mereka yang percaya kepada Tuhan dan mengakui Dia dalam segala jalan mereka.", "Kepada mereka yang mencari dahulu kerajaan Tuhan dan kebenaran-Nya.", "Kepada mereka yang pertolongannya datang daripada Tuhan.", "Kepada mereka yang meminta, mencari dan mengetuk. 1 Yohanes 5:14 menambah: menurut kehendak-Nya.", "Kepada jemaat di Korintus: Tuhan setia dan membuka jalan supaya kita dapat menanggungnya.", "Kepada mereka yang mengasihi Tuhan dan dipanggil menurut maksud-Nya.", "Kepada mereka yang berdukacita.", "Kepada kaum Israel, sehingga rambut memutih.", "Kepada mereka yang berbuat baik dan tidak putus asa.", "Kepada kaum Israel, apabila Tuhan menyucikan mereka. Yeremia 31:33 menyebutnya perjanjian baharu.", "Kepada mereka yang menerima Kristus dan percaya kepada nama-Nya.", "Kepada murid-murid Yesus. Kisah Para Rasul 2:38 hingga 39 meneruskannya kepada semua yang dipanggil Tuhan.", "Kepada orang percaya di Filipi: apa yang Tuhan mulakan, Dia akan sempurnakan.", "Kepada mereka yang berada di dalam Kristus Yesus.", "Kepada domba Kristus, yang mendengar suara-Nya dan mengikut Dia.", "Kepada setiap orang yang percaya kepada Yesus, mula-mula dikatakan kepada Marta di kubur saudaranya.", "Kepada murid-murid, pada malam sebelum salib.", "Kepada mereka yang tahan godaan dan mengasihi Tuhan.", "Kepada mereka yang menantikannya dengan hidup yang kudus.", "Kepada umat Tuhan, di langit dan bumi yang baharu.", "Kepada Nuh dan segala makhluk hidup di bumi.", "Kepada seluruh bumi, selama bumi masih ada.", "Kepada Abraham. Galatia 3:8 membaca di dalamnya khabar baik bagi segala bangsa.", "Kepada Daud. Lukas 1:32 hingga 33 memberikannya kepada Yesus.", "Kepada orang buangan di Babilon, selepas tujuh puluh tahun.", "Kepada Yehuda, yang dipanggil kembali kepada Tuhan dengan segenap hati.", "Tentang setiap firman yang diucapkan Tuhan."],
   words: "Perkataan dalam ayat", wordsNone: "Tiada jubin perkataan yang jelas sesuai dengan ayat ini. Kodnya sudah lengkap.", wordsFail: "Jubin perkataan tidak dapat dimuatkan. Aplikasi akan mencuba lagi pada ayat seterusnya.", wordsHard: "Aplikasi tidak meletakkan jubin perkataan sendiri pada ayat seberat ini. Anda boleh menambahnya.", wordsHint: "Ketik untuk menambah atau membuang.", wordsMax: "Paling banyak enam. Buang satu dahulu.",
   rWord: "Jubin hijau jed: perkara yang disebut ayat ini, mengikut susunannya: {w}. Ia menggambarkan ayat dan bukan sebahagian daripada nombor.", rProm: "Janji Tuhan: {v}. {d}",
-  whyProm: "Ayat ini mengandungi janji Tuhan.", whySpirit: "Ayat ini menyebut tentang Roh Kudus.", spiritD: "Burung merpati putih, kerana Roh Tuhan turun seperti burung merpati, Matius 3:16", swipe: "Leret jubin ke kiri untuk ayat seterusnya, atau ke kanan untuk ayat sebelumnya.", prevV: "Ayat sebelumnya", nextV: "Ayat seterusnya", promFind: "Cari janji Tuhan", promPick: "Apa yang anda perlu dengar hari ini? Ketik satu janji.", promBack: "Lihat kesemua {n} janji", greatT: "Hari-hari besar dalam Injil", greatPick: "Daripada kelahiran Yesus hingga kedatangan-Nya kembali, mengikut urutan Injil. Ketik satu hari.", greatBack: "Lihat semua hari besar",
+  whyProm: "Ayat ini mengandungi janji Tuhan.", whySpirit: "Ayat ini menyebut tentang Roh Kudus.", spiritD: "Burung merpati putih, kerana Roh Tuhan turun seperti burung merpati, Matius 3:16", swipe: "Leret jubin ke kiri untuk ayat seterusnya, atau ke kanan untuk ayat sebelumnya.", prevV: "Ayat sebelumnya", nextV: "Ayat seterusnya", promFind: "Cari janji Tuhan", promPick: "Apa yang anda perlu dengar hari ini? Ketik satu janji.", promBack: "Lihat kesemua {n} janji", tileT: "Ayat dengan jubin ini", findAll: "Lihat semua ayat dengan jubin ini", findPrint: "Cetak atau simpan jubin ini", findBack: "Kembali ke ayat jubin ini", findTap: "Ketik satu jubin untuk melihat semua ayatnya.", findOne: "1 ayat", findMany: "{n} ayat", findIn: "{v} dalam 1 kitab", findIns: "{v} dalam {b} kitab", findD: "Setiap ayat yang ada perkataan jubin ini dalam King James Version, Alkitab bahasa Inggeris. Ayat bahasa Melayu mungkin memakai perkataan lain.", findV: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya dan perkataan King James Version, Alkitab bahasa Inggeris.", findH: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya.", findQ: "Ayat yang mengandungi janji ini.", findNo: "Senarai ini memerlukan teks Alkitab, tetapi teks itu tidak dapat dimuatkan.",
+  greatT: "Hari-hari besar dalam Injil", greatPick: "Daripada kelahiran Yesus hingga kedatangan-Nya kembali, mengikut urutan Injil. Ketik satu hari.", greatBack: "Lihat semua hari besar",
   gd: { christmas: ["Krismas", "Yesus Kristus dilahirkan di Betlehem."], baptism: ["Pembaptisan Yesus", "Roh Kudus turun seperti burung merpati, dan Bapa bersabda dari syurga."], palms: ["Minggu Palma", "Yesus menunggang keldai ke Yerusalem sebagai Raja, dan orang ramai menghamparkan dahan dan pakaian di jalan."], supper: ["Perjamuan Kudus", "Pada malam Dia diserahkan, Yesus memberikan roti dan cawan kepada murid-murid-Nya, sebagai peringatan akan Dia."], friday: ["Jumaat Agung", "Yesus mati di kayu salib kerana dosa kita."], easter: ["Paskah", "Pada hari ketiga Yesus bangkit daripada kematian."], ascension: ["Kenaikan Yesus", "Empat puluh hari selepas bangkit, Yesus diangkat ke syurga."], pentecost: ["Pentakosta", "Roh Kudus turun ke atas murid-murid di Yerusalem."], again: ["Kedatangan Kristus kembali", "Yesus akan datang kembali, seperti janji-Nya."] }, promWho: "Kepada siapa: {w}",
   wordTitle: "{n} jubin perkataan", wordKey: "Ia tergantung di atas nombor dan menunjukkan perkara yang disebut ayat itu. Ia menggambarkan ayat dan tidak mengejanya, dan tiada manik dan bar. Nombor di bawah setiap nama ialah bilangan ayat yang memakai perkataan itu dalam Alkitab Inggeris.",
   promTitle: "{n} janji Tuhan", promKey: "Pelangi ada di setiap sudut jubin janji, kerana Tuhan meletakkan pelangi-Nya di awan sebagai tanda janji-Nya, Kejadian 9:13. Jubin ini mengambil tempat jubin nilai, hanya dalam ayat yang mengandungi janji itu.",
@@ -1142,13 +1157,19 @@ function read(text) {
   var s = text.replace(/’/g, "'");
   return ids.map(function (k) { var r = RE[k], q = r[1] ? s.replace(r[1], function (m) { return " ".repeat(m.length); }) : s; r[0].lastIndex = 0; var m = r[0].exec(q); return m && { id: k, word: m[0], at: m.index }; }).filter(Boolean).sort(function (a, b) { return a.at - b.at; });
 }
+/* where one family stands in the verse: [start, length] of each word, for the list of verses and its marks */
+function spots(text, k) {
+  var s = text.replace(/’/g, "'"), r = RE[k], out = [], m; if (s.search(r[0]) < 0) return out;
+  if (r[1]) s = s.replace(r[1], function (x) { return " ".repeat(x.length); });
+  r[0].lastIndex = 0; while ((m = r[0].exec(s))) out.push([m.index, m[0].length]); return out;
+}
 /* the words the app lays by itself: three, or six when the verse is that rich, always in the order of the verse */
 function pick(text) {
   var a = read(text); if (!a.length || API.hard(text)) return [];
   var n = a.length >= 6 ? 6 : 3;
   return a.slice().sort(function (x, y) { return MANY[x.id] - MANY[y.id]; }).slice(0, n).sort(function (x, y) { return x.at - y.at; }).map(function (x) { return x.id; });
 }
-var API = { ids: ids, GROUPS: G, read: read, pick: pick, HARD: HARD, hard: function (s) { return HARD.test(s.replace(NOTHARD, " ")); }, MANY: MANY };
+var API = { ids: ids, GROUPS: G, read: read, spots: spots, pick: pick, HARD: HARD, hard: function (s) { return HARD.test(s.replace(NOTHARD, " ")); }, MANY: MANY };
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.WORDLIST = API;
 })(typeof self !== "undefined" ? self : this);
 
@@ -2867,6 +2888,9 @@ function read(s) {
   way(whole).forEach(function (x) { if (kind && /^(sin|death|judgment)$/.test(x.value)) x.n = Math.min(x.n, .1); kept.push(x); });
   return kept.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
 }
+/* a quick look before the full reading: could the words of this verse point to k at all? Taking phrases out never adds a word,
+   so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
+function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
 var SIGN = { joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
@@ -2875,7 +2899,7 @@ function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k]
 var SPIRIT = /\bHoly Ghost\b|\bSpirit\b|\bholy spirit\b|\bspirit of (?:God|the LORD|the Lord)\b/, NOTSPIRIT = /God is a Spirit|departed from|blasphem|to lie to|to tempt the Spirit|resist the|done despite|vexed his|bear record in heaven|having not the Spirit|offered them money|[Ww]hich way went/;
 function spirit(s) { return SPIRIT.test(s) && !NOTSPIRIT.test(s); }
 Object.keys(GREAT).forEach(function (k) { GREAT[k] = { tile: GREAT[k][0], at: refs({ x: GREAT[k][1] }).x }; });
-return { HOPE: HOPE, GREAT: GREAT, spirit: spirit, READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read };
+return { HOPE: HOPE, GREAT: GREAT, spirit: spirit, READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read, may: may };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = MATCH;
 
@@ -3206,8 +3230,11 @@ document.addEventListener("click", function (e) { var x = e.target.closest("butt
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
-  return "<div>" + pic("v-" + k) + "<p><b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span></p></div>" + hopeBox(k);
+  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + hopeBox(k);
 }
+/* a row of the Key that opens the verses of its tile */
+function rowTo(id, h) { return '<button type="button" class="row" data-find="' + id + '">' + pic(id) + "<span>" + h + "</span></button>"; }
+function much(n) { return String(n).replace(/(\d)(?=\d{3}$)/, "$1,"); }
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
 function readyShow() {
@@ -3249,20 +3276,105 @@ function drawCreed() {
   }).join("") + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
   if (h !== creedNow) $("#creed").innerHTML = creedNow = h;     /* unchanged: the page keeps its pictures and its place */
 }
+/* the way back on a verse that another screen opened: a line of the Creed, or "find" for the verses of a tile; null: none */
 var fromCreed = null;
+function wayBack(x) { fromCreed = x; $("#backTo").textContent = x === "find" ? t.findBack : t.creedBack; $("#creedBack").hidden = x === null; }
 $("#creed").onclick = function (e) {
   var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i];
-  visit("make"); go(q[1], q[2], q[3]); fromCreed = i;
-  layTile(q[0]);
-  $("#creedBack").hidden = false;
+  visit("make"); go(q[1], q[2], q[3]);
+  layTile(q[0]); wayBack(i);
 };
-$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === "creed") { goBack(); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === (i === "find" ? "find" : "creed")) { goBack(); return; } if (i === "find") { findOpen(FIND.id); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+/* ---------- every verse with one tile, book by book ----------
+   A word tile: every verse whose King James words hold it, also where the app laid other tiles, or none because the verse is hard.
+   A value, a promise or a great day: the verses it fits, the same ones that offer it on Make. */
+var FIND = { id: "d-water", open: [] }, FOUND = {};
+function inVerse(id, k, b, c, v) {
+  var s = sense(b, c, v); if (id[0] === "d") return WORDLIST.spots(s, k).length > 0;
+  if ((MATCH.HAND[[b, c, v].join("-")] || []).indexOf(k) < 0 && !promiseHere(k, b, c, v) && !(k === "spirit" && MATCH.spirit(s)) && !MATCH.may(s, k)) return false;
+  return autoValue(b, c, v).list.indexOf(k) >= 0;
+}
+/* per book the verses, as [chapter, verse] */
+function versesOf(id) {
+  var key = lang + id, k = id.slice(2); if (FOUND[key]) return FOUND[key];
+  var out = COUNTS.map(function (chs, b) { var a = []; chs.forEach(function (n, c) { for (var v = 1; v <= n; v++) if (inVerse(id, k, b + 1, c + 1, v)) a.push([c + 1, v]); }); return a; });
+  return FOUND[key] = out;
+}
+function canFind(id) { return /^[dvq]-/.test(id) && id !== "ps"; }
+/* the words of a verse, with the words that chose the tile marked where they are the words on the screen */
+function marked(id, x, b, c, v) {
+  if (x.avb || lang === "zh") return esc(x.text);
+  var k = id.slice(2), a = [], w, i, out = "", from = 0;
+  if (id[0] === "d") a = WORDLIST.spots(x.text, k);
+  else if (MATCH.may(x.text, k)) { w = MATCH.read(x.text).filter(function (y) { return y.value === k; })[0]; i = w ? x.text.toLowerCase().indexOf(w.word.toLowerCase()) : -1; if (i >= 0) a = [[i, w.word.length]]; }
+  a.forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
+  return out + esc(x.text.slice(from));
+}
+function bookVerses(id, b) {
+  var last = "";
+  return versesOf(id)[b].map(function (r) {
+    var x = verseText(b + 1, r[0], r[1]), at = held(b + 1, r[0], r[1], x); if (x.merged && at === last) return ""; last = at;     /* joined verses stand once */
+    return '<button type="button" data-verse="' + [b + 1, r[0], r[1]].join("-") + '"><b>' + esc(at) + (x.avb ? " · AVB" : "") + '</b><span lang="' + vLang(x) + '">' + (x.state === "ok" ? marked(id, x, b + 1, r[0], r[1]) : esc(x.state === "failed" ? t.textFail : t.loading)) + "</span></button>";
+  }).join("");
+}
+var findNow = "";
+function drawFind() {
+  if (page !== "find") return;
+  var id = FIND.id, k = id.slice(2), day = VT.GROUPS[6].indexOf(k) >= 0 || k === "trinity";
+  var mean = id[0] === "d" ? t.ds[k] || "" : id[0] === "q" ? fill(t.promWho, { w: t.qw[k] }) : t.vd[k];
+  var why = id[0] === "d" ? t.findD : day ? t.findH : id[0] === "q" && k !== "spirit" ? t.findQ : t.findV, sum = "", h = "";
+  if (!TEXT.kjv) h = '<div class="card stack"><p role="status">' + esc(failed.kjv ? t.findNo : t.loading) + "</p>" + (failed.kjv ? '<button type="button" class="go" data-again="1">' + esc(t.again) + "</button>" : "") + "</div>";
+  else {
+    var all = versesOf(id), n = 0, books = 0; all.forEach(function (a) { n += a.length; if (a.length) books++; });
+    var v = n === 1 ? t.findOne : fill(t.findMany, { n: much(n) }); sum = fill(books === 1 ? t.findIn : t.findIns, { v: v, b: books });
+    if (FIND.open === null) FIND.open = n <= 12 || books === 1 ? all.map(function (a, i) { return a.length ? i : -1; }).filter(function (i) { return i >= 0; }) : [];
+    h = [[t.ot, 0, 39], [t.nt, 39, 66]].map(function (g) {
+      var s = ""; for (var b = g[1]; b < g[2]; b++) if (all[b].length) { var on = FIND.open.indexOf(b) >= 0; s += '<details data-book="' + b + '"' + (on ? " open" : "") + "><summary><b>" + esc(names[b]) + "</b>" + all[b].length + '</summary><div class="in">' + (on ? bookVerses(id, b) : "") + "</div></details>"; }
+      return s ? "<h3>" + esc(g[0]) + "</h3>" + s : "";
+    }).join("") + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
+  }
+  $("#findTile").innerHTML = '<div class="nowval">' + pic(id) + "<p><b>" + esc(tileName(id)) + "</b>" + esc(mean) + (sum ? '<span class="sum" role="status">' + esc(sum) + "</span>" : "") + "</p></div><p>" + esc(why) + '</p><button type="button" class="go alt" id="findPrint">' + esc(t.findPrint) + "</button>";
+  if (h !== findNow) $("#find").innerHTML = findNow = h;     /* unchanged: the page keeps its place */
+}
+/* a book is written only when it is opened, so the page comes at once however many verses there are */
+$("#find").addEventListener("toggle", function (e) {
+  var x = e.target, b = +x.dataset.book, i = FIND.open.indexOf(b), box = x.querySelector(".in");
+  if (x.open) { if (i < 0) FIND.open.push(b); if (!box.firstChild) box.innerHTML = bookVerses(FIND.id, b); }
+  else { if (i >= 0) FIND.open.splice(i, 1); if (x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "center" }); }
+  findNow = "";
+}, true);
+$("#find").addEventListener("click", function (e) {
+  var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); drawFind(); return; }
+  var r = x.dataset.verse.split("-").map(Number), id = FIND.id;
+  visit("make"); go(r[0], r[1], r[2]); laid(id); wayBack("find");
+});
+/* the verse opens with the tile in its set. A verse of killing or idols stays without word tiles, as everywhere; where six words are
+   laid already, the tile takes the place of the most common one */
+function laid(id) {
+  var k = id.slice(2), w = wordsNow(); if (id[0] !== "d") { layTile(id); return; }
+  if (w.indexOf(k) >= 0 || WORDLIST.hard(sense(S.b, S.c, S.v))) return;
+  if (w.length === 6) toggleWord(w.slice().sort(function (a, b) { return WORDLIST.MANY[b] - WORDLIST.MANY[a]; })[0]);
+  toggleWord(k);
+}
+/* There is one list of verses among the steps, not a chain of them: opened again from one of its verses, it takes its own step
+   again with the new tile, and the verse seen last stands on the Make screen before it */
+function findOpen(id) {
+  closeAll(); var next = { id: id, open: null };
+  for (var j = at - 1; j >= 0; j--) if (STEPS[j] && STEPS[j].p === "find") {
+    for (var i = j - 1; i >= 0; i--) if (STEPS[i].p === "make") { STEPS[i] = { p: "make", y: window.scrollY || 0, s: verseNow(), line: null }; break; }
+    STEPS[j] = { p: "find", y: 0, s: null, line: null, f: next }; leap(j); return;
+  }
+  if (page === "find") { FIND = next; findNow = ""; drawFind(); return; }
+  FIND = next; findNow = ""; visit("find");
+}
+document.addEventListener("click", function (e) { var x = e.target.closest("[data-find]"); if (x) findOpen(x.dataset.find); });
+$("#findTile").onclick = function (e) { var x = e.target.closest("#findPrint"); if (x) oneTile(FIND.id, x, true); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
   if ($("#great").open && !$("#greatList").firstChild) greatShow();
   if (page === "key" && !$("#qlist").firstChild) {
-    $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + pic("q-" + k) + "<p><b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span></p></div>"; }).join(""); }).join("");
-    $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return "<div>" + pic("d-" + k) + esc(t.d[k]) + "<small>" + String(WORDLIST.MANY[k]).replace(/(\d)(?=\d{3}$)/, "$1,") + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</div>"; }).join("") + "</div>"; }).join("");
+    $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + rowTo("q-" + k, "<b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span>") + "</div>"; }).join(""); }).join("");
+    $("#dlist").innerHTML = WORDLIST.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.dg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-find="d-' + k + '">' + pic("d-" + k) + esc(t.d[k]) + "<small>" + much(WORDLIST.MANY[k]) + "</small>" + (t.ds[k] ? "<small>" + esc(t.ds[k]) + "</small>" : "") + "</button>"; }).join("") + "</div>"; }).join("");
   }
   if (page === "key" && !$("#vlist").firstChild) { $("#tlist").innerHTML = valueLine("trinity"); $("#vlist").innerHTML = VT.GROUPS.slice(1).map(function (g, i) { return "<h4>" + esc(t.g[i + 1]) + "</h4>" + g.map(valueLine).join(""); }).join(""); }
   if ($("#ready").open && !$("#readyList").firstChild) readyShow();
@@ -3273,8 +3385,8 @@ function lists() {
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
 ["#bookPick", "#kindPick", "#ready", "#proms", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
-function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); if (G) drawPlay(); }
-function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); if (G) drawPlay(); }
+function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawFind(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
+function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawFind(); if (G) drawPlay(); }
 /* both files at once, and each is shown as it comes */
 function ensureText() { need().forEach(function (id) { if (!TEXT[id]) load(id).then(drawTexts); }); }
 window.addEventListener("online", retryNow);
@@ -3496,7 +3608,7 @@ $("#p-play").onclick = function (e) {
 
 /* ---------- pages, text size, dialogs ---------- */
 /* the Creed is none of the four screens of the bar, so none is marked there: every one of them leads out of it */
-function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
 $$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset.page !== "creed" || !twice()) turn(x.dataset.page); }; });
 /* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
    do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it.
@@ -3505,7 +3617,7 @@ $$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset
    Creed, Make is one step again, not three, and going round the four buttons never makes a chain to walk back through. */
 var STEPS = [], at = 0, hist = true, turned = 0;
 function verseNow() { return { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice() }; }
-function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? verseNow() : null, line: $("#creedBack").hidden ? null : fromCreed }; }
+function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? verseNow() : null, line: $("#creedBack").hidden ? null : fromCreed, f: page === "find" ? { id: FIND.id, open: FIND.open && FIND.open.slice() } : null }; }
 /* The screen changes at once; the phone's history follows, one move after the other, since it goes back only after a moment.
    So a quick second tap can never be undone by a move that was still on its way. */
 var MOVES = [], waits = null, rescue = 0;
@@ -3515,8 +3627,8 @@ function pump() {
 }
 /* the phone's history did not answer: the step that stands there takes the name of the screen that is shown */
 function late() { waits = null; MOVES.unshift({ how: "replaceState", state: stateNow(), url: urlNow() }); pump(); }
-function stateNow(win) { var o = { vt: 1, n: at, p: page, way: STEPS.slice(0, at) }; if (win) o.win = 1; return o; }
-function urlNow() { return location.pathname + location.search + (page === "creed" ? "#creed" : ""); }
+function stateNow(win) { var o = { vt: 1, n: at, p: page, way: STEPS.slice(0, at) }; if (page === "find") o.f = FIND; if (win) o.win = 1; return o; }
+function urlNow() { return location.pathname + location.search + (page === "creed" ? "#creed" : page === "find" ? "#tile-" + FIND.id : ""); }
 function mark(how, win) { MOVES.push({ how: how, state: stateNow(win), url: urlNow() }); pump(); }
 /* An open window is a step of its own too, so the phone's Back closes it, on the first screen as well. Closed by its cross, its
    step is left over (top = 2): the next screen or window takes its place, and a Back that meets it goes one further. */
@@ -3538,7 +3650,8 @@ function turn(p) {
 }
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
-  if (o.s) { S = o.s; openPick(null); drawMake(); fromCreed = o.line; $("#creedBack").hidden = o.line === null; }
+  if (o.s) { S = o.s; openPick(null); drawMake(); wayBack(o.line === undefined ? null : o.line); }
+  if (o.f) { FIND = o.f; findNow = ""; }
   show(o.p); fitMini(); fitRefs();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
@@ -3548,7 +3661,7 @@ function leap(j) { note(); var k = j - at - (top ? 1 : 0); top = 0; land(j, "mak
 function goBack() { if (at) leap(at - 1); else turn("make"); }
 /* Back in the Creed and the Creed's row on Make lie at the same place: the second tap of a double tap must not lead in again */
 function twice() { return Date.now() - turned < 400; }
-$("#goBack").onclick = function () { if (!twice()) goBack(); };
+$$(".back").forEach(function (x) { x.onclick = function () { if (!twice()) goBack(); }; });
 window.addEventListener("popstate", function (e) {
   var o = e.state, w = waits; if (!o || !o.vt) return;     /* an address typed by hand: hashchange below */
   if (w) { clearTimeout(rescue); waits = null; if (o.n === w.n && !o.win) { pump(); return; } }
@@ -3609,10 +3722,11 @@ function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), 
    On an iPhone a download link opens the phone's own file viewer over the app, and that offers whatever app it knows (a video editor, for an SVG).
    So wherever files can be shared, an iPhone gets only the share list (Save Image, Save to Files, Print), which closes back into the app. */
 var picks = null;
-function save(list, from, at) {
+function save(list, from, at, title, find) {
   picks = list; $("#savePick").hidden = list.length < 2;
   $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
-  $("#saveTitle").textContent = from && from.id === "savePrint" ? t.savePrint : t.saveTitle;     /* the window says what the button said */
+  $("#saveTitle").textContent = title || (from && from.id === "savePrint" ? t.savePrint : t.saveTitle);     /* the window says what the button said */
+  $("#saveFind").hidden = !find; $("#saveFind").dataset.find = find || "";
   openD($("#saveDlg"), from); showPick(at || 0);
 }
 function showPick(i) {
@@ -3718,9 +3832,13 @@ $("#savePic").onclick = function () {
     { pick: "pickTiles", alt: alt, name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, store.get("pic") === "1" ? 1 : 0);
 };
 $("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) })), this); };
-$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(prints(finest(function () { return VT.tileSVG(x.dataset.tile); }), 1, 1, "tile-" + VT.fileName(x.dataset.tile), t.oneTile, tileName(x.dataset.tile)), x); };
+$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) oneTile(x.dataset.tile, x); };
+/* one tile: to print, to save, and the way to its verses; here: that list is open already */
+function oneTile(id, from, here) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id)), from, 0, tileName(id), !here && canFind(id) ? id : ""); }
 $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pick: "", alt: t.keyTitle, name: "verse-tiles-key-" + (lang || "en"), ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, 1800) }], this); };
 
+/* the address of a tile's verses, such as #tile-d-water */
+function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if (!m || VT.allIds().indexOf(m[1]) < 0) return false; FIND = f && f.id === m[1] ? f : { id: m[1], open: null }; findNow = ""; return true; }
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
 setSize();
@@ -3728,11 +3846,11 @@ if (!fromHash(location.hash)) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }
 /* loaded again, for a new version too: the same screen, with the same steps behind it */
 var was = history.state && history.state.vt ? history.state : null; if (was) { at = was.n; STEPS = was.way || []; top = was.win ? 2 : 0; }
-redraw(); show(location.hash === "#creed" ? "creed" : was && was.p !== "creed" && $("#p-" + was.p) ? was.p : "make"); if (!top) mark("replaceState"); ensureText();
+var asked = tileAsked(was && was.f); redraw(); show(location.hash === "#creed" ? "creed" : asked ? "find" : was && was.p !== "creed" && $("#p-" + was.p) ? was.p : "make"); if (!top) mark("replaceState"); ensureText();
 if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; still(); }
 window.addEventListener("hashchange", function () {
   if (history.state && history.state.vt) return;     /* one of the app's own steps */
-  note(); if (location.hash === "#creed") show("creed"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
+  note(); if (location.hash === "#creed") show("creed"); else if (tileAsked()) show("find"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
   STEPS.length = ++at; mark("replaceState"); top = 0;
 });
 
