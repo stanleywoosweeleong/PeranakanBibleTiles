@@ -1,142 +1,185 @@
-/* The value tiles added on 28 Dec 2026, and the tile of the Trinity. The first eight are in tiles.js.
-   Each one repeats a sign round a centre, inside the plain band that all value tiles share, so it is never taken for a numeral or a book.
-   A motif is drawn pointing up and turned round the centre. */
-var VALUEART = (function (root) {
+/* The 33 value tiles and the Trinity: cream ground, open to the corners, one strong form each.
+   They carry no Morse and no solid gold, red or blue ground, so they are never mistaken for a number. */
+(function (root) {
 "use strict";
-const K = (root.BOOKART || require("./books.js")).kit, { C, f, el, circ, line, ring, fan, at, both, pt, rd, pool, ball, leaf, bloom, rose, lotus, hub6, hub12, drop, star, heart, cloud, heart8, curl } = K;
-const P = line(C.pale, 1.8), p1 = line(C.pale, 1.3), GR = "url(#vt-green)", GO = "url(#vt-gold)", RE = "url(#vt-red)", RO = "url(#vt-rose)", TE = "url(#vt-teal)", NA = "url(#vt-navy)", MA = "url(#vt-maroon)", WH = "url(#vt-white)", OR = "url(#vt-orange)", BROWN = "#8A5A2B";
-const A = b => ring(4, b), D = b => ring(4, b, 45), sc = (s, b) => `<g transform="scale(${s})">${b}</g>`;
-const DEFS = pool("v-sky", "#7FCBD8", "#1E6FA0") + pool("v-dawn", "#F7B79A", "#B8476A") + pool("v-scarlet", "#D23A44", "#8E1429") + pool("v-mint", "#DCEBD9", "#8DB79A") + pool("v-plum", "#8A6BB0", "#3E2A66") + pool("v-soil", "#A8713C", "#5E3212", 34) + pool("v-rock", "#4E8F86", "#1F4A5C") + ball("v-stone", "#FFFDF5", "#A79C86") + ball("v-pine", "#F9DE7A", "#D98A1E") + ball("v-loaf", "#F3C77F", "#B06A24") + ball("v-hen", "#D9683E", "#8E2A1C");
-const frame = (band, inner, edge, body) => `<path d="M-100 -100H100V100H-100Z" fill="${band}"/>` + el("M-91 -91H91V91H-91Z", inner, line(edge, 2.4)) + body;
-/* corner figures */
-const tri = (c, fl) => A(at(-91, -91, el("M0 0H42L0 42Z", c) + at(13.5, 13.5, fl)));
-const quart = (c, c2, r = 34) => A(at(-91, -91, el(`M0 0H${r}A${r} ${r} 0 0 1 0 ${r}Z`, c) + el(`M0 0H${r * .5}A${r * .5} ${r * .5} 0 0 1 0 ${r * .5}Z`, c2)));
-const spray = (c, l = 38, w = 8) => A(at(-91, -91, fan(3, el(pt(3, l, w), c), 135, 32)));
-const mini = (n, r, c, m = C.gold) => bloom(n, r, c, m);
-
+const g = root.GLAZE || require("./glaze.js"), O = root.ORN || require("./ornament.js"), { D, line, poly, path, circle, oval, arcSeg, pt, sector, ring, lineArc, foil, leaf, drop, petal, lobe, heart, flame, mv, rot, at, flip, mirror, sc, smooth, spline, blade, times, corners, star, ngon, rect, arch, dome, Tile } = g, { lf, bent, F, palm, quarter } = O;
+const cream = (t, o) => t.ground("cream", Object.assign({ flow: "in", r: [40, 150] }, o));
+const GL = "#EED27E", LT = "#FBF3DD";
 const V = {
-  patience: () => { /* the seed in good ground, growing slowly: Luke 8:15 */
-    const shoot = el("M0 -22V-62", "none", line(C.forest, 4)) + both(at(0, -40, el(pt(0, 31, 9), GR, p1), 58)) + el("M0 -56C-13 -60 -12 -76 0 -88C12 -76 13 -60 0 -56Z", RO, P) + el("M0 -56C-8 -58 -9 -66 -6 -72L0 -64L6 -72C9 -66 8 -58 0 -56Z", GR, p1);
-    return frame(BROWN, "url(#e-honey)", C.pale, tri(C.forest, mini(4, 11, C.gold, C.forest)) + D(at(0, -62, drop(30), 180, 1)) + A(shoot) + circ(0, 0, 32, "url(#v-soil)", P) + A(at(0, -5, el("M0 -17C8 -13 8 -4 0 0C-8 -4 -8 -13 0 -17Z", "url(#e-amber)", p1) + el("M0 -17V-27", "none", line("#CFE3CF", 2.4))))); },
-  kindness: () => { /* a cup of cold water: Matthew 10:42 */
-    const cup = el("M-22 -64H22C22 -44 15 -34 6 -32H-6C-15 -34 -22 -44 -22 -64Z", WH, line(C.navy, 2)) + el("M-9 -32H9L11 -26H-11Z", NA, line(C.pale, 1.2)) + el("M22 -60C36 -62 36 -42 17 -43", "none", line(C.navy, 4)) + el("M-22 -64C-22 -72 22 -72 22 -64C22 -57 -22 -57 -22 -64Z", TE, line(C.navy, 2)) + el("M-14 -65C-8 -68 -3 -62 3 -65C8 -67 11 -66 14 -64", "none", line("#E4F6F4", 1.8)) + at(-1, -47, mini(5, 8.5, C.red));
-    return frame(C.navy, "url(#e-pink)", C.pale, tri(TE, mini(4, 11, C.pale, C.navy)) + D(leaf(18, 50, 7) + both(at(0, -34, el(pt(0, 22, 5.5), GR, p1), 60)) + at(0, -58, mini(5, 9.5, C.pale, C.red))) + A(cup) + sc(.8, lotus(RE, GO))); },
-  goodness: () => { /* honey: taste and see that the LORD is good, Psalm 34:8 */
-    const hx = r => { let d = ""; for (let i = 0; i < 6; i++) d += (i ? "L" : "M") + f(r * Math.sin(i * Math.PI / 3)) + " " + f(-r * Math.cos(i * Math.PI / 3)); return d + "Z"; };
-    const cell = (x, y, c) => at(x, y, el(hx(17.5), c, line(C.pale, 2.4)) + el(hx(10.5), "none", line("#FBE9B0", 1.4)));
-    const w = 30.3, h = 26.2, AM = "url(#e-amber)", OC = "#C77F1C"; let comb = "";
-    [[-1, 0, AM], [1, 0, AM], [-.5, -1, OC], [.5, -1, AM], [-.5, 1, AM], [.5, 1, OC]].forEach(q => comb += cell(q[0] * w, q[1] * h, q[2]));
-    comb += [[0, -2, AM], [0, 2, AM]].map(q => cell(q[0] * w, q[1] * h, q[2])).join("") + [[-1.5, -1, OC], [1.5, 1, OC], [1.5, -1, AM], [-1.5, 1, AM]].map(q => cell(q[0] * w, q[1] * h, q[2])).join("");
-    const bee = both(el("M2 -4C10 -20 26 -18 24 -7C22 1 9 2 2 0Z", "#E3F1F0", line(C.navy, 1.4))) + el("M0 -9C8 -9 9 4 6 11C4 16 2 18 0 21C-2 18 -4 16 -6 11C-9 4 -8 -9 0 -9Z", C.gold, line(C.navy, 1.6)) + el("M-7 0H7M-7 6H7M-5 12H5", "none", line(C.navy, 2.8)) + circ(0, -11, 5, C.navy);
-    return frame(C.ochre, C.cream, C.maroon, spray(GR, 40, 9) + comb + at(0, 0, el(hx(17.5), C.maroon, line(C.pale, 2.4)) + mini(6, 12, C.gold, C.maroon)) + at(-67, 0, bee, -90, .92) + at(67, 0, bee, 90, .92) + [-1, 1].map(s => both(at(28, s * 73, mini(5, 9, RE)))).join("")); },
-  faithful: () => { /* the rainbow of the promise: Genesis 9:16 */
-    const cols = ["#C22F3B", "#E8823C", C.gold, "#4E9A6C", "#2F8C97", "#4B4FA3"], y = -40;
-    const bow = [40, 34.5, 29, 23.5, 18, 12.5].map((r, i) => el(`M${-r} ${y}A${r} ${r} 0 0 1 ${r} ${y}`, "none", `stroke="${cols[i]}" stroke-width="5.8"`)).join("") + el(`M-43 ${y}A43 43 0 0 1 43 ${y}`, "none", line(C.pale, 1.8)) + el(`M-9.5 ${y}A9.5 9.5 0 0 1 9.5 ${y}`, "none", line(C.pale, 1.8));
-    return frame(C.navy, "url(#e-peri)", C.gold, A(bow) + D(at(0, -56, cloud(WH, C.pale), 0, 1.12)) + A(at(-91, -91, circ(15, 15, 6, C.gold))) + circ(0, 0, 25, C.cream, P) + ring(12, el(pt(10, 23, 3.2), GO)) + circ(0, 0, 10, C.gold, line(C.ochre, 1.4)) + circ(0, 0, 4, C.maroon)); },
-  gentle: () => { /* lambs, gently led: Isaiah 40:11 */
-    const wool = [[-17, -56], [-15, -66], [-5, -71], [6, -70], [14, -64], [15, -54], [7, -49], [-4, -48], [-13, -50]];
-    const lamb = [[-12], [-5], [6], [12]].map(q => el(`M${q[0]} -50V-37`, "none", line("#5B463A", 4))).join("") + wool.map(q => circ(q[0], q[1], 8.6, C.pale, line("#B9AE97", 1.6))).join("") + el("M-17 -57L-15 -66L-5 -70L6 -70L14 -64L15 -54L7 -49L-13 -49Z", C.pale) + el("M-9 -60C-6 -64 -2 -62 -3 -58M2 -63C5 -66 9 -64 8 -60M0 -54C3 -57 7 -55 6 -52", "none", line("#CBBFA6", 1.6)) + circ(-25, -57, 4.5, C.pale, line("#B9AE97", 1.4)) +
-      el("M15 -72C22 -77 32 -73 34 -66C35 -60 31 -56 26 -58C20 -59 14 -63 15 -72Z", "#6B5446", line(C.pale, 1.4)) + el("M17 -70C12 -72 8 -69 8 -65C13 -64 17 -66 19 -69Z", "#5B463A", line(C.pale, 1)) + circ(25, -67.5, 1.7, C.pale) + circ(16, -74, 5, C.pale, line("#B9AE97", 1.2));
-    return frame(C.forest, "url(#v-mint)", C.pale, tri(C.forest, mini(5, 11, RO, C.gold)) + circ(0, 0, 38, "#4E8A6C", P) + ring(24, el(pt(33, 43, 2.4), "#4E8A6C")) + A(lamb) + D(at(0, -56, mini(5, 9.5, C.rose, C.gold)) + el("M0 -36V-47", "none", line(C.forest, 2.2))) + ring(8, at(0, -27, mini(5, 5.2, C.pale, C.gold))) + sc(.82, lotus(GO, RE))); },
-  control: () => { /* the bridle: James 3:2 */
-    const head = el("M-20 -24C-26 -42 -22 -66 -8 -77L-7 -89L1 -79C8 -78 13 -73 17 -66L31 -51C34 -47 32 -41 27 -40C22 -39 18 -42 14 -46C9 -47 6 -46 4 -43C5 -36 10 -30 16 -24Z", "url(#e-horn)", P) + el("M-7 -88C-16 -82 -28 -66 -28 -50C-29 -40 -27 -31 -22 -24L-14 -28C-19 -38 -18 -62 -4 -76Z", "#3E2010", line(C.pale, 1.3)) + el("M-24 -46L-17 -44M-23 -58L-15 -54M-17 -69L-10 -64M-23 -35L-17 -34", "none", line("#8A5A2B", 1.6));
-    const bridle = el("M-4 -77L8 -45M21 -62L15 -46M17 -48C8 -38 -6 -32 -17 -31M5 -58L19 -64", "none", line(C.gold, 3)) + circ(17, -48, 3.6, C.red, p1) + circ(6, -57, 2.6, C.red, line(C.pale, 1)) + circ(9, -69, 2, C.pale) + circ(28, -45.5, 1.4, C.pale);
-    return frame(C.wine, "url(#e-sage)", C.gold, quart(C.maroon, C.gold) + D(leaf(26, 66, 8) + at(0, -68, mini(5, 9, RE))) + A(at(-2, -3, head + bridle, 0, .95)) + circ(0, 0, 25, C.maroon, line(C.gold, 2)) + sc(.8, heart8(GO, C.maroon, C.gold))); },
-  grace: () => { /* the fountain that anyone may drink from freely: Revelation 21:6 */
-    const W = "#D8F0F0", jet = both(el("M0 -46C1 -72 11 -88 22 -84C32 -80 33 -64 32 -52", "none", line(W, 3.6)) + el("M0 -46C1 -62 7 -72 13 -70C19 -67 20 -58 19 -48", "none", line("#8FD0D0", 3.2)) + circ(32, -46, 2.4, W) + circ(19, -42.5, 2, "#8FD0D0")) + el("M0 -46V-80", "none", line(C.pale, 3.6)) + circ(0, -86, 3, C.pale);
-    const bowl = el("M-24 -44H24C22 -33 12 -30 5 -29L7 -20H-7L-5 -29C-12 -30 -22 -33 -24 -44Z", GO, P) + el("M-26 -47H26V-42H-26Z", C.gold, p1);
-    return frame(C.rose, "url(#v-plum)", C.gold, tri(C.rose, mini(4, 11, C.pale, C.maroon)) + A(jet + bowl) + D(leaf(24, 48, 6, TE) + at(0, -57, mini(5, 10, RO))) + circ(0, 0, 23, "url(#e-sea)", line(C.gold, 2.4)) + circ(0, 0, 16, "none", line(W, 1.3)) + sc(.55, lotus(WH, RO))); },
-  mercy: () => { /* his mercies are new every morning: Lamentations 3:22-23 */
-    const s = at(0, -33, fan(7, el(pt(35, 58, 4.6), C.gold, line(C.pale, 1.4)), 0, 27) + el("M-31 0A31 31 0 0 1 31 0Z", GO, P) + el("M-21 0A21 21 0 0 1 21 0", "none", line(C.ochre, 2)) + el("M-11 0A11 11 0 0 1 11 0Z", OR));
-    return frame(C.orange, "url(#v-dawn)", C.pale, tri(C.orange, mini(4, 11, C.gold, C.maroon)) + A(s) + circ(0, 0, 39, GR, P) + ring(12, el("M-9 -34C-5 -40 5 -40 9 -34", "none", line("#A9CDB2", 1.8))) + ring(8, leaf(17, 32, 4.5, "#7FB394"), 22.5) + sc(.84, heart8(RO, C.gold, C.maroon))); },
-  forgive: () => { /* scarlet made white as snow: Isaiah 1:18 */
-    const arm = (L, w) => el(`M0 0V${-L}` + [.42, .62, .82].map((q, i) => { const y = -L * q, b = L * [.3, .27, .17][i]; return `M0 ${f(y)}L${f(b * .82)} ${f(y - b * .58)}M0 ${f(y)}L${f(-b * .82)} ${f(y - b * .58)}`; }).join(""), "none", line(C.pale, w));
-    const small = ring(6, arm(15, 2.2)) + circ(0, 0, 2.2, C.gold);
-    return frame(C.wine, "url(#v-scarlet)", C.pale, ring(6, arm(82, 5)) + ring(6, el("M0 -22L10 -34L0 -46L-10 -34Z", "url(#v-scarlet)", line(C.pale, 3)) + el(pt(27, 41, 3.6), RO), 0) + ring(6, el(pt(12, 34, 5), RO, p1), 30) + ring(6, circ(0, -58, 3, C.gold), 30) + circ(0, 0, 13, C.pale) + sc(.5, heart8(RE, C.gold, C.maroon)) + D(at(0, -106, small))); },
-  truth: () => { /* the truth shall make you free: John 8:32. Swallows fly out through an open ring */
-    const bird = both(el("M1 -2L15 27L4 14L0 8Z", NA, p1) + el("M2 -14C14 -22 32 -20 44 1C32 -6 18 -5 4 3Z", NA, P) + el("M12 -13C22 -14 30 -10 36 -4", "none", line(C.peri, 1.6))) + el("M0 -30C6 -28 8 -18 6.5 -6C5.5 2 3 8 0 12C-3 8 -5.5 2 -6.5 -6C-8 -18 -6 -28 0 -30Z", NA, P) + el("M0 -14C3.5 -10 3.5 0 0 6C-3.5 0 -3.5 -10 0 -14Z", WH) + el("M-4.5 -21C-2 -17 2 -17 4.5 -21C3 -27 -3 -27 -4.5 -21Z", C.red) + el("M-2 -29.5L0 -36L2 -29.5Z", C.orange);
-    return frame(C.navy, "url(#e-sand)", C.pale, tri(C.navy, mini(4, 11, C.aqua, C.gold)) + circ(0, 0, 55, "none", line(C.ochre, 3.4) + ' stroke-dasharray="1 7"') + A(at(0, -55, bird, 72, .86)) + ring(8, leaf(14, 30, 5), 22.5) + sc(.8, hub12(MA, C.gold))); },
-  holy: () => { /* white lilies, long a church sign of purity; 1 Peter 1:16 */
-    const lily = el("M0 -22V-46", "none", line("#9CC3A6", 3)) + both(el("M0 -38C6 -48 9 -58 16 -66C22 -73 31 -74 33 -66C27 -67 23 -62 20 -54C16 -44 9 -38 0 -36Z", WH, line("#A9BC9C", 1.6))) + el("M0 -34C-12 -42 -13 -62 0 -84C13 -62 12 -42 0 -34Z", WH, line("#A9BC9C", 1.6)) + el("M0 -42V-72", "none", line("#D6D9B4", 1.8)) + both(el("M2 -60C5 -68 7 -74 11 -78", "none", line(C.ochre, 1.6)) + at(11.5, -79, el("M-1.6 -4C2 -4 3 3 0 4C-3 3 -3 -3 -1.6 -4Z", C.orange), 30));
-    return frame(C.gold, "url(#e-crown2)", C.pale, A(at(-91, -91, circ(16, 16, 6.5, C.gold))) + D(leaf(18, 78, 9.5, "#7FB394") + both(at(0, -34, el(pt(0, 30, 5.5), "#7FB394", p1), 42))) + A(lily) + sc(.86, heart8(GO, C.maroon, C.gold))); },
-  justice: () => { /* righteousness as a mighty stream: Amos 5:24 */
-    const edge = "C12 -26 6 -34 13 -40C22 -47 13 -55 20 -61C29 -68 21 -76 29 -82C33 -86 32 -90 32 -96";
-    const mir = edge.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => -x + " " + y);
-    const st = el("M10 -18" + edge + "H0V-18Z", "url(#v-sky)") + el("M-10 -18" + mir + "H0V-18Z", "url(#v-sky)") + el("M10 -18" + edge + "M-10 -18" + mir, "none", line(C.pale, 3)) +
-      [[-36, 8], [-50, 11], [-65, 15], [-81, 19]].map(([y, w]) => el(`M${-w} ${y}C${-w * .6} ${y - 8} ${-w * .3} ${y - 8} 0 ${y}C${w * .3} ${y - 8} ${w * .6} ${y - 8} ${w} ${y}`, "none", line(C.pale, 2.6))).join("");
-    return frame(C.teal, "url(#v-mint)", C.pale, `<g clip-path="url(#v-in)">${A(st)}</g>` + D(leaf(26, 62, 8) + both(at(0, -40, el(pt(0, 26, 6), GR, p1), 48)) + at(0, -74, mini(6, 15, GO, C.maroon))) + circ(0, 0, 27, C.navy, line(C.pale, 3)) + heart8(GO, C.maroon, C.gold)); },
-  humble: () => { /* flowers that bow their heads; 1 Peter 5:6 */
-    const bell = (c, s) => sc(s, el("M0 -2C7 -2 10 5 10 13C10 17 13 19 15 23C10 24 8 21 5 25C3 22 -3 22 -5 25C-8 21 -10 24 -15 23C-13 19 -10 17 -10 13C-10 5 -7 -2 0 -2Z", c, line(C.pale, 1.6)) + el("M-4 5V15M4 5V15", "none", line("#C9B8E4", 1.6)) + circ(0, 26, 2.6, C.gold));
-    const m = both(el("M0 -20C0 -52 4 -80 20 -80C30 -80 32 -72 31 -64", "none", line(C.forest, 3)) + at(31, -64, bell("url(#v-plum)", 1))) + el("M0 -20V-60", "none", line(C.forest, 3)) + at(0, -54, mini(5, 8.5, GO, C.maroon));
-    return frame("#5B4A8A", C.cream, C.gold, spray(GR, 36, 8) + D(leaf(18, 46, 8)) + A(m) + sc(.86, heart8(GO, C.maroon, C.gold))); },
-  service: () => { /* the basin and the towel: John 13:14 */
-    const towel = el("M-19 -36C-17 -50 -21 -64 -19 -80H19C21 -64 17 -50 19 -36Z", WH, P) + el("M-19 -72H19M-19.5 -67H19.500M-18.5 -49H18.5", "none", line(C.red, 3)) + el("M-7 -80C-8 -66 -5 -52 -7 -38M7 -80C6 -66 9 -52 7 -38", "none", line("#D9CDB4", 1.6)) + [-16, -9.5, -3, 3, 9.5, 16].map(x => el(`M${x} -81V-87`, "none", line(C.pale, 2.2))).join("");
-    return frame(C.aqua, "url(#e-brick)", C.pale, tri(C.navy, mini(4, 11, C.aqua, C.gold)) + D(leaf(38, 76, 7, TE) + both(at(0, -50, el(pt(0, 22, 5.5), TE, p1), 58)) + at(0, -56, mini(5, 9.5, GO, C.maroon))) + A(towel) + circ(0, 0, 39, GO, line(C.ochre, 1.6)) + ring(24, circ(0, -35, 1.7, C.maroon)) + circ(0, 0, 31, "url(#e-sea)", P) + ring(8, el("M-8 -22C-4 -26 4 -26 8 -22", "none", line("#E4F6F4", 1.8))) + sc(.72, lotus(WH, RO))); },
-  sacrifice: () => { /* the crown of thorns: Ephesians 5:2 */
-    const wind = (ph, c, w) => { let d = ""; for (let i = 0; i <= 120; i++) { const t = i * Math.PI / 60, r = 57 + 6.5 * Math.sin(8 * t + ph); d += (i ? "L" : "M") + f(r * Math.sin(t)) + " " + f(-r * Math.cos(t)); } return el(d + "Z", "none", line(C.pale, w + 3)) + el(d + "Z", "none", line(c, w)); };
-    const th = (r, a, s) => `<g transform="rotate(${a})">${at(0, -r, el("M-4.5 2C-2 -4 -1 -10 4 -17C4 -9 5 -3 5 2Z", "#5E3212", line(C.pale, 1)), s < 0 ? 180 : 0)}</g>`;
-    let t = ""; for (let i = 0; i < 16; i++) { t += th(62, i * 22.5 + 6, 1); t += th(51, i * 22.5 + 16, -1); }
-    return frame(C.red, "url(#e-creamg)", C.maroon, quart(MA, C.gold, 30) + t + wind(0, "#8A5A2B", 5.5) + wind(2.1, "#6B3F1A", 5) + wind(4.2, "#A8713C", 4.5) + ring(4, at(0, -57, rose(13)), 45) + ring(8, el(pt(22, 38, 5), GR, p1), 22.5) + ring(8, el(rd(5, 29, 8.5), RE, P)) + ring(8, el(rd(4, 20, 6), RO, p1), 22.5) + circ(0, 0, 8, C.gold, P)); },
-  obey: () => { /* Noah built the ark as God commanded: Genesis 6:22 */
-    const ark = el("M-17 -58V-69H17V-58Z", "url(#v-loaf)", P) + el("M-22 -69L-12 -81H12L22 -69Z", RE, P) + el("M-10.5 -66H-4.500V-60.500H-10.500ZM4.5 -66H10.500V-60.500H4.500Z", C.wine) + el("M-36 -61C-30 -57 -20 -57 0 -57C20 -57 30 -57 36 -61C35 -46 27 -36 18 -34H-18C-27 -36 -35 -46 -36 -61Z", "url(#e-horn)", P) + el("M-32 -50C-18 -47 18 -47 32 -50M-26 -42C-14 -40 14 -40 26 -42", "none", line("#F0C48A", 1.6));
-    const sea = r => { let d = ""; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, b = a + Math.PI / 8, m = a + Math.PI / 16; d += (i ? "" : `M${f(r * Math.sin(a))} ${f(-r * Math.cos(a))}`) + `Q${f((r + 9) * Math.sin(m))} ${f(-(r + 9) * Math.cos(m))} ${f(r * Math.sin(b))} ${f(-r * Math.cos(b))}`; } return d + "Z"; };
-    return frame(C.gold, "url(#e-turq)", C.navy, tri(C.navy, star(8, 11, 5, C.gold, "")) + D(at(0, -62, drop(17))) + A(at(0, -3, ark)) + el(sea(36), "#2F8C97", P) + `<g transform="rotate(11.25)">${el(sea(28), "#27336A", P)}</g>` + el(sea(18), "#2F8C97", P) + sc(.5, heart8(GO, C.maroon, C.gold))); },
-  courage: () => { /* David's sling and five smooth stones: 1 Samuel 17:40 */
-    const st = s => sc(s, el("M-10 1C-11 -7 -4 -10 2 -9.500C10 -9 11 -2 10 3C8 9 -5 10 -8 7C-10 5 -10 3 -10 1Z", "url(#v-stone)", line(C.pale, 1.4)));
-    const sl = both(el("M2 -18C20 -30 30 -44 24 -62", "none", line(C.ochre, 5.4)) + el("M2 -18C20 -30 30 -44 24 -62", "none", line(C.gold, 3) + ' stroke-dasharray="4 3.5"')) + at(0, -73, st(1.25)) + el("M-28 -68C-20 -44 20 -44 28 -68C16 -58 -16 -58 -28 -68Z", "#A8622C", P) + el("M-20 -60C-10 -51 10 -51 20 -60", "none", line("#F0C48A", 1.6));
-    return frame(BROWN, "url(#e-mar)", C.gold, quart(C.gold, C.maroon, 30) + D(leaf(22, 60, 8) + both(at(0, -40, el(pt(0, 22, 5), GR, p1), 55)) + at(0, -66, mini(5, 10, RO))) + A(sl) + circ(0, 0, 25, C.wine, line(C.gold, 2.2)) + st(1.7)); },
-  wisdom: () => { /* more precious than rubies: Proverbs 3:15 */
-    const gem = s => sc(s, el("M-13 -24H13L24 -13V13L13 24H-13L-24 13V-13Z", "#8E1429", line(C.gold, 4)) + el("M-13 -24H13L8 -13H-8Z", "#F08B86") + el("M-24 -13L-13 -24L-8 -13L-13 -8Z", "#D9466A") + el("M24 -13L13 -24L8 -13L13 -8Z", "#D23A44") + el("M-8 -13H8L13 -8V8L8 13H-8L-13 8V-8Z", "#C22F3B", line("#F6B7B0", 1.2)) + el("M-24 13V-13L-13 -8V8Z", "#B3213A") + el("M-13 24H13L8 13H-8Z", "#6B0F22") + el("M-8 -9H3L-9 3Z", "#F6B7B0"));
-    const set = at(0, -58, ring(8, circ(0, -28, 3.2, "url(#e-pearl)"), 22.5) + gem(.86));
-    return frame(C.gold, "url(#e-cobalt)", C.pale, D(el("M0 -20C-10 -34 -10 -48 0 -60C10 -48 10 -34 0 -20Z", GO, line(C.ochre, 1.2)) + both(el("M2 -44C16 -46 24 -58 18 -68C13 -74 6 -68 10 -63", "none", line(C.gold, 3.2))) + circ(0, -74, 6, "url(#e-emer)", p1)) + A(set) + sc(.78, gem(.8)) + ring(12, circ(0, -26, 2.3, "url(#e-pearl)"))); },
-  prayer: () => { /* the windows opened to pray, as on a Peranakan shophouse: Daniel 6:10 */
-    const lou = "#2F8C97", sh = el("M15 -36L31 -32V-70L15 -74Z", lou, P) + [-67, -61.5, -56, -50.5, -45, -39.5].map(y => el(`M18 ${y - 1}L28.5 ${y + 1.6}`, "none", line("#CFEDEB", 1.7))).join("");
-    const win = both(sh) + el("M-15 -34V-72A15 15 0 0 1 15 -72V-34Z", GO, line(C.pale, 3)) + el("M0 -46L4 -58L12 -72M0 -46L-4 -58L-12 -72M0 -46V-80M0 -46L10 -56M0 -46L-10 -56", "none", line("#FFF6D6", 1.8)) + el("M-19 -34H19V-28H-19Z", RO, P) + el("M-19 -73A19 19 0 0 1 19 -73", "none", line(RO.replace(/.*/, C.rose), 3.4));
-    return frame(C.peri, "url(#e-dusk)", C.gold, A(at(-74, -74, star(8, 11, 4.5, C.gold, ""))) + D(at(0, -62, star(4, 13, 3.6, C.gold, "")) + at(0, -40, star(4, 6, 2, C.pale, ""))) + A(at(0, -2, win, 0, .95)) + circ(0, 0, 21, C.maroon, line(C.gold, 2)) + sc(.76, heart8(RO, C.gold, C.maroon))); },
-  worship: () => { /* palm branches before the Lamb: Revelation 7:9 */
-    let fr = ""; for (let i = 0; i < 9; i++) { const y = -28 - i * 5.6, L = [15, 21, 25, 27, 27, 25, 22, 18, 13][i]; fr += both(at(0, y, el(pt(0, L, 3.7), i % 2 ? "#5E9478" : C.forest, line(C.pale, 1)), 56 - i * 3.5)); }
-    const palm = fr + at(0, -73, el(pt(0, 14, 3.7), C.forest, line(C.pale, 1))) + el("M0 -14V-76", "none", line("#CFE0A8", 2.2));
-    return frame(C.maroon, "url(#e-sand)", C.pale, A(palm) + D(sc(.98, palm)) + ring(8, at(0, -84, circ(0, 0, 4, C.red, p1)), 22.5) + circ(0, 0, 20, C.maroon, P) + sc(.7, heart8(GO, C.red, C.gold))); },
-  thanks: () => { /* the first of the harvest, given back with thanks: Deuteronomy 26:10 */
-    let sk = ""; for (let i = -3; i <= 3; i++) sk += `M${i * 9 - 16} -32L${i * 9 + 16} -64M${i * 9 + 16} -32L${i * 9 - 16} -64`;
-    const body = "M0 -28C15 -28 18 -38 17 -48C16 -60 10 -66 0 -66C-10 -66 -16 -60 -17 -48C-18 -38 -15 -28 0 -28Z";
-    const pine = el("M0 -62C-6 -70 -14 -74 -19 -72C-14 -80 -7 -78 -4 -75C-6 -82 -3 -88 0 -91C3 -88 6 -82 4 -75C7 -78 14 -80 19 -72C14 -74 6 -70 0 -62Z", GR, p1) + el(body, "url(#v-pine)", P) + `<g clip-path="url(#v-pc)">${el(sk, "none", line("#A8641A", 1.5))}</g>` + el(body, "none", P);
-    return frame(C.orange, C.cream, C.maroon, spray(GR, 38, 8.5) + D(leaf(18, 58, 9) + both(at(0, -34, el(pt(0, 26, 6), GR, p1), 50)) + at(0, -60, mini(5, 12, RE))) + A(pine) + sc(.96, heart8(RE, C.gold, C.maroon))); },
-  caring: () => { /* the hen and her chicks: Matthew 23:37 */
-    const hen = el("M-22 -58C-30 -62 -36 -72 -33 -80C-28 -78 -27 -76 -26 -73C-26 -80 -22 -83 -18 -84C-17 -77 -14 -70 -8 -66C-2 -63 4 -66 6 -72C8 -80 14 -85 21 -82C26 -80 27 -75 26 -71C25 -60 24 -46 12 -40H-10C-18 -42 -23 -50 -22 -58Z", "url(#v-hen)", P) + el("M11 -83C9 -90 14 -91 15 -87C17 -92 22 -90 21 -86C25 -88 27 -84 24 -81Z", C.red, line(C.pale, 1.1)) + el("M26 -76L34 -73L26 -70Z", C.gold, line(C.pale, 1)) + el("M24 -69C28 -68 28 -62 25 -62C22 -62 22 -67 24 -69Z", C.red) + circ(20, -76, 1.9, C.pale) + el("M-15 -58C-10 -64 4 -62 10 -56C6 -46 -8 -44 -15 -58Z", "#F0B45A", line(C.pale, 1.4)) + el("M-9 -56C-4 -52 0 -52 5 -54M-5 -51C-2 -49 1 -49 3 -50", "none", line("#8E2A1C", 1.6));
-    const chick = both("") + circ(0, 0, 6.5, C.gold, line(C.ochre, 1.2)) + circ(5, -7, 4.6, C.gold, line(C.ochre, 1.2)) + el("M9 -8L13 -6.500L9 -5Z", C.orange) + circ(6, -8, 1.1, C.ink || "#3A1420") + el("M-4 -1C-1 3 3 2 4 -1", "none", line(C.ochre, 1.3));
-    return frame(C.red, "url(#e-turq)", C.pale, tri(C.maroon, mini(5, 11, C.gold, C.red)) + circ(0, 0, 37, "#5E9478", P) + ring(20, el(pt(31, 42, 2.6), "#5E9478"), 9) + A(at(0, 2, hen)) + D(at(-3, -46, chick, 0, 1.15)) + ring(8, at(0, -27, mini(5, 5, C.pale, C.gold))) + sc(.8, lotus(RE, GO))); },
-  giving: () => { /* the boy's five loaves and two fishes: John 6:9 */
-    const loaf = (x, y, r) => at(x, y, el("M-12 5C-14 -4 -7 -9 0 -9C7 -9 14 -4 12 5C6 8 -6 8 -12 5Z", "url(#v-loaf)", p1) + el("M-5 -6L-3 1M1 -7L3 0", "none", line("#FBE6BE", 1.7)), r);
-    const bas = loaf(-13, -61, -14) + loaf(13, -61, 14) + loaf(0, -69, 0) + el("M-27 -57H27L20 -29H-20Z", "#B98242", P) + el("M-25 -50H25M-23 -43H23M-21.5 -36H21.5", "none", line("#7A4A1E", 1.8)) + el("M-16 -57L-13 -29M-5.5 -57L-4.5 -29M5.5 -57L4.5 -29M16 -57L13 -29", "none", line("#F0CE96", 1.8)) + el("M-29 -60H29V-54H-29Z", "#D9A760", p1);
-    const fish = el("M-20 0C-12 -11 6 -12 17 0C6 12 -12 11 -20 0Z", WH, line(C.navy, 1.8)) + el("M-18 0L-29 -8C-27 -3 -27 3 -29 8Z", TE, line(C.navy, 1.6)) + circ(9, -2, 1.8, C.navy) + el("M3 -7C0 -3 0 3 3 7M-4 -6C-7 -2 -7 2 -4 6", "none", line(C.navy, 1.4));
-    return frame(C.gold, "url(#e-crown2)", C.pale, A(at(-91, -91, circ(15, 15, 6, C.gold))) + A(bas) + D(at(0, -56, fish, 0, .86) + el(pt(22, 42, 5), "#7FB394", p1)) + circ(0, 0, 21, C.cream, P) + sc(.74, heart8(RE, C.gold, C.maroon))); },
-  unity: () => { /* knit together in love: Colossians 2:2. Four ribbons woven into one cloth */
-    const cols = ["#B3213A", C.gold, "#2F8C97", C.forest], ed = ["#F2A7A2", "#FFF3C4", "#CFEDEB", "#BFD9C4"], X = [-63, -21, 21, 63], w = 15.5;
-    const strip = (i, a, b) => el(`M${X[i] - w} ${a}H${X[i] + w}V${b}H${X[i] - w}Z`, cols[i]) + el(`M${X[i] - w} ${a}V${b}M${X[i] + w} ${a}V${b}`, "none", `stroke="${C.pale}" stroke-width="2.2"`) + el(`M${X[i] - 9} ${a}V${b}M${X[i] + 9} ${a}V${b}`, "none", `stroke="${ed[i]}" stroke-width="1.8"`);
-    let s = X.map((x, i) => strip(i, -90, 90)).join("") + `<g transform="rotate(90)">${X.map((x, i) => strip(i, -90, 90)).join("")}</g>`;
-    /* over and under: where the sum of the places is even the upright ribbon comes back on top */
-    X.forEach((x, i) => X.forEach((y, j) => { if ((i + j) % 2 === 0) s += strip(i, y - w - 1.1, y + w + 1.1); }));
-    X.forEach((x, i) => X.forEach((y, j) => { s += at(x, y, (i + j) % 2 ? heart(.36, C.pale) : mini(5, 6.5, C.pale, C.maroon)); }));
-    return frame(C.ochre, C.wine, C.pale, s); },
-  mission: () => { /* fishers of men: Matthew 4:19 */
-    let n = ""; for (let i = -7; i <= 7; i++) n += `M${i * 21 - 91} -91L${i * 21 + 91} 91M${i * 21 + 91} -91L${i * 21 - 91} 91`;
-    const fish = (a, b) => el("M0 -84C13 -74 15 -56 4 -42L0 -36L-4 -42C-15 -56 -13 -74 0 -84Z", a, P) + el("M0 -40L-12 -26C-5 -29 5 -29 12 -26Z", b, P) + el("M-9.5 -66C-5 -61 5 -61 9.5 -66M-10.5 -58C-5 -53 5 -53 10.5 -58M-8.5 -50C-4 -46 4 -46 8.5 -50", "none", line(C.pale, 1.5)) + both(circ(5, -72, 1.9, C.navy, line(C.pale, 1.2)) + el("M11 -62L20 -55L10 -52Z", b, p1));
-    return frame(C.teal, "url(#e-cobalt)", C.pale, `<g clip-path="url(#v-in)">${el(n, "none", line("#8FA2D6", 1.7))}</g>` + quart(C.teal, C.gold, 34) + A(fish(OR, C.gold)) + `<g transform="rotate(45) scale(.8)">${A(fish(TE, C.aqua))}</g>` + circ(0, 0, 18, C.maroon, P) + sc(.66, heart8(GO, C.red, C.gold))); },
-  trinity: () => { /* three equal rings, linked so that none can be taken away, and one light: Matthew 28:19 */
-    const R = 34, d = 26, T = Math.PI * 2 / 3, cs = [0, 1, 2].map(i => [d * Math.sin(i * T), -d * Math.cos(i * T)]);
-    const arc = (i, a, b) => { const [x, y] = cs[i], q = t => f(x + R * Math.sin(t)) + " " + f(y - R * Math.cos(t)); return `M${q(a)}A${R} ${R} 0 ${b - a > Math.PI ? 1 : 0} 1 ${q(b)}`; };
-    const edge = d => el(d, "none", `stroke="${C.wine}" stroke-width="12.5"`), band = d => el(d, "none", `stroke="${C.gold}" stroke-width="9"`) + el(d, "none", `stroke="#FFF3C4" stroke-width="1.8"`);
-    const full = i => { const [x, y] = cs[i]; return `M${f(x)} ${f(y - R)}A${R} ${R} 0 1 1 ${f(x - .01)} ${f(y - R)}Z`; };
-    /* each ring passes over the next one and under the one before, all the way round */
-    let s = [0, 1, 2].map(i => edge(full(i)) + band(full(i))).join("");
-    const X = (i, j) => { const [x1, y1] = cs[i], [x2, y2] = cs[j], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), h = Math.sqrt(R * R - L * L / 4); return [1, -1].map(k => [mx + k * h * -dy / L, my + k * h * dx / L]); };
-    const ang = (i, p) => Math.atan2(p[0] - cs[i][0], -(p[1] - cs[i][1]));
-    [[0, 1], [1, 2], [2, 0]].forEach(([i, j]) => X(i, j).forEach(p => { const a = ang(i, p); s += edge(arc(i, a - .27, a + .27)) + band(arc(i, a - .36, a + .36)); }));
-    const foil = r => { let o = ""; for (let i = 0; i < 3; i++) { const a = i * T; o += circ(38 * Math.sin(a), -38 * Math.cos(a), r, C.gold); } return o; };
-    return frame(C.gold, "url(#v-plum)", C.pale, ring(24, el(pt(40, 118, 3.4), "#F0CF6A", 'opacity=".5"')).replace(/^/, '<g clip-path="url(#v-in)">') + "</g>" + A(at(-91, -91, el("M0 0H30A30 30 0 0 1 0 30Z", C.gold) + ring(3, el(rd(0, 9, 4.5), C.maroon), 0).replace(/^/, '<g transform="translate(11 11) rotate(-45)">') + "</g>")) + foil(47.5) + foil(45.5).split(C.gold).join(C.maroon) + circ(0, 0, 30, C.maroon) + s + circ(0, 0, 9, C.pale) + ring(12, el(pt(6, 14, 1.8), C.pale))); }
+  /* Matthew 28:19 */
+  trinity(t) { cream(t); palm(t, "plum", "sage", { s: .86 });
+    t.cell(circle(100, 100, 90), "plum", { line: 2.6, h: 1.1, r: [20, 92] }); t.cell(foil(3, 33, 41.5), "cream", { h: -1, line: 2.2, r: [0, 90] }); t.glow(100, 100, 60, .7, "#F6DC94"); t.ln(circle(100, 100, 83), GL, 1.2, .75);
+    times(3, a => t.cell(at(leaf(-49, -78, 7.4, .52, .25, .45), a), "gold", { line: 1.5, r: [48, 82], flow: "out" }), 60);
+    const R = 29, C = [0, 1, 2].map(i => pt(100, 100, 18.6, -90 + i * 120)), w = 8.4, band = sh => { [["#5E3806", w + 1.6], ["#C08F2A", w], ["#EED27E", w * .56], ["#A87419", w * .16]].forEach(q => t.ln(sh, q[0], g.r1(q[1]))); };
+    C.forEach(c => band(circle(c[0], c[1], R)));
+    const X = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), h = Math.sqrt(R * R - L * L / 4), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return [[m[0] - dy / L * h, m[1] + dx / L * h], [m[0] + dy / L * h, m[1] - dx / L * h]]; }, over = (c, p) => { const a = Math.atan2(p[1] - c[1], p[0] - c[0]) / D; band(lineArc(c[0], c[1], R, a - 16, a + 16)); };
+    [[0, 1], [1, 2], [2, 0]].forEach(([i, j]) => { const [p, q] = X(C[i], C[j]); over(C[i], p); over(C[j], q); }); },
+  /* four hearts, from the church's own tile */
+  love(t) { cream(t); quarter(t, "peony", 34, "rose", "blood", "sage");
+    t.cell(foil(4, 40, 48), "wine", { line: 2.4, h: 1, r: [10, 92], flow: "out" }); t.ln(foil(4, 40, 42.5), GL, 1.1, .8);
+    times(4, a => t.cell(at(leaf(-10, -50, 6, .6, .3, .5), a), "sage", { r: [10, 54], flow: "out" }), 45);
+    times(4, a => { t.cell(at(mv(sc(heart(1), 1.42, 1.5), 0, -46), a), "blood", { line: 2, h: 1.2, r: [16, 74], flow: "out" }); t.ln(at(mv(sc(heart(1), .92, .98), 0, -47), a), "#F3C9B8", 1.2, .9); });
+    t.cell(circle(100, 100, 11), "gold", { line: 1.8, r: [0, 11], flow: "out" }); },
+  /* Isaiah 35:1, the desert shall blossom as the rose */
+  joy(t) { cream(t); times(4, a => { [-24, 24].forEach(z => lf(t, ...pt(100, 100, 62, a - 90 + z * .5), a + z, 44, 11, z > 0 ? "jade" : "green")); lf(t, ...pt(100, 100, 60, a - 90), a, 40, 9, "sage"); }, 45);
+    F.peony(t, 100, 100, 80, "rose", "blood"); times(8, a => t.fill(circle(...pt(100, 100, 21, a), 2), "gold"), 11); corners((x, y) => t.cell(circle(x, y, 13), "gold", { c: [x, y], r: [0, 13], flow: "out" })); },
+  /* Genesis 8:11: the church's doves, and the olive branch */
+  peace(t) { cream(t); palm(t, "aqua", "teal", { s: .72 });
+    t.cell(circle(100, 100, 84), "aqua", { line: 2.6, h: 1, r: [0, 100], flow: "out" }); t.ln(circle(100, 100, 77), LT, 1.1, .8);
+    const st = smooth([[100, 170], [98, 140], [101, 110], [100, 60]]); t.ln(st, "#1C5141", 2.4); [[64, 6], [80, 34], [80, -34], [100, 40], [100, -40], [121, 44], [121, -44], [142, 48], [142, -48], [158, 56], [158, -56]].forEach(q => lf(t, 100, q[0], q[1], q[0] < 70 ? 24 : 26, 6.4, q[1] > 0 ? "green" : "jade"));
+    [0, 1].forEach(m => { const S = z => m ? mirror(z) : z, C = { line: 1.7, h: .8, c: [100, 100], r: [10, 80], flow: "out" };
+      t.cell(S(path([84, 78], [[77, 74, 72, 76, 69, 82], [64, 92, 52, 96, 42, 108], [36, 116, 30, 126, 22, 130], [32, 137, 44, 136, 52, 130], [66, 130, 78, 118, 80, 102], [81, 95, 82, 89, 86, 86], [90, 85, 93, 85, 95, 84], [92, 80, 88, 79, 84, 78]])), "cream", C);
+      [[0, "cream"], [1, "cream"], [2, "ivory"]].forEach(([i, h]) => t.cell(S(blade([[70 - i * 2, 96 + i * 5], [56 - i * 5, 84 + i * 6], [38 - i * 2, 66 + i * 15], [30 - i * 1, 56 + i * 22]], u => 6.4 * Math.pow(1 - Math.pow(u, 3), .7) + .2)), h, C)); }); },
+  /* Luke 8:15, bring forth fruit with patience: seed that grows slowly */
+  patience(t) { cream(t); palm(t, "honey", "sage", { s: .7 });
+    t.cell(ngon(4, 98, 0), "sage", { line: 2.4, h: .8, r: [0, 100], flow: "out" }); t.ln(ngon(4, 90, 0), LT, 1.1, .85);
+    times(4, a => { t.ln(at([{ m: [0, -16], s: [line([0, -16], [0, -54])], open: true }], a), "#1C5141", 3); [-1, 1].forEach(z => { bent(t, ...pt(100, 100, 40, a - 90), a + z * 34, 30, 7, z * 26, "green"); bent(t, ...pt(100, 100, 24, a - 90), a + z * 52, 20, 5, z * 20, "jade"); }); t.cell(at(leaf(-50, -80, 7.4, .5, .3, .5), a), "gold", { r: [50, 82], flow: "out" }); });
+    t.cell(circle(100, 100, 18), "bronze", { line: 2, r: [0, 18], flow: "out" }); t.cell(at(leaf(-11, 11, 6, .5, .4, .5), 0), "gold", { r: [0, 11], flow: "out" }); },
+  /* Luke 10:34: oil and wine */
+  kindness(t) { cream(t, { r: [30, 150] }); palm(t, "green", "sage", { s: .9 });
+    t.cell(foil(4, 50, 44.5), "green", { h: 1, line: 2, r: [10, 96], flow: "out" }); t.cell(foil(4, 50, 37.5), "wine", { h: -1, line: 2, r: [0, 90], shine: .4 });
+    times(4, a => { t.cell(at(drop(-15, -83, 20.5), a), "gold", { h: 1.2, line: 1.9, r: [14, 86] }); t.ln(at(drop(-34, -76, 11.5), a), LT, 1.5, .9); }); times(4, a => t.cell(at(leaf(-15, -47, 6, .6), a), "cream", { h: .8, line: 1.1, r: [14, 60], flow: "out" }), 45);
+    t.cell(circle(100, 100, 12), "green", { line: 1.9, r: [0, 13], flow: "out" }); t.cell(circle(100, 100, 5), "gold", { line: 1, r: [0, 5], flow: "out" }); },
+  /* Psalm 34:8, taste and see that the LORD is good: the honeycomb */
+  goodness(t) { cream(t); palm(t, "honey", "gold", { s: .66 });
+    t.cell(ngon(6, 92, 0), "honey", { line: 2.6, h: 1, r: [0, 96], flow: "out" });
+    const s = 26, w = s * Math.sqrt(3); for (let q = -2; q <= 2; q++) for (let r = -2; r <= 2; r++) { if (Math.abs(q + r) > 1 && Math.abs(q) + Math.abs(r) > 1 || Math.abs(q) > 1 || Math.abs(r) > 1) continue; const x = 100 + s * 1.5 * q, y = 100 + w * (r + q / 2); t.cell(ngon(6, s - 2.6, 0, x, y), q || r ? "gold" : "cream", { line: 1.8, h: -.9, c: [100, 100], r: [0, 78], flow: q || r ? "out" : "in" }); t.ln(ngon(6, s - 9, 0, x, y), q || r ? "#FBF3DD" : "#C08F2A", 1, .7); }
+    F.blossom(t, 100, 100, 13, "rose", "wine"); },
+  /* Genesis 9:16, the bow of the everlasting covenant: its arcs close into rings across four tiles */
+  faithful(t) { t.ground("cream", { r: [0, 120], flow: "out" });
+    corners((x, y) => [[97, "plum"], [83, "teal"], [69, "jade"], [55, "gold"], [41, "rose"], [27, "wine"]].forEach((q, i) => t.cell(circle(x, y, q[0]), q[1], { c: [x, y], r: [q[0] - 16, q[0]], line: 1.8, h: .7, flow: "in" })));
+    corners((x, y) => t.cell(circle(x, y, 13), "cream", { c: [x, y], r: [0, 13], flow: "out" }));
+    t.cell(star(4, 40, 17, -90), "cream", { line: 2, h: .9, r: [0, 40], flow: "out" }); times(4, a => t.cell(at(leaf(-5, -30, 5.4, .45), a), "gold", { r: [0, 30], flow: "out" })); t.cell(circle(100, 100, 7), "wine", { r: [0, 7], flow: "out" }); },
+  /* Isaiah 42:3, a bruised reed shall he not break */
+  gentle(t) { cream(t); palm(t, "sage", "aqua", { s: .8 }); t.cell(oval(100, 100, 72, 88), "aqua", { line: 2.4, h: .9, r: [0, 95], flow: "out" }); t.ln(oval(100, 100, 66, 82), LT, 1.1, .8);
+    [0, 1].forEach(m => { const S = z => m ? mirror(z) : z; [[[100, 172], [88, 120], [66, 78], [48, 74]], [[100, 172], [93, 110], [80, 60], [64, 48]]].forEach((c, i) => { t.ln(S(smooth(spline(c, 8))), "#1C5141", 2.6); const e = c[3]; t.cell(S(mv(rot(oval(0, 0, 4.6, 14), i ? 28 : 66), e[0] - (i ? -1 : -2), e[1] + (i ? 2 : 4))), "bronze", { c: e, r: [0, 14], flow: "out" }); });
+      [[90, 150, -44, 52, -34], [94, 128, -30, 48, -30], [97, 158, -16, 74, -14]].forEach(q => t.cell(S(blade([[q[0], q[1]], pt(q[0], q[1], q[3] * .5, q[2] - 90 + q[4] * .2), pt(q[0], q[1], q[3], q[2] - 90 + q[4])], u => 5.6 * Math.pow(Math.sin(Math.PI * (.1 + .9 * u)), .8) + .1, 6)), "green", { c: [100, 170], r: [10, 100], flow: "out", line: 1.3 })); });
+    t.cell(path([88, 150], [[95, 154, 105, 154, 112, 150], [113, 161], [105, 165, 95, 165, 87, 161]]), "gold", { c: [100, 157], r: [0, 14], flow: "out" }); },
+  /* Psalm 141:3, keep the door of my lips: a closed pair of carved doors */
+  control(t) { cream(t); palm(t, "teal", "sage", { s: .62 }); t.cell(rect(35, 22, 130, 156), "teal", { line: 2.6, h: 1, r: [20, 110], flow: "out" });
+    [[42, "a"], [102, "b"]].forEach(([x]) => { t.cell(rect(x, 29, 56, 142), "jade", { line: 1.6, h: .7, r: [0, 100], flow: "out" });
+      t.cell(rect(x + 7, 36, 42, 50), "cream", { line: 1.4, h: -.6, c: [x + 28, 61], r: [0, 40] }); t.cell(rect(x + 7, 93, 42, 71), "cream", { line: 1.4, h: -.6, c: [x + 28, 128], r: [0, 45] });
+      F.mum(t, x + 28, 61, 18, "rose", "wine"); [0, 1].forEach(m => { const S = z => m ? g.T(z, [-1, 0, 0, 1, 2 * x + 56, 0]) : z; t.cell(S(leaf(0, -30, 6.5, .5).map(o => o).length ? mv(rot(leaf(0, -30, 6.5, .5), 24), x + 28, 156) : []), "green", { c: [x + 28, 156], r: [0, 40], flow: "out", line: 1.2 }); t.cell(S(mv(rot(leaf(0, -20, 5, .5), 64), x + 28, 156)), "jade", { c: [x + 28, 156], r: [0, 40], flow: "out", line: 1.2 }); }); F.lotus(t, x + 28, 116, 15, "rose", "cream"); });
+    t.cell(rect(97.5, 25, 5, 150), "gold", { line: 1.2, h: .5 }); [[92, 0], [108, 0]].forEach(q => { t.cell(ring(q[0], 91, 3.2, 6.4), "gold", { line: 1, h: .4, c: [q[0], 91], r: [0, 7], flow: "out" }); }); },
+  /* Revelation 21:6, the fountain of the water of life freely */
+  grace(t) { cream(t); palm(t, "aqua", "sage", { s: .78 }); t.cell(circle(100, 100, 88), "teal", { line: 2.6, h: 1, r: [0, 96], flow: "out" }); t.ln(circle(100, 100, 81), GL, 1.1, .8);
+    [0, 1].forEach(m => { const S = z => m ? mirror(z) : z; [[78, 46, 26, 128, 6.6], [84, 38, 46, 134, 6.4], [90, 32, 66, 132, 6]].forEach((q, i) => t.cell(S(blade([[100, 118], [98 - i * .5, 60 + i * 4], [q[0], q[1] + 6], [q[2] + 12 - i * 3, q[1] + 30], [q[2] + 8, q[3]]], u => q[4] * (.55 + .5 * u) * Math.pow(1 - Math.pow(u, 8), .6) + .1, 12)), i % 2 ? "cream" : "aqua", { c: [100, 60], r: [0, 90], line: 1.4, h: .7 })); });
+    t.cell(mv(drop(20, 60, 8), 100, 0), "cream", { c: [100, 50], r: [0, 40], flow: "out" });
+    t.cell(path([38, 130], [[60, 124, 140, 124, 162, 130], [156, 152, 132, 164, 100, 164], [68, 164, 44, 152, 38, 130]]), "gold", { line: 2, h: 1, c: [100, 130], r: [0, 66], flow: "out" }); t.cell(oval(100, 131, 54, 6.4), "aqua", { h: -.5, line: 1.4, c: [100, 131], r: [0, 54] }); [-36, -18, 0, 18, 36].forEach(x => t.cell(mv(petal(0, 18, 7), 100 + x, 158 - Math.abs(x) * .22), "honey", { c: [100, 150], r: [0, 40], flow: "out", line: 1.1, h: .4 })); },
+  /* Lamentations 3:23, new every morning: the sunrise */
+  mercy(t) { cream(t); const c = [100, 132]; t.cell(dome(100, 86, 18, 182), "rose", { line: 2.6, h: 1, c, r: [30, 120], flow: "out" });
+    t.inside(dome(100, 84, 20, 180), () => { for (let i = 0; i < 13; i++) { const a = -180 + i * 15; t.cell(at(leaf(-44, i % 2 ? -88 : -106, i % 2 ? 5.6 : 8, .55, .3, .5), a + 90, ...c), i % 2 ? "cream" : "gold", { c, r: [40, 106], flow: "out", line: 1.4, h: .7 }); }
+      t.cell(circle(c[0], c[1], 40), "gold", { line: 2.2, h: 1, c, r: [0, 40], flow: "out" }); t.ln(circle(c[0], c[1], 32), LT, 1.2, .8); times(24, a => t.fill(circle(...pt(...c, 36, a), 1.2), "#80500C"));
+      [[134, "jade"], [149, "green"], [164, "teal"]].forEach(q => t.cell(path([10, q[0]], [[40, q[0] - 11, 70, q[0] - 11, 100, q[0]], [130, q[0] + 11, 160, q[0] + 11, 190, q[0]], [190, 200], [10, 200]]), q[1], { line: 1.7, h: .8, c: [100, 130], r: [0, 95], flow: "out" })); });
+    corners((x, y) => { if (y) return; lf(t, x, y, x ? 225 : 135, 34, 7, "sage"); [-34, 34].forEach(z => lf(t, x, y, (x ? 225 : 135) + z, 28, 6, "rose")); t.cell(circle(x, y, 10), "gold", { c: [x, y], r: [0, 10], flow: "out" }); }); },
+  /* Isaiah 1:18, scarlet become white as snow */
+  forgive(t) { cream(t); palm(t, "blood", "rose", { s: .8 }); t.cell(foil(6, 56, 38, 100, 100, -90), "blood", { line: 2.6, h: 1.1, r: [0, 96], flow: "out" }); t.ln(foil(6, 56, 32, 100, 100, -90), "#F3C9B8", 1.1, .8);
+    times(6, a => { t.cell(at(blade([[0, -8], [0, -40], [0, -78]], u => 3.6 * (1 - u * .35)), a), "cream", { r: [0, 80], flow: "out", line: 1.1, h: .5 }); [[34, 24, 4.2], [52, 19, 3.8], [66, 12, 3]].forEach(q => [-1, 1].forEach(z => t.cell(at(mv(rot(leaf(0, -q[1], q[2], .6, .3, .5), z * 56), 0, -q[0]), a), "cream", { r: [0, 80], flow: "out", line: 1, h: .4 }))); }, 30);
+    t.cell(ngon(6, 20, 30), "cream", { line: 1.6, r: [0, 20], flow: "out" }); times(6, a => t.cell(at(leaf(-3, -14, 3.2, .6), a), "rose", { line: .9, h: .3, r: [0, 16] }), 30); },
+  /* Hebrews 6:19, an anchor of the soul, with the church's eight-pointed star */
+  hope(t) { cream(t); corners((x, y) => { t.cell(circle(x, y, 40), "gold", { c: [x, y], r: [0, 40], line: 2, flow: "out" }); t.cell(star(8, 34, 15, 0, x, y), "cream", { c: [x, y], r: [0, 34], line: 1.4 }); t.cell(circle(x, y, 9), "wine", { c: [x, y], r: [0, 9], flow: "out" }); });
+    times(4, a => { t.cell(at(path([-4.6, -14], [[-4.6, -30], [-17, -30], [-17, -37], [-4.6, -37], [-5.6, -76], [-14, -75, -21, -69, -24, -60], [-34, -52], [-36, -70], [-27, -84, -14, -93, 0, -96], [14, -93, 27, -84, 36, -70], [34, -52], [24, -60], [21, -69, 14, -75, 5.6, -76], [4.6, -37], [17, -37], [17, -30], [4.6, -30], [4.6, -14]]), a), "cobalt", { line: 1.9, h: .9, r: [10, 98], flow: "out" }); });
+    t.cell(ring(100, 100, 14, 24), "cobalt", { line: 1.8, r: [12, 24], flow: "out" }); times(4, a => t.cell(at(leaf(-22, -50, 7, .5), a), "sage", { r: [20, 54], flow: "out" }), 45); t.cell(star(8, 13, 5.6, 0), "gold", { line: 1.2, r: [0, 13], flow: "out" }); },
+  /* Revelation 22:2, leaves for the healing of the nations, twelve manner of fruits */
+  healing(t) { cream(t); palm(t, "green", "jade", { s: .7 }); t.cell(ring(100, 100, 60, 92), "sage", { line: 2.4, h: .8, r: [58, 94], flow: "out" });
+    times(12, a => { [-1, 1].forEach(z => t.cell(at(mv(rot(leaf(0, -23, 5.6, .5), 62 * z), 0, -75), a), z > 0 ? "green" : "jade", { r: [60, 92], flow: "out", line: 1.2, h: .5 })); }); times(12, a => t.cell(circle(...pt(100, 100, 76, a - 90), 6.6), "blood", { c: pt(100, 100, 76, a - 90), r: [0, 7], flow: "out", line: 1.2, h: .5 }), 15);
+    times(4, a => { t.cell(at(leaf(-4, -54, 15, .55, .3, .5), a), "green", { line: 1.8, h: 1, r: [0, 56], flow: "out" }); t.ln(at([{ m: [0, -10], s: [line([0, -10], [0, -47])], open: true }], a), LT, 1.1, .8); [16, 25, 34].forEach(y => [-1, 1].forEach(z => t.ln(at([{ m: [0, -y], s: [line([0, -y], [z * 9, -y - 7])], open: true }], a), LT, .8, .7))); }); times(4, a => t.cell(at(leaf(-6, -38, 8, .6), a), "jade", { r: [0, 40], flow: "out", line: 1.4 }), 45); t.cell(circle(100, 100, 9), "gold", { r: [0, 9], flow: "out" }); },
+  /* Proverbs 6:23, the commandment is a lamp */
+  light(t) { cream(t); palm(t, "gold", "wine", { s: .74 }); t.cell(circle(100, 100, 88), "night", { line: 2.6, h: 1.1, r: [0, 92], flow: "out" }); t.glow(100, 100, 86, .75, "#F2B84A"); t.ln(circle(100, 100, 81), GL, 1.2, .8);
+    times(16, a => t.cell(at(leaf(-44, -76, 2.8, .4), a), "gold", { line: .9, h: .4, r: [40, 78], flow: "out" }), 11.25);
+    times(8, a => { t.cell(at(mv(flame(38, 9.5, .35), 0, -22), a), "blood", { line: 1.5, h: .8, r: [14, 62], flow: "in" }); t.cell(at(mv(flame(23, 5, .3), 0, -23), a), "gold", { line: 1, h: .4, r: [14, 50], flow: "out" }); }); t.cell(circle(100, 100, 17), "cream", { line: 1.8, r: [0, 17], flow: "out" }); times(8, a => t.cell(at(leaf(-3, -12.6, 3, .6), a), "gold", { line: .8, h: .3, r: [0, 14], flow: "out" })); },
+  /* 1 Timothy 3:15, the pillar and ground of the truth */
+  truth(t) { cream(t); palm(t, "wine", "sage", { s: .72 }); t.cell(circle(100, 100, 88), "night", { line: 2.6, h: 1.1, r: [0, 96], flow: "out" }); t.ln(circle(100, 100, 81), GL, 1.2, .8); t.glow(100, 92, 74, .7, "#F6DC94");
+    [0, 1].forEach(m => { const S = q => m ? mirror(q) : q; [[136, 160, 34], [128, 128, 26], [140, 96, 18]].forEach((q, i) => [-1, 1].forEach(z => t.cell(S(mv(rot(leaf(0, -27, 6.4, .5), 12 + z * 34), q[0], q[1])), z > 0 ? "sage" : "jade", { c: [130, 160], r: [0, 70], flow: "out", line: 1.3, h: .6 }))); t.ln(S([{ m: [126, 172], s: [[130, 146, 126, 120, 142, 82]], open: true }]), "#C08F2A", 1.8); t.cell(S(mv(leaf(0, -20, 5, .5), 142, 84)), "sage", { c: [142, 80], r: [0, 24], flow: "out", line: 1.3, h: .5 }); });
+    t.cell(rect(82, 62, 36, 92), "ivory", { line: 2, h: 1.1, c: [94, 100], r: [0, 70] }); [89, 96.3, 103.7, 111].forEach(x => t.ln([{ m: [x, 66], s: [line([x, 66], [x, 150])], open: true }], "#C7A867", 1.3, .85)); t.cell(rect(74, 153, 52, 9), "gold", { line: 1.6, h: .6, c: [100, 156], r: [0, 34], flow: "out" }); t.cell(rect(66, 162, 68, 9), "honey", { line: 1.6, h: .6, c: [100, 166], r: [0, 40], flow: "out" });
+    [-54, 54, -28, 28, 0].forEach(a => t.cell(mv(rot(petal(0, 31, 9), a), 100, 64), a % 54 ? "honey" : "gold", { c: [100, 64], r: [0, 34], flow: "out", line: 1.5, h: .7 })); t.cell(rect(78, 59, 44, 8), "wine", { line: 1.4, h: .5, c: [100, 63], r: [0, 26], flow: "out" }); },
+  /* 2 Timothy 3:16 */
+  word(t) { cream(t); palm(t, "wine", "sage", { s: .74 }); t.cell(circle(100, 100, 89), "green", { line: 2.6, h: 1.1, r: [0, 96], flow: "out" }); t.ln(circle(100, 100, 82), GL, 1.2, .8); t.glow(100, 92, 78, .6, "#F6DC94");
+    for (let i = 0; i < 11; i++) { const a = -75 + i * 15; t.cell(at(leaf(-42, i % 2 ? -66 : -76, 3.6, .5), a, 100, 104), "gold", { c: [100, 104], r: [40, 78], flow: "out", line: 1, h: .4 }); }
+    [0, 1].forEach(m => { const S = z => m ? mirror(z) : z; t.cell(S(path([100, 84], [[84, 70, 58, 68, 33, 76], [33, 146], [58, 138, 84, 140, 100, 154]])), "wine", { line: 1.8, h: .8, c: [100, 110], r: [0, 80], flow: "out" });
+      t.cell(S(path([100, 78], [[86, 64, 62, 62, 39, 70], [39, 138], [62, 130, 86, 132, 100, 146]])), "cream", { line: 1.8, h: .9, c: [100, 110], r: [0, 76], flow: "in" });
+      for (let i = 0; i < 6; i++) { const y = 82 + i * 9; t.ln(S([{ m: [48, y - 1], s: [[62, y - 5, 78, y - 4, 92, y + 4]], open: true }]), "#8A6420", 1.5, .75); } });
+    t.ln([{ m: [100, 78], s: [line([100, 78], [100, 146])], open: true }], "#C08F2A", 2); t.cell(path([96, 140], [[104, 140], [106, 172], [100, 165], [94, 172]]), "blood", { line: 1.2, h: .5, c: [100, 150], r: [0, 24], flow: "out" }); },
+  /* white lilies, long a church sign of purity */
+  holy(t) { cream(t); t.cell(circle(100, 100, 88), "green", { line: 2.6, h: 1.1, r: [0, 96], flow: "out" }); t.ln(circle(100, 100, 81), GL, 1.1, .75); palm(t, "sage", "aqua", { s: .72 }); times(4, a => { [-1, 1].forEach(z => lf(t, ...pt(100, 100, 40, a - 90), a + z * 24, 32, 6, z > 0 ? "sage" : "jade")); });
+    times(4, a => { [-1, 1].forEach(z => t.cell(at(blade([[0, -14], [z * 6, -44], [z * 18, -64], [z * 34, -60]], u => 7.6 * Math.pow(Math.sin(Math.PI * (.12 + .88 * u)), .7) + .1), a), "cream", { r: [0, 86], flow: "out", line: 1.5, h: .8 })); t.cell(at(leaf(-12, -82, 11, .62, .25, .45), a), "cream", { r: [0, 86], flow: "out", line: 1.6, h: .9 }); t.ln(at([{ m: [0, -24], s: [line([0, -24], [0, -68])], open: true }], a), "#C7A867", 1, .9); [-1, 0, 1].forEach(z => t.fill(at(mv(oval(0, 0, 1.7, 3.6), z * 5, -46 - (z ? 0 : 7)), a), "gold")); }, 45);
+    t.cell(circle(100, 100, 13), "gold", { r: [0, 13], flow: "out", line: 1.8 }); times(4, a => t.cell(at(leaf(-2, -10, 2.8, .6), a), "cream", { line: .8, h: .3, r: [0, 10] })); },
+  /* Amos 5:24, judgment run down as waters: the stream goes on into the next tile */
+  justice(t) { t.ground("teal", { r: [0, 140], flow: "out" });
+    const H = ["cream", "aqua", "teal", "aqua", "cream", "jade", "teal", "aqua"]; for (let i = -2; i < 9; i++) { const x = i * 25; t.cell(path([x, -4], [[x + 26, 30, x + 26, 66, x, 100], [x - 26, 134, x - 26, 170, x, 204], [x + 25, 204], [x - 1, 170, x - 1, 134, x + 25, 100], [x + 51, 66, x + 51, 30, x + 25, -4]]), H[(i + 8) % 4], { line: 1.8, h: .9, c: [100, 100], r: [0, 130], flow: "out" }); if ((i + 8) % 4 === 0) t.ln([{ m: [x + 12, -4], s: [[x + 38, 30, x + 38, 66, x + 12, 100], [x - 14, 134, x - 14, 170, x + 12, 204]], open: true }], "#4E9FA0", 1.3, .8); }
+    t.cell(circle(100, 100, 43), "gold", { line: 2.2, h: 1, r: [0, 44], flow: "out" }); t.cell(circle(100, 100, 35), "wine", { line: 1.8, h: -.9, r: [0, 36], flow: "out" });
+    const s = (a, z) => { t.cell(blade([[100, 100], [100 + z * 14, 92], [100 + z * 27, 104]].map(p => p), 1.4, 6), "gold", { line: .7, h: 0 }); }; t.cell(rect(97.6, 78, 4.8, 42), "gold", { line: 1, h: .4, r: [0, 30], flow: "out" }); t.cell(path([74, 86], [[82, 80, 92, 82, 100, 84], [108, 82, 118, 80, 126, 86], [118, 85, 108, 88, 100, 88], [92, 88, 82, 85, 74, 86]]), "gold", { line: 1, h: .4, r: [0, 30], flow: "out" });
+    [[77, 86], [123, 86]].forEach(p => { t.ln([{ m: p, s: [line(p, [p[0] - 9, 106])], open: true }, { m: p, s: [line(p, [p[0] + 9, 106])], open: true }], "#EED27E", 1); t.cell(path([p[0] - 11, 106], [[p[0] + 11, 106], [p[0] + 9, 115, p[0] - 9, 115, p[0] - 11, 106]]), "gold", { line: 1, h: .4, c: [p[0], 108], r: [0, 12], flow: "out" }); }); t.cell(path([88, 124], [[92, 118, 108, 118, 112, 124]]), "gold", { line: 1, h: .4, r: [0, 30], flow: "out" }); },
+  /* the lily of the valley, Song of Solomon 2:1: flowers that bow their heads */
+  humble(t) { cream(t); palm(t, "jade", "sage", { s: .7 }); t.cell(arch(100, 74, 12, 100, 186), "jade", { line: 2.6, h: 1, c: [100, 110], r: [0, 110], flow: "out" }); t.ln(arch(100, 68, 20, 101, 180), LT, 1.1, .8);
+    [0, 1].forEach(m => { const S = z => m ? mirror(z) : z; t.cell(S(blade([[98, 178], [74, 140], [62, 96], [72, 52]], u => 13 * Math.pow(Math.sin(Math.PI * (.08 + .92 * u)), .8) + .1)), "green", { c: [100, 178], r: [0, 130], flow: "out", line: 1.6, h: 1 }); t.ln(S(smooth(spline([[97, 174], [76, 138], [65, 98], [71, 62]], 6))), LT, 1, .6); });
+    [0, 1].forEach(m => { const S = z => m ? mirror(z) : z, C = spline([[100, 174], [100, 112], [90, 66], [58, 58]], 24); t.ln(S(smooth(C.filter((_, i) => i % 3 === 0))), "#EADDBD", 2.4); });
+    const bell = (x, y, s, r) => { const c = [x, y + 8 * s]; t.cell(mv(rot(sc(path([-3, 0], [[-9, 2, -10, 12, -12, 19], [-8, 17, -6, 21, -4, 21], [-2, 18, 2, 18, 4, 21], [6, 21, 8, 17, 12, 19], [10, 12, 9, 2, 3, 0]]), s), r), x, y), "cream", { c, r: [0, 18 * s], flow: "out", line: 1.3, h: .7 }); };
+    [[58, 60, 1.05, 6], [73, 62, .92, 4], [86, 74, .8, 0]].forEach(b => { bell(...b); bell(200 - b[0], b[1], b[2], -b[3]); }); bell(100, 96, 1.15, 0); t.ln([{ m: [100, 100], s: [line([100, 100], [100, 90])], open: true }], "#EADDBD", 2); },
+  /* John 13:5, the water in the bason, seen from above */
+  service(t) { cream(t); palm(t, "aqua", "rose", { s: .74 }); t.cell(foil(8, 68, 29, 100, 100, -90), "ivory", { line: 2.4, h: 1.2, r: [50, 97], flow: "in" }); times(8, a => { F.blossom(t, ...pt(100, 100, 80, a), 9.4, "rose", "wine"); [-1, 1].forEach(z => lf(t, ...pt(100, 100, 80, a + z * 7.5), a + 90 + z * 90, 9, 2.6, "jade")); }, 0);
+    [[62, "teal"], [51, "aqua"], [40, "teal"], [29, "aqua"], [18, "teal"]].forEach((q, i) => t.cell(foil(8, q[0] * .8, q[0] * .335, 100, 100, i % 2 ? -67.5 : -90), q[1], { line: 1.6, h: i ? .7 : -1.1, r: [0, 64], flow: "out" })); t.cell(circle(100, 100, 7), "cream", { r: [0, 7], flow: "out", line: 1.2 }); },
+  /* John 19:2: the crown of thorns on the cross */
+  sacrifice(t) { cream(t); palm(t, "wine", "sage", { s: .86 }); const X = 100, Y = 82, w = 11.5, e = 19;
+    t.cell(path([X - w, Y - w], [[X - w, 32], [X - w, 26, X - e + 2, 23, X - e, 17], [X + e, 17], [X + e - 2, 23, X + w, 26, X + w, 32], [X + w, Y - w], [152, Y - w], [158, Y - w, 161, Y - e + 2, 167, Y - e], [167, Y + e], [161, Y + e - 2, 158, Y + w, 152, Y + w], [X + w, Y + w], [X + w, 166], [X + w, 172, X + e - 2, 175, X + e, 181], [X - e, 181], [X - e + 2, 175, X - w, 172, X - w, 166], [X - w, Y + w], [48, Y + w], [42, Y + w, 39, Y + e - 2, 33, Y + e], [33, Y - e], [39, Y - e + 2, 42, Y - w, 48, Y - w]]), "wine", { h: 1, line: 2.2, c: [X, Y], r: [0, 105], flow: "out" });
+    t.ln([{ m: [X, 25], s: [line([X, 25], [X, 173])], open: true }, { m: [41, Y], s: [line([41, Y], [159, Y])], open: true }], GL, 1.8, .9);
+    const n = 6, R = 43, A = 5.2, pw = 5, f = (ph, u) => pt(X, Y, R + A * Math.sin(n * u * 2 * Math.PI + ph), u * 360 - 90), th = path([-3, 0], [[-2.6, -5, -1, -12, 4.4, -20], [2.4, -10, 2.6, -4, 3.2, 0]]);
+    times(18, (a, i) => t.cell(at(mv(i % 2 ? th : flip(th), 0, -R - 3), a, X, Y), "bronze", { line: 1.1, h: .4, c: [X, Y], r: [40, 66] }), 10);
+    const cord = grow => { [[0, "#F3E8CC", pw + 1.8], [1, "#2A150A", pw], [2, "#55331A", pw - 2]].forEach(q => t.ln(grow(q[0]), q[1], q[2])); }, all = [];
+    [0, 1, 2].forEach(s => { const ph = s * 2 * Math.PI / 3; for (let i = 0; i < n * 2; i++) { const u0 = (i * Math.PI - ph) / (2 * Math.PI * n), u1 = u0 + 1 / (2 * n), m = (u0 + u1) / 2; all.push([0, ph, u0, m], [1, ph, m, u1]); } });
+    [0, 1].forEach(z => all.filter(q => q[0] === z).forEach(q => cord(e2 => { const x = z ? [0, .004, .008][e2] : .002; return smooth([0, 1, 2, 3].map(i => f(q[1], q[2] - x + (q[3] - q[2] + 2 * x) * i / 3))); }))); },
+  /* Psalm 119:35, make me to go in the path of thy commandments: one path, laid as in the old church floors */
+  obey(t) { cream(t); palm(t, "honey", "green", { s: .72 }); t.cell(circle(100, 100, 90), "cream", { line: 2.4, h: .8, r: [0, 92] });
+    const n = 5, w = 11.6, R = i => 85 - i * w, W = "#1C5141", gap = i => 5.8 / R(i) / D * 2.1, ax = 90;
+    for (let i = 0; i <= n; i++) { const right = i % 2 === 0; t.ln(right ? lineArc(100, 100, R(i), ax, ax + 360 - gap(i)) : lineArc(100, 100, R(i), ax + gap(i), ax + 360), W, 3.6, 1, 1); }
+    t.ln([{ m: pt(100, 100, R(0), ax), s: [line(pt(100, 100, R(0), ax), pt(100, 100, R(n), ax))], open: true }], W, 3.6, 1, 1);
+    F.lotus(t, 100, 100, 26, "rose", "cream"); },
+  /* Psalm 28:7, my strength and my shield */
+  courage(t) { cream(t); quarter(t, "mum", 24, "gold", "honey", "sage");
+    const sh = (w, y0, y1, dip) => path([100 - w, y0], [[100 - w * .62, y0 + dip * .3, 100 - w * .28, y0 + dip * .1, 100, y0 - dip], [100 + w * .28, y0 + dip * .1, 100 + w * .62, y0 + dip * .3, 100 + w, y0], [100 + w * 1.03, y0 + (y1 - y0) * .46, 100 + w * .74, y0 + (y1 - y0) * .76, 100, y1], [100 - w * .74, y0 + (y1 - y0) * .76, 100 - w * 1.03, y0 + (y1 - y0) * .46, 100 - w, y0]]);
+    [0, 1].forEach(m => { const S = z => m ? mirror(z) : z, C = spline([[104, 188], [139, 172], [163, 134], [168, 84]], 40); t.ln(S(smooth(C.filter((_, i) => i % 5 === 0))), "#5E7362", 1.8); [5, 12, 19, 26, 33].forEach(i => { const c = C[i], q = C[i + 1], A = Math.atan2(q[1] - c[1], q[0] - c[0]) / D + 90; [34, -34].forEach(z => t.cell(S(mv(rot(leaf(-1, -25, 6, .52, .25, .5), A + z), c[0], c[1])), z > 0 ? "sage" : "green", { line: 1.3, h: .6, r: [60, 110], flow: "out" })); }); t.cell(S(mv(rot(leaf(0, -25, 6, .52, .25, .5), 2), 168, 85)), "sage", { line: 1.3, h: .6, r: [60, 110], flow: "out" }); });
+    t.cell(sh(53, 30, 170, 8), "gold", { h: .8, line: 2.2, r: [20, 100], flow: "out" }); t.cell(sh(45.5, 38, 158, 6.5), "wine", { h: 1, line: 2, c: [100, 88], r: [0, 74], flow: "out" }); t.ln(sh(40, 43.5, 149, 5.6), GL, 1.1, .8);
+    F.peony(t, 100, 88, 31, "gold", "cream"); [-1, 1].forEach(z => lf(t, 100 + z * 5, 118, z * 158, 22, 5, "sage")); lf(t, 100, 119, 180, 24, 5, "jade"); },
+  /* Proverbs 3:15, more precious than rubies */
+  wisdom(t) { cream(t); palm(t, "rose", "plum", { s: .7 }); t.cell(foil(8, 66, 30, 100, 100, -67.5), "gold", { line: 2.4, h: 1, r: [30, 97], flow: "in" }); times(8, a => { t.pearl(...pt(100, 100, 80, a), 8.2, "cream"); t.cell(at(leaf(-62, -88, 3.6, .5), a + 90), "plum", { r: [60, 90], line: 1, h: .4 }); }, 22.5);
+    t.cell(circle(100, 100, 64), "plum", { line: 2, h: -1, r: [0, 66], flow: "out" }); times(24, a => t.pearl(...pt(100, 100, 57.5, a), 2.6, "cream"));
+    t.cell(ngon(8, 50, 22.5), "blood", { line: 2.2, h: .4, r: [0, 50], flow: "out" }); const Q = (r, a) => pt(100, 100, r, a); times(8, (a, i) => { t.cell(poly([Q(48.6, a - 22.5), Q(48.6, a + 22.5), Q(28, a + 22.5), Q(28, a - 22.5)]), i < 2 || i > 6 ? "wine" : i > 3 && i < 7 ? "rose" : "blood", { line: 1, h: .2, lc: "#E8B3B2", r: [0, 60], flow: "out" }); }, 0); t.cell(ngon(8, 28, 22.5), "blood", { line: 1.2, lc: "#F3D9CE", h: .5, c: [90, 88], r: [0, 40], flow: "out" }); t.fill(poly([Q(22, 202.5), Q(22, 247.5), Q(12, 247.5), Q(12, 202.5)]), "#F9E3DA", .55); },
+  /* the cross */
+  faith(t) { cream(t); quarter(t, "lotus", 33, "rose", "cream", "sage"); const A = path([0, 0], [[-9, -14, -12, -36, -13, -52], [-20, -52, -25, -58, -25, -65], [-25, -73, -19, -78, -13, -78], [-13, -86, -7, -92, 0, -92], [7, -92, 13, -86, 13, -78], [19, -78, 25, -73, 25, -65], [25, -58, 20, -52, 13, -52], [12, -36, 9, -14, 0, 0]]);
+    const all = []; times(4, a => all.push(a)); t.cell(circle(100, 100, 22), "green", { line: 0, h: 0, r: [0, 22] }); all.forEach(a => t.cell(at(A, a), "green", { line: 2.2, h: 1.1, r: [0, 94], flow: "out" })); all.forEach(a => { t.ln(at([{ m: [0, -20], s: [line([0, -20], [0, -56])], open: true }], a), GL, 1.8, .95); t.cell(circle(...pt(100, 100, 67, a), 7.4), "gold", { c: pt(100, 100, 67, a), r: [0, 8], flow: "out", line: 1.3, h: .5 }); });
+    times(4, a => t.cell(at(leaf(-14, -46, 7, .55), a), "jade", { r: [10, 48], flow: "out" }), 45); t.cell(circle(100, 100, 19), "gold", { line: 2, r: [0, 19], flow: "out", h: .9 }); t.cell(circle(100, 100, 12), "wine", { line: 1.4, h: -.6, r: [0, 12], flow: "out" }); times(4, a => t.cell(at(leaf(-1, -10, 2.8, .6), a), "cream", { line: .8, h: .3, r: [0, 10] })); },
+  /* Psalm 141:2, let my prayer be set forth before thee as incense */
+  prayer(t) { cream(t); palm(t, "plum", "rose", { s: .7 }); t.cell(arch(100, 76, 10, 98, 188), "plum", { line: 2.6, h: 1, c: [100, 120], r: [0, 115], flow: "out" }); t.ln(arch(100, 70, 18, 99, 182), GL, 1.1, .75); t.glow(100, 132, 60, .5, "#F2B84A");
+    const cl = (x, y, a, L, z, w, h) => { const P = g.curlPts(x, y, a, L, z, 1.7); t.cell(blade(P, u => w * (1 - u * .72) + .4, 18), h, { line: 1.4, h: .7, c: [100, 130], r: [0, 110], flow: "out" }); t.cell(circle(...P[P.length - 1], w * .72), h, { line: 1.2, h: .4, c: P[P.length - 1], r: [0, w], flow: "out" }); };
+    [-1, 1].forEach(z => { cl(100 + z * 3, 128, -90 + z * 22, 92, z, 6, "cream"); cl(100 + z * 2, 96, -90 + z * 20, 70, z, 5.4, "rose"); }); t.cell(at(blade([[0, 0], [3, -26], [-3, -52], [0, -84]], u => 5 * (1 - u) + .5, 10), 0, 100, 128), "cream", { line: 1.4, h: .7, c: [100, 130], r: [0, 110], flow: "out" });
+    t.cell(path([70, 132], [[80, 128, 120, 128, 130, 132], [130, 146, 118, 156, 108, 158], [108, 163, 114, 167, 120, 170], [80, 170], [86, 167, 92, 163, 92, 158], [82, 156, 70, 146, 70, 132]]), "gold", { line: 1.8, h: 1, c: [100, 140], r: [0, 38], flow: "out" }); F.blossom(t, 100, 144, 8, "wine", "gold"); },
+  /* Revelation 7:9, palms in their hands */
+  worship(t) { cream(t); quarter(t, "blossom", 24, "rose", "wine", "sage"); t.cell(circle(100, 100, 82), "sage", { line: 2.4, h: .8, r: [0, 90], flow: "out" }); t.ln(circle(100, 100, 75.5), LT, 1.1, .8);
+    const fr = (x, y, a, L, z, hue, hue2) => { const S = [0, .33, .66, 1].map(u => pt(x, y, L * u, a - 90 + z * 26 * u * u)), C = spline(S, 20); for (let i = 19; i > 1; i--) { const c = C[i], q = C[i - 1], A = Math.atan2(c[1] - q[1], c[0] - q[0]) / D + 90, l = 25 * Math.pow(Math.sin(Math.PI * (.16 + .8 * i / 20)), .7) + 5; [-1, 1].forEach(s => t.cell(mv(rot(leaf(0, -l, 3.5, .45, .25, .5), A + s * (62 - i * 1.6)), ...c), s > 0 ? hue : hue2, { c: [x, y], r: [0, L], flow: "out", line: .9, h: .3 })); } t.ln(smooth(C.filter((_, i) => i % 4 === 0)), "#EED27E", 2.6, 1, 1); };
+    fr(106, 166, 16, 126, .9, "green", "jade"); fr(94, 166, -16, 126, -.9, "jade", "green"); t.cell(circle(100, 164, 13), "gold", { line: 1.8, c: [100, 164], r: [0, 13], flow: "out" }); F.blossom(t, 100, 164, 10, "wine", "gold"); },
+  /* Deuteronomy 26:10, the firstfruits of the land */
+  thanks(t) { cream(t); palm(t, "wine", "honey", { s: .68 }); t.cell(circle(100, 100, 87), "wine", { line: 2.6, h: 1.1, r: [0, 94], flow: "out" }); t.ln(circle(100, 100, 80.5), GL, 1.2, .8);
+    times(8, (a, i) => { const L = i % 2 ? 62 : 76; t.ln(at([{ m: [0, -12], s: [line([0, -12], [0, -L + 26])], open: true }], a), "#EED27E", 1.8); for (let j = 0; j < 4; j++) { const y = -L + 34 - j * 8.6; [-1, 1].forEach(z => t.cell(at(mv(rot(leaf(0, -14, 3.9, .5), z * 28), 0, y), a), "gold", { r: [10, L], flow: "out", line: .9, h: .4 })); } t.cell(at(leaf(-L + 12, -L - 1, 3.6, .5), a), "gold", { r: [10, L], flow: "out", line: .9, h: .4 }); });
+    times(8, a => lf(t, ...pt(100, 100, 16, a - 90), a, 24, 4.4, "sage"), 22.5); F.peony(t, 100, 100, 19, "rose", "cream"); },
+  /* Psalm 91:4: feathers folded round one light */
+  caring(t) { cream(t); palm(t, "sage", "teal", { s: .94 }); t.cell(circle(100, 100, 92), "teal", { line: 2.6, r: [10, 92], h: 1 }); t.cell(circle(100, 100, 40), "gold", { line: 0, h: 0, r: [0, 40], flow: "out" }); t.glow(100, 100, 42, 1, "#FFF6D6");
+    const tier = (n, r0, r2, w, hue, off, o) => times(n, a => { t.cell(at(blade([[0, -r0], [0, -(r0 + r2) / 2], [0, -r2]], x => w * (x < .3 ? .84 + .53 * x : Math.pow(1 - Math.pow((x - .3) / .7, 2.1), .85)) + .1, 8), a), hue, { line: 1.6, r: [r2, r0], h: .9 });
+      const v = o || ["#FBF3DD", .55]; t.fill(at(poly([[-.95, -r0], [.95, -r0], [0, -r2 - 4]]), a), v[0], v[1]); [.25, .45, .62].forEach(q => { const y = -r0 + (r0 - r2) * q; t.fill(at([-1, 1].reduce((m, z) => m.concat(poly([[0, y - .5], [z * w * .74, y - 6], [0, y + .7]])), []), a), v[0], g.r1(v[1] * .7)); }); }, off);
+    tier(12, 89, 17, 17, "cream", 0, ["#A48A52", .6]); tier(12, 89, 41, 18.5, "sage", 15); tier(12, 89, 61, 19.5, "teal", 0); t.cell(ring(100, 100, 84, 92), "teal", { line: 1.8, h: .5, r: [84, 92] }); },
+  /* 2 Corinthians 9:6, he which soweth bountifully: seed, more and more of it */
+  giving(t) { cream(t); palm(t, "gold", "sage", { s: .72 }); t.cell(circle(100, 100, 89), "green", { line: 2.6, h: 1, r: [0, 94], flow: "out" });
+    for (let i = 72; i > 0; i--) { const a = i * 137.508, r = 8.9 * Math.sqrt(i), s = 2.4 + i * .052, c = pt(100, 100, r, a); if (r > 78) continue; t.cell(mv(rot(leaf(s * 1.25, -s * 1.7, s, .4, .3, .6), a + 90), ...c), i > 44 ? "gold" : i > 18 ? "honey" : "cream", { c: [100, 100], r: [0, 80], flow: "out", line: 1, h: .3 }); } t.cell(circle(100, 100, 5), "wine", { r: [0, 5], flow: "out", line: 1 }); },
+  /* Colossians 2:2, knit together in love: the weave goes on across the wall */
+  unity(t) { t.ground("wine", { r: [0, 140], flow: "out" }); const P = [20, 60, 100, 140, 180], w = 25, hx = ["teal", "cream", "gold", "cream", "teal"], hy = ["jade", "gold", "cream", "gold", "jade"], L = (v, a, b, x) => [{ m: v ? [x, a] : [a, x], s: [line(v ? [x, a] : [a, x], v ? [x, b] : [b, x])], open: true }];
+    P.forEach((x, i) => t.band(L(1, -6, 206, x), w, hx[i])); P.forEach((y, j) => t.band(L(0, -6, 206, y), w, hy[j])); P.forEach((x, i) => P.forEach((y, j) => { if ((i + j) % 2) t.band(L(1, y - w / 2 - 4, y + w / 2 + 4, x), w, hx[i]); }));
+    t.cell(circle(100, 100, 25), "wine", { line: 2.2, h: 1, r: [0, 26], flow: "out" }); F.blossom(t, 100, 100, 20, "rose", "wine"); },
+  /* Acts 1:8, unto the uttermost part of the earth: the light of the cross goes out over all the seas */
+  mission(t) { cream(t); palm(t, "teal", "gold", { s: .72 }); const O = circle(100, 100, 88); t.cell(O, "teal", { line: 2.6, h: 1.1, r: [0, 96], flow: "out" }); t.inside(circle(100, 100, 86.6), () => { for (let r = 0; r < 9; r++) for (let c = 0; c < 6; c++) { const x = 4 + c * 38 + (r % 2 ? 19 : 0), y = 34 + r * 19; if (Math.hypot(x - 100, y - 100) < 24) continue; [[19, "teal"], [12.5, "aqua"], [6, "cream"]].forEach(q => t.cell(path([x - q[0], y], [...arcSeg(x, y, q[0], 180, 360), [x - q[0], y]]), q[1], { line: 1.2, h: .4, c: [x, y], r: [0, 20], flow: "out" })); } });
+    times(4, a => t.cell(at(poly([[-4, -30], [4, -30], [a % 90 ? 9 : 13, -86], [a % 90 ? -9 : -13, -86]]), a), a % 90 ? "honey" : "gold", { line: 1.7, h: .8, r: [20, 90], flow: "out" })); t.cell(ring(100, 100, 84, 90), "gold", { line: 1.8, h: .4, r: [80, 92], flow: "out" }); t.cell(circle(100, 100, 38), "wine", { line: 2.2, h: 1, r: [0, 40], flow: "out" }); t.ln(circle(100, 100, 33), GL, 1, .8);
+    t.cell(path([95, 126], [[95, 98], [81, 98], [81, 88], [95, 88], [95, 74], [105, 74], [105, 88], [119, 88], [119, 98], [105, 98], [105, 126]]), "gold", { line: 1.7, h: .9, r: [0, 34], flow: "out" }); }
 };
-const EXTRA = '<clipPath id="v-in"><path d="M-90 -90H90V90H-90Z"/></clipPath><clipPath id="v-pc"><path d="M0 -28C15 -28 18 -38 17 -48C16 -60 10 -66 0 -66C-10 -66 -16 -60 -17 -48C-18 -38 -15 -28 0 -28Z"/></clipPath>';
-return { DEFS: DEFS + EXTRA, art: k => V[k] && V[k](), ids: Object.keys(V) };
-})(typeof self !== "undefined" ? self : {});
-if (typeof module !== "undefined" && module.exports) module.exports = VALUEART;
+const cache = {};
+const art = id => { const t = new Tile("v" + id); V[id](t); return t.art(); };
+const API = { art, ids: Object.keys(V) };
+if (typeof module !== "undefined" && module.exports) module.exports = API; else root.VALUEART = API;
+})(typeof self !== "undefined" ? self : this);

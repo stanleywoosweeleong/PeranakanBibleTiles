@@ -18,9 +18,13 @@ if([...used].some(x=>!all.includes(x)))die('unknown tile');
 if(new Set(Object.values(VT.MORSE)).size!==10)die('morse');
 for(const bad of [['b4'],['b4','b3','c3'],['b4','b3','e3','c3'],['b4','b3','c0','e1'],[],['b4','k42','b3','c1','e1'],['k67','c1'],['c3','e1']])if(VT.decode(bad))die('accepted '+bad);
 /* the four sides of a numeral tile carry the same beads, so quarter turns read the same */
-for(const p of 'bce')for(let d=0;d<10;d++){const s=VT.art(p+d);const sides=s.split(/<g transform="rotate\((?:0|90|180|270)\)">/).slice(1,5).map(x=>x.replace(/<\/g>[^]*?$/,m=>m));if(sides[0]!==sides[1]||sides[1]!==sides[2])die('sides differ '+p+d)}
+/* the marks along all four edges, read back from the finished picture: any way up, each edge spells the numeral */
+const {Resvg}=require('@resvg/resvg-js');for(const p of 'bce')for(let d=0;d<10;d++){const r=new Resvg(VT.tileSVG(p+d),{fitTo:{mode:'width',value:800}}).render(),px=r.pixels,at=(x,y)=>{const i=(Math.round(y*4)*800+Math.round(x*4))*4;return px[i]+px[i+1]+px[i+2]};
+  for(let side=0;side<4;side++){let run=0,out='';const g=at(100,8),spot=u=>{let x=u-100,y=-86.2;for(let k=0;k<side;k++)[x,y]=[-y,x];return at(100+x,100+y)};const back=(()=>{let x=0,y=-95;for(let k=0;k<side;k++)[x,y]=[-y,x];return at(100+x,100+y)})();
+    for(let u=33;u<=167;u+=.25){const on=p==='b'?spot(u)<back-85:spot(u)>back+200;if(on)run+=.25;else{if(run>3)out+=run<11?'.':'-';run=0}}if(out!==VT.MORSE[d])die(p+d+' side '+side+' reads '+out)}}
 if(JSON.stringify(VT.decode(['k43','c3','e1','e6']))!=='{"b":43,"c":3,"v":16,"value":null}')die('book tile alone');
-for(const w of VT.WEAR)if(/<rect/.test(VT.art('w-'+w)))die('clothing must have no frame');
-for(const id of all)if(/NaN|undefined/.test(VT.art(id)))die('drawing '+id);for(const m of new Set(all.map(VT.art).join('').match(/url\(#[^)]+\)/g)))if(!VT.DEFS.includes('id="'+m.slice(5,-1)+'"'))die('missing colour '+m);
+for(const w of VT.WEAR)if(/#(AF7A1E|8F1B29|27448C)/.test(VT.art('w-'+w).split('</linearGradient>')[0].slice(0,900)))die('clothing looks like a number '+w);
+const names=new Set();
+for(const id of all){const x=VT.art(id),ids=[...x.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);if(/NaN|undefined/.test(x))die('drawing '+id);if(new Set(ids).size!==ids.length)die('a name twice in '+id);for(const m of x.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g))if(!ids.includes(m[1]||m[2]))die(id+' borrows '+(m[1]||m[2]));ids.forEach(q=>{if(names.has(q))die(q+' is used by two tiles');names.add(q)})}
 if(all.length!==136||new Set(all.map(VT.art)).size!==136||new Set(all.map(VT.fileName)).size!==136)die('designs '+all.length);
 console.log(`PASS ${n} verses, 3 layouts each, all read back; ${sets.size} different sets; ${min} to ${max} numeral tiles each; ${used.size} of ${all.length} designs used; ${hidden} verses (Psalm 119:100 to 176) show their value tile only in the wall layout; clothing ${JSON.stringify(worn)}`);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Verse Tiles app.  python3 build.py
 
-Inputs:  src/template.html, src/i18n.js, src/meanings.js, src/books.js (the 66 book tiles), src/values.js (the value tiles), src/tiles.js (code + the other artwork), src/match.js (which value fits a verse), src/keypic.js, src/app.js, src/counts.json
+Inputs:  src/template.html, src/i18n.js, src/meanings.js, src/glaze.js (how a glazed tile is drawn), src/ornament.js (flowers and borders), src/numbers.js, src/books.js (books and clothing), src/values.js, src/tiles.js (the code, and laying a set), src/match.js (which value fits a verse), src/keypic.js, src/app.js, src/counts.json
 Outputs: index.html (the app), preview/index.html (same app for a private preview page: no offline worker, says where the real app is)
 The verse text stays in text/*.txt so an app update never downloads it again.
 """
@@ -15,7 +15,7 @@ DESC = "Turn any Bible verse into a set of nine Peranakan-style tiles, and read 
 
 
 def page(preview):
-    links = "" if preview else f"""<meta name="theme-color" content="#7B1831">
+    links = "" if preview else f"""<meta name="theme-color" content="#5E0F1D">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{APP_URL}">
 <meta property="og:site_name" content="Verse Tiles">
@@ -34,7 +34,7 @@ def page(preview):
 <meta name="apple-mobile-web-app-title" content="Verse Tiles">
 """
     search = '<meta name="claude:search" content="A tool that turns any Bible verse into a set of nine Peranakan-style tiles, like a picture code, and reads the tiles back to the verse. Pick a book, chapter and verse, choose a value tile and a layout, and save the picture. Also a tile code maker, scripture mosaic, verse cipher.">\n' if preview else ""
-    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("meanings.js"), src("books.js"), src("values.js"), src("tiles.js"), src("match.js"), src("keypic.js"), src("app.js")])
+    js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};', src("i18n.js"), src("meanings.js"), src("glaze.js"), src("ornament.js"), src("numbers.js"), src("books.js"), src("values.js"), src("tiles.js"), src("match.js"), src("keypic.js"), src("app.js")])
     assert "</script" not in js
     return f"""<!DOCTYPE html>
 <html lang="zh-Hans">

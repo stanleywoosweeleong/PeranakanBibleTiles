@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#F6F0E3",
-  "theme_color": "#7B1831",
+  "theme_color": "#5E0F1D",
   "icons": [
     {"src": "icons/verse-tiles-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/verse-tiles-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

@@ -130,8 +130,9 @@ self.addEventListener("activate", function(e){
 });
 
 /* fetch:
-   - navigations  → the cached app, instantly; network only if nothing is cached
-   - same-origin  → cache first, then network, and cache what comes back
+   - the app      → the cached app, instantly; network only if nothing is cached
+   - its icons, manifest and Bible text → cache first, then network, and kept
+   - anything else in the folder → left alone and never stored
    - cross-origin → left alone (API calls etc. are the page's business)
    Freshness is handled by the "check" message, not here. */
 self.addEventListener("fetch", function(e){
@@ -147,15 +148,15 @@ self.addEventListener("fetch", function(e){
   if (url.pathname.indexOf(SCOPE) !== 0) return;
 
   // Only the app's own address (the folder or index.html; the part after # never
-  // reaches here) is answered with the cached app. Any other page in the folder
-  // goes to the network, with the cache as an offline fallback.
+  // reaches here) is answered with the cached app.
   // Chrome checks offline support by asking for the start address without it being a page
   // visit, so the app's own address is answered with the cached app for any kind of request.
   var isApp = url.pathname === SCOPE || url.pathname === SCOPE + "index.html";
-  if (req.mode === "navigate" && !isApp){
-    e.respondWith(fetch(req).catch(function(){ return fromCache(req).then(function(hit){ return hit || Response.error(); }); }));
-    return;
-  }
+  var isText = url.pathname.indexOf(SCOPE + "text/") === 0;
+  // Anything else in this folder (a test page in a folder of its own, its large files,
+  // the printer files) goes to the network as if this worker were not here, and is never stored.
+  if (!isApp && !isText && !SHELL.some(function(u){ return new URL(u, self.location.href).pathname === url.pathname; })) return;
+
   if (isApp){
     e.respondWith(
       fromCache(INDEX).then(function(hit){
@@ -173,7 +174,7 @@ self.addEventListener("fetch", function(e){
   }
 
   /* verse text: from its own cache, else the network, and keep it */
-  if (url.pathname.indexOf(SCOPE + "text/") === 0){
+  if (isText){
     e.respondWith(caches.open(TEXT_CACHE).then(function(c){
       return c.match(req).then(function(hit){
         return hit || fetch(req).then(function(res){ if (res.status === 200) c.put(req, res.clone()); return res; });

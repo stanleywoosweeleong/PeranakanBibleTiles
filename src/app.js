@@ -52,17 +52,19 @@ function refName(b, c, v) { return (t === T.en && b === 19 ? "Psalm" : names[b -
    Never draw a tile as inline SVG here: colours are looked up by name across the whole page, and iPhones drop them
    when the drawing that holds the name is on a hidden screen. */
 var PICS = {};
-function dataURI(svg, w, h) { return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="' + w + '" height="' + (h || w) + '" ')); }
+/* only the characters that a picture address may not hold are changed: a third shorter than changing them all */
+function coded(svg) { return "data:image/svg+xml;charset=utf-8," + svg.replace(/[%#<>"'&{}|\\^`]|[^\x20-\x7e]/g, encodeURIComponent).replace(/'/g, "%27"); }
+function dataURI(svg, w, h) { return coded(svg.replace("<svg ", '<svg width="' + w + '" height="' + (h || w) + '" ')); }
 function src(id) { return PICS[id] || (PICS[id] = dataURI(id[0] === "f" ? VT.flowerSVG(+id[1]) : VT.tileSVG(id), 240)); }
 function pic(id) { return '<img class="bt" alt="" decoding="async" data-id="' + id + '" src="' + src(id) + '">'; }
 /* several tiles as one picture */
-function setPic(r, o, alt) { var q = sized(VT.setSVG(r, o), r[0].length * 208); return '<img alt="' + esc(alt || "") + '" data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q.svg) + '">'; }
+function setPic(r, o, alt) { var q = sized(VT.setSVG(r, o), r[0].length * 208); return '<img alt="' + esc(alt || "") + '" data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="' + coded(q.svg) + '">'; }
 function bookPic(n) { return pic(VT.bookId(n)); }
 function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
 /* where a long name may break under its picture */
 function soft(s) { return s.replace(/Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)/, "$&\u00ad"); }
 function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; for (var n = from; n <= to; n++) if (!only || only(n)) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
-function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#7B1831" aria-hidden="true">' + s + "</svg>"; }
+function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v); }
 
 function drawMake() {
@@ -178,7 +180,7 @@ $("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) {
 $("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); $("#ref").scrollIntoView({ block: "start" }); } };
 
 /* ---------- reading tiles back ---------- */
-/* One question at a time: the two gold tiles, then the maroon ones, then the blue ones.
+/* One question at a time: the two gold tiles, then the red ones, then the blue ones.
    READ holds the numerals tapped so far, part is the row being asked for (null = all known), PAST is for Undo.
    Only a tile that can still lead to a real verse is taken; any other tap says why not. A row ends by itself when no
    further tile could follow, and otherwise with the "no more" button, because only the wall can tell 1 from 16. */
@@ -297,7 +299,7 @@ function choose(k) {
 /* a flower with its petals numbered */
 function counted(d) {
   var s = "", n = +d, a, r;
-  for (var i = 0; i < n; i++) { a = ((n === 2 || n === 4 ? 45 : 0) + i * 360 / n) * Math.PI / 180; r = n === 1 ? 20 : 39; var x = r * Math.sin(a), y = -r * Math.cos(a); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="#FFFCF5" stroke="#2B1118" stroke-width="1.8"/><text x="' + x.toFixed(1) + '" y="' + (y + 5.6).toFixed(1) + '" font-family="system-ui,-apple-system,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#2B1118">' + (i + 1) + "</text>"; }
+  for (var i = 0; i < n; i++) { a = i * 360 / n * Math.PI / 180; r = 43; var x = r * Math.sin(a), y = -r * Math.cos(a); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11.500" fill="#2B1118" stroke="#EED27E" stroke-width="1.6"/><text x="' + x.toFixed(1) + '" y="' + (y + 5.6).toFixed(1) + '" font-family="system-ui,-apple-system,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">' + (i + 1) + "</text>"; }
   return '<img class="bt" alt="" data-count="' + d + '" src="' + dataURI(VT.flowerSVG(d).replace("</svg>", s + "</svg>"), 264) + '">';
 }
 /* the whole set; shown: the numbers already read, by place */
@@ -405,9 +407,12 @@ $("#saveGo").onclick = function () {
 };
 $("#saveShare").onclick = function () { if (job && job.file) navigator.share({ files: [job.file] }).catch(function () { }); };
 function fileName() { return "verse-tiles-" + BOOKS.en[S.b - 1].toLowerCase().replace(/ /g, "-") + "-" + S.c + "-" + S.v; }
-$("#savePic").onclick = function () { save(VT.setSVG(rows()), S.layout === "row" ? 2700 : 1800, fileName(), "png", this); };
-$("#savePrint").onclick = function () { save(VT.setSVG(rows()), 900, fileName(), "svg", this); };
-$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(VT.tileSVG(x.dataset.tile), 600, "tile-" + VT.fileName(x.dataset.tile), "svg", x); };
+/* saved and printed tiles get the full glaze, with softer edges; the screen gets a lighter one */
+function finest(draw) { GLAZE.fine(true); try { return draw(); } finally { GLAZE.fine(false); } }
+function finestSet() { return finest(function () { return VT.setSVG(rows()); }); }
+$("#savePic").onclick = function () { save(finestSet(), S.layout === "row" ? 2700 : 1800, fileName(), "png", this); };
+$("#savePrint").onclick = function () { save(finestSet(), 900, fileName(), "svg", this); };
+$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) save(finest(function () { return VT.tileSVG(x.dataset.tile); }), 600, "tile-" + VT.fileName(x.dataset.tile), "svg", x); };
 $("#saveKey").onclick = function () { save(KEYPIC(t, names, VT), 1800, "verse-tiles-key-" + (lang || "en"), "png", this); };
 
 /* ---------- start ---------- */
