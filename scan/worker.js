@@ -10,13 +10,15 @@ function read(cacheName, urls, size) {
     }, Promise.resolve()).then(function () { if (at !== size) throw new Error("size " + at + " not " + size); return out; });
   });
 }
-/* what the app's own tiles look like: two small files that come fresh with the page. Without them the scan still works. */
+/* what the app's own tiles look like: small files that come fresh with the page. Without them the scan still works. */
 function tiles(m) {
-  function get(u, d) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
-    var q = new Int8Array(b), o = new Float32Array(q.length); if (q.length !== m.tiles.n * d) throw 0;
+  function get(u, d, n) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+    var q = new Int8Array(b), o = new Float32Array(q.length); if (q.length !== n * d) throw 0;
     for (var i = 0; i < q.length; i += d) o.set(ScanCore.unit(q.subarray(i, i + d)), i); return o; }); }
   if (!m.tiles) return Promise.resolve();
-  return Promise.all([get(m.tiles.vec, V.dim), get(m.tiles.lay, 1200)]).then(function (a) { V.appVec = a[0]; V.appLay = a[1]; }, function () { });
+  return Promise.all([get(m.tiles.vec, V.dim, m.tiles.n), get(m.tiles.lay, 1200, m.tiles.n)]).then(function (a) { V.appVec = a[0]; V.appLay = a[1];
+    var t = m.tiles.twins; return t && get(t.look, 3 * t.size * t.size, Object.keys(t.at).length).then(function (l) { V.twins = { size: t.size, at: t.at, groups: t.groups, look: l }; });
+  }).catch(function () { });
 }
 function start(m) {
   var t = Date.now();
