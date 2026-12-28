@@ -101,11 +101,11 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .verse{display:grid;gap:4px}
 /* changing the tiles: a small picture of the set stays in sight, so every tap is seen at once */
 .mini{position:sticky;top:var(--top);z-index:6;margin:-12px -12px 0;padding:6px 12px;background:var(--card);border-bottom:1.5px solid var(--line);border-radius:12px 12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-.mini button{display:block;border:0;padding:0;background:none}.mini img{display:block;height:76px;width:auto;max-width:44vw;object-fit:contain;animation:seen .45s}
+.mini button{display:block;border:0;padding:0;background:none}.mini img{display:block;height:84px;width:auto;max-width:44vw;object-fit:contain;animation:seen .45s}
 .mini h3{font-size:min(1.2rem,25px);white-space:nowrap}
 .mini.wide{grid-template-columns:1fr;gap:4px}.mini.wide img{width:100%;height:auto;max-width:none}
 @keyframes seen{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.mini img{animation:none}}
-.change{--more:var(--mini,90px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
+.change{--more:var(--mini,98px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
 .change .nowval{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.change .nowval>img{width:76px;margin:0}.line{border-top:1.5px solid var(--line);padding-top:10px}
 .how{display:grid;gap:8px}
 .how p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
