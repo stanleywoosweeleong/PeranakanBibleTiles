@@ -2122,7 +2122,7 @@ const txt=(x,y,z,s,f,o)=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" t
 /* ---- the door, 1800 wide; its height follows the tiles and the words ---- */
 const lines=v=>[].concat(v||[]).filter(Boolean);
 function svg(o){
- kept={};uid=gid=0;const vt=VT(),l=o.lang==='zh'?'zh':o.lang||'en',zh=l==='zh',W=1800,m=18,E=72,gap=14,sp=30;
+ o=Object.assign({},o,{text:String(o.text||''),ref:String(o.ref||'')});kept={};uid=gid=0;const vt=VT(),l=o.lang==='zh'?'zh':o.lang||'en',zh=l==='zh',W=1800,m=18,E=72,gap=14,sp=30;
  let rows=o.rows;if(rows.length===1&&rows[0].length>5){const a=rows[0];rows=[];for(let i=0;i<a.length;i+=3)rows.push(a.slice(i,i+3))}
  const n=rows[0].length,full=W-2*E,band=n>3?132:140,g=n>3?7:9,pad=12;
  /* the doorway: as wide as the picture can bear. Tall sets give a little width back to the slats; the wall of 25 has no slats at all */
@@ -2135,7 +2135,7 @@ function svg(o){
  if(sl>30){const x=sx+band+m+gap+m;[x,W-x-sl].forEach(q=>{s+=mould(q,y,sl,fh,m)+slats(q,y,sl,fh)+sunk(q,y,sl,fh)})}
  y+=fh+m+sp;
  /* the reference keeps its size while bands of 300 fit beside it; a longer one is set smaller, and the longest stands alone */
- const room=z=>(full-wide(o.ref,z,l,1)-100)/2-2*m;let z=[108,100,92,84,76].find(q=>room(q)>=300);const bands=!!z;if(!z)z=Math.min(92,92*(full-80)/wide(o.ref,92,l,1));
+ const room=z=>(full-wide(o.ref,z,l,1)-100)/2-2*m;let z=[108,100,92,84,76].find(q=>room(q)>=300);const bands=!!z;if(!z)z=Math.min(92,92*(full-80)/(wide(o.ref,92,l,1)||1));
  const bw=Math.min(room(z),480),bh=bands?bw*LH/LW:z*1.1;
  if(bands){const lb=keep('lying',()=>lying('green','coral')),by=y+m,q=(bw/LW).toFixed(4);[[E+m,E+m,q],[W-E-m-bw,W-E-m,'-'+q]].forEach(([x,ox,c])=>{s+=mould(x,by,bw,bh,m)+clip(x,by,bw,bh,`<g transform="translate(${f1(ox)} ${f1(by)}) scale(${c} ${q})">${lb}</g>`)+sunk(x,by,bw,bh)})}
  s+=txt(W/2,y+m+bh/2+z*(zh?.36:.34),z,o.ref,'#FBE9C2','font-weight="700"');y+=bh+2*m+sp-4;
