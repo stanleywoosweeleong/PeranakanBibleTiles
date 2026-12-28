@@ -111,7 +111,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .hole{border:min(1.5vw,7px) solid var(--f);background:#F7EEDD;font-weight:700;font-size:min(1.5rem,30px);color:#7A6A58}
 .hole.now{animation:here 1.3s ease-in-out infinite alternate;color:var(--ink)}
 @keyframes here{from{box-shadow:0 0 0 0 var(--ink)}to{box-shadow:0 0 0 4px var(--ink)}}
-.slot[aria-current] .rest{border:2px dashed #C9B795}.rest{background:rgba(255,252,245,.42);border:1.5px solid rgba(255,252,245,.8)}
+.found .cap{font-weight:700;line-height:1.2;padding:0 0 3px 6px}.slot[aria-current] .rest{background:#EFE6D3}.rest{background:rgba(255,252,245,.42);border:1.5px solid rgba(255,252,245,.8)}
 .slot .is{padding-left:8px;display:grid;gap:1px;min-width:0}
 .slot .is span{font-size:min(1rem,20px);font-weight:600}
 .slot .is b{font-size:min(1.25rem,23px);overflow-wrap:anywhere;hyphens:manual}
@@ -121,7 +121,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 @media(prefers-reduced-motion:reduce){.hole.now{animation:none;box-shadow:0 0 0 4px var(--ink)}}
 .ask{display:grid;gap:2px}
 .ask b{font-size:1.25rem;line-height:1.3;color:var(--maroon)}
-.ask .warn{background:#FFF;border:2.5px solid #B3261E;border-radius:8px;padding:8px 10px;margin-top:4px;font-weight:600}
+.ask p:empty{display:none}.ask .warn{background:#FFF;border:2.5px solid #B3261E;border-radius:8px;padding:8px 10px;margin-top:4px;font-weight:600}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .keys button{border:0;background:none;padding:0;font-weight:700;font-size:min(1.2rem,24px);line-height:1.3}
 .keys button[aria-disabled=true]{opacity:.28}
@@ -290,7 +290,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="act"><button type="button" class="go alt" id="undo" data-t="undo"></button><button type="button" class="go alt" id="clear" data-t="clear"></button></div>
     <div class="none" id="noTiles"><b data-t="noTiles"></b><button type="button" class="b" data-page="make" data-t="noMake"></button><button type="button" class="b" data-page="play" data-t="noPlay"></button></div>
     <details class="card" id="bookPick"><summary data-t="pickPic"></summary><div id="bookGrid"></div></details>
-    <details class="card" id="skipPick"><summary data-t="skipWhich"></summary><p data-t="skipWhy"></p><div class="skips" id="skips"></div></details>
+    <details class="card" id="skipPick"><summary data-t="skipWhich"></summary><p data-t="skipWhy"></p><p data-t="lineRule"></p><div class="skips" id="skips"></div></details>
   </section>
 
   <section class="page play" id="p-play" hidden></section>
@@ -386,8 +386,8 @@ en: {
   pAsk: "How many petals?", pTap: "Count them, then tap the number.", pB: "Gold tiles give the book.", pC: "Maroon tiles give the chapter.", pE: "Blue tiles give the verse.", p0: "An empty ring is 0.", p1: "A tulip is 1.", p2: "Two leaves are 2.",
   pYes: "Yes, {n}!", pNo: "Not quite. Count {n}, then tap {d}.", pNo0: "Not quite. The ring is empty, so tap 0.", pNo1: "Not quite. A tulip is 1, so tap 1.", pBook: "Book {n} of the Bible is {name}", pNext: "Next: the chapter",
   pWon: "You found it!", pMore: "Find another", pHard: "A harder one", pEasy: "An easier one", pTally: "Verses found: {n}", pWhich: "Game: which verse is hidden here?",
-  pNotB: "The gold tiles say {a}, not {b}. Try again.", pNotC: "The maroon tiles say {a}, not {b}. Try again.", pNotE: "The blue tiles say {a}, not {b}. Try again.", pBookNo: "Book number", pJoin: "{a} and {b} side by side make {n}.", pBk: "book {n}", pMatch: "Count the petals, then tap the verse that matches.", pFrame: "Count only the flowers in a dotted frame. Tap a tile to see it bigger.", pCount: "Count the petals.", pBack: "Tap the tile to go back.", pDeco: "This tile is not a number.", gTile: "Tile {n}",
-  readTitle: "Found some tiles? Look up their verse", readHow: "On a wall, on a card or in a photo: tap what you see.", lineRule: "All in one line? Read from left to right.", noTiles: "No tiles with you?", noMake: "Make a set", noPlay: "Play a game", skip: "Skip these. They are clothing and have no number.", undo: "Undo", clear: "Start again",
+  pNotB: "The gold tiles say {a}, not {b}. Try again.", pNotC: "The maroon tiles say {a}, not {b}. Try again.", pNotE: "The blue tiles say {a}, not {b}. Try again.", pBookNo: "Book number", pJoin: "{a} and {b} side by side make {n}.", pBk: "book {n}", pMatch: "Count the petals on the bright tiles, then tap the verse that matches.", pFrame: "Count only the flowers in a dotted frame. Tap a tile to see it bigger.", pCount: "Count the petals.", pBack: "Tap the tile to go back.", pDeco: "This tile is not a number.", gTile: "Tile {n}",
+  readTitle: "Found tiles? Look up the verse", readHow: "On a wall, on a card or in a photo: tap what you see.", lineRule: "If all your tiles are in one line, read them from left to right.", yours: "Your tiles", noTiles: "No tiles with you?", noMake: "Make a set", noPlay: "Play a game", skip: "Skip these. They are clothing and have no number.", undo: "Undo", clear: "Start again",
   askB1: "Which gold tile do you see on the left?", askB2: "Which gold tile do you see on the right?", askC1: "Which maroon tile do you see first, from the left?", askC2: "Is there another maroon tile? Tap it.", askE1: "Which blue tile do you see first, from the left?", askE2: "Is there another blue tile? Tap it.",
   oneCh: "{name} has only one chapter.", endC: "No more maroon tiles", endE: "No more blue tiles",
   skipRule: "Skip any tile with no beads and bars along its edges.", skipWhich: "Which tiles do I skip?", skipWhy: "These have no beads and bars along their edges, so they are not numbers. The tile between the two gold ones is the book’s own sign.",
@@ -422,8 +422,8 @@ zh: {
   pAsk: "有几片花瓣？", pTap: "数一数，再点数字。", pB: "金框花砖告诉你是哪一卷书。", pC: "红框花砖告诉你是第几章。", pE: "蓝框花砖告诉你是第几节。", p0: "空圆圈是0。", p1: "一朵郁金香是1。", p2: "两片叶子是2。",
   pYes: "对，是{n}！", pNo: "不对。数一数：{n}，再点{d}。", pNo0: "不对。圆圈是空的，请点0。", pNo1: "不对。一朵郁金香是1，请点1。", pBook: "圣经第{n}卷是{name}", pNext: "接着找第几章",
   pWon: "找到了！", pMore: "再找一节", pHard: "难一点的", pEasy: "容易一点的", pTally: "已经找到{n}节", pWhich: "游戏：这里藏着哪一节经文？",
-  pNotB: "金框花砖是{a}，不是{b}。再选一次。", pNotC: "红框花砖是{a}，不是{b}。再选一次。", pNotE: "蓝框花砖是{a}，不是{b}。再选一次。", pBookNo: "第几卷", pJoin: "{a}和{b}排在一起，就是{n}。", pBk: "第{n}卷", pMatch: "数花瓣，再点对得上的经文。", pFrame: "只数框边有圆点的花。点花砖可以放大。", pCount: "数一数花瓣。", pBack: "点花砖返回。", pDeco: "这块不是数字。", gTile: "第{n}块",
-  readTitle: "看到一组花砖？来查是哪节经文", readHow: "在墙上、卡片上或照片里，看到什么就点什么。", lineRule: "排成一行？从左到右读。", noTiles: "手边没有花砖？", noMake: "做一组", noPlay: "玩游戏", skip: "这些跳过。它们是服饰，没有数字。", undo: "退一步", clear: "重新开始",
+  pNotB: "金框花砖是{a}，不是{b}。再选一次。", pNotC: "红框花砖是{a}，不是{b}。再选一次。", pNotE: "蓝框花砖是{a}，不是{b}。再选一次。", pBookNo: "第几卷", pJoin: "{a}和{b}排在一起，就是{n}。", pBk: "第{n}卷", pMatch: "数一数清楚的那几块花砖有几片花瓣，再点对得上的经文。", pFrame: "只数框边有圆点的花。点花砖可以放大。", pCount: "数一数花瓣。", pBack: "点花砖返回。", pDeco: "这块不是数字。", gTile: "第{n}块",
+  readTitle: "看到一组花砖？来查是哪节经文", readHow: "在墙上、卡片上或照片里，看到什么就点什么。", lineRule: "如果您的花砖排成一行，就从左到右读。", yours: "您的花砖", noTiles: "手边没有花砖？", noMake: "做一组", noPlay: "玩游戏", skip: "这些跳过。它们是服饰，没有数字。", undo: "退一步", clear: "重新开始",
   askB1: "您看到左边是哪一块金框花砖？", askB2: "您看到右边是哪一块金框花砖？", askC1: "从左边起，您先看到哪一块红框花砖？", askC2: "还有红框花砖吗？有就点。", askE1: "从左边起，您先看到哪一块蓝框花砖？", askE2: "还有蓝框花砖吗？有就点。",
   oneCh: "{name}只有一章。", endC: "没有红框花砖了", endE: "没有蓝框花砖了",
   skipRule: "四边没有圆点和长条的花砖，都跳过。", skipWhich: "哪些花砖要跳过？", skipWhy: "这些花砖的四边没有圆点和长条，所以不是数字。两块金框花砖中间的那块，是这卷书自己的记号。",
@@ -458,8 +458,8 @@ ms: {
   pAsk: "Berapa kelopak?", pTap: "Kira, kemudian ketik nombornya.", pB: "Jubin emas menunjukkan kitab.", pC: "Jubin merah menunjukkan bab.", pE: "Jubin biru menunjukkan ayat.", p0: "Gelang kosong ialah 0.", p1: "Sekuntum tulip ialah 1.", p2: "Dua helai daun ialah 2.",
   pYes: "Ya, {n}!", pNo: "Belum tepat. Kira {n}, kemudian ketik {d}.", pNo0: "Belum tepat. Gelang ini kosong, jadi ketik 0.", pNo1: "Belum tepat. Sekuntum tulip ialah 1, jadi ketik 1.", pBook: "Kitab ke-{n} dalam Alkitab ialah {name}", pNext: "Seterusnya: bab",
   pWon: "Anda sudah menemuinya!", pMore: "Cari satu lagi", pHard: "Lebih sukar", pEasy: "Lebih mudah", pTally: "Ayat yang ditemui: {n}", pWhich: "Permainan: ayat mana tersembunyi di sini?",
-  pNotB: "Jubin emas menunjukkan {a}, bukan {b}. Cuba lagi.", pNotC: "Jubin merah menunjukkan {a}, bukan {b}. Cuba lagi.", pNotE: "Jubin biru menunjukkan {a}, bukan {b}. Cuba lagi.", pBookNo: "Nombor kitab", pJoin: "{a} dan {b} bersebelahan menjadi {n}.", pBk: "kitab {n}", pMatch: "Kira kelopak, kemudian ketik ayat yang sepadan.", pFrame: "Kira hanya bunga dalam bingkai berbintik. Ketik jubin untuk membesarkannya.", pCount: "Kira kelopaknya.", pBack: "Ketik jubin untuk kembali.", pDeco: "Jubin ini bukan nombor.", gTile: "Jubin {n}",
-  readTitle: "Jumpa jubin ayat? Cari ayatnya", readHow: "Di dinding, pada kad atau dalam gambar: ketik apa yang anda nampak.", lineRule: "Semua dalam satu baris? Baca dari kiri ke kanan.", noTiles: "Tiada jubin?", noMake: "Buat satu set", noPlay: "Main permainan", skip: "Langkau yang ini. Ia pakaian dan tiada nombor.", undo: "Undur", clear: "Mula semula",
+  pNotB: "Jubin emas menunjukkan {a}, bukan {b}. Cuba lagi.", pNotC: "Jubin merah menunjukkan {a}, bukan {b}. Cuba lagi.", pNotE: "Jubin biru menunjukkan {a}, bukan {b}. Cuba lagi.", pBookNo: "Nombor kitab", pJoin: "{a} dan {b} bersebelahan menjadi {n}.", pBk: "kitab {n}", pMatch: "Kira kelopak pada jubin yang terang, kemudian ketik ayat yang sepadan.", pFrame: "Kira hanya bunga dalam bingkai berbintik. Ketik jubin untuk membesarkannya.", pCount: "Kira kelopaknya.", pBack: "Ketik jubin untuk kembali.", pDeco: "Jubin ini bukan nombor.", gTile: "Jubin {n}",
+  readTitle: "Jumpa jubin ayat? Cari ayatnya", readHow: "Di dinding, pada kad atau dalam gambar: ketik apa yang anda nampak.", lineRule: "Jika semua jubin anda dalam satu baris, baca dari kiri ke kanan.", yours: "Jubin anda", noTiles: "Tiada jubin?", noMake: "Buat satu set", noPlay: "Main permainan", skip: "Langkau yang ini. Ia pakaian dan tiada nombor.", undo: "Undur", clear: "Mula semula",
   askB1: "Jubin emas yang mana anda nampak di kiri?", askB2: "Jubin emas yang mana anda nampak di kanan?", askC1: "Dari kiri, jubin merah yang mana anda nampak dahulu?", askC2: "Ada jubin merah lagi? Ketik jubin itu.", askE1: "Dari kiri, jubin biru yang mana anda nampak dahulu?", askE2: "Ada jubin biru lagi? Ketik jubin itu.",
   oneCh: "{name} hanya ada satu bab.", endC: "Tiada jubin merah lagi", endE: "Tiada jubin biru lagi",
   skipRule: "Langkau jubin yang tiada manik dan bar di tepinya.", skipWhich: "Jubin mana yang dilangkau?", skipWhy: "Jubin ini tiada manik dan bar di tepinya, jadi ia bukan nombor. Jubin di antara dua jubin emas ialah lambang kitab itu.",
@@ -1602,9 +1602,9 @@ function why(p, s) {
 }
 function drawRead() {
   var some = !!(READ.b || READ.c || READ.e), more = !!(part && part !== "b" && READ[part] && another(part));
-  $("#slots").innerHTML = ORDER.map(function (p) {
+  $("#slots").innerHTML = '<p class="cap">' + esc(t.yours) + "</p>" + ORDER.map(function (p) {
     /* the row as it hangs: one number sits in the middle, two leave the middle free, and the place now asked for is marked */
-    var on = p === part, d = READ[p].split("").filter(String), t3 = d.map(function (x) { return pic(p + x); }), now = '<i class="hole now">?</i>', later = '<i class="hole">?</i>', free = '<i class="rest"></i>', q = on && !(p === "b" && d.length === 2), s, val;
+    var on = p === part, d = READ[p].split("").filter(String), t3 = d.map(function (x) { return pic(p + x); }), now = '<i class="hole now"></i>', later = '<i class="hole"></i>', free = '<i class="rest"></i>', q = on && !(p === "b" && d.length === 2), s, val;
     if (p === "b") s = [t3[0] || (q ? now : later), d.length === 2 ? bookPic(+READ.b) : free, t3[1] || (q && d.length ? now : later)];
     else if (!d.length) s = on ? [now, later, later] : [later, later, later];
     else if (on && more) s = d.length === 1 ? [t3[0], free, now] : [t3[0], t3[1], now];
@@ -1618,7 +1618,7 @@ function drawRead() {
   $("#bookPick").hidden = part !== "b"; $("#enough").hidden = !more;
   if (part) {
     $("#askNow").textContent = part === "b" ? (READ.b ? t.askB2 : t.askB1) : READ[part] ? (part === "c" ? t.askC2 : t.askE2) : part === "c" ? t.askC1 : (COUNTS[READ.b - 1].length === 1 ? fill(t.oneCh, { name: names[READ.b - 1] }) + (lang === "zh" ? "" : " ") : "") + t.askE1;
-    $("#askNote").textContent = warn || (part === "b" ? t.lineRule : t.skipRule); $("#askNote").className = warn ? "warn" : "";
+    $("#askNote").textContent = warn || (part === "b" ? "" : t.skipRule); $("#askNote").className = warn ? "warn" : "";
     if (more) $("#enough").textContent = part === "c" ? t.endC : t.endE;
     var k = $("#keys"); if (k.dataset.p !== part) { k.dataset.p = part; k.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '">' + pic(part + d) + d + "</button>"; }).join(""); }
     $$("#keys [data-d]").forEach(function (x) { x.setAttribute("aria-disabled", !can(part, READ[part] + x.dataset.d)); });
