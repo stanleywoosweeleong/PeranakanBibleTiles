@@ -98,7 +98,7 @@ html[data-page=play] body{padding-bottom:calc(76px + env(safe-area-inset-bottom,
 html[data-page=play] main{padding:10px 12px 0}
 .play{gap:10px;max-width:520px;margin:0 auto;min-height:calc(100vh - 148px)}
 @supports(height:100dvh){.play{min-height:calc(100dvh - 148px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
-.play h2{font-size:1.35rem;text-align:center;text-wrap:balance}
+.play h2{font-size:min(1.35rem,28px);text-align:center;text-wrap:balance}
 .play .go{width:100%;min-height:56px;font-size:min(1.15rem,24px)}
 .prog{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:7px}
 .prog div{border:2.5px solid;border-radius:10px;background:#fff;padding:4px 4px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px}
@@ -108,9 +108,9 @@ html[data-page=play] main{padding:10px 12px 0}
 .prog i{display:inline-block;width:28px;height:28px;margin:0 2px;border:2px dashed #A08C6E;border-radius:6px;font-style:normal;line-height:24px;font-size:19px}
 .prog .in{border:0;line-height:28px;background:var(--ink);color:#fff}
 .play .s-b{border-color:var(--gold)}.play .s-c{border-color:var(--maroon)}.play .s-e{border-color:var(--navy)}
-.art{flex:1 1 150px;min-height:150px;max-height:430px;display:flex;align-items:center;justify-content:center;container-type:size}
+.art{flex:1 1 110px;min-height:110px;max-height:430px;display:flex;align-items:center;justify-content:center;container-type:size}
 .art>*{width:min(100%,37vh);width:min(100cqw,100cqh)}
-.big .art{min-height:230px}
+.m-pick .art{min-height:150px}.big .art{min-height:230px}.m-end .art,.big.m-end .art{min-height:140px}
 .one{display:block;border:0;padding:0;background:none}
 .one [data-count]{background:var(--card);border:6px solid;border-radius:8px}
 .f-b [data-count]{border-color:var(--gold)}.f-c [data-count]{border-color:var(--maroon)}.f-e [data-count]{border-color:var(--navy)}
@@ -118,7 +118,7 @@ html[data-page=play] main{padding:10px 12px 0}
 .hang>*{position:relative;border:0;padding:0;background:none;display:block}
 .hang [data-n]::after{content:attr(data-n);position:absolute;right:0;bottom:0;min-width:36%;padding:0 3px;border-radius:6px 0 0 0;background:var(--ink);color:#fff;font-weight:700;font-size:17px;line-height:1.35;text-align:center}
 .q{text-align:center;display:grid;gap:3px}
-.q b{font-size:1.4rem;line-height:1.25;color:var(--maroon)}
+.q b{font-size:min(1.4rem,29px);line-height:1.25;color:var(--maroon)}
 .say{text-align:center;line-height:1.35;font-weight:600}
 .say.tell{background:#fff;border:2.5px solid var(--gold);border-radius:8px;padding:5px 8px}
 .say.yes{color:var(--green);font-weight:700}
@@ -128,7 +128,7 @@ html[data-page=play] main{padding:10px 12px 0}
 .three .ok{background:var(--green);border-color:var(--green);color:#fff}
 .opts{display:grid;gap:8px}
 .opts button{border:2.5px solid var(--maroon);border-radius:12px;background:#fff;padding:6px 14px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.2;text-align:left}
-.opts button b{font-size:min(1.3rem,26px)}.opts button span{font-size:min(1rem,20px);font-weight:600;white-space:nowrap}
+.opts button b{font-size:min(1.3rem,23px)}.opts button span{font-size:min(1rem,19px);font-weight:600;white-space:nowrap}
 .opts button:disabled{opacity:.3}
 /* the names of the three rows stand beside them */
 .tagged{display:grid;grid-template-columns:auto 1fr;gap:6px;width:min(100%,40vh)!important;width:min(100cqw,100cqh + 84px)!important}
