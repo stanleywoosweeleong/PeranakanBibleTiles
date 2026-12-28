@@ -10,3 +10,4 @@ Photograph any tile and get a Bible verse. A page of its own: the main app does 
 - The large files are fetched only when the person agrees, and kept in the store `tile-scan-files`. A changed file needs a new number in its name.
 - The photo never leaves the phone.
 - Example tile: The Metropolitan Museum of Art, Open Access (CC0). Verse choices are a draft.
+- The result box that asks for a screenshot is for testing only. Before the app links here, switch it off: in `index.html`, replace everything from `/* TESTING:` to `END TESTING */` with `var TESTING = null;` (or build with `PUBLIC=1`). Nothing else changes.
