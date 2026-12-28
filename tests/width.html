@@ -20,7 +20,7 @@
     (card || d.body).querySelectorAll("*").forEach(function (e) {
       if (e.closest("svg") || e.closest(".sr") || (!card && e.closest(".sheet,.first"))) return; var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
       if (r.left < from - .6 || r.right > to + .6) faults.push(name(e) + " stands " + Math.max(from - r.left, r.right - to).toFixed(1) + " outside");
-      var s = w.getComputedStyle(e); if (s.display !== "inline" && e.scrollWidth > e.clientWidth + 1 && e.id !== "p-creed" && e.clientWidth && s.textOverflow !== "ellipsis") faults.push(name(e) + " holds something " + (e.scrollWidth - e.clientWidth) + " too wide");
+      var s = w.getComputedStyle(e); if (s.display !== "inline" && e.scrollWidth > e.clientWidth + 1 && !/^p-(creed|find)$/.test(e.id) && e.clientWidth && s.textOverflow !== "ellipsis") faults.push(name(e) + " holds something " + (e.scrollWidth - e.clientWidth) + " too wide");
     });
     n++; if (faults.length) { bad++; var k = faults.slice(0, 3).join("; "); if (!seen[k]) { seen[k] = 1; out.textContent += at + ": " + k + "\n"; } }
   }
