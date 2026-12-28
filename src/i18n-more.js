@@ -25,7 +25,7 @@ en: {
   promTitle: "The {n} promises of God", promKey: "A rainbow stands in every corner of a promise tile, because God set his bow in the cloud as the sign of his promise, Genesis 9:13. The tile takes the place of the value tile, and only in a verse that holds the promise.",
   creedName: "The Apostles’ Creed", creedLead: "What Christians believe, in 17 lines. Tap a line to see its verse in tiles.", creedParts: ["God the Father", "Jesus Christ, his Son", "The Holy Spirit"],
   creedHell: "The word behind “hell” in this line and in Acts 2:31 means the place of the dead. Christians explain this line in more than one way.", creedCath: "“Catholick” means the whole church of Christ, everywhere and in every age.",
-  creedSrc: "Wording: the Book of Common Prayer, 1662, in its own spelling. The verses and tiles were chosen for this app.", creedBack: "Back to the Creed", back: "Back", findT: "Need a verse?", changeT: "Change the tiles", changeS: "Already chosen to fit the verse. The small picture shows every change.", logoT: "The tile in the title", logoWhy: "Love is at the heart of the gospel, so this tile stands in the title.", miniUp: "See the picture large"
+  creedSrc: "Wording: the Book of Common Prayer, 1662, in its own spelling. The verses and tiles were chosen for this app.", creedBack: "Back to the Creed", back: "Back", findT: "Need a verse?", changeT: "Change the tiles", changeS: "Your changes show here.", logoT: "The tile in the title", logoWhy: "Love is at the heart of the gospel, so this tile stands in the title.", miniUp: "See the picture large"
 },
 zh: {
   dg: ["天空", "水和地", "地里长的", "饮食", "敬拜", "王和国度", "人住的地方", "人和话语", "心和生命", "神和他的百姓"],
@@ -42,7 +42,7 @@ zh: {
   promTitle: "神的{n}个应许", promKey: "应许砖的四个角都有虹，因为神把虹放在云彩中，作立约的记号（创世记9:13）。应许砖放在主题砖的位置，只用在真有这个应许的经文里。",
   creedName: "使徒信经", creedLead: "基督徒所信的，一共17句。点一句，就看见它的经文花砖。", creedParts: ["父神", "神的儿子耶稣基督", "圣灵"],
   creedHell: "“阴间”是死人所在的地方，使徒行传2:31也用这个词。这一句，基督徒有不同的解释。", creedCath: "“公”是指基督的整个教会，不分地方和时代。",
-  creedSrc: "译文：中国基督教协会所用的《使徒信经》。信经里的“上帝”，就是下面经文里的“神”。经文和花砖是本软件选的。", creedBack: "回到使徒信经", back: "返回", findT: "还没想好哪一节？", changeT: "更换花砖", changeS: "软件已经按经文选好。改了什么，上面的小图马上看见。", logoT: "标题上的花砖", logoWhy: "爱是福音的中心，所以标题上用这一块。", miniUp: "看大图"
+  creedSrc: "译文：中国基督教协会所用的《使徒信经》。信经里的“上帝”，就是下面经文里的“神”。经文和花砖是本软件选的。", creedBack: "回到使徒信经", back: "返回", findT: "还没想好哪一节？", changeT: "更换花砖", changeS: "改了什么，这里马上看见。", logoT: "标题上的花砖", logoWhy: "爱是福音的中心，所以标题上用这一块。", miniUp: "看大图"
 },
 ms: {
   dg: ["Langit", "Air dan bumi", "Yang tumbuh", "Makanan dan minuman", "Penyembahan", "Raja dan kerajaan", "Tempat tinggal", "Orang dan perkataan", "Hati dan hidup", "Tuhan dan umat-Nya"],
@@ -59,7 +59,7 @@ ms: {
   promTitle: "{n} janji Tuhan", promKey: "Pelangi ada di setiap sudut jubin janji, kerana Tuhan meletakkan pelangi-Nya di awan sebagai tanda janji-Nya, Kejadian 9:13. Jubin ini mengambil tempat jubin nilai, hanya dalam ayat yang mengandungi janji itu.",
   creedName: "Pengakuan Iman Rasuli", creedLead: "Apa yang dipercayai orang Kristian, dalam 17 baris. Ketik satu baris untuk melihat ayatnya dalam jubin.", creedParts: ["Bapa", "Yesus Kristus, Anak-Nya", "Roh Kudus"],
   creedHell: "“Alam berzakh” di sini bermaksud tempat orang mati. Dalam Kisah Para Rasul 2:31, AVB menyebutnya “alam maut”. Orang Kristian menerangkan baris ini dengan lebih daripada satu cara.", creedCath: "“Katolika” bermaksud seluruh gereja Kristus, di semua tempat dan pada setiap zaman.",
-  creedSrc: "Susunan kata: Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, dengan ejaan asalnya. Ayat dan jubin dipilih untuk aplikasi ini.", creedBack: "Kembali ke Pengakuan Iman", back: "Kembali", findT: "Belum pilih ayat?", changeT: "Tukar jubin", changeS: "Sudah dipilih supaya sesuai dengan ayat. Gambar kecil di atas menunjukkan setiap perubahan.", logoT: "Jubin pada tajuk", logoWhy: "Kasih ialah inti Injil, maka jubin ini diletakkan pada tajuk.", miniUp: "Lihat gambar besar"
+  creedSrc: "Susunan kata: Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, dengan ejaan asalnya. Ayat dan jubin dipilih untuk aplikasi ini.", creedBack: "Kembali ke Pengakuan Iman", back: "Kembali", findT: "Belum pilih ayat?", changeT: "Tukar jubin", changeS: "Perubahan anda muncul di sini.", logoT: "Jubin pada tajuk", logoWhy: "Kasih ialah inti Injil, maka jubin ini diletakkan pada tajuk.", miniUp: "Lihat gambar besar"
 }
 };
 ["en", "zh", "ms"].forEach(function (l) {

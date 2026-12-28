@@ -79,11 +79,13 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
 .verse{display:grid;gap:4px}
-/* changing the tiles: a small picture of the set stays in sight, so every tap is seen at once. The heading is made as the other
-   cards' are: the title on the left, the picture where their arrow is. The top 8px slide under the header when it stays */
-.mini{position:sticky;top:calc(var(--top) - 8px);z-index:6;margin-top:-12px;padding:12px 0 4px;background:var(--card);border-radius:12px 12px 0 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.mini button{display:block;border:0;padding:0;background:none}.mini img{display:block;height:84px;width:auto;max-width:44vw;object-fit:contain;animation:seen .45s}
-.mini.wide{grid-template-columns:1fr;gap:8px}.mini.wide img{width:100%;height:auto;max-width:none}
+/* changing the tiles: a small picture of the set stays in sight, so every tap is seen at once. It is set as every other row of the
+   app: the picture on the left, the name and one short line beside it, as wide as the tile of the verse's heart below it.
+   One row is too long for that width and hangs under its words. The top 8px slide under the header when the row stays */
+.mini{position:sticky;top:calc(var(--top) - 8px);z-index:6;margin-top:-12px;padding:12px 0 4px;background:var(--card);border-radius:12px 12px 0 0;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}
+/* the picture has a pale edge of its own; without it the tiles start where the text and the other tiles do */
+.mini button{display:block;width:calc(100% + 4px);margin:-2px;border:0;padding:0;background:none}.mini img{display:block;width:100%;height:auto;animation:seen .45s}
+.mini.wide{grid-template-columns:1fr;gap:8px}.mini.wide button{order:1;width:100%;margin:0}
 @keyframes seen{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.mini img{animation:none}}
 .change{--more:var(--mini,92px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
 .change .nowval{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.change .nowval>img{width:76px;margin:0}.line{border-top:1.5px solid var(--line);padding-top:10px}
@@ -311,8 +313,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="card stack change">
-      <div class="mini" id="miniBar"><h3 data-t="changeT"></h3><button type="button" id="mini" data-label="miniUp"></button></div>
-      <p data-t="changeS"></p>
+      <div class="mini" id="miniBar"><button type="button" id="mini" data-label="miniUp"></button><div><h3 data-t="changeT"></h3><p data-t="changeS"></p></div></div>
       <div class="lab line" id="lValue" data-t="value"></div>
       <div class="nowval" id="nowVal" role="status"></div>
       <div id="hope" hidden></div>

@@ -105,11 +105,13 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
 .verse{display:grid;gap:4px}
-/* changing the tiles: a small picture of the set stays in sight, so every tap is seen at once. The heading is made as the other
-   cards' are: the title on the left, the picture where their arrow is. The top 8px slide under the header when it stays */
-.mini{position:sticky;top:calc(var(--top) - 8px);z-index:6;margin-top:-12px;padding:12px 0 4px;background:var(--card);border-radius:12px 12px 0 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.mini button{display:block;border:0;padding:0;background:none}.mini img{display:block;height:84px;width:auto;max-width:44vw;object-fit:contain;animation:seen .45s}
-.mini.wide{grid-template-columns:1fr;gap:8px}.mini.wide img{width:100%;height:auto;max-width:none}
+/* changing the tiles: a small picture of the set stays in sight, so every tap is seen at once. It is set as every other row of the
+   app: the picture on the left, the name and one short line beside it, as wide as the tile of the verse's heart below it.
+   One row is too long for that width and hangs under its words. The top 8px slide under the header when the row stays */
+.mini{position:sticky;top:calc(var(--top) - 8px);z-index:6;margin-top:-12px;padding:12px 0 4px;background:var(--card);border-radius:12px 12px 0 0;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}
+/* the picture has a pale edge of its own; without it the tiles start where the text and the other tiles do */
+.mini button{display:block;width:calc(100% + 4px);margin:-2px;border:0;padding:0;background:none}.mini img{display:block;width:100%;height:auto;animation:seen .45s}
+.mini.wide{grid-template-columns:1fr;gap:8px}.mini.wide button{order:1;width:100%;margin:0}
 @keyframes seen{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.mini img{animation:none}}
 .change{--more:var(--mini,92px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
 .change .nowval{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.change .nowval>img{width:76px;margin:0}.line{border-top:1.5px solid var(--line);padding-top:10px}
@@ -337,8 +339,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="card stack change">
-      <div class="mini" id="miniBar"><h3 data-t="changeT"></h3><button type="button" id="mini" data-label="miniUp"></button></div>
-      <p data-t="changeS"></p>
+      <div class="mini" id="miniBar"><button type="button" id="mini" data-label="miniUp"></button><div><h3 data-t="changeT"></h3><p data-t="changeS"></p></div></div>
       <div class="lab line" id="lValue" data-t="value"></div>
       <div class="nowval" id="nowVal" role="status"></div>
       <div id="hope" hidden></div>
@@ -618,7 +619,7 @@ en: {
   promTitle: "The {n} promises of God", promKey: "A rainbow stands in every corner of a promise tile, because God set his bow in the cloud as the sign of his promise, Genesis 9:13. The tile takes the place of the value tile, and only in a verse that holds the promise.",
   creedName: "The Apostles’ Creed", creedLead: "What Christians believe, in 17 lines. Tap a line to see its verse in tiles.", creedParts: ["God the Father", "Jesus Christ, his Son", "The Holy Spirit"],
   creedHell: "The word behind “hell” in this line and in Acts 2:31 means the place of the dead. Christians explain this line in more than one way.", creedCath: "“Catholick” means the whole church of Christ, everywhere and in every age.",
-  creedSrc: "Wording: the Book of Common Prayer, 1662, in its own spelling. The verses and tiles were chosen for this app.", creedBack: "Back to the Creed", back: "Back", findT: "Need a verse?", changeT: "Change the tiles", changeS: "Already chosen to fit the verse. The small picture shows every change.", logoT: "The tile in the title", logoWhy: "Love is at the heart of the gospel, so this tile stands in the title.", miniUp: "See the picture large"
+  creedSrc: "Wording: the Book of Common Prayer, 1662, in its own spelling. The verses and tiles were chosen for this app.", creedBack: "Back to the Creed", back: "Back", findT: "Need a verse?", changeT: "Change the tiles", changeS: "Your changes show here.", logoT: "The tile in the title", logoWhy: "Love is at the heart of the gospel, so this tile stands in the title.", miniUp: "See the picture large"
 },
 zh: {
   dg: ["天空", "水和地", "地里长的", "饮食", "敬拜", "王和国度", "人住的地方", "人和话语", "心和生命", "神和他的百姓"],
@@ -635,7 +636,7 @@ zh: {
   promTitle: "神的{n}个应许", promKey: "应许砖的四个角都有虹，因为神把虹放在云彩中，作立约的记号（创世记9:13）。应许砖放在主题砖的位置，只用在真有这个应许的经文里。",
   creedName: "使徒信经", creedLead: "基督徒所信的，一共17句。点一句，就看见它的经文花砖。", creedParts: ["父神", "神的儿子耶稣基督", "圣灵"],
   creedHell: "“阴间”是死人所在的地方，使徒行传2:31也用这个词。这一句，基督徒有不同的解释。", creedCath: "“公”是指基督的整个教会，不分地方和时代。",
-  creedSrc: "译文：中国基督教协会所用的《使徒信经》。信经里的“上帝”，就是下面经文里的“神”。经文和花砖是本软件选的。", creedBack: "回到使徒信经", back: "返回", findT: "还没想好哪一节？", changeT: "更换花砖", changeS: "软件已经按经文选好。改了什么，上面的小图马上看见。", logoT: "标题上的花砖", logoWhy: "爱是福音的中心，所以标题上用这一块。", miniUp: "看大图"
+  creedSrc: "译文：中国基督教协会所用的《使徒信经》。信经里的“上帝”，就是下面经文里的“神”。经文和花砖是本软件选的。", creedBack: "回到使徒信经", back: "返回", findT: "还没想好哪一节？", changeT: "更换花砖", changeS: "改了什么，这里马上看见。", logoT: "标题上的花砖", logoWhy: "爱是福音的中心，所以标题上用这一块。", miniUp: "看大图"
 },
 ms: {
   dg: ["Langit", "Air dan bumi", "Yang tumbuh", "Makanan dan minuman", "Penyembahan", "Raja dan kerajaan", "Tempat tinggal", "Orang dan perkataan", "Hati dan hidup", "Tuhan dan umat-Nya"],
@@ -652,7 +653,7 @@ ms: {
   promTitle: "{n} janji Tuhan", promKey: "Pelangi ada di setiap sudut jubin janji, kerana Tuhan meletakkan pelangi-Nya di awan sebagai tanda janji-Nya, Kejadian 9:13. Jubin ini mengambil tempat jubin nilai, hanya dalam ayat yang mengandungi janji itu.",
   creedName: "Pengakuan Iman Rasuli", creedLead: "Apa yang dipercayai orang Kristian, dalam 17 baris. Ketik satu baris untuk melihat ayatnya dalam jubin.", creedParts: ["Bapa", "Yesus Kristus, Anak-Nya", "Roh Kudus"],
   creedHell: "“Alam berzakh” di sini bermaksud tempat orang mati. Dalam Kisah Para Rasul 2:31, AVB menyebutnya “alam maut”. Orang Kristian menerangkan baris ini dengan lebih daripada satu cara.", creedCath: "“Katolika” bermaksud seluruh gereja Kristus, di semua tempat dan pada setiap zaman.",
-  creedSrc: "Susunan kata: Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, dengan ejaan asalnya. Ayat dan jubin dipilih untuk aplikasi ini.", creedBack: "Kembali ke Pengakuan Iman", back: "Kembali", findT: "Belum pilih ayat?", changeT: "Tukar jubin", changeS: "Sudah dipilih supaya sesuai dengan ayat. Gambar kecil di atas menunjukkan setiap perubahan.", logoT: "Jubin pada tajuk", logoWhy: "Kasih ialah inti Injil, maka jubin ini diletakkan pada tajuk.", miniUp: "Lihat gambar besar"
+  creedSrc: "Susunan kata: Peratoran Sembahyang, Diosis Anglikan Sabah, 1969, dengan ejaan asalnya. Ayat dan jubin dipilih untuk aplikasi ini.", creedBack: "Kembali ke Pengakuan Iman", back: "Kembali", findT: "Belum pilih ayat?", changeT: "Tukar jubin", changeS: "Perubahan anda muncul di sini.", logoT: "Jubin pada tajuk", logoWhy: "Kasih ialah inti Injil, maka jubin ini diletakkan pada tajuk.", miniUp: "Lihat gambar besar"
 }
 };
 ["en", "zh", "ms"].forEach(function (l) {
