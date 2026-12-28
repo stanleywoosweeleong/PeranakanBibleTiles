@@ -101,8 +101,8 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .tl img{margin-bottom:3px}
 
 /* read */
-.found{background:var(--sage);background:linear-gradient(#A9B59C,#8C9C80);border-radius:12px;padding:9px;display:grid;gap:4px;box-shadow:inset 0 2px 8px rgba(43,17,24,.28)}
-.slot{--w:min(17vw,76px);display:grid;grid-template-columns:repeat(3,var(--w)) 1fr;gap:4px;align-items:center;border:0;background:none;padding:3px;border-radius:9px;text-align:left;line-height:1.2;color:var(--ink);width:100%}
+.found{background:var(--sage);background:linear-gradient(#A9B59C,#8C9C80);border-radius:12px;padding:7px;display:grid;gap:3px;box-shadow:inset 0 2px 8px rgba(43,17,24,.28)}
+.slot{--w:min(14.5vw,72px);display:grid;grid-template-columns:repeat(3,var(--w)) 1fr;gap:4px;align-items:center;border:0;background:none;padding:3px;border-radius:9px;text-align:left;line-height:1.2;color:var(--ink);width:100%}
 .slot:disabled{opacity:1}
 .slot[aria-current]{background:#FFFCF5;box-shadow:0 0 0 3px var(--ink)}
 .s-b{--f:var(--gold);border-color:var(--gold)}.s-c{--f:var(--maroon);border-color:var(--maroon)}.s-e{--f:var(--navy);border-color:var(--navy)}
@@ -111,7 +111,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .hole{border:min(1.5vw,7px) solid var(--f);background:#F7EEDD;font-weight:700;font-size:min(1.5rem,30px);color:#7A6A58}
 .hole.now{animation:here 1.3s ease-in-out infinite alternate;color:var(--ink)}
 @keyframes here{from{box-shadow:0 0 0 0 var(--ink)}to{box-shadow:0 0 0 4px var(--ink)}}
-.rest{background:rgba(255,252,245,.42);border:1.5px solid rgba(255,252,245,.8)}
+.slot[aria-current] .rest{border:2px dashed #C9B795}.rest{background:rgba(255,252,245,.42);border:1.5px solid rgba(255,252,245,.8)}
 .slot .is{padding-left:8px;display:grid;gap:1px;min-width:0}
 .slot .is span{font-size:min(1rem,20px);font-weight:600}
 .slot .is b{font-size:min(1.25rem,23px);overflow-wrap:anywhere;hyphens:manual}
@@ -382,8 +382,8 @@ en: {
   pYes: "Yes, {n}!", pNo: "Not quite. Count {n}, then tap {d}.", pNo0: "Not quite. The ring is empty, so tap 0.", pNo1: "Not quite. A tulip is 1, so tap 1.", pBook: "Book {n} of the Bible is {name}", pNext: "Next: the chapter",
   pWon: "You found it!", pMore: "Find another", pHard: "A harder one", pEasy: "An easier one", pTally: "Verses found: {n}", pWhich: "Which verse is hidden here?",
   pNotB: "The gold tiles say {a}, not {b}. Try again.", pNotC: "The maroon tiles say {a}, not {b}. Try again.", pNotE: "The blue tiles say {a}, not {b}. Try again.", pBookNo: "Book number", pJoin: "{a} and {b} side by side make {n}.", pBk: "book {n}", pMatch: "Count the petals, then tap the verse that matches.", pFrame: "Count only the flowers in a dotted frame. Tap a tile to see it bigger.", pCount: "Count the petals.", pBack: "Tap the tile to go back.", pDeco: "This tile is not a number.", gTile: "Tile {n}",
-  readTitle: "Which verse is on your tiles?", readHow: "For tiles in front of you: on a wall, on a card, or in a photo a friend sent. Tap what you see, one row at a time.", lineRule: "If your set is in one line, read it from left to right.", noTiles: "No tiles with you?", noMake: "Make a set", noPlay: "Play a game", skip: "Skip these. They are clothing and have no number.", undo: "Undo", clear: "Start again",
-  askB1: "Look at your set. Which gold tile is on the left?", askB2: "Which gold tile is on the right?", askC1: "Which maroon tile comes first, from the left?", askC2: "Is there another maroon tile? Tap it.", askE1: "Which blue tile comes first, from the left?", askE2: "Is there another blue tile? Tap it.",
+  readTitle: "Which verse is on your tiles?", readHow: "For tiles on a wall, on a card or in a photo. Tap what you see.", lineRule: "All in one line? Read from left to right.", noTiles: "No tiles with you?", noMake: "Make a set", noPlay: "Play a game", skip: "Skip these. They are clothing and have no number.", undo: "Undo", clear: "Start again",
+  askB1: "Which gold tile do you see on the left?", askB2: "Which gold tile do you see on the right?", askC1: "Which maroon tile do you see first, from the left?", askC2: "Is there another maroon tile? Tap it.", askE1: "Which blue tile do you see first, from the left?", askE2: "Is there another blue tile? Tap it.",
   oneCh: "{name} has only one chapter.", endC: "No more maroon tiles", endE: "No more blue tiles",
   skipRule: "Skip any tile with no beads and bars along its edges.", skipWhich: "Which tiles do I skip?", skipWhy: "These have no beads and bars along their edges, so they are not numbers. The tile between the two gold ones is the book’s own sign.",
   pickPic: "Or find the book by the tile between the gold ones", badB: "No book has that number. The Bible has 66 books. Look at the gold tile again.", zero: "The first tile here is never the empty ring. Start with the tile on the left.", badC: "{name} has {m} chapters, so it is not that tile. Look again, or tap Book above to change it.", badE: "{ref} has {m} verses, so it is not that tile. Look again, or tap Chapter above to change it.",
@@ -418,8 +418,8 @@ zh: {
   pYes: "对，是{n}！", pNo: "不对。数一数：{n}，再点{d}。", pNo0: "不对。圆圈是空的，请点0。", pNo1: "不对。一朵郁金香是1，请点1。", pBook: "圣经第{n}卷是{name}", pNext: "接着找第几章",
   pWon: "找到了！", pMore: "再找一节", pHard: "难一点的", pEasy: "容易一点的", pTally: "已经找到{n}节", pWhich: "这里藏着哪一节经文？",
   pNotB: "金框花砖是{a}，不是{b}。再选一次。", pNotC: "红框花砖是{a}，不是{b}。再选一次。", pNotE: "蓝框花砖是{a}，不是{b}。再选一次。", pBookNo: "第几卷", pJoin: "{a}和{b}排在一起，就是{n}。", pBk: "第{n}卷", pMatch: "数花瓣，再点对得上的经文。", pFrame: "只数框边有圆点的花。点花砖可以放大。", pCount: "数一数花瓣。", pBack: "点花砖返回。", pDeco: "这块不是数字。", gTile: "第{n}块",
-  readTitle: "您的花砖是哪一节经文？", readHow: "给眼前的花砖用：墙上的、卡片上的，或朋友发来的照片里的。看到什么就点什么，一行一行来。", lineRule: "如果您那组花砖排成一行，就从左到右读。", noTiles: "手边没有花砖？", noMake: "做一组", noPlay: "玩游戏", skip: "这些跳过。它们是服饰，没有数字。", undo: "退一步", clear: "重新开始",
-  askB1: "看看您那组花砖，左边是哪一块金框花砖？", askB2: "右边是哪一块金框花砖？", askC1: "从左边看，第一块红框花砖是哪一块？", askC2: "还有红框花砖吗？有就点。", askE1: "从左边看，第一块蓝框花砖是哪一块？", askE2: "还有蓝框花砖吗？有就点。",
+  readTitle: "您的花砖是哪一节经文？", readHow: "墙上、卡片上或照片里有一组花砖？看到什么就点什么。", lineRule: "排成一行？从左到右读。", noTiles: "手边没有花砖？", noMake: "做一组", noPlay: "玩游戏", skip: "这些跳过。它们是服饰，没有数字。", undo: "退一步", clear: "重新开始",
+  askB1: "您看到左边是哪一块金框花砖？", askB2: "您看到右边是哪一块金框花砖？", askC1: "从左边起，您先看到哪一块红框花砖？", askC2: "还有红框花砖吗？有就点。", askE1: "从左边起，您先看到哪一块蓝框花砖？", askE2: "还有蓝框花砖吗？有就点。",
   oneCh: "{name}只有一章。", endC: "没有红框花砖了", endE: "没有蓝框花砖了",
   skipRule: "四边没有圆点和长条的花砖，都跳过。", skipWhich: "哪些花砖要跳过？", skipWhy: "这些花砖的四边没有圆点和长条，所以不是数字。两块金框花砖中间的那块，是这卷书自己的记号。",
   pickPic: "也可以用两块金框中间的花砖来找书卷", badB: "没有这个号码的书卷。圣经共有66卷，请再看一次金框花砖。", zero: "这里的第一块不会是空圆圈。请从左边那块开始。", badC: "{name}共有{m}章，所以不是这块。请再看一次，或者点上面的“书卷”重选。", badE: "{ref}共有{m}节，所以不是这块。请再看一次，或者点上面的“章”重选。",
@@ -454,8 +454,8 @@ ms: {
   pYes: "Ya, {n}!", pNo: "Belum tepat. Kira {n}, kemudian ketik {d}.", pNo0: "Belum tepat. Gelang ini kosong, jadi ketik 0.", pNo1: "Belum tepat. Sekuntum tulip ialah 1, jadi ketik 1.", pBook: "Kitab ke-{n} dalam Alkitab ialah {name}", pNext: "Seterusnya: bab",
   pWon: "Anda sudah menemuinya!", pMore: "Cari satu lagi", pHard: "Lebih sukar", pEasy: "Lebih mudah", pTally: "Ayat yang ditemui: {n}", pWhich: "Ayat manakah tersembunyi di sini?",
   pNotB: "Jubin emas menunjukkan {a}, bukan {b}. Cuba lagi.", pNotC: "Jubin merah menunjukkan {a}, bukan {b}. Cuba lagi.", pNotE: "Jubin biru menunjukkan {a}, bukan {b}. Cuba lagi.", pBookNo: "Nombor kitab", pJoin: "{a} dan {b} bersebelahan menjadi {n}.", pBk: "kitab {n}", pMatch: "Kira kelopak, kemudian ketik ayat yang sepadan.", pFrame: "Kira hanya bunga dalam bingkai berbintik. Ketik jubin untuk membesarkannya.", pCount: "Kira kelopaknya.", pBack: "Ketik jubin untuk kembali.", pDeco: "Jubin ini bukan nombor.", gTile: "Jubin {n}",
-  readTitle: "Ayat apa pada jubin anda?", readHow: "Untuk jubin di depan anda: di dinding, pada kad, atau dalam gambar daripada kawan. Ketik apa yang anda nampak, satu baris demi satu baris.", lineRule: "Jika set anda satu baris sahaja, baca dari kiri ke kanan.", noTiles: "Tiada jubin?", noMake: "Buat satu set", noPlay: "Main permainan", skip: "Langkau yang ini. Ia pakaian dan tiada nombor.", undo: "Undur", clear: "Mula semula",
-  askB1: "Lihat set anda. Jubin emas yang mana di sebelah kiri?", askB2: "Jubin emas yang mana di sebelah kanan?", askC1: "Dari kiri, jubin merah yang mana dahulu?", askC2: "Ada jubin merah lagi? Ketik jubin itu.", askE1: "Dari kiri, jubin biru yang mana dahulu?", askE2: "Ada jubin biru lagi? Ketik jubin itu.",
+  readTitle: "Ayat apa pada jubin anda?", readHow: "Untuk jubin di dinding, pada kad atau dalam gambar. Ketik apa yang anda nampak.", lineRule: "Semua dalam satu baris? Baca dari kiri ke kanan.", noTiles: "Tiada jubin?", noMake: "Buat satu set", noPlay: "Main permainan", skip: "Langkau yang ini. Ia pakaian dan tiada nombor.", undo: "Undur", clear: "Mula semula",
+  askB1: "Jubin emas yang mana anda nampak di kiri?", askB2: "Jubin emas yang mana anda nampak di kanan?", askC1: "Dari kiri, jubin merah yang mana anda nampak dahulu?", askC2: "Ada jubin merah lagi? Ketik jubin itu.", askE1: "Dari kiri, jubin biru yang mana anda nampak dahulu?", askE2: "Ada jubin biru lagi? Ketik jubin itu.",
   oneCh: "{name} hanya ada satu bab.", endC: "Tiada jubin merah lagi", endE: "Tiada jubin biru lagi",
   skipRule: "Langkau jubin yang tiada manik dan bar di tepinya.", skipWhich: "Jubin mana yang dilangkau?", skipWhy: "Jubin ini tiada manik dan bar di tepinya, jadi ia bukan nombor. Jubin di antara dua jubin emas ialah lambang kitab itu.",
   pickPic: "Atau cari kitab melalui jubin di antara dua jubin emas", badB: "Tiada kitab dengan nombor itu. Alkitab ada 66 kitab. Lihat semula jubin emas.", zero: "Jubin pertama di sini bukan gelang kosong. Mulakan dengan jubin di sebelah kiri.", badC: "{name} ada {m} bab, jadi bukan jubin itu. Lihat semula, atau ketik Kitab di atas untuk menukarnya.", badE: "{ref} ada {m} ayat, jadi bukan jubin itu. Lihat semula, atau ketik Bab di atas untuk menukarnya.",
