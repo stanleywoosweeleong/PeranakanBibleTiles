@@ -28,7 +28,9 @@
 :root{--top:calc(62px + env(safe-area-inset-top,0px));--bg:#F6F0E3;--card:#FFFCF5;--ink:#2B1118;--line:#D9C9AE;--maroon:#6B1220;--gold:#DDB320;--navy:#1D3468;--green:#123A2E;--sage:#8FA38B;--k:1;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{font-size:calc(17px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);touch-action:manipulation;scroll-padding-top:calc(var(--top) + 8px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html{overscroll-behavior-x:none}html.still{overflow:hidden}
+body{overflow-wrap:break-word}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 [hidden]{display:none!important}
 h1,h2,h3{font-family:Georgia,"Songti SC","Noto Serif SC","Times New Roman",serif;line-height:1.25;margin:0;font-weight:700;color:var(--maroon)}
@@ -43,15 +45,16 @@ h2{font-size:1.5rem}h3{font-size:1.15rem}p{margin:0}
 .top button{flex:none;min-width:46px;height:44px;padding:0 8px;border:1.5px solid rgba(255,252,245,.65);border-radius:8px;background:none;color:#FFFCF5;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .top button svg{width:23px;height:23px;display:block}
 
-main{max-width:760px;margin:0 auto;padding:14px 12px 24px}
+main{max-width:760px;margin:0 auto;padding:14px 12px 24px;overflow-x:clip}
 section.page{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 12px}
 .stack{display:flex;flex-direction:column;gap:12px}
 .lab{font-weight:700}
 
 /* settings */
-.refs{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
-.refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:7px 6px 8px;text-align:center;min-height:64px}
+.refs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+html[data-z="2"] .refs{grid-template-columns:1fr 1fr}html[data-z="2"] .refs button:first-child{grid-column:1/-1}
+.refs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:5px 8px 6px;text-align:center;min-height:64px}
 .refs button span{display:block;font-size:.88rem;font-weight:600;line-height:1.3}
 .refs button b{display:block;font-size:1.18rem;line-height:1.2;overflow-wrap:anywhere}
 .refs button:nth-child(1){border-color:var(--gold)}.refs button:nth-child(2){border-color:var(--maroon)}.refs button:nth-child(3){border-color:var(--navy)}
@@ -59,7 +62,7 @@ section.page{display:flex;flex-direction:column;gap:16px}
 .pick{display:flex;flex-direction:column;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.nums .b{padding:4px 0}.grid3 .b{padding:6px 2px;font-size:min(1rem,5.4vw)}
 .b{border:1.5px solid var(--line);border-radius:8px;background:#fff;min-height:46px;padding:6px 8px;font-weight:600;line-height:1.25;text-align:center}
 .b[aria-pressed=true],.b[aria-current=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .books{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;margin-bottom:12px}
@@ -91,7 +94,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:12px;padding:10px;border:1.5px solid var(--line)}
-#setpic{touch-action:pan-y pinch-zoom}#setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2}.sides i{font-style:normal;font-size:1.7rem;line-height:.8;margin-top:-4px}
+#setpic{touch-action:pan-y pinch-zoom}#setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2}.sides i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;margin-top:-4px}
 .setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
 .how{display:grid;gap:8px}
@@ -221,11 +224,11 @@ html[data-page=play] body{background:#123A2E}
 /* the Creed: a tile, the words of the line, its verse */
 .creedgo{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:6px 12px 6px 6px}
 .creedgo img{display:block;width:56px;height:56px;border-radius:4px}.creedgo i,#creedBack i{font-style:normal;font-size:1.7rem;line-height:.8}
-.creed{display:grid;gap:10px;padding:0;margin:0;list-style:none}
-.creed button{display:grid;grid-template-columns:min(29vw,132px) 1fr;gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
+.creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
+.creed button{display:grid;grid-template-columns:min(29vw,132px) minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
 /* the way back stays in sight under the header, however long the page */
 .bar{position:sticky;top:var(--top);z-index:10;margin:-14px -12px 0;padding:8px 12px;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:12px}
-.bar .b{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 10px;color:var(--maroon);border-color:var(--maroon)}.bar i{font-style:normal;font-size:1.7rem;line-height:.8}.bar h2{font-size:1.35rem}
+.bar .b{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 10px;color:var(--maroon);border-color:var(--maroon)}.bar i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}.bar h2{font-size:1.35rem}
 .creed img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:4px}
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
 .creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
@@ -238,14 +241,14 @@ html[data-page=play] body{background:#123A2E}
 .nav button[aria-current=page]{background:var(--maroon);color:#fff}
 
 /* dialogs */
-.sheet{position:fixed;inset:0;z-index:40;background:rgba(43,17,24,.6);display:flex;align-items:center;justify-content:center;padding:14px}
-.sheet-card{position:relative;background:var(--card);border-radius:14px;padding:18px 16px;width:100%;max-width:420px;max-height:92vh;max-height:92dvh;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(43,17,24,.6);display:flex;align-items:center;justify-content:center;padding:14px;overscroll-behavior:contain}
+.sheet-card{position:relative;background:var(--card);border-radius:14px;padding:18px 16px;width:100%;max-width:420px;max-height:92vh;max-height:92dvh;overflow:hidden auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .sheet-x{position:sticky;top:0;z-index:1;flex:none;align-self:flex-end;margin:-18px -12px -38px;width:44px;height:44px;border:0;border-radius:8px;background:var(--card);font-size:30px;line-height:1}
 .sheet-card h2{font-size:1.3rem;padding:0 44px}
-.sheet-card .go{width:100%}
+.sheet-card .go{width:100%}.sheet-card>*{max-width:100%}
 .qr-box{background:#fff;padding:10px;border-radius:10px;width:min(220px,60vw);border:1.5px solid var(--line)}
 .qr-box svg{display:block;width:100%;height:auto}
-.wb-link{font-weight:700;color:var(--maroon);white-space:nowrap}
+.wb-link{font-weight:700;color:var(--maroon);overflow-wrap:anywhere}
 .share-url{width:100%;padding:8px 10px;border-radius:8px;background:var(--bg);font:600 .88rem/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .savepic{display:block;max-width:100%;max-height:48vh;border-radius:6px;border:1.5px solid var(--line)}
 .first{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 38%,#7F1829,#4A0A16);color:#FFFCF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
@@ -2473,8 +2476,11 @@ $$("details").forEach(function (x) { x.addEventListener("toggle", function () { 
 function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
-function openD(d, from) { back = from || null; d.hidden = false; d.querySelector(".sheet-x").focus(); }
-function closeAll() { $$(".sheet").forEach(function (x) { x.hidden = true; }); if (back) back.focus(); back = null; }
+/* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */
+function still() { document.documentElement.classList.toggle("still", $$(".sheet,.first").some(function (x) { return !x.hidden; })); }
+$$(".sheet,.first").forEach(function (x) { x.addEventListener("touchmove", function (e) { var c = e.target.closest(".sheet-card"); if (e.touches.length < 2 && e.cancelable && !(c && c.scrollHeight > c.clientHeight)) e.preventDefault(); }, { passive: false }); });
+function openD(d, from) { back = from || null; d.hidden = false; still(); d.querySelector(".sheet-x").focus(); }
+function closeAll() { $$(".sheet").forEach(function (x) { x.hidden = true; }); still(); if (back) back.focus(); back = null; }
 $$("[data-close]").forEach(function (x) { x.onclick = closeAll; });
 $$(".sheet").forEach(function (x) { x.addEventListener("click", function (e) { if (e.target === x) closeAll(); }); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
@@ -2537,7 +2543,7 @@ setSize();
 if (!fromHash(location.hash)) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; if (history.state && history.state.vt) at = history.state.n; } catch (e) { }
 redraw(); show(location.hash === "#creed" ? "creed" : "make"); mark("replaceState"); ensureText();
-if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; }
+if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; still(); }
 window.addEventListener("hashchange", function () {
   if (history.state && history.state.vt) return;     /* one of the app's own steps */
   note(); if (location.hash === "#creed") show("creed"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }

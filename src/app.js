@@ -489,8 +489,11 @@ $$("details").forEach(function (x) { x.addEventListener("toggle", function () { 
 function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
-function openD(d, from) { back = from || null; d.hidden = false; d.querySelector(".sheet-x").focus(); }
-function closeAll() { $$(".sheet").forEach(function (x) { x.hidden = true; }); if (back) back.focus(); back = null; }
+/* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */
+function still() { document.documentElement.classList.toggle("still", $$(".sheet,.first").some(function (x) { return !x.hidden; })); }
+$$(".sheet,.first").forEach(function (x) { x.addEventListener("touchmove", function (e) { var c = e.target.closest(".sheet-card"); if (e.touches.length < 2 && e.cancelable && !(c && c.scrollHeight > c.clientHeight)) e.preventDefault(); }, { passive: false }); });
+function openD(d, from) { back = from || null; d.hidden = false; still(); d.querySelector(".sheet-x").focus(); }
+function closeAll() { $$(".sheet").forEach(function (x) { x.hidden = true; }); still(); if (back) back.focus(); back = null; }
 $$("[data-close]").forEach(function (x) { x.onclick = closeAll; });
 $$(".sheet").forEach(function (x) { x.addEventListener("click", function (e) { if (e.target === x) closeAll(); }); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
@@ -553,7 +556,7 @@ setSize();
 if (!fromHash(location.hash)) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; if (history.state && history.state.vt) at = history.state.n; } catch (e) { }
 redraw(); show(location.hash === "#creed" ? "creed" : "make"); mark("replaceState"); ensureText();
-if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; }
+if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; still(); }
 window.addEventListener("hashchange", function () {
   if (history.state && history.state.vt) return;     /* one of the app's own steps */
   note(); if (location.hash === "#creed") show("creed"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
