@@ -26,7 +26,7 @@
   }
   try {
     for (var a = 0; a < L.length; a++) for (var b = 0; b < W.length; b++) for (var z = 0; z < 3; z++) {
-      localStorage.setItem(KEYS[0], L[a]); localStorage.setItem(KEYS[1], z); localStorage.removeItem(KEYS[3]);
+      localStorage.setItem(KEYS[0], L[a]); localStorage.setItem(KEYS[1], z); localStorage.setItem(KEYS[3], "1.1.0.1.0");
       var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "#v-19-119-105-auto-square"; document.body.appendChild(f);
       await new Promise(function (r) { f.onload = r; }); await wait(250);
       var d = f.contentDocument, w = f.contentWindow, at = L[a] + " " + W[b] + " size " + (z + 1) + " ", $ = function (s) { return d.querySelector(s); }, tap = function (s) { var x = $(s); if (x) x.click(); };
@@ -39,7 +39,7 @@
       for (var p of ["b", "c", "v"]) { tap('[data-open="' + p + '"]'); check(d, at + "picker " + p); if (p === "b") { tap('[data-tab="1"]'); check(d, at + "picker NT"); } tap("[data-shut]"); }
       tap('.nav [data-page="read"]'); check(d, at + "look up"); $("#bookPick").open = $("#kindPick").open = true; await wait(25); check(d, at + "look up lists"); tap('#keys [data-d="1"]'); tap('#keys [data-d="9"]'); check(d, at + "look up chapter");
       for (var k of [1, 1, 9, 1, 0, 5]) tap('#keys [data-d="' + k + '"]'); check(d, at + "look up answer");
-      tap('.nav [data-page="play"]'); check(d, at + "game"); tap('[data-do="start"]'); check(d, at + "game count"); d.querySelectorAll(".three button").forEach(function (x, i) { if (i === 0) x.click(); }); check(d, at + "game tapped");
+      tap('.nav [data-page="play"]'); check(d, at + "game whole set"); for (var lv of ["hard", "easy", "easy"]) { for (var o3 = 0; o3 < 3 && !$(".m-end"); o3++) tap(".opts button:not(:disabled)"); check(d, at + "verse found " + lv); tap('[data-do="' + lv + '"]'); check(d, at + "game " + lv); } tap('[data-do="start"]'); check(d, at + "game count"); d.querySelectorAll(".three button").forEach(function (x, i) { if (i === 0) x.click(); }); check(d, at + "game tapped");
       tap(".creedgo"); check(d, at + "creed"); tap('.nav [data-page="key"]'); check(d, at + "key"); d.querySelectorAll("#p-key details").forEach(function (x) { x.open = true; }); await wait(40); check(d, at + "key open");
       for (var s of ["#langBtn", "#shareBtn"]) { tap(s); $("#shareMore").hidden = false; $("#shareStatus").textContent = w.eval("T")[L[a]].shareHint; check(d, at + s); tap(".sheet:not([hidden]) [data-close]"); }
       tap('.nav [data-page="make"]'); $("#sendNote").hidden = $("#sendAlone").hidden = false; ["waCopied", "waSaved", "waFail"].forEach(function (k) { $("#sendNote").textContent = w.T[L[a]][k]; check(d, at + "send " + k); }); tap("#savePic"); for (var c = 0; c < 40 && $("#saveDlg").hidden; c++) await wait(100); await wait(60); $("#saveShare").hidden = false; check(d, at + "save"); tap("#saveDlg [data-close]");

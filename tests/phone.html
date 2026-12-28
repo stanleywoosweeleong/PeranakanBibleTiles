@@ -3,19 +3,26 @@
 <!-- The app in a frame the size of a phone screen, for checking on a computer.
      phone.html?390x664        width x height left between the browser's bars
      phone.html?390x664&all=2  the three languages side by side at text size 0, 1 or 2; &down=600 scrolls them, #v-43-3-16-auto-square chooses the verse
+     phone.html?440x863&all=2&game=0.1.1.0.0&end   the game with that score, played until the verse is found (without &end: its first question)
      phone.html?390x664&next   tests/next.html, a copy of the app to look at before it goes live -->
 <style>body{margin:0;background:#888;display:flex;gap:6px}iframe{display:block;flex:none;border:0;background:#fff}</style><body>
 <script>
 (async function () {
-  var q = location.search, m = /(\d+)x(\d+)/.exec(q) || [0, 390, 664], all = /all=(\d)/.exec(q), down = +(/down=(\d+)/.exec(q) || [0, 0])[1], old = [localStorage.getItem("versetiles.lang"), localStorage.getItem("versetiles.size")];
+  var q = location.search, m = /(\d+)x(\d+)/.exec(q) || [0, 390, 664], all = /all=(\d)/.exec(q), down = +(/down=(\d+)/.exec(q) || [0, 0])[1], game = (/game=([\d.]+)/.exec(q) || [])[1], wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, old = ["lang", "size", "game"].map(function (k) { return localStorage.getItem("versetiles." + k); });
   function put(k, v) { if (v === null) localStorage.removeItem("versetiles." + k); else localStorage.setItem("versetiles." + k, v); }
+  async function play(d, end) {
+    var $ = function (x) { return d.querySelector(x); }; $('.nav [data-page="play"]').click(); if ($("[data-do=start]")) $("[data-do=start]").click();
+    for (var i = 0; end && i < 60 && !$(".m-end"); i++) { var x = $("[data-do=on]") || ($(".m-count .one img") && $('.three [data-d="' + ($(".one img").dataset.count || $(".one img").dataset.id[1]) + '"]')) || $(".opts button:not(:disabled)"); if (x) x.click(); else await wait(100); }
+    await wait(1500);
+  }
   for (var l of all ? ["en", "zh", "ms"] : [0]) {
     if (l) { put("lang", l); put("size", all[1]); }
+    if (game) put("game", game);
     var f = document.createElement("iframe"); f.src = (/next/.test(q) ? "next.html" : "../index.html") + location.hash; f.title = "Verse Tiles"; f.width = m[1]; f.height = m[2]; document.body.appendChild(f);
     await new Promise(function (r) { f.onload = r; }); f.width = +m[1] + (all ? f.contentWindow.innerWidth - f.contentDocument.documentElement.clientWidth : 0);
-    if (all) { await new Promise(function (r) { setTimeout(r, 500); }); f.contentWindow.scrollTo(0, down); }
+    if (all) { await new Promise(function (r) { setTimeout(r, 500); }); if (game) await play(f.contentDocument, /&end/.test(q)); f.contentWindow.scrollTo(0, down); }
   }
-  if (all) { put("lang", old[0]); put("size", old[1]); }
+  if (all) { put("lang", old[0]); put("size", old[1]); put("game", old[2]); }
 })();
 </script>
 </html>

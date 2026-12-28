@@ -151,10 +151,10 @@ html[data-page=play] body{padding-bottom:calc(76px + env(safe-area-inset-bottom,
 html[data-page=play] main{padding:10px 12px 0}
 .play{gap:10px;max-width:520px;margin:0 auto;min-height:calc(100vh - 148px)}
 @supports(height:100dvh){.play{min-height:calc(100dvh - 148px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
-.play h2{font-size:min(1.35rem,28px);text-align:center;text-wrap:balance}
+.play h2{font-size:min(1.35rem,28px);text-align:center;text-wrap:balance}.play .won h2{text-align:left}
 /* the game has a room of its own, so it never looks like the look-up screen */
 html[data-page=play] body{background:#123A2E}
-.play h2,.play .q b,.play .say,.play .end,.play .end h3,.play .foot{color:#FFF6E2}
+.play h2,.play .q b,.play .say,.play .end,.play .end h3,.play .won p{color:#FFF6E2}
 .play .say.tell{color:var(--ink)}.play .say.yes{color:#F0D588}
 .play .go{background:var(--gold);border-color:var(--gold);color:var(--ink)}.play .go.alt{background:#FFFCF5;border-color:#FFFCF5}
 .play .go{width:100%;min-height:56px;font-size:min(1.15rem,24px)}
@@ -168,13 +168,15 @@ html[data-page=play] body{background:#123A2E}
 .play .s-b{border-color:var(--gold)}.play .s-c{border-color:var(--maroon)}.play .s-e{border-color:var(--navy)}
 .art{flex:1 1 110px;min-height:110px;max-height:430px;display:flex;align-items:center;justify-content:center;container-type:size}
 .art>*{width:min(100%,37vh);width:min(100cqw,100cqh)}
-.m-pick .art{min-height:150px}.big .art{min-height:230px}.m-end .art,.big.m-end .art{min-height:140px}
+.m-pick .art{min-height:150px}.big .art{min-height:230px}
 .one{display:block;border:0;padding:0;background:none}
 .one [data-count]{background:var(--card);border:7px solid;border-radius:8px}
 .f-b [data-count]{border-color:var(--gold)}.f-c [data-count]{border-color:var(--maroon)}.f-e [data-count]{border-color:var(--navy)}
 .hang{display:grid;gap:3px;background:#FFFAF0;border:1.5px solid var(--line);border-radius:8px;padding:5px}
 .hang>*{position:relative;border:0;padding:0;background:none;display:block}
-.hang [data-n]::after{content:attr(data-n);position:absolute;right:0;bottom:0;min-width:36%;padding:0 3px;border-radius:6px 0 0 0;background:var(--ink);color:#fff;font-weight:700;font-size:17px;line-height:1.35;text-align:center}
+.hang>*{container-type:inline-size}
+/* the number stands small in the corner, over the jasmine, clear of the petals and of the marks along the edge */
+.hang [data-n]::after{content:attr(data-n);position:absolute;right:0;bottom:0;width:max(20px,22%);aspect-ratio:1;display:grid;place-items:center;border-radius:6px 0 0 0;background:var(--ink);color:#fff;font-weight:700;font-size:max(15px,16cqw);line-height:1}
 .q{text-align:center;display:grid;gap:3px}
 .q b{font-size:min(1.4rem,29px);line-height:1.25;color:var(--maroon)}
 .say{text-align:center;line-height:1.35;font-weight:600}
@@ -194,19 +196,20 @@ html[data-page=play] body{background:#123A2E}
 .tags span{display:flex;align-items:center;justify-content:center;width:78px;margin:2px 0;border-radius:8px;color:#fff;font-weight:700;font-size:16px;line-height:1.1;text-align:center}.tags .bg-b{color:var(--ink)}
 .tagged .hang{align-self:center}
 .quiet .deco{opacity:.22}
-.hang [data-n]::after{font-size:max(17px,min(24px,6cqh))}.big .hang [data-n]::after{font-size:17px}
 .art>.join{width:min(100%,520px);grid-template-columns:repeat(3,1fr)}
-.end{display:grid;gap:4px;text-align:center}
-.end h3{font-size:1.45rem}.end .vtext{line-height:1.45}
-.foot{text-align:center;line-height:1.35}
+.won{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}.won p{font-weight:600;line-height:1.35}
+.m-end .art{flex:none;display:block;min-height:0;max-height:none;margin:auto 0;container-type:normal}.m-end .art>*{width:var(--set,min(100%,46vh));margin:0 auto}
+.end{display:grid;gap:4px;text-align:center}.end .at{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px;line-height:1.3}
+.end h3{font-size:1.45rem;line-height:1.25}.end .vtext{line-height:1.4}
+.about{display:flex;align-items:center;gap:10px;color:#FFF6E2;border-top:1.5px solid #4C7265;padding-top:10px}.about img{width:52px;height:52px;flex:none;border-radius:4px}.about p{line-height:1.35}.about b{color:#F0D588}
+.m-end .act2{position:sticky;bottom:var(--nav,76px);margin:0 -12px;padding:8px 12px 10px;background:#123A2E;box-shadow:0 -10px 10px -4px #123A2E}
 .act2{display:flex;gap:8px}.act2 .go{flex:1}
 @media(prefers-reduced-motion:no-preference){
 .prog .in:last-of-type,.three .ok{animation:pop .35s}
-.pop>*{animation:turn .5s calc(var(--i)*90ms) backwards}
-.m-end .end,.m-end .act2{animation:rise .6s .9s backwards}
+.pop>*{animation:seen .7s calc(var(--i)*50ms) backwards}
+.m-end .end,.m-end .about,.m-end .act2{animation:seen .7s .35s backwards}
 }
 @keyframes pop{50%{transform:scale(1.18)}}
-@keyframes turn{from{transform:rotateY(90deg) scale(.7);opacity:0}}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
 
 /* key */
@@ -3055,7 +3058,7 @@ function round(fresh) {
   var lv = SCORE.lv, n = SCORE.done[lv], r = ROUNDS[lv][n % ROUNDS[lv].length], v = autoValue(r[0], r[1], r[2]).value;
   var grid = VT.lay(VT.encode(r[0], r[1], r[2], v), lv === 2 ? "wall" : "square", v), ids = [].concat.apply([], grid), seq = [];
   ORDER.forEach(function (p) { ids.forEach(function (id, i) { if (id[0] === p && /^.\d$/.test(id)) seq.push({ p: p, d: +id[1], i: i }); }); });
-  G = { lv: lv, r: r, ids: ids, cols: grid[0].length, seq: seq, at: 0, mode: lv ? "pick" : fresh ? "start" : "count", wrong: [], look: null, show: null };
+  G = { lv: lv, r: r, v: v, ids: ids, cols: grid[0].length, seq: seq, at: 0, mode: lv ? "pick" : fresh ? "start" : "count", wrong: [], look: null, show: null };
   if (lv) {
     var two = lv === 2 ? [1, 2] : [[0, 1], [1, 2], [0, 2]][n % 3];
     G.opts = two.concat(2, 1, 0).map(function (p) { return near(r, p); }).concat([near(near(r, 2), 2)]).filter(function (q, i, a) { return q && a.findIndex(function (o) { return o && o.join() === q.join(); }) === i; }).slice(0, 2); G.opts.splice((n * 2 + 1) % 3, 0, r);
@@ -3116,11 +3119,28 @@ function drawPlay() {
       '<div class="opts">' + G.opts.map(function (q, k) { return '<button type="button" data-o="' + k + '"' + (G.wrong.indexOf(k) >= 0 ? " disabled" : "") + "><b>" + esc(refName(q[0], q[1], q[2])) + "</b><span>" + esc(fill(t.pBk, { n: q[0] })) + "</span></button>"; }).join("") + "</div>";
   } else {
     var r = G.r, x = verseText(r[0], r[1], r[2]), all = {}; G.seq.forEach(function (q) { all[q.i] = q.d; });
-    h = head(t.pWon) + art(wall(false, all)) + '<div class="end" role="status"><h3>' + esc(refName(r[0], r[1], r[2])) + '</h3><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
-      '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div><p class=\"foot\">" + esc(fill(t.pTally, { n: SCORE.all })) + (x.state === "ok" ? "<br>" + esc(vSrc(x)) : "") + "</p>";
+    /* the tiles first, as wide as the screen allows; the verse with its reference right under them; then what its main tile
+       stands for, with the verse of hope where one belongs. The buttons stay in sight at the foot, whatever the length */
+    var v = G.v, prom = promiseHere(v, r[0], r[1], r[2]), inSet = G.ids.indexOf(VT.heart(v)) >= 0;
+    h = '<div class="won">' + head(t.pWon) + "<p>" + esc(fill(t.pTally, { n: SCORE.all })) + "</p></div>" + art(wall(false, all)) +
+      '<div class="end" role="status"><div class="at"><h3>' + esc(refName(r[0], r[1], r[2])) + "</h3>" + (x.state === "ok" ? "<p>" + esc(vSrc(x)) + "</p>" : "") + '</div><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
+      (inSet ? '<div class="about">' + pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b> " + esc(prom ? t.qw[v] : (t.vd[v] || t.spiritD) + (lang === "zh" ? "。" : ".")) + "</p></div>" : "") + hopeBox(v) +
+      '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div>";
   }
   $("#p-play").innerHTML = h; $("#p-play").className = "page play m-" + m + (G.lv === 2 ? " big" : "");
+  fitEnd();
 }
+/* The found verse on one screen: the tiles take the width that the verse leaves them. A long verse, or large text, first lets
+   the line about the main tile slip below, then takes some of the tiles' width, never more than two fifths; after that the page scrolls under the buttons. */
+function fitEnd() {
+  var P = $("#p-play"), A = P.querySelector(".art"), full = A && A.clientWidth; if (!G || G.mode !== "end" || !full) return;
+  var nav = document.querySelector(".nav").offsetHeight, high = function (q) { var e = P.querySelector(q); return e ? e.offsetHeight + 10 : 0; };
+  P.style.setProperty("--nav", nav + "px");
+  var room = window.innerHeight - nav - (A.getBoundingClientRect().top + window.scrollY) - high(".end") - high(".act2") - 10, all = room - high(".about") - high(".hope");
+  A.style.setProperty("--set", Math.floor(all >= full * .8 ? Math.min(full, all) : Math.max(full * (G.lv === 2 ? .8 : .6), Math.min(full, room))) + "px");
+}
+window.addEventListener("resize", fitEnd);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEnd);
 $("#p-play").onclick = function (e) {
   var x = e.target.closest("button"); if (!x) return; var d = x.dataset;
   if (d.d) answer(+d.d);
@@ -3162,7 +3182,7 @@ window.addEventListener("popstate", function (e) {
 });
 /* closing a long list from far down: stay at its heading */
 $$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
-function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); }
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitEnd(); }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */
