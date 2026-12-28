@@ -10,6 +10,14 @@ function read(cacheName, urls, size) {
     }, Promise.resolve()).then(function () { if (at !== size) throw new Error("size " + at + " not " + size); return out; });
   });
 }
+/* what the app's own tiles look like: two small files that come fresh with the page. Without them the scan still works. */
+function tiles(m) {
+  function get(u, d) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+    var q = new Int8Array(b), o = new Float32Array(q.length); if (q.length !== m.tiles.n * d) throw 0;
+    for (var i = 0; i < q.length; i += d) o.set(ScanCore.unit(q.subarray(i, i + d)), i); return o; }); }
+  if (!m.tiles) return Promise.resolve();
+  return Promise.all([get(m.tiles.vec, V.dim), get(m.tiles.lay, 1200)]).then(function (a) { V.appVec = a[0]; V.appLay = a[1]; }, function () { });
+}
 function start(m) {
   var t = Date.now();
   return read(m.cache, m.engine.urls, m.engine.size).then(function (w) {
@@ -19,8 +27,8 @@ function start(m) {
   }).then(function (b) {
     var q = new Int16Array(b.buffer), o = 0, f = function (n) { var a = new Float32Array(n); for (var i = 0; i < n; i++) a[i] = q[o++] / 32767; return a; };
     V = m.V; V.t = f(V.looks.length * V.dim); V.n = f(V.nots * V.dim); V.k = f(V.known.length * V.dim); V.h = f(V.known.length * 27);
-    return read(m.cache, m.model.urls, m.model.size);
-  }).then(function (b) {
+    return tiles(m);
+  }).then(function () { return read(m.cache, m.model.urls, m.model.size); }).then(function (b) {
     return ort.InferenceSession.create(b, { executionProviders: ["wasm"], enableCpuMemArena: false, enableMemPattern: false });
   }).then(function (s) { session = s; postMessage({ type: "ready", ms: Date.now() - t }); });
 }

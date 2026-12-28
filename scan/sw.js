@@ -2,7 +2,7 @@
    It answers only for this folder, touches no other app's store, and never handles the big files:
    the page fetches those itself, once, and keeps them in "tile-scan-files". */
 "use strict";
-var CACHE = "tile-scan-shell", SHELL = ["./", "./worker.js", "./core.js", "./data.json", "./engine/ort.wasm.min.js"];
+var CACHE = "tile-scan-shell", SHELL = ["./", "./worker.js", "./core.js", "./data.json", "./engine/ort.wasm.min.js", "./tiles.bin", "./tiles-big.bin", "./tiles-small.bin"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(SHELL.map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return c.put(u, r); }); }));

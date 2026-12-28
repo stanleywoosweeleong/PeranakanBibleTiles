@@ -56,21 +56,21 @@ var SAMPLE = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAY
 var T = {
 en: { app: "Scan a tile", h: "Photograph any tile, and receive a Bible verse", lead: "It can be an old tile, a new one or one in a church. It need not come from this app.", good: "One tile, filling the picture", bad: "Not a whole wall", take: "Take a photo of a tile", sample: "No tile near you? Use this one",
  getH: "First, one download", get: "Your phone needs {mb} MB to recognise tiles. It is downloaded once and kept on your phone. Use Wi-Fi if you can.", priv: "Your photo stays on your phone. It is never sent anywhere.", getB: "Download {mb} MB", getting: "Downloading: {a} of {b} MB", keep: "Keep this page open.", starting: "Getting ready to look…", looking: "Looking at your tile…",
- see: "I see {x}.", plain: "I see a plain tile in {x}.", know: "I have met this tile before. It shows {x}.", chose: "You chose: {x}.", unsure: "I can't tell what this shows.", unsureLine: "Here is a word for you today.", wrong: "Is it something else? Tap it.", other: "Something else", again: "Scan another tile", more: "Another verse", kjv: "",
+ see: "I see {x}.", plain: "I see a plain tile in {x}.", own: "This is a tile from Verse Tiles: {x}.", ownName: "Verse Tiles: {x}", know: "I have met this tile before. It shows {x}.", chose: "You chose: {x}.", unsure: "I can't tell what this shows.", unsureLine: "Here is a word for you today.", wrong: "Is it something else? Tap it.", other: "Something else", again: "Scan another tile", more: "Another verse", kjv: "",
  g1: "Birds and animals", g2: "Flowers and plants", g3: "People and places", g4: "Signs and sky", g5: "Patterns",
  repH: "Test result", repP: "Please send Claude a screenshot of this box.", rPhone: "Phone", rGet: "Download", rStart: "Getting ready", rLook: "Looking", rSaw: "It saw", rNext: "Next guesses", rYou: "You chose", rNote: "Note for Claude", rVer: "Size", sec: "{n} seconds", had: "already on the phone", big: "larger, {mb} MB", small: "lighter, {mb} MB", ok: "Finished", rDone: "Result",
  crashH: "It stopped last time", crash: "The page closed while it was {w}. Your phone may have run out of memory.", wStart: "getting ready", wLook: "looking at the photo", trySmall: "Try the lighter one ({mb} MB)", tryAgain: "Try again", failSmall: "The lighter one stopped too. Please send Claude a screenshot of this page.",
  net: "The download stopped. Check your internet, then tap to carry on. What has arrived is kept.", full: "Your phone would not keep the files. It may be short of space, or this may be a private window.", photo: "This picture could not be opened. Please try another photo.", old: "This phone's browser is too old for the scan. It needs iOS 16.4 or newer.", err: "Something went wrong", close: "Close this page and open it again, then tap Scan." },
 zh: { app: "扫花砖", h: "拍下任何一块花砖，得到一句经文", lead: "老花砖、新花砖、教堂里的花砖都可以，不必是本软件做的。", good: "只拍一块，占满画面", bad: "不要拍整面墙", take: "拍一块花砖", sample: "身边没有花砖？用这一块",
  getH: "先下载一次", get: "手机需要下载 {mb} MB 才能辨认花砖。只下载一次，存在手机里。最好用 Wi-Fi。", priv: "照片只留在您的手机里，不会传到任何地方。", getB: "下载 {mb} MB", getting: "正在下载：{a} / {b} MB", keep: "请不要关闭这一页。", starting: "正在准备……", looking: "正在看您的花砖……",
- see: "我看见{x}。", plain: "我看见一块{x}的素砖。", know: "这块花砖我见过，上面是{x}。", chose: "您选了：{x}。", unsure: "我看不出这是什么图案。", unsureLine: "今天有一句话给您。", wrong: "是别的图案吗？请点选。", other: "其他图案", again: "再扫一块", more: "换一句经文", kjv: "",
+ see: "我看见{x}。", plain: "我看见一块{x}的素砖。", own: "这是《经文花砖》里的花砖：{x}。", ownName: "《经文花砖》：{x}", know: "这块花砖我见过，上面是{x}。", chose: "您选了：{x}。", unsure: "我看不出这是什么图案。", unsureLine: "今天有一句话给您。", wrong: "是别的图案吗？请点选。", other: "其他图案", again: "再扫一块", more: "换一句经文", kjv: "",
  g1: "鸟和动物", g2: "花和植物", g3: "人物和地方", g4: "记号和天空", g5: "图案",
  repH: "测试结果", repP: "请把这个方框截图发给 Claude。", rPhone: "手机", rGet: "下载", rStart: "准备", rLook: "辨认", rSaw: "它看见", rNext: "其次猜", rYou: "您选了", rNote: "给 Claude 的记录", rVer: "版本", sec: "{n} 秒", had: "手机里已有", big: "较大，{mb} MB", small: "较小，{mb} MB", ok: "完成", rDone: "结果",
  crashH: "上一次中途停了", crash: "这一页在{w}时关掉了，手机的内存可能不够。", wStart: "准备", wLook: "看照片", trySmall: "试较小的版本（{mb} MB）", tryAgain: "再试一次", failSmall: "较小的版本也停了。请把这一页截图发给 Claude。",
  net: "下载停了。请检查网络，再点一次继续；已下载的部分会保留。", full: "手机无法保存文件。可能空间不够，或者这是无痕浏览窗口。", photo: "打不开这张照片，请换一张。", old: "这部手机的浏览器太旧，需要 iOS 16.4 或更新的版本。", err: "出了问题", close: "请关闭这一页，再重新打开。" },
 ms: { app: "Imbas jubin", h: "Ambil gambar mana-mana jubin, dan terima satu ayat Alkitab", lead: "Boleh jubin lama, jubin baharu atau jubin di gereja. Tidak perlu daripada aplikasi ini.", good: "Satu jubin, penuh dalam gambar", bad: "Bukan seluruh dinding", take: "Ambil gambar jubin", sample: "Tiada jubin berdekatan? Guna yang ini",
  getH: "Mula-mula, satu muat turun", get: "Telefon anda memerlukan {mb} MB untuk mengenali jubin. Ia dimuat turun sekali dan disimpan dalam telefon. Guna Wi-Fi jika boleh.", priv: "Gambar anda kekal dalam telefon. Ia tidak dihantar ke mana-mana.", getB: "Muat turun {mb} MB", getting: "Memuat turun: {a} daripada {b} MB", keep: "Biarkan halaman ini terbuka.", starting: "Sedang bersedia…", looking: "Sedang melihat jubin anda…",
- see: "Saya nampak {x}.", plain: "Saya nampak jubin polos berwarna {x}.", know: "Saya pernah melihat jubin ini. Ia menunjukkan {x}.", chose: "Anda memilih: {x}.", unsure: "Saya tidak pasti apa yang ditunjukkan.", unsureLine: "Inilah kata-kata untuk anda hari ini.", wrong: "Adakah ia sesuatu yang lain? Tekan pilihannya.", other: "Yang lain", again: "Imbas jubin lain", more: "Ayat lain", kjv: "Teks Inggeris King James",
+ see: "Saya nampak {x}.", plain: "Saya nampak jubin polos berwarna {x}.", own: "Ini jubin daripada Jubin Ayat: {x}.", ownName: "Jubin Ayat: {x}", know: "Saya pernah melihat jubin ini. Ia menunjukkan {x}.", chose: "Anda memilih: {x}.", unsure: "Saya tidak pasti apa yang ditunjukkan.", unsureLine: "Inilah kata-kata untuk anda hari ini.", wrong: "Adakah ia sesuatu yang lain? Tekan pilihannya.", other: "Yang lain", again: "Imbas jubin lain", more: "Ayat lain", kjv: "Teks Inggeris King James",
  g1: "Burung dan haiwan", g2: "Bunga dan tumbuhan", g3: "Orang dan tempat", g4: "Tanda dan langit", g5: "Corak",
  repH: "Keputusan ujian", repP: "Sila hantar tangkap layar kotak ini kepada Claude.", rPhone: "Telefon", rGet: "Muat turun", rStart: "Bersedia", rLook: "Melihat", rSaw: "Ia nampak", rNext: "Tekaan lain", rYou: "Anda memilih", rNote: "Nota untuk Claude", rVer: "Saiz", sec: "{n} saat", had: "sudah ada dalam telefon", big: "lebih besar, {mb} MB", small: "lebih ringan, {mb} MB", ok: "Selesai", rDone: "Hasil",
  crashH: "Ia terhenti kali lepas", crash: "Halaman ini tertutup semasa {w}. Memori telefon mungkin tidak cukup.", wStart: "bersedia", wLook: "melihat gambar", trySmall: "Cuba yang lebih ringan ({mb} MB)", tryAgain: "Cuba lagi", failSmall: "Yang lebih ringan juga terhenti. Sila hantar tangkap layar halaman ini kepada Claude.",
@@ -85,7 +85,8 @@ var ver = get("tilescan.ver") === "small" ? "small" : "big", photo = null, ans =
 function t(k, o) { return T[lang][k].replace(/\{(\w)\w*\}/g, function (m, c) { return o[c]; }); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function mb(v) { return Math.round((D.engine.size + D.models[v].model.size + D.models[v].vec.size) / MB); }
-function entry(id) { return D.entries.find(function (e) { return e.id === id; }); }
+function entry(id) { return D.entries.concat(D.app || []).find(function (e) { return e.id === id; }); }
+function ownTile(r) { return r.app >= 0 && D.app && D.app[r.app] || null; }
 
 /* the small worker must be in charge before anything large is fetched, or the main app's own worker would keep a second copy */
 function guard() {
@@ -130,7 +131,7 @@ function engine() {
   return ready = new Promise(function (ok, no) {
     worker.onmessage = function (e) { if (e.data.type === "ready") { rep.start = e.data.ms; put("tilescan.run", null); ok(); } else if (e.data.type === "error") no(new Error(e.data.text)); };
     worker.onerror = function (e) { no(new Error(e.message || "worker")); };
-    var m = D.models[ver]; worker.postMessage({ type: "start", cache: FILES, engine: D.engine, model: m.model, vec: m.vec, V: m.V });
+    var m = D.models[ver]; worker.postMessage({ type: "start", cache: FILES, engine: D.engine, model: m.model, vec: m.vec, V: m.V, tiles: D.tiles && { n: D.tiles.n, lay: D.tiles.lay, vec: D.tiles.vec[ver] } });
   });
 }
 function stop() { if (worker) worker.terminate(); worker = null; ready = null; }
@@ -159,8 +160,8 @@ function nextVerse(id, list) {
   used.push(id + left[0].en); put("tilescan.used", used.slice(-300).join(",")); return left[0];
 }
 function answer(r, how) {
-  var known = how !== "tap" && r.known ? D.known[r.known] : null, e = entry(r.name), list = known ? known.verses : e.verses;
-  ans = { r: r, how: how, known: known, e: e, list: list, key: known ? "k-" + r.known + "|" : r.name + "|", verse: null }; ans.verse = nextVerse(ans.key, list);
+  var tile = how !== "tap" && ownTile(r), known = how !== "tap" && !tile && r.known ? D.known[r.known] : null, e = tile || entry(r.name), list = known ? known.verses : e.verses;
+  ans = { r: r, how: how, own: tile, known: known, e: e, list: list, key: known ? "k-" + r.known + "|" : e.id + "|", verse: null }; ans.verse = nextVerse(ans.key, list);
   if (how !== "tap") rep.saw = r; else rep.you = r.name;
   show("answer"); if (how !== "tap") scrollTo(0, 0);
 }
@@ -184,16 +185,18 @@ function phone() { var u = navigator.userAgent, m = u.match(/(iPhone|iPad)[^)]*O
 function nm(id) { return entry(id).name[lang]; }
 function report() {
   var r = rep.saw, rows = [["rDone", T[lang].ok], ["rPhone", phone()], ["rVer", t(ver, { mb: mb(ver), m: mb(ver) })], ["rGet", rep.get ? secs(rep.get) : T[lang].had], ["rStart", secs(rep.start || 0)], ["rLook", secs(rep.look || 0)],
-    ["rSaw", (r.known ? D.known[r.known].name[lang] : nm(r.name)) ], ["rNext", r.next.map(nm).join(" · ")]];
+    ["rSaw", (ownTile(r) ? t("ownName", { x: ownTile(r).name[lang] }) : r.known ? D.known[r.known].name[lang] : nm(r.name)) ], ["rNext", (ownTile(r) ? r.near.map(function (i) { return D.app[i].id; }).concat(r.name) : r.next).slice(0, 2).map(nm).join(" · ")]];
   if (rep.you) rows.push(["rYou", nm(rep.you)]);
-  rows.push(["rNote", Math.round(r.sure * 100) + " / " + Math.round(r.knownScore * 100)]);
+  rows.push(["rNote", Math.round(r.sure * 100) + " / " + Math.round(r.knownScore * 100) + (r.fit >= 0 ? " / " + Math.round(r.fit * 100) : "")]);
   return '<div class="rep"><h3>' + t("repH") + "</h3><p>" + t("repP") + "</p><dl>" + rows.map(function (q) { return "<div><dt>" + T[lang][q[0]] + "</dt><dd>" + esc(q[1]) + "</dd></div>"; }).join("") + "</dl></div>";
 }
 function all() {
   var G = { g1: ["bird", "animal"], g2: ["flower", "plant"], g3: ["people", "things"], g4: ["sign", "sky"], g5: ["pattern"] };
   return '<div class="all">' + Object.keys(G).map(function (g) { return "<section><h3>" + T[lang][g] + "</h3><div>" + D.entries.filter(function (e) { return G[g].indexOf(e.family) >= 0 || g === "g5" && e.id === "plain"; }).map(function (e) { return chip(e.id); }).join("") + "</div></section>"; }).join("") + "</div>";
 }
-function chip(id) { var on = ans && !ans.known && ans.r.name === id; return '<button type="button" class="b" data-id="' + id + '" aria-pressed="' + on + '">' + esc(nm(id)) + "</button>"; }
+function chip(id) { var on = ans && !ans.own && !ans.known && ans.r.name === id; return '<button type="button" class="b" data-id="' + id + '" aria-pressed="' + on + '">' + esc(nm(id)) + "</button>"; }
+/* the credit line that the Malay Bible asks for */
+var AVB = "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited";
 function button(id, text, alt) { return '<button type="button" class="go' + (alt ? " alt" : "") + '" id="' + id + '">' + text + "</button>"; }
 var VIEW = {
   home: function () { return "<section><h2>" + t("h") + "</h2><p>" + t("lead") + '</p><div class="two"><div><span class="ph good"><i style="background-image:url(' + SAMPLE + ')"></i></span><span class="yes">✓</span> ' + t("good") + '</div><div><span class="ph bad" style="background-image:linear-gradient(rgba(60,45,35,.35),rgba(60,45,35,.35))"><i style="background-image:url(' + SAMPLE + ');background-size:100%;box-shadow:0 0 0 3px #B9AE99,' + [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]].map(function (p) { return "calc(" + p[0] + "*36px) calc(" + p[1] + "*36px) 0 -1px #E9E0CC"; }).join(",") + '"></i></span><span class="no">✗</span> ' + t("bad") + "</div></div>" + button("take", t("take")) + button("sample", t("sample"), 1) + "<p>" + t("priv") + "</p></section>"; },
@@ -202,9 +205,9 @@ var VIEW = {
   start: function () { return "<section>" + pic() + "<h2>" + t("starting") + "</h2><p>" + t("keep") + "</p></section>"; },
   look: function () { return "<section>" + pic() + "<h2>" + t("looking") + "</h2><p>" + t("keep") + "</p></section>"; },
   answer: function () {
-    var a = ans, n = a.known ? a.known.name[lang] : a.e.name[lang], unsure = !a.known && a.r.name === "any", head = a.known ? t("know", { x: n }) : a.how === "tap" ? t("chose", { x: n }) : unsure ? t("unsure") : a.e.how === "colour" ? t("plain", { x: n }) : t("see", { x: n });
-    var line = unsure ? t("unsureLine") : (a.known || a.e).line[lang], v = a.verse, zh = lang === "zh", s = rep.saw, near = [s.known ? s.name : s.top].concat(s.next).filter(function (x) { return x !== "any" && (a.known || x !== a.r.name); }).slice(0, 2);
-    return "<section>" + pic() + '<div class="frame"><h2>' + esc(head) + "</h2><p>" + esc(line) + '</p><p class="verse">' + esc(zh ? v.c : v.k) + '</p><p class="ref">' + esc(zh ? v.zh : v.en) + (T[lang].kjv ? " · " + T[lang].kjv : "") + "</p></div>" + (a.list.length > 1 ? button("more", t("more"), 1) : "") + "<h3>" + t("wrong") + '</h3><div class="chips">' + near.map(chip).join("") + '<button type="button" class="b" id="other" aria-expanded="' + openAll + '">' + t("other") + "</button></div>" + (openAll ? all() : "") + button("take", t("again")) + report() + "</section>";
+    var a = ans, n = a.known ? a.known.name[lang] : a.e.name[lang], unsure = !a.own && !a.known && a.r.name === "any", head = a.own ? t("own", { x: n }) : a.known ? t("know", { x: n }) : a.how === "tap" ? t("chose", { x: n }) : unsure ? t("unsure") : a.e.how === "colour" ? t("plain", { x: n }) : t("see", { x: n });
+    var line = unsure ? t("unsureLine") : (a.known || a.e).line[lang], v = a.verse, zh = lang === "zh", avb = lang === "ms" && v.m, s = rep.saw, near = (ownTile(s) ? s.near.map(function (i) { return D.app[i].id; }).concat(a.how === "tap" ? ownTile(s).id : [], s.top) : []).concat([s.known ? s.name : s.top], s.next).filter(function (x, i, l) { return x !== "any" && l.indexOf(x) === i && (a.own || a.known || x !== a.r.name); }).slice(0, 2);
+    return "<section>" + pic() + '<div class="frame"><h2>' + esc(head) + "</h2><p>" + esc(line) + '</p><p class="verse">' + esc(zh ? v.c : avb ? v.m : v.k) + '</p><p class="ref">' + esc(zh ? v.zh : avb ? v.ms : v.en) + (avb ? " · " + AVB : T[lang].kjv ? " · " + T[lang].kjv : "") + "</p></div>" + (a.list.length > 1 ? button("more", t("more"), 1) : "") + "<h3>" + t("wrong") + '</h3><div class="chips">' + near.map(chip).join("") + '<button type="button" class="b" id="other" aria-expanded="' + openAll + '">' + t("other") + "</button></div>" + (openAll ? all() : "") + button("take", t("again")) + report() + "</section>";
   },
   fail: function () { var k = T[lang][broke] ? broke : ""; return '<section><div class="warn"><h2>' + t("err") + "</h2><p>" + (k ? T[lang][k] : esc(broke)) + "</p>" + (D ? "<p>" + esc(phone()) + " · " + t(ver, { m: mb(ver) }) + "</p>" : "") + button("again", t("tryAgain")) + (!k && ver === "big" && D ? button("small", t("trySmall", { m: mb("small") }), 1) : "") + "</div></section>"; },
   crash: function () { var w = crashed.split(":"), s = w[0] === "small"; return '<section><div class="warn"><h2>' + t("crashH") + "</h2><p>" + t("crash", { w: t(w[1] === "look" ? "wLook" : "wStart") }) + "</p><p>" + esc(phone()) + " · " + t(w[0] === "small" ? "small" : "big", { m: mb(w[0] === "small" ? "small" : "big") }) + "</p>" + (s ? "<p>" + t("failSmall") + "</p>" : button("small", t("trySmall", { m: mb("small") }))) + button("home", t("tryAgain"), 1) + "</div></section>"; },

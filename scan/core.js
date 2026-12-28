@@ -65,6 +65,36 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
     if(S<.22||mx<.12){h[24+(mx<.35?0:mx<.75?1:2)]++;continue;} var k=(mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4)/6*12,i=Math.floor(k),f=k-i,o=mx<.55?12:0; h[o+i%12]+=1-Math.abs(f-.5);h[o+(f>.5?i+1:i+11)%12]+=Math.abs(f-.5);}
   s=0;for(p=0;p<27;p++){h[p]=Math.sqrt(h[p]);s+=h[p]*h[p];}s=Math.sqrt(s)||1;return h.map(function(q){return q/s;});}
 
+  /* The app's own tiles. Each is kept as 20 x 20 colours; the photo is laid over it, shifted, sized and turned until they agree best. */
+  var N = 20;
+  function shrink(px, W, H) {
+    var s = Math.max(1, Math.floor(Math.min(W, H) / 64)), w = Math.floor(W / s), h = Math.floor(H / s), o = new Float32Array(w * h * 3), x, y, i, j, c, p;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) for (c = 0; c < 3; c++) { var t = 0; for (j = 0; j < s; j++) for (i = 0; i < s; i++) t += px[((y * s + j) * W + x * s + i) * 4 + c]; o[(y * w + x) * 3 + c] = t / (s * s); }
+    return { o: o, w: w, h: h };
+  }
+  /* P: centre across and down, half the width (all in shorter sides), turn, stretch */
+  function grid(q, P, out) {
+    var S = Math.min(q.w, q.h), X = q.w / 2 + P[0] * S, Y = q.h / 2 + P[1] * S, c = Math.cos(P[3]) * P[2] * S, d = Math.sin(P[3]) * P[2] * S, i, j, e, k, t = 0, M = N * N;
+    for (i = 0; i < N; i++) for (j = 0; j < N; j++) {
+      var u = (j + .5) / N * 2 - 1, v = (i + .5) / N * 2 - 1, x = Math.max(0, Math.min(q.w - 1.001, X + (u * c - v * d) * P[4] - .5)), y = Math.max(0, Math.min(q.h - 1.001, Y + u * d + v * c - .5)), a = x | 0, b = y | 0, f = x - a, g = y - b, p = (b * q.w + a) * 3, r = q.w * 3;
+      for (e = 0; e < 3; e++) out[e * M + i * N + j] = (q.o[p + e] * (1 - f) + q.o[p + 3 + e] * f) * (1 - g) + (q.o[p + r + e] * (1 - f) + q.o[p + r + 3 + e] * f) * g;
+    }
+    for (e = 0; e < 3; e++) { var m = 0; for (k = 0; k < M; k++) m += out[e * M + k]; m /= M; for (k = 0; k < M; k++) { out[e * M + k] -= m; t += out[e * M + k] * out[e * M + k]; } }
+    t = Math.sqrt(t) || 1; for (k = 0; k < 3 * M; k++) out[k] /= t; return out;
+  }
+  function own(e, V, px, W, H) {
+    var G = 3 * N * N, n = V.appLay.length / G, buf = new Float32Array(G), q = shrink(px, W, H), all = [], i, z = [-.05, 0, .05];
+    for (i = 0; i < n; i++) all.push({ i: i, vec: dot(e, V.appVec, i * V.dim), lay: -1, P: null });
+    all.sort(function (a, b) { return b.vec - a.vec; }); all = all.slice(0, 30); var near = all.slice(0, 5);
+    [.34, .39, .44, .49].forEach(function (s) { z.forEach(function (x) { z.forEach(function (y) { var P = [x, y, s, 0, 1]; grid(q, P, buf); all.forEach(function (b) { var g = dot(buf, V.appLay, b.i * G); if (g > b.lay) { b.lay = g; b.P = P; } }); }); }); });
+    all.sort(function (a, b) { return b.lay - a.lay; }); var top = all.slice(0, 6); near.forEach(function (b) { if (top.indexOf(b) < 0) top.push(b); });
+    top.forEach(function (b) {
+      var st = [.03, .03, .03, .06, .06];
+      for (var r = 0; r < 7; r++) { var up = false; for (var k = 0; k < 5; k++) for (var d = -1; d < 2; d += 2) { var P = b.P.slice(); P[k] += d * st[k]; var g = dot(grid(q, P, buf), V.appLay, b.i * G); if (g > b.lay) { b.lay = g; b.P = P; up = true; } } if (!up) st = st.map(function (x) { return x / 2; }); }
+    });
+    return top.sort(function (a, b) { return b.lay + b.vec - a.lay - a.vec; });
+  }
+
   /* V: {dim, looks:[{id, general:bool}...] with vectors in V.t, everyday pictures in V.n, known tiles in V.k} */
   function judge(e, V, px, W, H) {
     var best = {}, fine = {}, i, d = V.dim, s;
@@ -84,8 +114,12 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
     if (top === "plain") name = colour(px, W, H);
     var r = { top: top, name: name, next: order.slice(1, 3), sure: best[top] - not, known: known && known.score >= V.knownAt ? known.id : null, knownScore: known ? known.score : 0 };
     if (r.sure <= 0 && !r.known) r.name = "any";
+    if (V.appLay && V.appLay.length) {
+      var a = own(e, V, px, W, H), b = a[0], sum = b.lay + b.vec; r.fit = b.lay;
+      if (b.lay >= .75 || !r.known && (b.lay >= .66 && sum >= 1.42 || sum >= 1.48)) { r.app = b.i; r.known = null; r.near = a.slice(1).filter(function (x) { return x.lay + x.vec > sum - .06; }).slice(0, 2).map(function (x) { return x.i; }); }
+    }
     return r;
   }
-  return { looks: looks, mean: mean, unit: unit, judge: judge, hist: hist, colour: colour, SIZE: SIZE };
+  return { looks: looks, mean: mean, unit: unit, judge: judge, hist: hist, colour: colour, shrink: shrink, grid: grid, SIZE: SIZE };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = ScanCore;
