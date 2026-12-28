@@ -23,11 +23,13 @@ if(new Set(Object.values(VT.MORSE)).size!==10)die('morse');
 for(const bad of [['b4'],['b4','b3','c3'],['b4','b3','e3','c3'],['b4','b3','c0','e1'],[],['b4','k42','b3','c1','e1'],['k67','c1'],['c3','e1']])if(VT.decode(bad))die('accepted '+bad);
 /* the four sides of a numeral tile carry the same beads, so quarter turns read the same */
 /* the marks along all four edges, read back from the finished picture: any way up, each edge spells the numeral */
-const {Resvg}=require('@resvg/resvg-js');for(const p of 'bce')for(let d=0;d<10;d++){const r=new Resvg(VT.tileSVG(p+d),{fitTo:{mode:'width',value:800}}).render(),px=r.pixels,at=(x,y)=>{const i=(Math.round(y*4)*800+Math.round(x*4))*4;return px[i]+px[i+1]+px[i+2]};
-  for(let side=0;side<4;side++){let run=0,out='';const g=at(100,8),spot=u=>{let x=u-100,y=-86.2;for(let k=0;k<side;k++)[x,y]=[-y,x];return at(100+x,100+y)};const back=(()=>{let x=0,y=-95;for(let k=0;k<side;k++)[x,y]=[-y,x];return at(100+x,100+y)})();
-    for(let u=33;u<=167;u+=.25){const on=p==='b'?spot(u)<back-85:spot(u)>back+200;if(on)run+=.25;else{if(run>3)out+=run<11?'.':'-';run=0}}if(out!==VT.MORSE[d])die(p+d+' side '+side+' reads '+out)}}
+const {Resvg}=require('@resvg/resvg-js');
+const edges=(id,W)=>{const r=new Resvg(VT.tileSVG(id),{fitTo:{mode:'width',value:W}}).render(),px=r.pixels,k=W/200,at=(x,y)=>{const i=(Math.round(y*k)*W+Math.round(x*k))*4;return[px[i],px[i+1],px[i+2]]},out=[];
+  for(let side=0;side<4;side++){const turn=(x,y)=>{for(let q=0;q<side;q++)[x,y]=[-y,x];return at(100+x,100+y)},back=turn(0,-97);let run=0,m='';for(let u=-67;u<=67;u+=.25){const c=turn(u,-90.4),on=Math.abs(c[0]-back[0])+Math.abs(c[1]-back[1])+Math.abs(c[2]-back[2])>150;if(on)run+=.25;else{if(run>3)m+=run<11?'.':'-';run=0}}out.push(m)}return out};
+for(const p of 'bce')for(let d=0;d<10;d++)edges(p+d,800).forEach((m,i)=>{if(m!==VT.MORSE[d])die(p+d+' side '+i+' reads '+m)});
+/* no other tile can be taken for a number: its edges spell nothing */
+const spells=new Set(Object.values(VT.MORSE));for(const id of all)if(!/^[bce]\d$/.test(id)&&edges(id,400).every(m=>spells.has(m)))die(id+' reads as a number');
 if(JSON.stringify(VT.decode(['k43','c3','e1','e6']))!=='{"b":43,"c":3,"v":16,"value":null}')die('book tile alone');
-for(const w of VT.WEAR)if(/#(AF7A1E|8F1B29|27448C)/.test(VT.art('w-'+w).split('</linearGradient>')[0].slice(0,900)))die('clothing looks like a number '+w);
 for(const k of WL.ids)if(many[k]!==WL.MANY[k])die('count of '+k+' is '+many[k]+', not '+WL.MANY[k]);if(WL.ids.length!==80||WL.GROUPS.flat().length!==80||VT.WORDS.some(w=>!require('../src/words.js').W[w]))die('word list');
 if(PA.ids.length!==30||PA.GROUPS.flat().sort().join()!==PA.ids.slice().sort().join()||PA.ids.some(k=>!PA.AT[k]||PA.AT[k].some(r=>!(r[2]<=C[r[0]-1][r[1]-1]))))die('promises');{const f=Object.values(PA.AT).flat().map(String);if(new Set(f).size!==f.length)die('a verse with two promises')}
 if([...VT.WORDS,...VT.PROMISES].some(k=>VT.VALUES.includes(k)&&VT.PROMISES.includes(k)))die('a promise named like a value');

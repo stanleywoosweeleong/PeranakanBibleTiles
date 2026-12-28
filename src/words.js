@@ -6,13 +6,11 @@ const g = root.GLAZE || require("./glaze.js"), O = root.ORN || require("./orname
 /* one glaze only: deep, middle and pale jade on ivory, like celadon ware */
 Object.assign(G,{jA:["#0F3B33","#1F5D50","#4E8B7A"],jA2:["#2A5B4E","#3E7C6C","#6BA593"],jB:["#3E7C6C","#6BA593","#A3CDBD"],jC:["#8FB9A9","#BBD8CB","#DDEBE0"],jI:["#E9E3CF","#F6F1E0","#FFFDF4"]});
 const dk=new Set("wine blood green cobalt teal ink bronze night plum madder garnet madder2 brine".split(" ")),md=new Set("gold honey sage aqua jade rose silver celadon brass".split(" "));
-class Mono extends Tile{cell(s,h,o){return super.cell(s,h==="ivory"?"jI":dk.has(h)?"jA":md.has(h)?"jB":h==="cream"||h==="ivory"?"jI":h,Object.assign({lc:h==="ivory"?"#1F5D50":"#FFFDF4"},o))}ln(s,c,w,o,cap){return super.ln(s,c==="keep"?"#1F5D50":/^#(FBF|EED|F3|CFE|8CC)/i.test(c)?"#FFFDF4":"#1F5D50",w,o,cap)}pearl(x,y,r){this.cell(circle(x,y,r),"jB",{c:[x,y],r:[0,r],flow:"out",line:1,h:.4})}band(s,w){["#FFFDF4","#1F5D50","#6BA593"].forEach((c,i)=>super.ln(s,c,[w+2.6,w,w*.34][i]))}glow(){}}
 const seg=(a,b)=>[{m:a,s:[line(a,b)],open:true}],both=f=>{f(z=>z,1);f(mirror,-1)};
 /* the shared look of every word tile: an ivory tile, a jade key line, a pale panel with four soft shoulders */
 const panel=()=>plaque(14,27);
-function ground(t){t.ground("jI",{r:[30,150],flow:"in"});t.cell(rect(4.5,4.5,191,191).concat(rect(9,9,182,182)),"jA",{line:0,h:.2,r:[60,150]});t.cell(panel(),"jC",{line:2,lc:"#1F5D50",h:.6,r:[20,130],flow:"out"});t.ln(g.sc?mv(sc(mv(panel(),-100,-100),.955),100,100):panel(),"#FFFDF4",1.4,.9);corners((x,y,r)=>[-26,0,26].forEach(z=>t.cell(mv(rot(leaf(-13,z?-25:-29,3.8,.5),r+135+z),x,y),z?"jB":"jA",{c:[x,y],r:[0,30],line:.9,h:.3})))}
 const wave=(t,y,h,a=6)=>{const s=[];for(let x=14;x<186;x+=28.7)s.push([x+9,y-a,x+19,y-a,x+28.7,y]);t.cell(path([14,y],s.concat([[186,200],[14,200]])),h,{line:1.6,h:.7,c:[100,120],r:[10,100],flow:"out"})};
-const inP=(t,f)=>!(t instanceof Mono)?f():t.inside(mv(sc(mv(panel(),-100,-100),.955),100,100),f);
+const inP=(t,f)=>f();
 const wheat=(t,x,y,H,a=0)=>{const R=s=>rot(s,a,x,y);t.ln(R(seg([x,y],[x,y-H+8])),"#1F5D50",2);for(let j=0;j<5;j++)[-1,1].forEach(z=>t.cell(R(mv(rot(leaf(0,-15,4.2,.5),z*28),x,y-H+34-j*8.4)),"gold",{c:[x,y-H],r:[0,60],line:1,h:.4}));t.cell(R(mv(leaf(0,-15,4,.5),x,y-H+4)),"gold",{c:[x,y-H],r:[0,60],line:1,h:.4})};
 const W={
  pasture(t){inP(t,()=>{[[[10,96],[44,60,84,66,108,84],[136,104,166,92,190,80]],[[10,122],[46,116,80,96,112,104],[146,112,166,122,190,112]],[[10,150],[50,134,84,144,112,152],[142,160,168,148,190,144]]].forEach((q,i)=>t.cell(path(q[0],[q[1],q[2],[190,200],[10,200]]),["jB","jA","jB"][i],{line:1.8,h:.9,c:[100,110],r:[0,100],flow:"out"}));t.cell(blade([[66,76],[67,58],[66,40]],3,4),"jA",{line:1.1,h:.4,c:[66,60],r:[0,20]});[[66,44,15],[54,52,10],[78,52,10]].forEach(([x,y,r],i)=>t.cell(circle(x,y,r),i?"jB":"jA",{line:1.2,h:.7}));[[40,146],[82,128],[124,140],[162,136],[62,176],[108,182],[150,172]].forEach(p=>{[-34,-17,17,34,0].forEach(z=>lf(t,p[0],p[1],z,z?19:25,1.9,"jI",{line:.8,lc:"#1F5D50"}))})})},
@@ -110,7 +108,8 @@ Object.assign(W,{
 function grp(t,k,x,y,f){t.b+=`<g transform="translate(${x-100*k} ${y-100*k}) scale(${k})">`;f();t.b+="</g>"}
 /* the same drawing in other glazes: m says which glaze stands for which */
 function tint(t,m,f){const own=Object.prototype.hasOwnProperty.call(t,"cell"),c=t.cell;t.cell=(s,h,q)=>c.call(t,s,m[h]||h,q);f();if(own)t.cell=c;else delete t.cell}
-const word=id=>{const t=new Mono("d"+id);ground(t);W[id](t);return t.art()};
-const API={ids:Object.keys(W),art:word,W,grp,wheat,cl,st,rays,cren,courses,o,tint,plait};
+/* the sign alone; m says which glaze stands for which */
+const sign=(id,m)=>{const t=new Tile("d"+id);tint(t,m||{},()=>W[id](t));return t.art(true)};
+const API={ids:Object.keys(W),sign,W,grp,wheat,cl,st,rays,cren,courses,o,tint,plait};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else root.WORDART=API;
 })(typeof self!=="undefined"?self:this);

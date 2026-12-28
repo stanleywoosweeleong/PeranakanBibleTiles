@@ -33,7 +33,7 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Healing | 医治 | Penyembuhan | The tree of life, with twelve fruits and healing leaves | Revelation 22:2 | Revelation 22:2 | Psalm 147:3, Isaiah 53:5, Hosea 14:5 |
 | Light | 光 | Terang | A lamp on its stand, giving light to all in the house | Matthew 5:15 | John 8:12 | Proverbs 6:23, Matthew 5:14, John 1:5 |
 | Truth | 真理 | Kebenaran | A pillar, because God’s church is the pillar and ground of the truth | 1 Timothy 3:15 | John 8:32 | 1 Timothy 3:15, Ephesians 4:25, 3 John 1:4 |
-| The Word | 神的话 | Firman | An open Bible | 2 Timothy 3:16 | 2 Timothy 3:16 | John 1:1, Joshua 1:8, Isaiah 40:8 |
+| The Word | 神的话 | Firman | An open Bible, among the heart-shaped leaves of the plant called Heart of Jesus | 2 Timothy 3:16 | 2 Timothy 3:16 | John 1:1, Joshua 1:8, Isaiah 40:8 |
 
 ## Becoming like Christ
 

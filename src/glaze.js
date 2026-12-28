@@ -63,6 +63,8 @@ const G = {
   honey: ["#5A3410", "#99631F", "#D29C46"], ink: ["#120A10", "#26151F", "#4A3140"], bronze: ["#1E0F08", "#54321A", "#9A6C35"], night: ["#060B20", "#101C44", "#27407C"],
   plum: ["#1C0A20", "#3E1B45", "#70496F"], cream: ["#DCCBA0", "#F1E6C8", "#FBF5E4"], rose: ["#8E3A4C", "#C27180", "#E8B3B2"], aqua: ["#1E6E74", "#4E9FA0", "#A3D0C8"],
   silver: ["#6B7478", "#A9B2B0", "#E3E6DE"], brine: ["#123F4A", "#2C6F79", "#66A5A6"], celadon: ["#5F7A62", "#86A083", "#B9C9AC"], brass: ["#AF7A1E", "#C99A35", "#DDB658"], madder2: ["#6E0F1C", "#8F1B29", "#A93640"], garnet: ["#24060E", "#470C1B", "#6E1A2C"], madder: ["#5E2236", "#94465C", "#C38390"], jade: ["#1B5A4B", "#3E8A74", "#93C4AC"] };
+/* the clear colours of the church's tiles: yellow, maroon, green, blue */
+Object.assign(G, {wine:['#4E1522','#7E2438','#B93A50'],blood:['#6B1B2B','#A82A42','#D9495F'],green:['#123D33','#24695A','#46937C'],jade:['#1A5546','#33806B','#5FAE95'],sage:['#6E8268','#94A78C','#BECBB4'],gold:['#C79A12','#F0CF38','#FBEC8E'],honey:['#A8780F','#DDB12C','#F7DE6A'],brass:['#B88A12','#E8C433','#F8E47A'],bronze:['#4A2417','#7A3E2A','#A9654A'],teal:['#16525C','#2C8390','#6FBFC8'],aqua:['#3A9AA6','#6CCFDB','#B5EAEF'],cream:['#EBD9B8','#F8E9CF','#FFFBF1'],ivory:['#E6D9C6','#F7F0E4','#FFFFFF'],night:['#17224C','#27356C','#4F61A6'],rose:['#B94A60','#DB7A8A','#F2B5BE']});
 /* true when an outline lies wholly outside the tile: half of every corner flower does */
 const off = sh => { let a = 1e9, b = 1e9, c = -1e9, e = -1e9; sh.forEach(o => [o.m].concat(o.s.map(q => [q[4], q[5]])).forEach(p => { a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[0]); e = Math.max(e, p[1]); })); return c < -1 || e < -1 || a > 201 || b > 201; };
 let FINE = false;     /* true for pictures that are saved or printed; false for the screen */
@@ -95,7 +97,8 @@ class Tile {
     this.b += P(o.lc || "#F3E8CC", w + (o.line || 2)) + P(g[0], w) + P(g[1], w * .74) + (o.flat ? "" : P(g[2], w * .26)); }
   pearl(x, y, r, hue = "gold") { const g = G[hue], k = "p" + hue; if (!this.gr[k]) { const i = this.gr[k] = this.id(); this.defs += `<radialGradient id="${i}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fffbea"/><stop offset=".25" stop-color="${g[2]}"/><stop offset=".65" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[0]}"/></radialGradient>`; }
     this.b += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="url(#${this.gr[k]})" stroke="${g[0]}" stroke-width=".5"/>`; }
-  glow(x, y, r, a = .8, col = "#FFE9A8") { const i = this.id(); this.defs += `<radialGradient id="${i}"><stop offset="0" stop-color="${col}" stop-opacity="${a}"/><stop offset=".45" stop-color="${col}" stop-opacity="${r2(a * .35)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`; this.b += `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${i})"/>`; }
+  /* the light sits inside each shape now, so nothing glows behind a sign */
+  glow() {}
   /* what is drawn inside f shows only inside the shape */
   inside(sh, f) { const i = this.id(); this.defs += `<clipPath id="${i}"><path d="${d(sh)}"${sh.length > 1 ? ' clip-rule="evenodd"' : ""}/></clipPath>`; this.b += `<g clip-path="url(#${i})">`; f(); this.b += "</g>"; }
   /* the finished tile: light over the whole glaze and a soft edge */

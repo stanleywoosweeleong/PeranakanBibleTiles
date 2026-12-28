@@ -4,10 +4,10 @@
 (function (root) {
 "use strict";
 var need = function (name, file) { return root[name] || (typeof require === "function" ? require(file) : null); };
-var NUMART = need("NUMART", "./numbers.js"), BOOKART = need("BOOKART", "./books.js"), VALUEART = need("VALUEART", "./values.js"), WORDART = need("WORDART", "./words.js"), PROMISEART = need("PROMISEART", "./promises.js"), WORDLIST = need("WORDLIST", "./wordlist.js");
+var CHURCH = need("CHURCH", "./church.js"), PROMISEART = need("PROMISEART", "./promises.js"), WORDLIST = need("WORDLIST", "./wordlist.js");
 
 /* ---------- the code ---------- */
-var MORSE = NUMART.MORSE;
+var MORSE = CHURCH.MORSE;
 /* The value tiles, in the groups the app shows them in. The Trinity is not a value: it is who God is, so it stands by itself. */
 var GROUPS = [["trinity"],
   ["love", "joy", "peace", "patience", "kindness", "goodness", "faithful", "gentle", "control"],     /* the fruit of the Spirit, in the order of Galatians 5:22-23 */
@@ -58,10 +58,9 @@ function decode(tiles) {
 }
 
 /* ---------- the artwork ---------- */
-/* Drawn by glaze.js (the glazed clay), ornament.js (flowers, borders), numbers.js, books.js and values.js.
-   Every drawing carries its own colours, named after the tile, so any number of tiles can share one picture. */
+/* Drawn by church.js. Every drawing carries its own colours, named after the tile, so any number of tiles can share one picture. */
 var PALE = "#FFFAF0";
-function art(id) { return /^v-/.test(id) ? VALUEART.art(id.slice(2)) : /^d-/.test(id) ? WORDART.art(id.slice(2)) : /^q-/.test(id) ? PROMISEART.art(id.slice(2)) : /^[kwp]/.test(id) ? BOOKART.art(id) : NUMART.art(id); }
+function art(id) { return CHURCH.art(id); }
 /* every design there is: 30 numerals, 66 books, 33 values, the Trinity, 5 pieces of clothing, 1 plain, 80 words, 30 promises */
 function allIds() {
   var a = []; ["b", "c", "e"].forEach(function (p) { for (var d = 0; d < 10; d++) a.push(p + d); });
@@ -75,8 +74,8 @@ function tileSVG(id, mm) {
 }
 /* one tile inside a larger picture, cut off at its own edges: the corner flowers are drawn whole and end where the tile ends */
 function place(id, x, y, s) { return '<svg x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" viewBox="-100 -100 200 200">' + art(id) + "</svg>"; }
-/* a numeral's petals alone, on their dark round field */
-function flowerSVG(d) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-74 -74 148 148">' + NUMART.flower(d) + "</svg>"; }
+/* a numeral's petals alone, on a round field */
+function flowerSVG(d) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-74 -74 148 148">' + CHURCH.flower(d) + "</svg>"; }
 
 /* ---------- laying a set ---------- */
 /* square: 3 x 3.  row: the same nine in one line, for a stair or a shelf.
@@ -109,6 +108,6 @@ function setSVG(rows, o) {
 var EN = "genesis,exodus,leviticus,numbers,deuteronomy,joshua,judges,ruth,1-samuel,2-samuel,1-kings,2-kings,1-chronicles,2-chronicles,ezra,nehemiah,esther,job,psalms,proverbs,ecclesiastes,song-of-solomon,isaiah,jeremiah,lamentations,ezekiel,daniel,hosea,joel,amos,obadiah,jonah,micah,nahum,habakkuk,zephaniah,haggai,zechariah,malachi,matthew,mark,luke,john,acts,romans,1-corinthians,2-corinthians,galatians,ephesians,philippians,colossians,1-thessalonians,2-thessalonians,1-timothy,2-timothy,titus,philemon,hebrews,james,1-peter,2-peter,1-john,2-john,3-john,jude,revelation".split(",");
 var PARTNAME = { b: "gold-book", c: "maroon-chapter", e: "blue-verse" };
 function fileName(id) { return id === "ps" ? "plain-green" : id[0] === "w" ? "clothing-" + id.slice(2) : id[0] === "k" ? "book-" + id.slice(1) + "-" + EN[+id.slice(1) - 1] : /^v-/.test(id) ? "value-" + id.slice(2) : id[0] === "d" ? "word-" + id.slice(2) : id[0] === "q" ? "promise-" + id.slice(2) : PARTNAME[id[0]] + "-" + id[1]; }
-var VT = { MORSE: MORSE, VALUES: VALUES, GROUPS: GROUPS, WEAR: WEAR, WORDS: WORDS, PROMISES: PROMISES, heart: heart, wearOf: wearOf, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, place: place, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: NUMART.flower };
+var VT = { MORSE: MORSE, VALUES: VALUES, GROUPS: GROUPS, WEAR: WEAR, WORDS: WORDS, PROMISES: PROMISES, heart: heart, wearOf: wearOf, encode: encode, decode: decode, hasValue: hasValue, bookId: bookId, lay: lay, setSVG: setSVG, tileSVG: tileSVG, art: art, place: place, flowerSVG: flowerSVG, allIds: allIds, fileName: fileName, flower: CHURCH.flower };
 if (typeof module !== "undefined" && module.exports) module.exports = VT; else root.VT = VT;
 })(typeof self !== "undefined" ? self : this);

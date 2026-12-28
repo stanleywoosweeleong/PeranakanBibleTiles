@@ -77,8 +77,8 @@ const P = {
   /* Isaiah 55:10-11 */
   sure(t) { inBow(t, () => { cl(t, 100, 88, .92, "cream"); [[66, 96], [83, 96], [100, 96], [117, 96], [134, 96], [74, 112], [91, 112], [108, 112], [125, 112]].forEach(q => t.cell(mv(drop(0, 12, 3.4), ...q), "aqua", { line: 1, h: .5, c: q, r: [0, 12], flow: "out" })); hill(t, 170, "bronze", 6); [[64, 172, .8], [100, 172, 1], [136, 170, .8]].forEach(([x, y, k]) => { t.cell(blade([[x, y], [x, y - 20 * k], [x, y - 40 * k]], 1.8), "green", { line: 1, h: .4 }); [[14, 50], [14, -50], [26, 38], [26, -38], [37, 0]].forEach(([d, a], i) => lf(t, x, y - d * k, a, 20 * k, 5 * k, i % 2 ? "jade" : "green")); }); }); }
 };
-function art(id) { const t = new Tile("q" + id); t.ground("cream", { r: [40, 150], flow: "in" }); corners((x, y, q) => [-26, 0, 26].forEach(z => t.cell(mv(rot(leaf(-9, z ? -27 : -33, 4.6, .5), q + 135 + z), x, y), z ? "sage" : "wine", { c: [x, y], r: [0, 34], line: 1.1, h: .4 })));
-  [["wine", 90], ["honey", 81], ["green", 72], ["cobalt", 63]].forEach(q => t.cell(path([100 - q[1], 190], [[100 - q[1], 112], ...arcSeg(...O1, q[1], 180, 360), [100 + q[1], 190]]), q[0], { line: 1.8, h: .8, c: O1, r: [40, 96], flow: "out" })); t.cell(bowIn(), "night", { line: 2.2, h: .8, c: [100, 116], r: [0, 90], flow: "out" }); P[id](t); t.cell(rect(8, 184, 184, 9), "gold", { line: 1.7, h: .6, c: [100, 188], r: [0, 96], flow: "out" }); return t.art(); }
+/* the sign alone, on its field: src/church.js sets it under the bow */
+function sign(id) { const t = new Tile("q" + id); P[id](t); return t.art(true); }
 /* Where each promise stands, its key verse first. A promise tile is offered only for these verses, so no promise is stretched.
    To whom each was made, and what it asks, is in src/i18n-more.js. */
 const AT = { withthee: [[23, 43, 2], [58, 13, 5], [40, 28, 20], [5, 31, 8]], rest: [[40, 11, 28], [40, 11, 29], [58, 4, 9]], strength: [[23, 40, 31], [23, 40, 29]], guide: [[20, 3, 6], [19, 32, 8]], needs: [[40, 6, 33], [50, 4, 19], [19, 34, 10]], keep: [[19, 121, 7], [19, 121, 8], [53, 3, 3]], ask: [[40, 7, 7], [40, 7, 8], [24, 33, 3], [62, 5, 14]], wayout: [[46, 10, 13]], good: [[45, 8, 28], [1, 50, 20]], comfort: [[40, 5, 4], [23, 66, 13], [47, 1, 4]], oldage: [[23, 46, 4], [19, 92, 14]], reap: [[48, 6, 9], [19, 126, 5]],
@@ -86,6 +86,6 @@ const AT = { withthee: [[23, 43, 2], [58, 13, 5], [40, 28, 20], [5, 31, 8]], res
   life: [[43, 10, 28], [62, 5, 11], [43, 5, 24]], risen: [[43, 11, 25], [43, 6, 40], [46, 15, 22], [45, 8, 11]], again: [[43, 14, 3], [44, 1, 11], [66, 22, 20]], crown: [[59, 1, 12], [66, 2, 10], [55, 4, 8]], newearth: [[61, 3, 13], [66, 21, 1], [23, 65, 17]], notears: [[66, 21, 4], [23, 25, 8], [66, 7, 17]],
   noah: [[1, 9, 13], [1, 9, 15]], season: [[1, 8, 22]], nations: [[1, 12, 3], [1, 22, 18], [48, 3, 8]], throne: [[10, 7, 16], [42, 1, 33], [23, 9, 7]], future: [[24, 29, 11], [24, 29, 13]], restore: [[29, 2, 25], [29, 2, 26]], sure: [[23, 55, 11], [42, 21, 33]] };
 const GROUPS = [["withthee", "rest", "strength", "guide", "needs", "keep", "ask", "wayout", "good", "comfort", "oldage", "reap"], ["newheart", "child", "spirit", "finish", "never"], ["life", "risen", "again", "crown", "newearth", "notears"], ["noah", "season", "nations", "throne", "future", "restore", "sure"]];
-const API = { ids: Object.keys(P), art, AT, GROUPS };
+const API = { ids: Object.keys(P), sign, AT, GROUPS };
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.PROMISEART = API;
 })(typeof self !== "undefined" ? self : this);
