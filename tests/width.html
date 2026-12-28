@@ -8,7 +8,7 @@
 <h1 id="sum">Checking…</h1><pre id="out"></pre>
 <script>
 (async function () {
-  var q = location.search, W = (/(\d+(?:,\d+)*)/.exec(q) || [0, "300,320,356,375,390,430"])[1].split(",").map(Number), L = /\b(en|zh|ms)\b/.test(q) ? [/\b(en|zh|ms)\b/.exec(q)[1]] : ["en", "zh", "ms"];
+  var start = Date.now(), q = location.search, W = (/(\d+(?:,\d+)*)/.exec(q) || [0, "300,320,356,375,390,430"])[1].split(",").map(Number), L = /\b(en|zh|ms)\b/.test(q) ? [/\b(en|zh|ms)\b/.exec(q)[1]] : ["en", "zh", "ms"];
   var out = document.getElementById("out"), sum = document.getElementById("sum"), n = 0, bad = 0, seen = {}, KEYS = ["lang", "size", "last", "game", "swiped"].map(function (k) { return "versetiles." + k; });
   var old = KEYS.map(function (k) { return localStorage.getItem(k); }), wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   function name(e) { return e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (e.className && e.className.split ? "." + e.className.trim().split(/\s+/).join(".") : ""); }
@@ -27,7 +27,7 @@
   try {
     for (var a = 0; a < L.length; a++) for (var b = 0; b < W.length; b++) for (var z = 0; z < 3; z++) {
       localStorage.setItem(KEYS[0], L[a]); localStorage.setItem(KEYS[1], z); localStorage.setItem(KEYS[3], "1.1.0.1.0");
-      var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "#v-19-119-105-auto-square"; document.body.appendChild(f);
+      var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + start + "#v-19-119-105-auto-square"; document.body.appendChild(f);
       await new Promise(function (r) { f.onload = r; }); await wait(250);
       var d = f.contentDocument, w = f.contentWindow, at = L[a] + " " + W[b] + " size " + (z + 1) + " ", $ = function (s) { return d.querySelector(s); }, tap = function (s) { var x = $(s); if (x) x.click(); };
       f.width = W[b] + w.innerWidth - d.documentElement.clientWidth;     /* a computer's scroll bar takes width that a phone's does not */

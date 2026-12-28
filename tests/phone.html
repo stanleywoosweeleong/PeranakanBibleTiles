@@ -18,7 +18,7 @@
   for (var l of all ? ["en", "zh", "ms"] : [0]) {
     if (l) { put("lang", l); put("size", all[1]); }
     if (game) put("game", game);
-    var f = document.createElement("iframe"); f.src = (/next/.test(q) ? "next.html" : "../index.html") + location.hash; f.title = "Verse Tiles"; f.width = m[1]; f.height = m[2]; document.body.appendChild(f);
+    var f = document.createElement("iframe"); f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + location.hash; f.title = "Verse Tiles"; f.width = m[1]; f.height = m[2]; document.body.appendChild(f);
     await new Promise(function (r) { f.onload = r; }); f.width = +m[1] + (all ? f.contentWindow.innerWidth - f.contentDocument.documentElement.clientWidth : 0);
     if (all) { await new Promise(function (r) { setTimeout(r, 500); }); if (game) await play(f.contentDocument, /&end/.test(q)); f.contentWindow.scrollTo(0, down); }
   }
