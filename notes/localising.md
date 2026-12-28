@@ -107,7 +107,7 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Healing | The tree of life, with twelve fruits and healing leaves | even on four sides |
 | Light | A lamp on its stand, giving light to all in the house | even on four sides |
 | Truth | A pillar, because God’s church is the pillar and ground of the truth | even on four sides |
-| The Word | An open Bible, among the heart-shaped leaves of the plant called Heart of Jesus | even on four sides |
+| The Word | Faith, hope and love, 1 Corinthians 13:13: an open Bible for faith, gold buds for hope, and for love the heart-shaped leaves of the plant called Heart of Jesus | even on four sides |
 | Holiness | White lilies, a church sign of purity | even on four sides |
 | Justice | Scales over a mighty stream | even on four sides |
 | Humility | The semalu, the small plant that folds and bows when it is touched | even on four sides |

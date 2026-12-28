@@ -7,12 +7,12 @@ async function boot(lang,hash){const errs=[],vc=new VirtualConsole();vc.on('jsdo
   return{w,errs,q:s=>w.document.querySelector(s),t:s=>w.document.querySelector(s).textContent}}
 (async()=>{
   const keys=Object.keys(AVB),per={};keys.forEach(k=>{const b=k.split('-')[0];per[b]=(per[b]||0)+1});
-  ok(keys.length>=107&&keys.length<=1000,'number of verses');for(const b in per)ok(per[b]*2<=CN[b-1].reduce((a,c)=>a+c),'half of book '+b);
+  ok(keys.length>=125&&keys.length<=1000,'number of verses');for(const b in per)ok(per[b]*2<=CN[b-1].reduce((a,c)=>a+c),'half of book '+b);
   for(const k of keys){const s=AVB[k];ok(s===s.trim()&&!/\.\.\.|\s\s|\d|["']/.test(s)&&/^[A-Z“a-z]/.test(s),'words of '+k)}
   const p=await boot('ms','#v-43-3-16-auto-square');
   ok(p.t('#vtext')===AVB['43-3-16']&&/^Allah begitu mengasihi/.test(p.t('#vtext')),'John 3:16 in AVB');ok(p.t('#vsrc')===T.ms.srcAvb&&/^AVB/.test(p.t('#vsrc'))&&p.q('#vtext').lang==='ms','AVB is named');
   const wa=decodeURIComponent(p.q('#sendSet').href);ok(wa.includes(AVB['43-3-16']+'\n('+T.ms.srcAvb+')'),'WhatsApp text names AVB');
-  p.q('#nextV').click();ok(/^For God sent not/.test(p.t('#vtext'))&&p.t('#vsrc')===T.ms.src&&/Bahasa Inggeris/.test(p.t('#vsrc'))&&p.q('#vtext').lang==='en','John 3:17 stays English and says so');ok(!/AVB\. Dipetik/.test(decodeURIComponent(p.q('#sendSet').href)),'and is not sent as AVB');
+  p.q('#nextV').click();ok(/^For God sent not/.test(p.t('#vtext'))&&p.t('#vsrc')===T.ms.src&&/Bahasa Inggeris/.test(p.t('#vsrc'))&&p.q('#vtext').lang==='en','John 3:17 stays English and says so');ok(!/AVB\. Dipetik/.test(decodeURIComponent(p.q('#sendSet').href).split('\n\n'+T.ms.bless)[0]),'and is not sent as AVB');
   ok(/© 2015 Borneo Sabda Limited/.test(p.t('#avbNote')),'copyright notice');ok(!p.errs.length,'no errors '+p.errs);
   /* the value tiles do not change with the language, and a verse is shown for every start verse the app offers first */
   let shown=0;for(const k of keys){p.w.location.hash='#v-'+k+'-auto-square';p.w.dispatchEvent(new p.w.Event('hashchange'));await wait(0);if(p.t('#vtext')===AVB[k])shown++;}

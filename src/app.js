@@ -54,6 +54,9 @@ function verseText(b, c, v) {
   return { state: "ok", text: a[i], merged: to > from, from: place(b, from), to: place(b, to) };     /* from and to: the first and last verse in these words */
 }
 function place(b, i) { var c = START[b - 1].length; while (START[b - 1][c - 1] > i) c--; return [c, i - START[b - 1][c - 1] + 1]; }
+/* the King James text chooses the tiles in every language, so nothing is sent before it is there or is known to have failed:
+   else a verse could go out with other tiles, or without its verse of hope or its blessing, than the screen shows a moment later */
+function onTheWay() { return verseText(S.b, S.c, S.v).state === "loading" || !TEXT.kjv && !failed.kjv; }
 /* the reference for words that are shown or sent: joined verses carry all their numbers, so Scripture never stands under too narrow a reference */
 function held(b, c, v, x) { return !x.merged ? refName(b, c, v) : refName(b, x.from[0], x.from[1]) + (x.from[0] === x.to[0] ? "-" + x.to[1] : " - " + x.to[0] + ":" + x.to[1]); }
 /* the words of a verse, marked with their own language, and the line that names the Bible they come from */
@@ -73,7 +76,7 @@ function autoValue(b, c, v) {
   var p = VT.PROMISES.filter(function (k) { return PROMISEART.AT[k].some(function (r) { return r[0] === b && r[1] === c && r[2] === v; }); })[0];
   if (p) list.splice(list.length && READY[list[0]] && READY[list[0]][0].join() === [b, c, v].join() ? 1 : 0, 0, p);
   if (list.indexOf("spirit") < 0 && MATCH.spirit(kjv) && !WORDLIST.hard(kjv)) list.push("spirit");
-  return list.length ? { value: list[0], why: why(list[0]), list: list, says: why } : { value: "word", why: TEXT.kjv ? t.whyNone : "", list: ["word"], says: function (k) { return k === "word" ? t.whyNone : t.whyPick; } };
+  return list.length ? { value: list[0], why: why(list[0]), list: list, says: why, fits: true } : { value: "word", why: TEXT.kjv ? t.whyNone : "", list: ["word"], says: function (k) { return k === "word" ? t.whyNone : t.whyPick; } };
 }
 /* the name and the meaning of what stands in the heart of the verse: a value or a promise */
 function nm(k) { return t.v[k] || t.q[k]; }
@@ -126,6 +129,8 @@ function drawMake() {
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#again").hidden = x.state !== "failed"; $("#ref").textContent = held(S.b, S.c, S.v, x); $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
+  var bl = blessFor(); $("#bless").hidden = !bl;
+  $("#bless").innerHTML = bl ? '<span><b>' + esc(bl.label) + '</b><span class="at">' + esc(bl.ref) + '</span><span lang="' + bl.lang + '">' + esc(bl.text) + "</span>" + (bl.version ? "<span>" + esc(bl.version) + "</span>" : "") + "</span>" : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
   $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
@@ -142,15 +147,20 @@ function credit(x) { return x.avb ? t.srcAvb : t.srcShort; }
 /* in brackets, with none inside */
 function within(s) { return "(" + s.replace(" (", ", ").replace(")", "") + ")"; }
 function caption() {
-  var x = verseText(S.b, S.c, S.v), h = hopeFor();
+  var x = verseText(S.b, S.c, S.v), h = hopeFor() || blessFor();
   return held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n" + within(credit(x)) : "") +
     (h ? "\n\n" + h.label + (lang === "zh" ? "：" : ": ") + h.ref + (h.text ? "\n" + h.text + (h.version ? "\n" + within(h.version) : "") : "") : "") + "\n\n" + APP_URL + "#" + hash(current().value);
 }
 /* Sin, Death and Judgment never go out alone. version: only where it is another Bible than the verse above it */
-function hopeFor() {
-  var r = MATCH.HOPE[current().value]; if (!r || r.join() === [S.b, S.c, S.v].join()) return null;
+function hopeFor() { var r = MATCH.HOPE[current().value]; return !r || r.join() === [S.b, S.c, S.v].join() ? null : besideIt(t.hopeC, r); }
+/* a blessing goes with The Word where no value, promise or sign fits the verse itself (src/bless.js). Never with a verse of hope */
+function blessFor() {
+  if (!TEXT.kjv || current().value !== "word" || autoValue(S.b, S.c, S.v).fits) return null;
+  var r = BLESS.pick(index(S.b, S.c, S.v), [S.b, S.c, S.v]), h = besideIt(t.bless, r); return h.text ? h : null;
+}
+function besideIt(label, r) {
   var x = verseText(S.b, S.c, S.v), y = verseText(r[0], r[1], r[2]);
-  return { label: t.hopeC, ref: held(r[0], r[1], r[2], y), text: y.state === "ok" ? y.text : "", version: y.state === "ok" && (x.state !== "ok" || credit(x) !== credit(y)) ? credit(y) : "" };
+  return { label: label, lang: vLang(y), ref: held(r[0], r[1], r[2], y), text: y.state === "ok" ? y.text : "", version: y.state === "ok" && (x.state !== "ok" || credit(x) !== credit(y)) ? credit(y) : "" };
 }
 /* a link that is sent names its value, so it shows the same tiles even if the app later suggests another */
 function hash(v) { return "v-" + [S.b, S.c, S.v, v || S.value || "auto", S.layout].join("-") + (S.words ? "-" + (S.words.join(".") || "none") : ""); }
@@ -163,17 +173,17 @@ function valButton(k) { return '<button type="button" data-v="' + k + '">' + pic
 /* the words of this verse as buttons: pressed ones are in the set. A word the person added from the full list stays shown. */
 function wordButton(k, on) { return '<button type="button" data-w="' + k + '" aria-pressed="' + on + '">' + pic("d-" + k) + esc(t.d[k]) + "</button>"; }
 function drawWords(note) {
-  var on = wordsNow(), s = TEXT.kjv ? TEXT.kjv[index(S.b, S.c, S.v)] : "", all = WORDLIST.read(s).map(function (x) { return x.id; });
+  var on = wordsNow(), s = sense(S.b, S.c, S.v), all = WORDLIST.read(s).map(function (x) { return x.id; });
   on.forEach(function (k) { if (all.indexOf(k) < 0) all.push(k); });
   $("#words").innerHTML = all.map(function (k) { return wordButton(k, on.indexOf(k) >= 0); }).join("");
-  $("#wordNote").textContent = note || (!s ? failed.kjv && verseText(S.b, S.c, S.v).avb ? t.textFail : "" : !all.length ? t.wordsNone : !S.words && !on.length ? t.wordsHard : t.wordsHint);
+  $("#wordNote").textContent = note || (!s ? failed.kjv && verseText(S.b, S.c, S.v).state === "ok" ? t.wordsFail : "" : !all.length ? t.wordsNone : !S.words && !on.length ? t.wordsHard : t.wordsHint);
   $$("#wordGrid button").forEach(function (x) { x.setAttribute("aria-pressed", on.indexOf(x.dataset.w) >= 0); });
 }
 /* put a word in or take it out; the set keeps the order of the verse, and added words follow */
 function toggleWord(k) {
   var a = wordsNow().slice(), i = a.indexOf(k), at = {}; if (i < 0 && a.length === 6) { drawWords(t.wordsMax); return; }
   if (i < 0) a.push(k); else a.splice(i, 1);
-  (TEXT.kjv ? WORDLIST.read(TEXT.kjv[index(S.b, S.c, S.v)]) : []).forEach(function (x) { at[x.id] = x.at; });
+  WORDLIST.read(sense(S.b, S.c, S.v)).forEach(function (x) { at[x.id] = x.at; });
   S.words = a.map(function (w, j) { return [at[w] === undefined ? 1e4 + j : at[w], w]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); drawMake();
 }
 /* all values in their groups; b makes one button */
@@ -677,8 +687,8 @@ var sending = { key: "", file: null }, sendTimer = 0, waiting = false;     /* wa
 function canSend() { try { return navigator.maxTouchPoints > 0 && !!navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] }); } catch (e) { return false; } }
 function isApple() { return /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; }
 function sendSay(k, alone) { k = [].concat(k || []); $("#sendNote").textContent = k.map(function (x) { return t[x]; }).join(lang === "zh" ? "" : " "); $("#sendNote").hidden = !k.length; $("#sendAlone").hidden = !alone; }
-/* the picture belongs to one verse, one language and the very tiles on the screen: word tiles can come later than the verse, with the King James text */
-function picKey() { return lang + " " + verseText(S.b, S.c, S.v).state + " " + hash(current().value) + " " + rows().join("|"); }
+/* the picture belongs to one verse, one language and the very tiles on the screen: word tiles and the verse of hope can come later than the verse, with the King James text */
+function picKey() { return lang + " " + verseText(S.b, S.c, S.v).state + " " + hash(current().value) + " " + rows().join("|") + " " + ((hopeFor() || {}).text || ""); }
 /* the door carries the verse too, so it needs the Bible text; without it, or if the phone cannot draw the door, the tiles go alone */
 function doorPicture() {
   return new Promise(function (ok, no) {
@@ -700,7 +710,7 @@ function sendPicture() {
   return mine.job;
 }
 function getReady() {
-  var can = canSend(), is = verseText(S.b, S.c, S.v).state; clearTimeout(sendTimer);
+  var can = canSend(), is = onTheWay() ? "loading" : verseText(S.b, S.c, S.v).state; clearTimeout(sendTimer);
   if (is === "loading") { sendSay(waiting ? "waWait" : can ? "waPick" : ""); return; }
   var late = waiting; waiting = false;
   if (!can) { sendSay(late ? "waAgain" : is === "failed" ? "waNoWords" : ""); return; }
@@ -721,7 +731,7 @@ function send(alone) {
   try { if (sending.key === picKey() && sending.file) go(sending).catch(wrong); else { sendSay("making"); sendPicture().then(go).catch(wrong); } } catch (e) { wrong(e); }
 }
 $("#sendSet").onclick = function (e) {
-  if (verseText(S.b, S.c, S.v).state === "loading") { e.preventDefault(); waiting = true; sendSay("waWait"); return; }     /* never a verse without its words while they are on their way */
+  if (onTheWay()) { e.preventDefault(); waiting = true; sendSay("waWait"); return; }     /* never a verse without its words while they are on their way */
   if (canSend()) { e.preventDefault(); send(false); return; }
   if (window.claude && window.claude.use || isApple()) return;    /* the private preview cannot save by itself; on an old iPhone a download would cover the app */
   /* the link opens WhatsApp with the words; the picture is saved, to be attached there */
@@ -739,8 +749,8 @@ function prints(svg, across, down, name, title, alt) {
     { pick: "pickSvg", alt: alt, name: name, ext: ".svg", look: svg, say: said("printHint", "svgIos"), make: drawing(svg) }];
 }
 $("#savePic").onclick = function () {
-  var svg = finestSet(), name = fileName(), alt = fill(t.inTiles, { r: refName(S.b, S.c, S.v) }), late = function () { return verseText(S.b, S.c, S.v).state === "loading"; };
-  save([{ pick: "pickDoor", alt: fill(t.inTiles, { r: held(S.b, S.c, S.v, verseText(S.b, S.c, S.v)) }), wait: late, name: name, ext: ".jpg", say: said("saveHint", "picIos"), make: function () { return (late() ? load(need()[0]) : Promise.resolve()).then(sendPicture).then(function (x) { return { blob: x.file, warn: x.bare }; }); } },
+  var svg = finestSet(), name = fileName(), alt = fill(t.inTiles, { r: refName(S.b, S.c, S.v) }), late = onTheWay;
+  save([{ pick: "pickDoor", alt: fill(t.inTiles, { r: held(S.b, S.c, S.v, verseText(S.b, S.c, S.v)) }), wait: late, name: name, ext: ".jpg", say: said("saveHint", "picIos"), make: function () { return (late() ? Promise.all(need().map(load)) : Promise.resolve()).then(sendPicture).then(function (x) { return { blob: x.file, warn: x.bare }; }); } },
     { pick: "pickTiles", alt: alt, name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, store.get("pic") === "1" ? 1 : 0);
 };
 $("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) })), this); };
