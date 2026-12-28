@@ -105,7 +105,6 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
    cards' are: the title on the left, the picture where their arrow is. The top 8px slide under the header when it stays */
 .mini{position:sticky;top:calc(var(--top) - 8px);z-index:6;margin-top:-12px;padding:12px 0 4px;background:var(--card);border-radius:12px 12px 0 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .mini button{display:block;border:0;padding:0;background:none}.mini img{display:block;height:84px;width:auto;max-width:44vw;object-fit:contain;animation:seen .45s}
-.mini h3{white-space:nowrap}
 .mini.wide{grid-template-columns:1fr;gap:8px}.mini.wide img{width:100%;height:auto;max-width:none}
 @keyframes seen{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.mini img{animation:none}}
 .change{--more:var(--mini,92px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
