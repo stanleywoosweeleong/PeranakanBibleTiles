@@ -115,12 +115,13 @@ function download(v, tell) {
     return parts(v).reduce(function (p, q) {
       return p.then(function () { return c.match(q[0]); }).then(function (hit) {
         if (hit) return hit.blob().then(function (b) { done += b.size; tell(done, total); });
-        return fetch(q[0], { cache: "no-store" }).then(function (r) {
+        /* a dropped connection is tried again by itself, twice, before the person is asked to tap */
+        return (function grab(n) { return fetch(q[0], { cache: "no-store" }).then(function (r) {
           if (!r.ok) throw new Error("net");
           var got = 0, keep = [], rd = r.body && r.body.getReader ? r.body.getReader() : null;
           if (!rd) return r.arrayBuffer();
           return (function step() { return rd.read().then(function (x) { if (x.done) return new Blob(keep); keep.push(x.value); got += x.value.length; tell(done + got, total); return step(); }); })();
-        }, function () { throw new Error("net"); }).then(function (b) { var n = b.size === undefined ? b.byteLength : b.size; return c.put(q[0], new Response(b, { headers: { "Content-Type": "application/octet-stream" } })).then(function () { done += n; tell(done, total); }, function () { throw new Error("full"); }); }, function () { throw new Error("net"); });
+        }).catch(function () { if (n > 2) throw new Error("net"); return new Promise(function (go) { setTimeout(go, n * 1500); }).then(function () { return grab(n + 1); }); }); })(1).then(function (b) { var n = b.size === undefined ? b.byteLength : b.size; return c.put(q[0], new Response(b, { headers: { "Content-Type": "application/octet-stream" } })).then(function () { done += n; tell(done, total); }, function () { throw new Error("full"); }); }, function () { throw new Error("net"); });
       });
     }, Promise.resolve());
   }, function () { throw new Error("full"); });
