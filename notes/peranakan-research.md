@@ -36,6 +36,24 @@
 4. The kebaya tile is the one that shows dress plainly. It has a top and a bottom. The others can be turned, except the belt and the sarong, which have a direction.
 5. Redrawn 28 Dec 2026 with fewer, larger shapes, because it was too busy inside a whole verse. Tried and dropped: a four-way kebaya that looked like a starfish when small, and a checked cloth that looked Scottish.
 
+## Localising (28 Dec 2026)
+Asked by the owner: tiles that belong to the Peranakan homes of Malacca. Looked at on screen, not in person.
+
+- **Hibiscus, bunga raya**: a motif on nyonya kebaya of the 1950s, printed and embroidered; the museum text says it was common in Singapore and the Federation. Pictures looked at. [21][22]
+- **Rose**: cutwork and coloured sprays on kebaya; cabbage roses and rosebuds in beadwork. [23][24][25]
+- **Jasmine**: a jasmine blossom on a nyonya hairpin, Singapore or Malacca. [26]
+- **Peony, chrysanthemum, orchid, butterflies**: named as kebaya motifs with meanings. Peony goes with wealth and rank, so it is not used as a sign. [27]
+- **Cempaka and jasmine** stand beside the hibiscus on a present-day airline kebaya. That is a modern design, so cempaka is called a local flower only. [28]
+- **Bunga kantan and bunga telang**: plants of the Nyonya kitchen (laksa, nasi ulam, blue rice cakes), not found as a motif. **Semalu, mangosteen, rice**: local plants, not found as motifs.
+- **Kamcheng**, covered porcelain jar for food at weddings and birthdays. Piece looked at: pink lobed panel on a brown ground, flower sprays between, a band of upright panels at the foot, lion knob, phoenix in the panel. Used: the shape, the lobed panel, the bands and the sprays. Not used: phoenix, lion, ribbons. [29][30]
+- **Tok panjang**, the long table for weddings and birthdays, laid with nyonyaware. It is also laid for ancestors in some homes, so ours shows food and family ware only, no candles, joss or tablets. [31][32]
+- **Pintu pagar**, double swinging half doors of teak, carved and gilded, giving privacy and air while the main door stands open. [33]
+- **Shophouse**: two storeys, tiled roof, louvred shutters, three windows above in the late style, pilasters, flower tiles, five-foot way. Vents in the shape of a bat are left out. [34]
+- **Sarong looked at**, Pekalongan 1920s: a scalloped border filled with flowers, small filler curls and dots on the ground (tanahan), slanting bands and bouquets on the head panel, and the saw-tooth row (tumpal). [35]
+- **Kebaya biku**: a simple scalloped embroidered edge. [21]
+- **Beadwork**: glass beads stitched from squared cross-stitch patterns; floral and bird motifs. [24][36]
+- The townhouse of the Baba and Nyonya museum in Malacca has blackwood furniture inlaid with mother of pearl, carved screens and gilded carving. [37]
+
 ## Not checked
 - The Chinese names were matched to one Taiwanese article only [20]. Malaysian papers may write kebaya differently.
 - Pictures were seen on screen only. No tile conservator or church member has looked at the samples.
@@ -63,3 +81,20 @@
 9. https://www.researchsquare.com/article/rs-7109997/latest.pdf (preprint, not peer reviewed as read)
 10. https://www.roots.gov.sg/ich-landing/ich/nyonya-beadwork-and-embroidery (National Heritage Board)
 11. https://www.roots.gov.sg/stories-landing/stories/auspicious-designs-batik-for-peranakan-altars/story (Peranakan Museum curator)
+21. https://www.roots.gov.sg/Collection-Landing/listing/1082338 (National Museum of Singapore 2005-01223)
+22. https://www.roots.gov.sg/Collection-Landing/listing/1083193
+23. https://roots.gov.sg/Collection-Landing/listing/1258056
+24. https://biblioasia.nlb.gov.sg/vol-13/issue-3/oct-dec-2017/nyonya-needlework/ (National Library Board)
+25. https://roots.gov.sg/Collection-Landing/listing/1256432
+26. https://www.roots.gov.sg/Collection-Landing/listing/1035343 (Asian Civilisations Museum 2002-00650)
+27. https://www.pressreader.com/singapore/tatler-singapore/20211101/281694028002947
+28. https://goingplaces.malaysiaairlines.com/malaysian-icon-kebaya/
+29. https://roots.gov.sg/Collection-Landing/listing/1581880 (Peranakan Museum 2023-01348)
+30. https://www.roots.gov.sg/Collection-Landing/listing/1324891 (Peranakan Museum 2014-00964)
+31. https://www.roots.gov.sg/Collection-Landing/listing/1170928
+32. https://www.peranakanmuseum.nhb.gov.sg/galleries/tpmgallerylevel-2/ceramics-and-food-culture
+33. https://www.roots.gov.sg/collection-landing/listing/1515765 (Peranakan Museum)
+34. https://roots.gov.sg/stories-landing/stories/singapore-shophouses/story
+35. https://www.roots.gov.sg/Collection-Landing/listing/1356363 (Peranakan Museum 2017-00325)
+36. https://www.roots.gov.sg/Collection-Landing/listing/1109733 (Peranakan Museum 2010-01267)
+37. https://www.babanyonyamuseum.com/the-townhouse/

@@ -10,13 +10,13 @@ Made by `tools/make_notes.js` from `src/wordlist.js`. The app lays at most three
 | Water | 水 | Air |  |
 | River | 河 | Sungai |  |
 | Rest | 安息 | Rehat |  |
-| Bread | 饼 | Roti |  |
-| Cup | 杯 | Cawan |  |
+| Bread | 饼 | Roti | Bread on a Nyonya plate, John 6:35 |
+| Cup | 杯 | Cawan | A cup of Nyonya porcelain, Psalm 23:5 |
 | Life | 生命 | Hidup |  |
 | Fig | 无花果 | Ara |  |
 | Olive and oil | 橄榄和油 | Zaitun dan minyak |  |
-| Field | 田地 | Ladang |  |
-| Flower and grass | 花和草 | Bunga dan rumput |  |
+| Field | 田地 | Ladang | Rice fields, John 4:35 |
+| Flower and grass | 花和草 | Bunga dan rumput | The bunga raya, which opens for a day, Isaiah 40:8 |
 | Fire | 火 | Api |  |
 | Vine | 葡萄树 | Pokok anggur |  |
 | Shepherd and flock | 牧人和羊群 | Gembala dan kawanan |  |
@@ -38,18 +38,18 @@ Made by `tools/make_notes.js` from `src/wordlist.js`. The app lays at most three
 | Wilderness | 旷野 | Padang gurun |  |
 | Valley | 山谷 | Lembah |  |
 | Way and path | 道路 | Jalan |  |
-| Gate and door | 门 | Pintu gerbang |  |
+| Gate and door | 门 | Pintu gerbang | Pintu pagar, the half doors of a Peranakan house, John 10:9 |
 | City and wall | 城和城墙 | Kota dan tembok |  |
 | Garden | 园子 | Taman |  |
 | Seed | 种子 | Benih |  |
 | Tree | 树 | Pokok |  |
-| Fruit | 果子 | Buah |  |
-| Harvest | 收割 | Tuaian |  |
+| Fruit | 果子 | Buah | Mangosteens, whole and opened, John 15:5 |
+| Harvest | 收割 | Tuaian | A sheaf of rice, Psalm 126:6 |
 | Thorns | 荆棘 | Duri |  |
 | Leaf | 叶子 | Daun |  |
 | Milk and honey | 奶和蜜 | Susu dan madu |  |
 | Salt | 盐 | Garam |  |
-| Table and feast | 筵席 | Jamuan |  |
+| Table and feast | 筵席 | Jamuan | Tok panjang, the long table, laid for a feast, Psalm 23:5 |
 | House of the Lord | 耶和华的殿 | Rumah Tuhan |  |
 | Altar and offering | 坛和祭物 | Mazbah dan persembahan |  |
 | Ark of the covenant | 约柜 | Tabut perjanjian |  |
@@ -57,24 +57,24 @@ Made by `tools/make_notes.js` from `src/wordlist.js`. The app lays at most three
 | Trumpet | 号 | Sangkakala |  |
 | Song and harp | 歌和琴 | Nyanyian dan kecapi |  |
 | Book and writing | 书卷 | Kitab dan tulisan |  |
-| Robe and garment | 衣袍 | Jubah dan pakaian |  |
+| Robe and garment | 衣袍 | Jubah dan pakaian | Baju panjang, the long Nyonya robe, Isaiah 61:10 |
 | King and crown | 王和冠冕 | Raja dan mahkota |  |
 | Throne | 宝座 | Takhta |  |
 | Sword | 刀剑 | Pedang |  |
 | Shield and refuge | 盾牌和避难所 | Perisai dan perlindungan |  |
 | Yoke | 轭 | Kuk |  |
 | Gold and silver | 金银 | Emas dan perak |  |
-| Jewel and pearl | 宝石和珍珠 | Permata dan mutiara |  |
+| Jewel and pearl | 宝石和珍珠 | Permata dan mutiara | A pearl set in a kerosang, the Nyonya brooch, Matthew 13:46 |
 | Seal and ring | 印和戒指 | Meterai dan cincin |  |
-| House and builder | 房屋和建造 | Rumah dan pembina |  |
+| House and builder | 房屋和建造 | Rumah dan pembina | A Malacca town house, Psalm 127:1 |
 | Tent | 帐棚 | Khemah |  |
 | Heart | 心 | Hati |  |
 | Wings | 翅膀 | Sayap |  |
 | Tears | 眼泪 | Air mata | The vessel that keeps our tears, Psalm 56:8 |
 | Grave and rising | 坟墓和复活 | Kubur dan kebangkitan |  |
 | Cross | 十字架 | Salib |  |
-| Healing | 医治 | Penyembuhan |  |
-| Washing | 洗净 | Pembasuhan |  |
+| Healing | 医治 | Penyembuhan | Balm in a covered Nyonya jar, Jeremiah 8:22 |
+| Washing | 洗净 | Pembasuhan | A basin of Nyonya porcelain, Psalm 51:2 |
 | Strength | 力量 | Kekuatan | A strong tower, Proverbs 18:10 |
 | Brothers and sisters | 弟兄姐妹 | Saudara-saudari | A threefold cord, Ecclesiastes 4:12 |
 | Good news | 福音 | Khabar baik | The star over Bethlehem, Luke 2:10 |

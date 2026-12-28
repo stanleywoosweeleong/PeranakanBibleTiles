@@ -32,3 +32,6 @@ The names were given by people, not by Scripture, and the app must say so.
 | Euphorbia milii | Crown of thorns, Christ plant | NParks Flora & Fauna Web | The word Thorns |
 
 Left out: names of devotion to a saint, and Rose of Sharon as a fixed plant, because no one is sure which flower Song of Solomon 2:1 means.
+
+## Peranakan, since 28 December 2026
+The owner asked for every tile to be localised, Malacca first. The composition above stays; the plants, the things of the home and the borders became Peranakan. See `localising.md`.
