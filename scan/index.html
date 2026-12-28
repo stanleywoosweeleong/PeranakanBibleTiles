@@ -101,7 +101,8 @@ function guard() {
     });
   }, function () { /* no worker allowed here: the page still works, without the offline part */ });
 }
-var data = guard().then(function () { return fetch("./data.json"); }).then(function (r) { if (!r.ok) throw new Error("net"); return r.json(); }).then(function (d) { D = d; });
+function list() { return fetch("./data.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("net"); return r.json(); }).then(function (d) { D = d; }); }
+var data = guard().then(list);
 
 function parts(v) { var m = D.models[v]; return D.engine.urls.map(function (u) { return [u, D.engine.size]; }).concat(m.vec.urls.map(function (u) { return [u]; }), m.model.urls.map(function (u) { return [u]; })); }
 function missing(v) { return caches.open(FILES).then(function (c) { return Promise.all(parts(v).map(function (p) { return c.match(p[0]).then(function (r) { return r ? null : p[0]; }); })); }).then(function (a) { return a.filter(Boolean); }); }
@@ -229,7 +230,7 @@ document.addEventListener("click", function (e) {
   else if (id === "other") { openAll = !openAll; show(); }
   else if (id === "small") { ver = "small"; put("tilescan.ver", ver); stop(); if (photo) go().catch(fail); else show("get"); }
   else if (id === "home") show("home");
-  else if (id === "again") { if (broke === "close" || !D) return location.reload(); if (broke === "photo" || !photo) return show("home"); if (broke === "net" || broke === "full") return getIt(); go().catch(fail); }
+  else if (id === "again") { if (broke === "close" || !D) return location.reload(); if (broke === "photo" || !photo) return show("home"); if (broke === "net" || broke === "full") return list().catch(function () {}).then(getIt); /* the file list may have changed since the page opened */ go().catch(fail); }
 });
 $("#file").addEventListener("change", function () { var f = this.files[0]; if (!f) return; var u = URL.createObjectURL(f); scan(u); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); });
 var crashed = get("tilescan.run"); put("tilescan.run", null);
