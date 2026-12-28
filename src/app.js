@@ -316,12 +316,12 @@ function drawPlay() {
   else if (m === "pick") {
     var shown = {}, id = G.look === null ? "" : G.ids[G.look], P = G.show && ORDER[G.show.p]; if (P) G.seq.forEach(function (x) { if (x.p === P) shown[x.i] = x.d; });
     h = head(t.pWhich) + art(id ? '<button type="button" class="one" data-back="1">' + pic(id) + "</button>" : wall(true, shown)) +
-      said(id ? (/^[bce]\d$/.test(id) ? (id[1] < 3 ? t["p" + id[1]] : t.pCount) : t.pDeco) + (lang === "zh" ? "" : " ") + t.pBack : P ? fill(t["pNot" + P.toUpperCase()], { a: G.show.a, b: G.show.b }) : G.lv === 1 ? t.pMatch : t.pFrame, P && !id ? " tell" : "") +
+      said(id ? (/^[bce]\d$/.test(id) ? (id[1] < 3 ? t["p" + id[1]] : t.pCount) : t.pDeco) + (lang === "zh" ? "" : " ") + t.pBack : P ? fill(t["pNot" + P.toUpperCase()], { a: G.show.a, b: G.show.b }) : G.lv === 1 ? [t.pMatch].concat([0, 1, 2].filter(function (d) { return G.seq.some(function (q) { return q.d === d; }); }).map(function (d) { return t["p" + d]; })).join(lang === "zh" ? "" : " ") : t.pFrame, P && !id ? " tell" : "") +
       '<div class="opts">' + G.opts.map(function (q, k) { return '<button type="button" data-o="' + k + '"' + (G.wrong.indexOf(k) >= 0 ? " disabled" : "") + "><b>" + esc(refName(q[0], q[1], q[2])) + "</b><span>" + esc(fill(t.pBk, { n: q[0] })) + "</span></button>"; }).join("") + "</div>";
   } else {
     var r = G.r, x = verseText(r[0], r[1], r[2]), all = {}; G.seq.forEach(function (q) { all[q.i] = q.d; });
     h = head(t.pWon) + art(wall(false, all)) + '<div class="end" role="status"><h3>' + esc(refName(r[0], r[1], r[2])) + '</h3><p class="vtext">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
-      '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div><p>" + esc(fill(t.pTally, { n: SCORE.all }) + (lang === "zh" ? "。" : ". ") + (x.state === "ok" ? t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "") : "")) + "</p>";
+      '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div><p class=\"foot\">" + esc(fill(t.pTally, { n: SCORE.all })) + (x.state === "ok" ? "<br>" + esc(t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : "")) : "") + "</p>";
   }
   $("#p-play").innerHTML = h; $("#p-play").className = "page play m-" + m + (G.lv === 2 ? " big" : "");
 }
