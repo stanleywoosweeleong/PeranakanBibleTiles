@@ -31,6 +31,9 @@ for(const p of 'bce')for(let d=0;d<10;d++)edges(p+d,800).forEach((m,i)=>{if(m!==
 const spells=new Set(Object.values(VT.MORSE));for(const id of all)if(!/^[bce]\d$/.test(id)&&edges(id,400).every(m=>spells.has(m)))die(id+' reads as a number');
 if(JSON.stringify(VT.decode(['k43','c3','e1','e6']))!=='{"b":43,"c":3,"v":16,"value":null}')die('book tile alone');
 for(const k of WL.ids)if(many[k]!==WL.MANY[k])die('count of '+k+' is '+many[k]+', not '+WL.MANY[k]);if(WL.ids.length!==92||WL.GROUPS.flat().length!==92)die('word list');
+/* Family: lines of descent count, a word that only looks like one does not */
+{const F=(b,c,v)=>WL.read(KJV[C.slice(0,b-1).flat().concat(C[b-1].slice(0,c-1)).reduce((x,y)=>x+y,0)+v-1]).some(r=>r.id==='family');for(const r of ['40,1,3','1,5,12','13,1,5','42,3,24','15,2,3','9,1,20','13,6,52','42,1,57'])if(!F(...r.split(',').map(Number)))die('no family tile for '+r);
+for(const r of ['42,4,22','43,3,16','19,2,7','62,5,1','5,32,18','15,10,21','24,27,7','4,26,9','1,19,37','9,2,12','2,1,7'])if(F(...r.split(',').map(Number)))die('family tile for '+r)}
 if(PA.ids.length!==30||PA.GROUPS.flat().sort().join()!==PA.ids.slice().sort().join()||PA.ids.some(k=>!PA.AT[k]||PA.AT[k].some(r=>!(r[2]<=C[r[0]-1][r[1]-1]))))die('promises');{const f=Object.values(PA.AT).flat().map(String);if(new Set(f).size!==f.length)die('a verse with two promises')}
 if([...VT.WORDS,...VT.PROMISES].some(k=>VT.VALUES.includes(k)&&VT.PROMISES.includes(k)))die('a promise named like a value');
 const names=new Set();
