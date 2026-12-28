@@ -32,12 +32,16 @@ function verseText(b, c, v) {
   if (avb) return { state: "ok", text: avb, merged: false, avb: true };
   var id = lang === "zh" ? "cuv" : "kjv", a = TEXT[id];
   if (!a) return { state: failed[id] ? "failed" : "loading" };
-  var i = index(b, c, v), merged = false, s = a[i];
-  if (s === ">") { merged = true; s = a[i + 1]; }
-  while (s === "<") { merged = true; s = a[--i]; }
-  if (a[index(b, c, v) + 1] === "<" && !merged && v < COUNTS[b - 1][c - 1]) merged = true;
-  return { state: "ok", text: s, merged: merged };
+  var i = index(b, c, v), from, to;
+  if (a[i] === ">") i++;
+  while (a[i] === "<") i--;
+  for (from = i; a[from - 1] === ">"; from--) ;
+  for (to = i; a[to + 1] === "<"; to++) ;
+  return { state: "ok", text: a[i], merged: to > from, from: place(b, from), to: place(b, to) };     /* from and to: the first and last verse in these words */
 }
+function place(b, i) { var c = START[b - 1].length; while (START[b - 1][c - 1] > i) c--; return [c, i - START[b - 1][c - 1] + 1]; }
+/* the reference for words that are shown or sent: joined verses carry all their numbers, so Scripture never stands under too narrow a reference */
+function held(b, c, v, x) { return !x.merged ? refName(b, c, v) : refName(b, x.from[0], x.from[1]) + (x.from[0] === x.to[0] ? "-" + x.to[1] : " - " + x.to[0] + ":" + x.to[1]); }
 /* the words of a verse, marked with their own language, and the line that names the Bible they come from */
 function vLang(x) { return lang === "zh" && x.state === "ok" ? "zh-Hans" : lang === "ms" && x.state === "ok" && !x.avb ? "en" : t.html; }
 function vSrc(x) { return x.state !== "ok" ? "" : x.avb ? t.srcAvb : t.src + (x.merged ? (lang === "zh" ? "。" : ". ") + t.merged : ""); }
@@ -98,11 +102,11 @@ function drawMake() {
   $("#vals").innerHTML = more.map(valButton).join("");
   $$("#allGrid button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === v); });
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
-  $("#ref").textContent = name; drawSides();
+  drawSides();
   $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini();
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
-  $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
+  $("#ref").textContent = held(S.b, S.c, S.v, x); $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
   var bb = (S.b < 10 ? "0" : "") + S.b;
   $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
@@ -117,7 +121,7 @@ function drawMake() {
 /* the words under the picture in WhatsApp: the reference, the verse, its Bible, and the link that opens the same tiles */
 function caption() {
   var x = verseText(S.b, S.c, S.v);
-  return refName(S.b, S.c, S.v) + (x.state === "ok" ? "\n" + x.text + "\n(" + (x.avb ? t.srcAvb : lang === "zh" ? t.src : "King James Version") + ")" : "") + "\n\n" + APP_URL + "#" + hash(current().value);
+  return held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n(" + (x.avb ? t.srcAvb : lang === "zh" ? t.src : "King James Version") + ")" : "") + "\n\n" + APP_URL + "#" + hash(current().value);
 }
 /* a link that is sent names its value, so it shows the same tiles even if the app later suggests another */
 function hash(v) { return "v-" + [S.b, S.c, S.v, v || S.value || "auto", S.layout].join("-") + (S.words ? "-" + (S.words.join(".") || "none") : ""); }
@@ -213,7 +217,7 @@ function buildStatic() {
 function hopeBox(k) {
   var r = MATCH.HOPE[k]; if (!r) return "";
   var x = verseText(r[0], r[1], r[2]);
-  return '<button type="button" class="hope" data-go="' + r.join("-") + '"><span><b>' + esc(t.hopeV) + '</b><span class="at">' + esc(refName(r[0], r[1], r[2])) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>";
+  return '<button type="button" class="hope" data-go="' + r.join("-") + '"><span><b>' + esc(t.hopeV) + '</b><span class="at">' + esc(held(r[0], r[1], r[2], x)) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>";
 }
 document.addEventListener("click", function (e) { var x = e.target.closest("button.hope"); if (!x) return; var r = x.dataset.go.split("-"); if (page !== "make") visit("make"); go(+r[0], +r[1], +r[2]); up(); });
 /* the two long lists of book tiles are drawn only when they are looked at */
@@ -243,7 +247,7 @@ function drawCreed() {
   var h = CREED.PARTS.map(function (from, p) {
     var to = CREED.PARTS[p + 1] || L.length, out = "";
     for (var i = from; i < to; i++) { var q = CREED.LINES[i], x = verseText(q[1], q[2], q[3]);
-      out += '<li><button type="button" data-line="' + i + '">' + pic(q[0]) + '<span><b lang="' + old + '">' + esc(L[i]) + '</b><span class="at">' + esc(refName(q[1], q[2], q[3])) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>" + (i === CREED.HELL ? "<p>" + esc(t.creedHell) + "</p>" : i === CREED.CHURCH ? "<p>" + esc(t.creedCath) + "</p>" : "") + "</li>"; }
+      out += '<li><button type="button" data-line="' + i + '">' + pic(q[0]) + '<span><b lang="' + old + '">' + esc(L[i]) + '</b><span class="at">' + esc(held(q[1], q[2], q[3], x)) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>" + (i === CREED.HELL ? "<p>" + esc(t.creedHell) + "</p>" : i === CREED.CHURCH ? "<p>" + esc(t.creedCath) + "</p>" : "") + "</li>"; }
     return "<h3>" + esc(t.creedParts[p]) + '</h3><ul class="creed">' + out + "</ul>";
   }).join("");
   if (h !== creedNow) $("#creed").innerHTML = creedNow = h;     /* unchanged: the page keeps its pictures and its place */
@@ -356,7 +360,7 @@ function drawRead() {
   }
   var b = +READ.b, c = +READ.c, v = +READ.e, x = verseText(b, c, v), a = $("#answer");
   a.innerHTML = '<h2></h2><p class="vtext"></p><p></p><button type="button" class="go"></button><p></p>';
-  a.children[0].textContent = refName(b, c, v); a.children[1].textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
+  a.children[0].textContent = held(b, c, v, x); a.children[1].textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   a.children[1].lang = vLang(x); a.children[2].textContent = vSrc(x);
   a.children[3].textContent = t.openSet; a.children[3].onclick = function () { visit("make"); go(b, c, v); };
   a.children[4].textContent = t.fix;
@@ -462,7 +466,7 @@ function drawPlay() {
        stands for, with the verse of hope where one belongs. The buttons stay in sight at the foot, whatever the length */
     var v = G.v, prom = promiseHere(v, r[0], r[1], r[2]), inSet = G.ids.indexOf(VT.heart(v)) >= 0;
     h = '<div class="won">' + head(t.pWon) + "<p>" + esc(fill(t.pTally, { n: SCORE.all })) + "</p></div>" + art(wall(false, all)) +
-      '<div class="end" role="status"><div class="at"><h3>' + esc(refName(r[0], r[1], r[2])) + "</h3>" + (x.state === "ok" ? "<p>" + esc(vSrc(x)) + "</p>" : "") + '</div><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
+      '<div class="end" role="status"><div class="at"><h3>' + esc(held(r[0], r[1], r[2], x)) + "</h3>" + (x.state === "ok" ? "<p>" + esc(vSrc(x)) + "</p>" : "") + '</div><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
       (inSet ? '<div class="about">' + pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + (lang === "zh" ? "：</b>" : ":</b> ") + esc(prom ? t.qw[v] : (t.vd[v] || t.spiritD) + (lang === "zh" ? "。" : ".")) + "</p></div>" : "") + hopeBox(v) +
       '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div>";
   }
@@ -507,14 +511,16 @@ function land(n, p) {
   to(); requestAnimationFrame(to);
 }
 /* one screen back; the first screen of all is Make. If the phone's history does not answer, the app goes back by itself */
+var rescue = 0;     /* stopped as soon as the history answers, or it would throw the person back from the next screen */
 function goBack() {
   if (!at) { show("make"); mark("replaceState"); return; }
   var n = at, alone = function () { if (at === n) { note(); land(n - 1, "make"); mark("replaceState"); } };
-  if (!hist) { alone(); return; }
-  history.back(); setTimeout(alone, 600);
+  clearTimeout(rescue); if (!hist) { alone(); return; }
+  history.back(); rescue = setTimeout(alone, 600);
 }
 $("#goBack").onclick = goBack;
 window.addEventListener("popstate", function (e) {
+  clearTimeout(rescue);
   var o = e.state; if (!o || !o.vt) return;     /* an address typed by hand: hashchange below */
   if ($$(".sheet").some(function (x) { return !x.hidden; })) { closeAll(); mark("pushState"); return; }     /* the first step back closes an open sheet */
   note(); land(o.n, o.p);
@@ -602,13 +608,13 @@ var sending = { key: "", file: null }, sendTimer = 0;
 function canSend() { try { return navigator.maxTouchPoints > 0 && !!navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] }); } catch (e) { return false; } }
 function isApple() { return /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; }
 function sendSay(k, alone) { k = [].concat(k || []); $("#sendNote").textContent = k.map(function (x) { return t[x]; }).join(lang === "zh" ? "" : " "); $("#sendNote").hidden = !k.length; $("#sendAlone").hidden = !alone; }
-/* the picture belongs to one verse, one set of tiles and one language */
-function picKey() { return lang + " " + verseText(S.b, S.c, S.v).state + " " + hash(current().value); }
+/* the picture belongs to one verse, one language and the very tiles on the screen: word tiles can come later than the verse, with the King James text */
+function picKey() { return lang + " " + verseText(S.b, S.c, S.v).state + " " + hash(current().value) + " " + rows().join("|"); }
 /* the door carries the verse too, so it needs the Bible text; without it, or if the phone cannot draw the door, the tiles go alone */
 function doorPicture() {
   return new Promise(function (ok, no) {
     var x = verseText(S.b, S.c, S.v); if (x.state !== "ok") { no(new Error("no text yet")); return; }
-    finest(function () { return DOOR.picture({ rows: rows(), ref: refName(S.b, S.c, S.v), text: x.text, version: x.avb ? t.srcAvb : t.srcShort || t.src, lang: lang }); }).then(function (r) { ok(r.blob); }, no);
+    finest(function () { return DOOR.picture({ rows: rows(), ref: held(S.b, S.c, S.v, x), text: x.text, version: x.avb ? t.srcAvb : t.srcShort || t.src, lang: lang }); }).then(function (r) { ok(r.blob); }, no);
   });
 }
 /* the tiles alone: 1600 on the long side, which is what WhatsApp itself keeps */
