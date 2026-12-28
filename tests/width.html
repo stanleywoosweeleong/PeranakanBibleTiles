@@ -44,7 +44,7 @@
       $("#order").closest("details").open = true; check(d, at + "tiles in the set");
       for (var id of ["d-water", "v-courage", "d-temple"]) { d.defaultView.location.hash = "#tile-" + id; await wait(120); check(d, at + "verses of " + id); var y = d.querySelectorAll("#find details"); for (var bi of [0, y.length - 1]) { y[bi].open = true; await wait(20); } check(d, at + "books of " + id); tap("#find [data-verse]"); check(d, at + "verse of " + id); }
       for (var l of ["row", "wall", "square"]) { tap('[data-l="' + l + '"]'); check(d, at + l); }
-      w.location.hash = "#v-12-1-6-auto-square"; await wait(90); if ($("#bless").hidden) { bad++; out.textContent += at + "no blessing under 2 Kings 1:6\n"; } check(d, at + "blessing"); w.location.hash = "#v-19-119-105-auto-square"; await wait(60);
+      w.location.hash = "#v-46-16-10-auto-square"; await wait(90); if ($("#bless").hidden) { bad++; out.textContent += at + "no blessing under 2 Kings 1:6\n"; } check(d, at + "blessing"); w.location.hash = "#v-19-119-105-auto-square"; await wait(60);
       /* book, chapter and verse on one row for every book, with three figures in both, the name whole and the row as high as ever */
       if (W[b] >= 360 || z < 1) { var R = d.querySelectorAll(".refs button"), high0 = 0; for (var bk = 0; bk < 66; bk++) { w.location.hash = "#v-" + (bk + 1) + "-1-1-auto-row"; w.dispatchEvent(new w.HashChangeEvent("hashchange")); $("#valC").textContent = "119"; $("#valV").textContent = "176"; w.dispatchEvent(new w.Event("resize"));
         var box = Array.from(R).map(function (x) { return x.getBoundingClientRect(); }), nm = $("#valB").firstChild.getBoundingClientRect(), lines = $("#valB").classList.contains("two"); high0 = high0 || box[0].height; n++;
