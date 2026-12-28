@@ -3124,7 +3124,7 @@ function drawPlay() {
     var v = G.v, prom = promiseHere(v, r[0], r[1], r[2]), inSet = G.ids.indexOf(VT.heart(v)) >= 0;
     h = '<div class="won">' + head(t.pWon) + "<p>" + esc(fill(t.pTally, { n: SCORE.all })) + "</p></div>" + art(wall(false, all)) +
       '<div class="end" role="status"><div class="at"><h3>' + esc(refName(r[0], r[1], r[2])) + "</h3>" + (x.state === "ok" ? "<p>" + esc(vSrc(x)) + "</p>" : "") + '</div><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
-      (inSet ? '<div class="about">' + pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b> " + esc(prom ? t.qw[v] : (t.vd[v] || t.spiritD) + (lang === "zh" ? "。" : ".")) + "</p></div>" : "") + hopeBox(v) +
+      (inSet ? '<div class="about">' + pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + (lang === "zh" ? "：</b>" : ":</b> ") + esc(prom ? t.qw[v] : (t.vd[v] || t.spiritD) + (lang === "zh" ? "。" : ".")) + "</p></div>" : "") + hopeBox(v) +
       '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div>";
   }
   $("#p-play").innerHTML = h; $("#p-play").className = "page play m-" + m + (G.lv === 2 ? " big" : "");
@@ -3137,7 +3137,7 @@ function fitEnd() {
   var nav = document.querySelector(".nav").offsetHeight, high = function (q) { var e = P.querySelector(q); return e ? e.offsetHeight + 10 : 0; };
   P.style.setProperty("--nav", nav + "px");
   var room = window.innerHeight - nav - (A.getBoundingClientRect().top + window.scrollY) - high(".end") - high(".act2") - 10, all = room - high(".about") - high(".hope");
-  A.style.setProperty("--set", Math.floor(all >= full * .66 ? Math.min(full, all) : Math.max(full * (G.lv === 2 ? .8 : .6), Math.min(full, room))) + "px");
+  A.style.setProperty("--set", Math.floor(all >= full * .66 ? Math.min(full, all) : Math.max(full * (G.lv === 2 ? .7 : .6), Math.min(full, room))) + "px");
 }
 window.addEventListener("resize", fitEnd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEnd);
