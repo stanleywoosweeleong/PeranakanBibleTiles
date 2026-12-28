@@ -328,7 +328,7 @@ function drawRead() {
     val = p === "b" ? (d.length === 2 ? soft(names[READ.b - 1]) : "") : READ[p];
     return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + '><span class="got">' + s.join("") + '</span><span class="is"><span>' + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + "</span><b>" + esc(val) + "</b></span></button>";
   }).join("");
-  $("#readHow").hidden = $("#noTiles").hidden = some;
+  $("#readHow").hidden = some;
   $("#undo").disabled = !PAST.length; $("#clear").disabled = !some;
   $("#ask").hidden = $("#keys").hidden = $("#skipPick").hidden = !part; $("#answer").hidden = !!part;
   $("#bookPick").hidden = part !== "b"; $("#enough").hidden = !more;
