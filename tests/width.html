@@ -29,6 +29,8 @@
       localStorage.setItem(KEYS[0], L[a]); localStorage.setItem(KEYS[1], z); localStorage.setItem(KEYS[3], "1.1.0.1.0");
       var f = document.createElement("iframe"); f.width = W[b]; f.height = 770; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + start + "#v-19-119-105-auto-square"; document.body.appendChild(f);
       await new Promise(function (r) { f.onload = r; }); await wait(250);
+      /* the frame shares this page's history, which holds 50 steps: a step back in the app could leave this page. Back has its own test, back-test.js */
+      f.contentWindow.History.prototype.go = f.contentWindow.History.prototype.back = function () { };
       var d = f.contentDocument, w = f.contentWindow, at = L[a] + " " + W[b] + " size " + (z + 1) + " ", $ = function (s) { return d.querySelector(s); }, tap = function (s) { var x = $(s); if (x) x.click(); };
       f.width = W[b] + w.innerWidth - d.documentElement.clientWidth;     /* a computer's scroll bar takes width that a phone's does not */
       sum.textContent = "Checking " + at + "…"; await wait(30);
