@@ -6,7 +6,7 @@ const ONE={'v-trinity':'three equal rings, so it turns by thirds','v-sacrifice':
 const how=id=>ONE[id]?'one centre: '+ONE[id]:'even on four sides',H='| Tile | What it is | How it is built |\n|---|---|---|\n',row=(id,n,s)=>`| ${n} | ${s} | ${how(id)} |\n`;
 let t='\n## The 66 books\n\n'+H;BOOKS.en.forEach((b,i)=>t+=row('k'+String(i+1).padStart(2,'0'),b,ME.MEAN.en[i]));
 t+='\n## The values, the Trinity, the way of salvation and the great days\n\n'+H;VT.GROUPS.forEach(g=>g.forEach(k=>t+=row('v-'+k,E.v[k],E.vd[k])));
-t+='\n## The 80 words\n\n'+H;W.GROUPS.flat().forEach(k=>t+=row('d-'+k,E.d[k],E.ds[k]||'the thing itself'));
+t+='\n## The 92 words\n\n'+H;W.GROUPS.flat().forEach(k=>t+=row('d-'+k,E.d[k],E.ds[k]||'the thing itself'));
 t+='\n## The 30 promises\n\n'+H;P.ids.forEach(k=>t+=row('q-'+k,E.q[k],'its sign in the field, the bow of Genesis 9:13 in the corners'));
 fs.writeFileSync(path.join(root,'notes/localising.md'),`# What makes each tile Peranakan, and what stays as Scripture has it
 

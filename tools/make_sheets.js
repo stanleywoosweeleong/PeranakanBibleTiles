@@ -8,5 +8,5 @@ function sheet(file,title,groups,c){const S=210,g=16,w=40+c*(S+g)-g+40;let y=70,
 const cut=[['The Law',1,5],['History',6,17],['Poetry and wisdom',18,22],['The prophets',23,39],['The Gospels and Acts',40,44],['The letters',45,65],['Revelation',66,66]];
 const B=(BOOKS.en||BOOKS);
 sheet('66-book-tiles.png','The 66 books',cut.map(([h,a,z])=>[h,Array.from({length:z-a+1},(_,i)=>[VT.bookId(a+i),B[a+i-1]])]),6);
-sheet('80-word-tiles.png','80 words of the Bible',W.GROUPS.map((g,i)=>[(E.dg||[])[i]||'',g.map(k=>['d-'+k,E.d[k]])]),6);
+sheet('92-word-tiles.png','92 words of the Bible',W.GROUPS.map((g,i)=>[(E.dg||[])[i]||'',g.map(k=>['d-'+k,E.d[k]])]),6);
 sheet('30-promise-tiles.png','30 promises of God',P.GROUPS.map((g,i)=>[(E.qg||[])[i]||'',g.map(k=>['q-'+k,E.q[k]])]),6);

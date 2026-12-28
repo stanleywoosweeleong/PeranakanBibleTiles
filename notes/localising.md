@@ -136,7 +136,7 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | The Ascension | The cloud opening over the Mount of Olives | even on four sides |
 | Pentecost | Twelve cloven tongues of fire, and the rushing wind | even on four sides |
 
-## The 80 words
+## The 92 words
 
 | Tile | What it is | How it is built |
 |---|---|---|
@@ -220,6 +220,18 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Wings | the thing itself | even on four sides |
 | Grave and rising | the thing itself | even on four sides |
 | Cross | the thing itself | one centre: the cross stands upright |
+| Earth and world | The round world with its hills and sea, Psalm 24:1 | even on four sides |
+| Covenant | The great stone under the oak, Joshua 24:26 | even on four sides |
+| Prophet | The live coal and the tongs, Isaiah 6:6 | even on four sides |
+| Disciple and apostle | The twelve foundations of the city, Revelation 21:14 | even on four sides |
+| Angel | The ladder in Jacob’s dream, Genesis 28:12 | even on four sides |
+| Glory | The paved work of sapphire, Exodus 24:10 | even on four sides |
+| Blessing | A fruitful bough by a well, over the wall, Genesis 49:22, here with rambutans | even on four sides |
+| Inheritance | The measuring line round pleasant places, Psalm 16:6 | even on four sides |
+| Deliverance | The basket among the reeds, Exodus 2:3 | even on four sides |
+| Soul | The swallow that found a nest at God’s altars, Psalm 84:3 | even on four sides |
+| Mouth and tongue | The pen of a ready writer, Psalm 45:1 | even on four sides |
+| Family | Young plants and corner stones, Psalm 144:12, here with bamboo | even on four sides |
 
 ## The 30 promises
 
