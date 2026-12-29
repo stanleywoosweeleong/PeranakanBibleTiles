@@ -97,7 +97,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .go{min-height:50px;border-radius:10px;border:2px solid var(--maroon);background:var(--maroon);color:#fff;font-weight:700;padding:8px 10px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;line-height:1.25}
 .go.alt{background:#fff;color:var(--maroon)}
-.go.wa{background:#0F7A3D;border-color:#0F7A3D;grid-column:1/-1}#sendNote,#sendAlone{grid-column:1/-1}
+.go.wa{background:#0F7A3D;border-color:#0F7A3D;grid-column:1/-1}.sendnote,.sendalone{grid-column:1/-1}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .tl button{border:0;background:none;padding:0;font-weight:700}
 .tl img{margin-bottom:3px}
@@ -221,10 +221,10 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .blist li,.vlist div{content-visibility:auto;contain-intrinsic-size:auto 100px}
 
 /* the Creed: a tile, the words of the line, its verse */
-.creedgo{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;text-align:left;width:100%;padding:4px 12px 4px 4px;font-size:min(1rem,5.2vw);color:var(--maroon);font-weight:700}
+.creedgo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px;align-items:center;text-align:left;width:100%;padding:4px 6px 4px 4px;line-height:1.2;font-size:min(1rem,4.7vw);color:var(--maroon);font-weight:700}
 /* on a verse opened from the Creed, the way back stands in that place */
-#creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
-.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}
+#creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.ways{display:none}
+.creedgo img{display:block;width:44px;height:44px;border-radius:4px}#creedBack i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}
 .creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
 /* the tile stands large at the left, and the words use the whole card: beside the tile, then under it */
 .creed button{display:flow-root;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
@@ -235,6 +235,13 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
 .creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
 .creed p{padding:6px 4px 0}.creed .hope{margin-top:8px}
+/* the steps of a page to read together, and the passages they rest on */
+.doing{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0;margin:0;list-style:none;counter-reset:n}.doing li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px;overflow-wrap:anywhere}
+.doing li::before{content:counter(n);width:40px;height:40px;border-radius:8px;background:var(--maroon);color:#fff;display:grid;place-items:center;font:700 1.25rem/1 Georgia,serif}
+.doing b{display:block;color:var(--maroon);font:700 1.25rem/1.3 Georgia,"Songti SC","Noto Serif SC",serif}.doing p{font-size:1.12rem;line-height:1.5}
+.pass{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.pass button{border:0;border-bottom:2px solid var(--gold);background:none;color:var(--ink);font-weight:700;padding:6px 0 3px;min-height:40px;text-align:left}.doing .b{margin-top:8px;color:var(--maroon);border-color:var(--maroon);width:100%}
+.words2>div+div{border-top:1.5px solid var(--line);padding-top:10px}.creed>li>.pass{margin:0;padding:4px 4px 0}
+#gatherCard{padding-top:4px;padding-bottom:4px}#gatherCard button{padding:9px 0}#gatherCard button:first-child{border-top:0}#gatherPrint{grid-column:1/-1}#gatherCard span{display:block}#gatherCard b{display:block;color:var(--maroon);font-size:1.08rem}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
 /* the tiles of the verse that lead to more verses: rows like those of "Need a verse?" */
 .leads{display:grid}.leads button{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
@@ -242,7 +249,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
 #bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
-.logobig{width:min(56vw,230px)}#setpic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
+.logobig{width:min(56vw,230px)}#setpic img,#gatherPic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
 .hope{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}.hope b{color:var(--maroon)}.hope span span{display:block;margin-top:3px}.hope .at{font-weight:700}
 
 /* bottom bar */
@@ -284,7 +291,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 <main>
   <section class="page" id="p-make">
     <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span id="backTo"></span></button>
-    <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
+    <div class="grid2 ways"><button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span></button><button type="button" class="b creedgo" id="prayerGo" data-page="prayer"><img id="prayerPic" alt=""><span id="prayerName"></span></button></div>
     <div class="refs">
       <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
       <button type="button" data-open="c" aria-expanded="false"><span data-t="chapter"></span><b id="valC"></b></button>
@@ -303,10 +310,11 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="act">
       <button type="button" class="go" id="savePic" data-t="savePic"></button>
       <button type="button" class="go alt" id="savePrint" data-t="savePrint"></button>
-      <a class="go wa" id="sendSet" href="https://wa.me/" target="_blank" rel="noopener" data-t="sendSet"></a>
-      <p id="sendNote" role="status" hidden></p>
-      <button type="button" class="go alt" id="sendAlone" data-t="waAlone" hidden></button>
+      <a class="go wa sendset" id="sendSet" href="https://wa.me/" target="_blank" rel="noopener" data-t="sendSet"></a>
+      <p class="sendnote" id="sendNote" role="status" hidden></p>
+      <button type="button" class="go alt sendalone" id="sendAlone" data-t="waAlone" hidden></button>
     </div>
+    <div class="card leads" id="gatherCard"></div>
     <div class="card stack" id="more" hidden></div>
     <div class="card" id="bless" role="group" aria-labelledby="blessT" hidden></div>
     <div class="card stack"><h3 data-t="findT"></h3>
@@ -361,6 +369,36 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <p class="lead" data-t="creedLead"></p>
     <div class="stack" id="creed"></div>
     <p data-t="creedSrc"></p>
+  </section>
+
+  <section class="page" id="p-prayer" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="prayerT"></h2></div>
+    <p class="lead" id="prayerGoal"></p>
+    <div class="stack" id="prayer"></div>
+  </section>
+
+  <!-- the verse that is open, to read together: its tiles, its words, then the steps -->
+  <section class="page" id="p-gather" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="gatherT"></h2></div>
+    <p class="lead" id="gatherGoal"></p>
+    <div class="grid2" id="gatherForm" role="group" aria-labelledby="gatherT"></div>
+    <div class="stack" id="gatherHard" hidden></div>
+    <figure class="setpic" id="gatherPic"></figure>
+    <div class="verse" id="gatherVerse"></div>
+    <div class="stack" id="gather"></div>
+    <div class="act">
+      <button type="button" class="go alt" id="gatherPrint"></button>
+      <a class="go wa sendset" id="gatherSend" href="https://wa.me/" target="_blank" rel="noopener"></a>
+      <p class="sendnote" role="status" hidden></p>
+      <button type="button" class="go alt sendalone" data-t="waAlone" hidden></button>
+    </div>
+  </section>
+
+  <section class="page" id="p-news" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="newsT"></h2></div>
+    <p class="lead" id="newsGoal"></p>
+    <div class="stack" id="news"></div>
+    <div class="act"><a class="go wa" id="newsSend" href="https://wa.me/" target="_blank" rel="noopener"></a><p class="sendnote" role="status" hidden></p></div>
   </section>
 
   <section class="page" id="p-find" hidden>

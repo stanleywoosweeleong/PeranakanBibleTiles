@@ -123,7 +123,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .go{min-height:50px;border-radius:10px;border:2px solid var(--maroon);background:var(--maroon);color:#fff;font-weight:700;padding:8px 10px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;line-height:1.25}
 .go.alt{background:#fff;color:var(--maroon)}
-.go.wa{background:#0F7A3D;border-color:#0F7A3D;grid-column:1/-1}#sendNote,#sendAlone{grid-column:1/-1}
+.go.wa{background:#0F7A3D;border-color:#0F7A3D;grid-column:1/-1}.sendnote,.sendalone{grid-column:1/-1}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .tl button{border:0;background:none;padding:0;font-weight:700}
 .tl img{margin-bottom:3px}
@@ -247,10 +247,10 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .blist li,.vlist div{content-visibility:auto;contain-intrinsic-size:auto 100px}
 
 /* the Creed: a tile, the words of the line, its verse */
-.creedgo{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;text-align:left;width:100%;padding:4px 12px 4px 4px;font-size:min(1rem,5.2vw);color:var(--maroon);font-weight:700}
+.creedgo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px;align-items:center;text-align:left;width:100%;padding:4px 6px 4px 4px;line-height:1.2;font-size:min(1rem,4.7vw);color:var(--maroon);font-weight:700}
 /* on a verse opened from the Creed, the way back stands in that place */
-#creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
-.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}
+#creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.ways{display:none}
+.creedgo img{display:block;width:44px;height:44px;border-radius:4px}#creedBack i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}
 .creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
 /* the tile stands large at the left, and the words use the whole card: beside the tile, then under it */
 .creed button{display:flow-root;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
@@ -261,6 +261,13 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
 .creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
 .creed p{padding:6px 4px 0}.creed .hope{margin-top:8px}
+/* the steps of a page to read together, and the passages they rest on */
+.doing{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0;margin:0;list-style:none;counter-reset:n}.doing li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px;overflow-wrap:anywhere}
+.doing li::before{content:counter(n);width:40px;height:40px;border-radius:8px;background:var(--maroon);color:#fff;display:grid;place-items:center;font:700 1.25rem/1 Georgia,serif}
+.doing b{display:block;color:var(--maroon);font:700 1.25rem/1.3 Georgia,"Songti SC","Noto Serif SC",serif}.doing p{font-size:1.12rem;line-height:1.5}
+.pass{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.pass button{border:0;border-bottom:2px solid var(--gold);background:none;color:var(--ink);font-weight:700;padding:6px 0 3px;min-height:40px;text-align:left}.doing .b{margin-top:8px;color:var(--maroon);border-color:var(--maroon);width:100%}
+.words2>div+div{border-top:1.5px solid var(--line);padding-top:10px}.creed>li>.pass{margin:0;padding:4px 4px 0}
+#gatherCard{padding-top:4px;padding-bottom:4px}#gatherCard button{padding:9px 0}#gatherCard button:first-child{border-top:0}#gatherPrint{grid-column:1/-1}#gatherCard span{display:block}#gatherCard b{display:block;color:var(--maroon);font-size:1.08rem}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
 /* the tiles of the verse that lead to more verses: rows like those of "Need a verse?" */
 .leads{display:grid}.leads button{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
@@ -268,7 +275,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
 #bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
-.logobig{width:min(56vw,230px)}#setpic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
+.logobig{width:min(56vw,230px)}#setpic img,#gatherPic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
 .hope{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}.hope b{color:var(--maroon)}.hope span span{display:block;margin-top:3px}.hope .at{font-weight:700}
 
 /* bottom bar */
@@ -310,7 +317,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 <main>
   <section class="page" id="p-make">
     <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span id="backTo"></span></button>
-    <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
+    <div class="grid2 ways"><button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span></button><button type="button" class="b creedgo" id="prayerGo" data-page="prayer"><img id="prayerPic" alt=""><span id="prayerName"></span></button></div>
     <div class="refs">
       <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
       <button type="button" data-open="c" aria-expanded="false"><span data-t="chapter"></span><b id="valC"></b></button>
@@ -329,10 +336,11 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="act">
       <button type="button" class="go" id="savePic" data-t="savePic"></button>
       <button type="button" class="go alt" id="savePrint" data-t="savePrint"></button>
-      <a class="go wa" id="sendSet" href="https://wa.me/" target="_blank" rel="noopener" data-t="sendSet"></a>
-      <p id="sendNote" role="status" hidden></p>
-      <button type="button" class="go alt" id="sendAlone" data-t="waAlone" hidden></button>
+      <a class="go wa sendset" id="sendSet" href="https://wa.me/" target="_blank" rel="noopener" data-t="sendSet"></a>
+      <p class="sendnote" id="sendNote" role="status" hidden></p>
+      <button type="button" class="go alt sendalone" id="sendAlone" data-t="waAlone" hidden></button>
     </div>
+    <div class="card leads" id="gatherCard"></div>
     <div class="card stack" id="more" hidden></div>
     <div class="card" id="bless" role="group" aria-labelledby="blessT" hidden></div>
     <div class="card stack"><h3 data-t="findT"></h3>
@@ -387,6 +395,36 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <p class="lead" data-t="creedLead"></p>
     <div class="stack" id="creed"></div>
     <p data-t="creedSrc"></p>
+  </section>
+
+  <section class="page" id="p-prayer" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="prayerT"></h2></div>
+    <p class="lead" id="prayerGoal"></p>
+    <div class="stack" id="prayer"></div>
+  </section>
+
+  <!-- the verse that is open, to read together: its tiles, its words, then the steps -->
+  <section class="page" id="p-gather" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="gatherT"></h2></div>
+    <p class="lead" id="gatherGoal"></p>
+    <div class="grid2" id="gatherForm" role="group" aria-labelledby="gatherT"></div>
+    <div class="stack" id="gatherHard" hidden></div>
+    <figure class="setpic" id="gatherPic"></figure>
+    <div class="verse" id="gatherVerse"></div>
+    <div class="stack" id="gather"></div>
+    <div class="act">
+      <button type="button" class="go alt" id="gatherPrint"></button>
+      <a class="go wa sendset" id="gatherSend" href="https://wa.me/" target="_blank" rel="noopener"></a>
+      <p class="sendnote" role="status" hidden></p>
+      <button type="button" class="go alt sendalone" data-t="waAlone" hidden></button>
+    </div>
+  </section>
+
+  <section class="page" id="p-news" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="newsT"></h2></div>
+    <p class="lead" id="newsGoal"></p>
+    <div class="stack" id="news"></div>
+    <div class="act"><a class="go wa" id="newsSend" href="https://wa.me/" target="_blank" rel="noopener"></a><p class="sendnote" role="status" hidden></p></div>
   </section>
 
   <section class="page" id="p-find" hidden>
@@ -822,6 +860,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = { REFS: RE
 var AVB = {
   "1-1-1": "Pada mulanya Allah menciptakan langit dan bumi.",
   "1-1-2": "Bumi tidak berbentuk dan kosong; kegelapan menyelubungi permukaan samudera, dan Roh Allah melayang-layang di atas permukaan air.",
+  "1-1-27": "Maka Allah menciptakan manusia menurut gambaran-Nya. Menurut gambaran Allah, Dia mencipta mereka, lelaki dan perempuan.",
   "1-2-24": "Itulah maka seorang lelaki meninggalkan ibu bapanya dan bersatu dengan isterinya, lalu mereka berdua menjadi satu.",
   "1-8-22": "Selama bumi masih wujud, tidak akan putus bertali arusnya musim menabur dan musim menuai, sejuk dan panas, musim kemarau dan musim hujan, serta siang dan malam.”",
   "1-9-13": "Akan Kuwujudkan pelangi di awang-awangan, dan itulah yang menjadi tanda jaminan bagi perjanjian antara Aku dengan bumi.",
@@ -832,22 +871,30 @@ var AVB = {
   "2-33-14": "Firman-Nya, “Hadirat-Ku akan memimpin kamu dan Aku akan memberikan ketenteraman kepadamu.”",
   "3-25-9": "Lalu pada hari kesepuluh pada bulan ketujuh, iaitu Perayaan Hari Pendamaian, hendaklah di seluruh bumimu dikumandangkan bunyi tiupan kuat sangkakala.",
   "4-6-24": "“TUHAN memberkati kamu dan melindungi kamu.",
+  "5-6-7": "Ajarkanlah kesemuanya dengan saksama kepada anak-anakmu dan bicarakanlah semua itu ketika engkau duduk di rumahmu, ketika engkau dalam perjalanan, ketika engkau berbaring, dan ketika engkau bangun.",
   "5-7-9": "Oleh sebab itu ketahuilah bahawa TUHAN, Allahmu, Dia Allah, Allah yang setia, yang berpegang teguh pada perjanjian, dan menunjukkan rahmat-Nya terhadap orang yang mengasihi-Nya serta yang berpegang teguh pada perintah-perintah-Nya, sampai beribu-ribu keturunan.",
   "6-1-9": "Bukankah telah Kuperintahkan kepadamu, ‘Kuatkanlah dan mantapkanlah hatimu’? Jangan gentar dan jangan kecut hati, kerana TUHAN, Allahmu, menyertai engkau ke mana-mana jua pun engkau pergi.”",
+  "6-4-6": "supaya batu-batu itu menjadi tanda antaramu. Apabila anak-anakmu bertanya pada kemudian hari, ‘Apakah erti batu-batu itu bagi kamu?’",
+  "6-4-7": "maka katakanlah kepada mereka bahawa air Sungai Yordan terputus di depan tabut perjanjian TUHAN. Ketika tabut itu menyeberangi Sungai Yordan, air Sungai Yordan terputus. Batu-batu itu akan menjadi tanda peringatan bagi orang Israel untuk selama-lamanya.”",
+  "6-24-15": "Jika menurutmu tidak baik beribadat kepada TUHAN, pilihlah hari ini kepada siapa kamu akan beribadat: Apakah kepada tuhan-tuhan yang disembah nenek moyangmu di seberang Sungai Efrat atau kepada tuhan-tuhan bani Amori yang negeri mereka sekarang kamu huni? Tetapi kami, iaitu aku dan keluargaku, akan beribadat kepada TUHAN!’ ”",
   "9-1-27": "Untuk mendapat anak inilah hamba berdoa, dan TUHAN telah mengabulkan permintaan yang hamba sampaikan kepada-Nya.",
   "9-1-28": "Oleh sebab itu hamba menyerahkan anak ini kepada TUHAN. Hidup sepanjang hayatnya terserah kepada TUHAN.” Anak itu pun beribadat kepada TUHAN di sana.",
   "9-2-19": "Ibunya biasa membuat sehelai jubah kecil untuknya, lalu setiap tahun jubah itu dibawanya untuk anaknya ketika dia pergi bersama-sama suaminya untuk mempersembahkan korban sembelihan tahunan.",
   "10-6-14": "Sebagai ungkapan syukur kepada TUHAN, Daud menari-nari dengan penuh semangat. Dia memakai jubah efod daripada kain linen.",
   "10-7-16": "Keluargamu dan kerajaanmu akan kekal selama-lamanya di hadapan-Ku. Takhtamu akan kukuh selama-lamanya.” ’ ”",
   "13-16-5": "Asaf ialah ketuanya, Zakharia orang keduanya, selanjutnya Yeiel, Semiramot, Yehiel, Matica, Eliab, Benaya, Obed-Edom, dan Yeiel. Mereka harus memainkan gambus serta kecapi, sementara Asaf harus membunyikan ceracap.",
+  "13-29-11": "Ya TUHAN, memang kepunyaan-Mu kebesaran, keperkasaan, kemuliaan, kejayaan, dan kemegahan, kerana Engkaulah yang empunya segala sesuatu di langit dan di bumi. Ya TUHAN, memang kepunyaan-Mu kerajaan dan Engkau ditinggikan sebagai ketua atas segala sesuatu.",
   "14-24-10": "Semua pembesar dan seluruh rakyat bergembira. Mereka pun membawa cukai masing-masing dan memasukkannya ke dalam peti itu sampai penuh.",
   "15-3-10": "Ketika jurubina meletakkan asas Bait Suci TUHAN, tampillah para imam dengan pakaian istiadat mereka sambil membawa nafiri, manakala bani Lewi daripada bani Asaf pula membawa gembereng dengan tujuan untuk memuji TUHAN menurut petunjuk Daud, raja Israel.",
+  "16-8-8": "Mereka membacakan kitab itu iaitu hukum Allah dengan jelas, sambil memberitahukan maknanya sehingga pembacaan itu difahami oleh para hadirin.",
+  "19-1-2": "Tetapi dia bersukacita dengan hukum TUHAN, dan merenung hukum-Nya siang dan malam.",
   "19-23-1": "TUHAN ialah gembalaku, aku tidak akan kekurangan apa-apa pun.",
   "19-23-4": "Ya, meski aku melangkah di lembah bayangan maut, aku tidak akan takut kepada kejahatan, kerana Engkau ada bersamaku; gada dan tongkat-Mu menetapkan hatiku.",
   "19-27-14": "Nantikanlah TUHAN; tabahkan dirimu, teguhkan hatimu. Ya, nantikanlah TUHAN!",
   "19-30-11": "Engkau telah mengubah kesedihanku menjadi tarian riang; Engkau telah melucutkan kedukaanku dan meliputiku dengan keriaan,",
   "19-33-2": "Pujilah TUHAN dengan bermain kecapi; mainkan lagu untuk-Nya dengan alat bertali sepuluh.",
   "19-33-22": "Limpahi kami dengan kasih setia-Mu, ya TUHAN, sebagaimana kami berharap kepada-Mu.",
+  "19-34-3": "Pujilah kebesaran TUHAN bersamaku; marilah kita memuliakan nama-Nya bersama-sama.",
   "19-34-8": "Rasakan dan lihatlah kebaikan TUHAN; diberkatilah orang yang berlindung kepada-Nya.",
   "19-34-18": "TUHAN merapati orang yang patah hati dan menyelamatkan orang yang menyesal.",
   "19-41-3": "TUHAN akan memberinya kekuatan ketika dia terbaring sakit; Engkau akan memelihara dan memulihkannya.",
@@ -859,10 +906,12 @@ var AVB = {
   "19-91-4": "Dia akan melitupimu dengan bulu-Nya, dan di bawah sayap-Nya kamu akan bernaung; kesetiaan-Nya akan menjadi perisai dan peneguhmu.",
   "19-95-6": "Marilah, marilah kita menyembah dan tunduk, marilah kita berlutut di hadapan TUHAN Pencipta kita;",
   "19-98-6": "dengan nafiri dan sangkakala — bersorak rianglah ke hadirat TUHAN, Raja kita.",
+  "19-100-4": "Masuklah ke pintu pagar-Nya dengan mengucap syukur dan ke pekarangan-Nya dengan pujian; bersyukurlah kepada-Nya, dan berkatilah nama-Nya.",
   "19-100-5": "Kerana TUHAN baik, kasih-Nya untuk selama-lamanya; dan kesetiaan-Nya kekal turun-temurun, zaman-berzaman.",
   "19-103-8": "TUHAN penuh belas kasihan dan kasih kurnia, panjang sabar serta melimpah kasih-Nya.",
   "19-103-12": "sebagaimana jauhnya timur dari barat, begitulah jauhnya Dia telah membuang keingkaran kita daripada diri kita.",
   "19-118-24": "Ini hari yang dijadikan oleh TUHAN; kita akan bergembira dan bersukacita kerananya.",
+  "19-119-18": "Bukakanlah mataku supaya aku dapat melihat hal-hal yang menakjubkan daripada hukum-Mu.",
   "19-119-105": "Firman-Mu lampu bagi kakiku dan cahaya bagi jalanku.",
   "19-121-2": "Pertolongan untukku datang daripada TUHAN, yang menjadikan langit dan bumi.",
   "19-121-7": "TUHAN akan melindungimu daripada segala kejahatan — Dia akan melindungi jiwamu;",
@@ -884,9 +933,11 @@ var AVB = {
   "19-150-6": "Setiap yang bernafas, pujilah TUHAN. Pujilah TUHAN!",
   "20-3-5": "Percayalah kepada TUHAN dengan sepenuh hatimu dan janganlah bersandar kepada pengertianmu sendiri.",
   "20-3-6": "Ingatlah Dia dalam segala jalanmu, maka Dia akan meluruskan jalanmu.",
+  "20-11-13": "Orang yang membawa mulut ke sana ke mari membuka rahsia, tetapi orang yang amanah menjaga rahsia.",
   "20-16-32": "Orang yang panjang sabar lebih baik daripada seorang kesateria, dan orang yang menguasai dirinya lebih baik daripada dia yang merebut kota.",
   "20-28-1": "Orang durjana lari padahal tidak ada yang mengejarnya, tetapi orang benar berani seperti singa muda.",
   "21-4-12": "Dan orang yang bersendirian dapat ditewaskan, dua orang dapat bertahan. Tiga utas tali yang dipintal memang tidak mudah diputuskan.",
+  "23-1-17": "belajarlah berbuat baik. Tuntutlah keadilan, tegurlah orang yang zalim. Belalah hak anak-anak yatim, perjuangkanlah hak-hak balu.",
   "23-1-18": "Marilah kita berperkara,” demikianlah firman TUHAN. “Sekalipun dosa-dosamu seperti kain merah tua, semuanya akan menjadi putih seperti salji; sekalipun merah seperti kesumba, semuanya akan menjadi seperti bulu domba.",
   "23-7-14": "Oleh sebab itu Tuhan sendiri akan memberikan tanda kepadamu: Sesungguhnya, seorang anak dara akan mengandung dan melahirkan seorang anak lelaki. Dia akan menamainya Immanuel.",
   "23-26-3": "Engkau akan menjaga orang yang tekadnya teguh dengan damai yang sempurna kerana dia percaya kepada-Mu.",
@@ -916,12 +967,18 @@ var AVB = {
   "40-1-23": "“Seorang anak dara akan mengandung, dan melahirkan seorang anak lelaki, dan mereka akan menamai Dia Immanuel” yang bererti, Allah menyertai kita dalam bahasa Ibrani.",
   "40-3-13": "Ketika itu, Yesus meninggalkan Galilea lalu pergi ke Sungai Yordan untuk dibaptiskan oleh Yohanes.",
   "40-3-16": "Setelah dibaptiskan, Yesus keluar dari air dengan segera. Lalu terbukalah langit dan Dia melihat Roh Allah turun seperti burung merpati ke atas-Nya.",
+  "40-4-10": "Jawab Yesus, “Nyah engkau, Iblis. Telah tersurat: ‘Hendaklah engkau menyembah Tuhan, Allahmu dan kepada-Nya sahaja engkau beribadat.’ ”",
   "40-5-4": "Diberkatilah mereka yang bersedih, kerana mereka akan terhibur.",
   "40-5-8": "Diberkatilah mereka yang suci hati, kerana mereka akan melihat Allah.",
   "40-5-9": "Diberkatilah mereka yang mendamaikan manusia, kerana mereka akan dipanggil anak-anak Allah.",
   "40-5-10": "Diberkatilah mereka yang dianiaya demi perbenaran, kerana kerajaan syurga untuk mereka.",
   "40-5-44": "Tetapi sekarang Aku berkata kepadamu: Kasihilah musuhmu dan doakan orang yang menganiayamu.",
   "40-5-45": "Dengan demikian kamu menjadi anak-anak Bapamu yang di syurga; kerana Allah menerbitkan matahari untuk orang yang jahat dan orang yang baik. Dia menurunkan hujan untuk orang yang benar dan orang yang tidak benar.",
+  "40-6-9": "Berdoalah demikian: ‘Ya Bapa kami yang di syurga, sucilah nama-Mu.",
+  "40-6-10": "Datanglah kerajaan-Mu. Terlaksanalah kehendak-Mu di bumi sebagaimana di syurga.",
+  "40-6-11": "Berilah kami makanan untuk hari ini.",
+  "40-6-12": "Ampunkanlah kesalahan kami sebagaimana kami mengampuni mereka yang bersalah terhadap kami.",
+  "40-6-13": "Janganlah biarkan kami tergoda, tetapi selamatkanlah kami daripada yang jahat. Engkaulah yang empunya kerajaan, kekuasaan dan kemuliaan selama-lamanya. Amin.’",
   "40-6-17": "Ketika berpuasa, minyakilah kepalamu dan basuhlah muka",
   "40-6-18": "supaya orang tidak tahu kamu berpuasa. Biarlah puasamu hanya diketahui oleh Bapamu yang tidak dapat dilihat dengan mata. Bapamu melihat perbuatanmu yang tersembunyi itu dan memberikan ganjaran kepadamu.”",
   "40-6-33": "Utamakanlah kerajaan Allah serta perbenaran-Nya; dan semuanya itu akan diberikan kepadamu.",
@@ -932,9 +989,12 @@ var AVB = {
   "40-19-5": "Setelah itu, Allah berfirman, ‘Itulah maka seorang lelaki meninggalkan ibu bapanya dan bersatu dengan isterinya lalu mereka berdua menjadi satu.’",
   "40-21-9": "Orang ramai yang berjalan di hadapan dan di belakang Yesus berseru-seru, “Hosana bagi Anak Daud!” “Diberkatilah Dia yang datang dengan nama Tuhan!” “Hosana di tempat yang maha tinggi!”",
   "40-26-26": "Ketika mereka sedang makan, Yesus mengambil roti, mengucap syukur lalu memecah-mecahkan dan memberikannya kepada murid-murid-Nya sambil berkata, “Ambil dan makanlah, ini tubuh-Ku.”",
+  "40-26-39": "Yesus pergi jauh sedikit dari situ lalu sujud menyembamkan muka ke tanah dan berdoa, “Ya Bapa-Ku, kalaulah dapat, edarkanlah cawan ini daripada-Ku; namun, bukanlah seperti yang Kukehendaki, melainkan seperti yang Kaukehendaki.”",
   "40-28-6": "Dia tidak ada di sini, kerana Dia telah bangkit semula, seperti yang dikatakan-Nya. Marilah lihat tempat Dia dibaringkan dahulu.",
   "40-28-19": "Oleh itu pergilah, jadikan semua bangsa murid-Ku. Baptislah mereka dengan nama Bapa, Anak dan Roh Kudus.",
+  "41-1-1": "Inilah permulaan Injil tentang Yesus Kristus, Anak Allah,",
   "41-1-10": "Ketika Yesus keluar dari sungai itu, Dia melihat langit terbuka dan Roh Kudus seperti burung merpati turun hinggap ke atas-Nya.",
+  "41-1-15": "Yesus berkata, “Sudah genap masanya dan kerajaan Allah hampir tiba. Bertaubatlah dan percayalah akan Injil ini!”",
   "41-2-27": "Yesus menambah, “Hari Sabat diwujudkan untuk manusia, bukannya manusia diwujudkan untuk hari Sabat.",
   "41-5-19": "Tetapi Yesus tidak membenarkannya, sebaliknya berkata, “Pulanglah kepada keluargamu, kepada orang sekampungmu. Beritahu mereka betapa besarnya pertolongan Tuhan bagimu dan bagaimana Dia telah berbelas kasihan kepada kamu.”",
   "41-10-14": "Tetapi apabila Yesus melihat hal itu, Dia sungguh tidak menyenanginya, lalu berkata, “Biarkan kanak-kanak kecil itu datang kepada-Ku; jangan larang mereka, kerana orang yang seperti itulah yang empunya Kerajaan Allah.",
@@ -947,6 +1007,7 @@ var AVB = {
   "42-3-22": "Roh Kudus berupa burung merpati turun ke atas-Nya. Kedengaran satu suara dari langit yang berkata, “Engkaulah Anak-Ku yang Kukasihi dan dengan-Mu Aku berkenan.”",
   "42-6-28": "berkatilah orang yang mengutuk kamu dan doakan orang yang menganiayai kamu.",
   "42-8-15": "Benih yang ditabur di tanah yang baik bermaksud orang yang mendengar firman itu dan menyimpannya dalam hati yang tulus ikhlas lalu dengan usaha tekun dia mengeluarkan buah.”",
+  "42-18-13": "Akan tetapi, pemungut cukai itu berdiri jauh sedikit, tidak berani menengadah ke langit melainkan menebah dada sambil berkata, ‘Ya Allah, kasihanilah hamba, orang berdosa ini.’ ”",
   "42-18-16": "Namun Yesus memanggil kanak-kanak itu datang kepada-Nya lalu Dia berkata, “Biarkan kanak-kanak kecil itu datang kepada-Ku. Jangan larang mereka kerana orang yang seperti itulah yang empunya kerajaan Allah.",
   "42-19-38": "“Diberkatilah Raja yang datang dengan nama Tuhan!” “Damai sejahtera di syurga dan kemuliaan di tempat yang maha tinggi!”",
   "42-22-19": "Kemudian Yesus mengambil roti, mengucap syukur lalu memecah-mecahkan roti itu dan memberikannya kepada murid-murid-Nya, sambil berkata, “Inilah tubuh-Ku yang diserahkan untukmu; lakukanlah ini sebagai peringatan kepada-Ku.”",
@@ -990,16 +1051,22 @@ var AVB = {
   "44-2-42": "Mereka berpegang teguh pada pengajaran para rasul, dan pada persaudaraan, pembahagian roti dan doa.",
   "44-2-46": "Demikianlah setiap hari mereka di Bait Suci dengan satu hati, dan membahagi roti dari rumah ke rumah, lalu memakan rezeki mereka dengan sukacita dan tulus hati,",
   "44-4-31": "Setelah mereka berdoa, tempat mereka berhimpun itu bergoncang. Mereka semua dipenuhi dengan Roh Kudus dan mengucap firman Allah dengan berani.",
+  "44-8-31": "Jawabnya, “Bagaimana aku dapat memahaminya, kecuali ada orang yang membimbingku?” Dia pun mengajak Filipus naik duduk di sisinya.",
   "44-11-29": "Para murid Yesus membuat keputusan hendak menghantar bantuan, menurut kemampuan masing-masing, kepada saudara-saudara di Yudea.",
   "44-12-5": "Sementara itu Petrus dikawal rapi di dalam penjara; tetapi jemaah berdoa dengan sungguh-sungguh kepada Allah untuknya.",
   "44-13-3": "Setelah berpuasa dan berdoa, mereka meletakkan tangan ke atas Barnabas dan Saul lalu melepaskan mereka pergi.",
+  "44-17-11": "Orang Yahudi di situ lebih mulia rohaninya daripada yang di Tesalonika kerana mereka menerima firman Allah dengan amat sukacita dan menyelidik Kitab Suci untuk memastikan setiap kebenaran yang dikatakan Paulus.",
+  "45-3-20": "Oleh itu, tiada siapa pun akan diperbenar di mata Allah kerana mengamalkan hukum Taurat. Sebaliknya hukum Taurat hanya menyedarkan manusia bahawa mereka berdosa.",
+  "45-3-23": "Kerana semua manusia telah berdosa dan tidak dapat mencapai kemuliaan Allah.",
   "45-5-8": "Tetapi Allah telah menunjukkan kasih-Nya sendiri terhadap kita dengan demikian: Ketika kita masih berdosa, Kristus telah mati untuk kita.",
   "45-6-4": "Melalui baptisan itu, kita dikuburkan dengan Dia dan ikut mati bersama-Nya. Demikian juga, sebagaimana Kristus dibangkitkan daripada kematian melalui kemuliaan Allah Bapa, kita juga dapat menikmati kehidupan yang baru.",
+  "45-6-23": "Kerana ganjaran dosa ialah kematian tetapi kurnia Allah ialah kehidupan kekal dalam Kristus Yesus, Tuhan kita.",
   "45-8-11": "Dan jika Roh Dia yang telah membangkitkan Yesus daripada kematian hidup dalam dirimu, maka Dia yang telah membangkitkan Kristus Yesus daripada kematian akan juga memberikan kehidupan kepada tubuhmu yang fana melalui Roh-Nya, yang hidup dalam dirimu.",
   "45-8-28": "Dan kita tahu bahawa dalam semua hal Allah bekerja untuk kebaikan orang yang mengasihi-Nya, yang telah dipanggil menurut rancangan-Nya.",
   "45-8-35": "Siapa yang akan memisahkan kita daripada kasih Kristus? Kekacauan atau kesusahan atau penganiayaan atau kebuluran atau ketelanjangan atau bahaya atau pedang?",
   "45-8-38": "Kerana aku yakin bahawa kematian mahupun kehidupan, para malaikat mahupun para pemerintah, masa kini mahupun masa depan, baik kuasa apa pun,",
   "45-8-39": "ketinggian mahupun kedalaman, baik apa pun yang lain dalam seluruh ciptaan, tidak akan dapat memisahkan kita daripada kasih Allah yang di dalam Kristus Yesus, Tuhan kita.",
+  "45-10-13": "Kerana “Sesiapa yang menyeru nama Tuhan akan diselamatkan.”",
   "45-12-12": "Bergembiralah dalam harapan, tabah menghadapi kesusahan, dan terus-menerus berdoa.",
   "45-12-14": "Pohonlah berkat bagi orang yang menganiaya kamu, dan jangan kutuk mereka.",
   "45-15-7": "Terimalah satu sama lain, sebagaimana Kristus telah menerima kita, demi kemuliaan Allah.",
@@ -1032,6 +1099,7 @@ var AVB = {
   "47-9-7": "Masing-masing hendaklah memberi setulus hati, jangan dengan rasa enggan atau terpaksa, kerana Allah mengasihi orang yang memberi dengan gembira.",
   "47-9-12": "Kerana pekerjaan mulia yang sedang kita usahakan ini bukan sahaja akan menampung kekurangan orang salih, tetapi juga menyebabkan ramai orang mengucap syukur kepada Allah.",
   "47-13-14": "Semoga kasih kurnia Tuhan Yesus Kristus, kasih Allah dan keakraban Roh Kudus menyertai kamu semua. Amin.",
+  "48-2-10": "Mereka hanya meminta agar kami ingat akan orang miskin, sesuatu yang sememangnya hendak kulakukan.",
   "48-2-20": "Aku telah disalib bersama Kristus, bukanlah aku lagi yang hidup, tetapi Kristus yang hidup dalam aku. Dalam hidup jasadku sekarang aku hidup dengan iman kepada Anak Allah, yang mengasihiku dan menyerahkan diri-Nya untukku.",
   "48-3-27": "Dan semua antara kamu yang telah dibaptiskan dalam Kristus telah meliputi dirimu dengan Kristus.",
   "48-5-1": "Demi kemerdekaan Kristus telah memerdekakan kita. Oleh itu, berpegang teguhlah kepada kemerdekaan yang telah diberikan oleh Kristus kepada kita, dan jangan biarkan diri dibelenggu oleh kuk perhambaan semula.",
@@ -1056,6 +1124,7 @@ var AVB = {
   "50-4-7": "Dan sejahtera Allah yang melebihi pengertian manusia akan memelihara hati dan fikiranmu dalam Kristus Yesus.",
   "50-4-8": "Akhir sekali, saudara-saudaraku, apa sahaja yang benar, apa sahaja yang mulia, apa sahaja yang adil, apa sahaja yang suci, apa sahaja yang indah, apa sahaja yang dipandang tinggi — jika ada sesuatu yang baik dan jika ada sesuatu yang terpuji — tumpukan fikiran kepadanya.",
   "50-4-13": "Aku dapat melakukan segalanya melalui Kristus yang memberiku kekuatan.",
+  "50-4-19": "Allahku akan membekalkan segala keperluanmu daripada kekayaan-Nya yang termulia dalam Kristus Yesus.",
   "51-3-14": "Paling utama amalkanlah kasih, ikatan dan penyatu yang sempurna.",
   "51-3-16": "Biarlah sabda Kristus menetap dalam dirimu dengan segala kekayaan dan kebijaksanaannya. Ajar dan nasihati satu sama lain dengan mazmur, lagu pujian dan nyanyian rohani, serta nyanyikanlah lagu rohani dengan rasa syukur kepada Allah dalam hatimu.",
   "51-4-18": "Salam daripadaku, Paulus, dengan tulisan tanganku sendiri. Ingatlah bahawa aku terpenjara. Semoga kasih kurnia Allah menyertaimu.",
@@ -1065,7 +1134,9 @@ var AVB = {
   "53-3-3": "Tetapi Tuhan setia dan akan menguatkan kamu serta melindungimu daripada si durjana.",
   "53-3-5": "Semoga Tuhan membimbing hatimu ke arah kasih Allah dan ketabahan Kristus.",
   "53-3-16": "Semoga Tuhan, sumber segala kesejahteraan, sentiasa mengurniaimu kesejahteraan dalam segala hal. Tuhan bersama kamu semua.",
+  "54-2-1": "Pertama-tama aku menyeru supaya permohonan, doa, syafaat dan kesyukuran dinaikkan untuk semua manusia —",
   "54-4-4": "Setiap ciptaan Allah itu baik, dan tiada suatu apa pun yang harus ditolak, asalkan diterima dengan syukur,",
+  "54-4-13": "Hingga aku datang nanti, tumpukan perhatian kepada membaca Kitab Suci di khalayak ramai, menyampaikan firman dan mengajar orang.",
   "55-1-7": "Allah tidak memberi kita roh ketakutan, tetapi kuasa, kasih dan tatatertib.",
   "55-1-8": "Oleh yang demikian, janganlah berasa malu untuk memberikan kesaksian tentang Tuhan kita atau malu bahawa aku terpenjara kerana-Nya, tetapi ikut serta menanggung penderitaan kerana Injil menurut kuasa Allah.",
   "55-3-16": "Seluruh Kitab Suci diilhamkan oleh Allah, dan berguna untuk mengajar, menegur, membetulkan dan mendidik ke arah kebenaran.",
@@ -1074,6 +1145,7 @@ var AVB = {
   "58-6-19": "Kita mempunyai harapan ini sebagai sauh kepada jiwa kita, tetap dan teguh, dan masuk sampai ke balik tirai.",
   "58-10-12": "Tetapi Imam ini, setelah Dia mempersembahkan satu korban untuk menebus dosa selama-lamanya, duduk di sebelah kanan Allah.",
   "58-10-24": "Marilah kita saling perhatikan satu sama lain untuk menimbulkan kasih dan perbuatan yang baik.",
+  "58-10-25": "Jangan berhenti daripada berhimpun, seperti yang dilakukan oleh setengah-setengah orang. Nasihatilah sesama sendiri, terutamanya setelah kamu sedar Hari Tuhan itu kian hampir.",
   "58-10-34": "Kamu telah merasakan belas kasih terhadap mereka yang terpenjara. Kamu telah menerima dengan sukacita apabila hartamu dirampas, kerana kamu tahu bahawa kamu mempunyai milik yang lebih baik dan kekal di syurga.",
   "58-11-1": "Iman adalah kepastian akan perkara-perkara yang diharapkan, keyakinan akan perkara-perkara yang tidak dilihat.",
   "58-12-12": "Oleh itu, kuatkanlah tangan yang lesu dan lutut yang lemah,",
@@ -1082,15 +1154,21 @@ var AVB = {
   "58-13-8": "Yesus Kristus tetap sama kelmarin, hari ini dan selama-lamanya.",
   "59-1-5": "Sekiranya seseorang di antaramu kurang bijaksana, dia haruslah berdoa kepada Allah supaya mengurniakan kebijaksanaan kepadanya, kerana Allah memberi dengan murah hati kepada semua orang tanpa memandang kesalahan mereka.",
   "59-1-12": "Diberkatilah orang yang tabah menghadapi cubaan. Apabila mereka berjaya menangani cubaan itu, mereka akan mendapat mahkota kehidupan yang telah dijanjikan Allah kepada orang yang mengasihi-Nya.",
+  "59-1-19": "Saudara-saudara yang kukasihi, sebagaimana kamu tahu, seseorang haruslah cepat mendengar, lambat bercakap, dan lambat menjadi marah.",
+  "59-1-22": "Namun demikian, jangan tipu dirimu dengan hanya mendengar firman; lakukanlah firman itu.",
   "59-4-8": "Dampingi Allah, Allah akan mendampingimu. Basuh bersih tanganmu, wahai kamu yang berdosa. Sucikan hatimu, wahai kamu yang munafik.",
+  "59-5-16": "Oleh itu, hendaklah kamu saling mengakui dosa serta mendoakan satu sama lain, supaya kamu disembuhkan. Doa orang yang benar mempunyai kuasa yang hebat.",
   "60-1-16": "Ada tersurat dalam Kitab Suci, “Hendaklah kamu suci, kerana Aku suci.”",
   "60-1-23": "kerana kamu telah dilahirkan semula, bukan daripada benih yang dapat dibinasakan tetapi daripada yang tidak mungkin dimusnahkan, melalui firman Allah yang hidup kekal selama-lamanya.",
   "60-2-5": "Kamu juga umpama batu hidup, yang digunakan untuk membina rumah rohani bagi para imam yang suci, untuk mempersembahkan korban rohani yang diredai Allah melalui Yesus Kristus.",
+  "60-2-24": "Dia menanggung dosa kita dalam tubuh-Nya sendiri di kayu salib, supaya kita mati terhadap dosa dan hidup untuk perbenaran. Luka-luka-Nya telah menyembuhkan kamu.",
+  "60-3-15": "Hormatilah Kristus sebagai Tuhan dalam hatimu dan sentiasa bersedia memberikan jawapan yang meyakinkan apabila seseorang bertanyakan asas harapan dalam hatimu. Jawab dengan lembut dan hormat,",
   "60-4-16": "Tetapi jika sesiapa menderita sebagai seorang Kristian, janganlah berasa malu, malah muliakanlah Allah kerananya.",
   "60-5-7": "Serahkan segala kerunsinganmu kepada Allah, kerana Dia mengambil berat tentangmu.",
   "60-5-10": "Tetapi setelah kamu menderita beberapa waktu, Allah, sumber segala kasih kurnia, yang telah memanggil kamu dalam Kristus untuk turut menikmati kemuliaan-Nya yang kekal, akan menyempurnakan, menegakkan, mengukuhkan dan menenteramkan kamu.",
   "61-3-13": "Tetapi kita berpegang kepada apa yang telah dijanjikan-Nya, iaitu langit baru dan bumi baru yang dipenuhi dengan segala yang benar.",
   "62-1-9": "Tetapi jika kita mengakui dosa kita kepada Allah, Dia akan menepati janji-Nya dan berlaku adil. Dia akan mengampunkan dosa kita dan menyucikan kita daripada segala kesalahan.",
+  "62-3-1": "Ketahuilah betapa kasihnya Bapa kepada kita sehingga kita disebut anak-anak Allah! Dan sememanglah begitu! Sebabnya dunia ini tidak mengenal kita ialah kerana dunia ini tidak mengenal Allah.",
   "62-4-8": "Sesiapa yang tidak mengasihi sesama manusia tidak mengenal Allah kerana Allah itu kasih.",
   "62-4-19": "Kita mengasihi sesama manusia kerana Tuhan terlebih dahulu mengasihi kita.",
   "63-1-3": "Semoga kasih kurnia, belas kasihan dan damai sejahtera daripada Allah Bapa dan Yesus Kristus, Anak daripada Bapa, menyertai kita dalam kebenaran dan kasih.",
@@ -1528,12 +1606,12 @@ var Z = {
 var MS = {
   trumpet: "nafiri|sangkakala",
   heaven: "syurga|langit|cakerawala", sun: "matahari|pagi|siang", star: "bintang", light: "cahaya|bercahaya|terang|bersinar|menerangi", night: "malam|kegelapan|gelap", cloud: "awan|awang-awangan", wind: "angin", rain: "hujan|embun|salji", fire: "api",
-  water: "air", river: "sungai", fountain: "mata air|perigi", sea: "laut|lautan", ship: "perahu|kapal|bahtera", net: "ikan|pukat|jala", mountain: "gunung|bukit|Sion", rock: "batu", desert: "gurun|debu", valley: "lembah", way: "jalan|berjalan|lorong", field: "padang|ladang|tanah", pasture: "padang|rumput", garden: "taman", seed: "benih|keturunan|akar|biji", tree: "pohon|pokok|ranting", vine: "anggur", olive: "minyak|zaitun|mengurapi|diurapi|minyakilah", fruit: "buah|berbuah|hasil", flower: "bunga|rumput",
-  harvest: "menuai|penuai|tuaian|gandum", leaf: "daun|daun-daun", bread: "roti|makanan|lapar", cup: "cawan|piala|darah|dahaga", honey: "madu|susu", feast: "Paskah|perayaan|hidangan|meja|jamuan", temple: "Bait Suci|Bait|rumah TUHAN|rumah Allah|tempat suci", altar: "korban|mazbah|persembahan", lamp: "lampu|pelita", harp: "menyanyi|nyanyian|bernyanyi|nyanyikan|mazmur|kidung|kecapi|gambus|lagu|muzik", book: "Kitab Suci|kitab|tertulis|tersurat|menulis|hukum|Taurat", priest: "imam|efod",
-  veil: "pakaian|jubah|lampin|kain|tirai|membedung", crown: "raja|kerajaan|mahkota", throne: "takhta", sword: "pedang|panah|perang|lembing", shield: "perisai|perlindungan|senjata|kelengkapan", strength: "kekuatan|kuat|kuasa|perkasa|berkuasa|kekuasaan|menguatkan|kuatkan|teguhkan|kesateria|hebat|kebesaran|hak", yoke: "kuk|belenggu", gold: "emas|perak|harta|kekayaan|kaya", seal: "meterai|dimeteraikan|cincin", city: "kota|bandar|benteng", gate: "pintu gerbang|pintu|gerbang|kunci", house: "rumah|membina|dibina|asas|keluarga", tent: "khemah|orang asing|pendatang",
-  shepherd: "gembala|domba|kawanan|gada|tongkat", father: "nenek moyang|bapa|ayah", child: "anak|anak-anak|bayi|kanak-kanak", brethren: "saudara|saudara-saudara|sahabat|sesama|jiran|satu sama lain|saling|orang sekampung", people: "umat manusia|umat|bangsa|bangsa-bangsa|rakyat|orang ramai|orang Yunani", servant: "hamba|hamba-hamba|pelayan", name: "nama", word: "firman|kata|kata-kata|perkataan|suara|berkata|sabda", news: "Injil|berita|memberitakan|bersaksi|kesaksian|saksi|khabar baik", heart: "hati", life: "hidup|kehidupan|kebangkitan|membangkitkan|hayat", rest: "rehat|kerehatan|Sabat|tidur|kelegaan|tenang|ketenteraman",
-  work: "pekerjaan|perbuatan|bekerja|kerja|ciptaan|jerih lelah", tear: "menangis|tangisan|air mata|dukacita|kesedihan|perkabungan|ratapan|bersedih|derita", healing: "menyembuhkan|sembuh|disembuhkan", washing: "membasuh|dibaptis|baptis|menyucikan|bersih|disucikan|basuhlah", wings: "sayap|burung merpati|merpati|helang|rajawali", tomb: "kubur|bangkit|dibangkitkan|membangkitkan|kebangkitan", cross: "salib|disalib|menyalib", earth: "bumi|dunia|ciptaan",
-  covenant: "perjanjian|bersumpah", prophet: "nabi|bernubuat|nubuat|nabiah", disciple: "murid|murid-murid|rasul|rasul-rasul", angel: "malaikat", glory: "kemuliaan|mulia|dimuliakan|memuliakan", blessing: "memberkati|diberkati|berkat|pujilah|memuji|terpuji", inherit: "warisan|mewarisi|pusaka", save: "selamat|diselamatkan|menyelamatkan|keselamatan|penyelamat|juruselamat|melepaskan|menebus|kemenangan", soul: "jiwa|roh", mouth: "mulut|bibir|lidah|lidah-lidah|bahasa", family: "ibu|isteri|suami|keluarga|kaum|turun-temurun|keturunan|melahirkan",
+  water: "air", river: "sungai", fountain: "mata air|perigi", sea: "laut|lautan", ship: "perahu|kapal|bahtera", net: "ikan|pukat|jala", mountain: "gunung|bukit|Sion", rock: "batu", desert: "gurun|debu", valley: "lembah", way: "jalan|berjalan|lorong", field: "padang|ladang|tanah", pasture: "padang|rumput", garden: "taman", seed: "benih|keturunan|akar|biji", tree: "pohon|pokok|ranting|kayu", vine: "anggur", olive: "minyak|zaitun|mengurapi|diurapi|minyakilah", fruit: "buah|berbuah|hasil", flower: "bunga|rumput",
+  harvest: "menuai|penuai|tuaian|gandum", leaf: "daun|daun-daun", bread: "roti|makanan|lapar", cup: "cawan|piala|darah|dahaga", honey: "madu|susu", feast: "Paskah|perayaan|hidangan|meja|jamuan", temple: "Bait Suci|Bait|rumah TUHAN|rumah Allah|tempat suci|pekarangan", altar: "korban|mazbah|persembahan", lamp: "lampu|pelita", harp: "menyanyi|nyanyian|bernyanyi|nyanyikan|mazmur|kidung|kecapi|gambus|lagu|muzik", book: "Kitab Suci|kitab|tertulis|tersurat|menulis|hukum|Taurat", priest: "imam|efod",
+  veil: "pakaian|jubah|lampin|kain|tirai|membedung", crown: "raja|kerajaan|mahkota", throne: "takhta", sword: "pedang|panah|perang|lembing", shield: "perisai|perlindungan|senjata|kelengkapan", strength: "kekuatan|kuat|kuasa|perkasa|berkuasa|kekuasaan|menguatkan|kuatkan|teguhkan|kesateria|hebat|kebesaran|hak|mengukuhkan", yoke: "kuk|belenggu|terpenjara|terantai", gold: "emas|perak|harta|kekayaan|kaya", seal: "meterai|dimeteraikan|cincin", city: "kota|bandar|benteng", gate: "pintu gerbang|pintu|gerbang|kunci", house: "rumah|membina|dibina|asas|keluarga", tent: "khemah|orang asing|pendatang",
+  shepherd: "gembala|domba|kawanan|gada|tongkat", father: "nenek moyang|bapa|ayah", child: "anak|anak-anak|bayi|kanak-kanak", brethren: "saudara|saudara-saudara|sahabat|sesama|jiran|satu sama lain|saling|orang sekampung|persaudaraan|anggota", people: "umat manusia|umat|bangsa|bangsa-bangsa|rakyat|orang ramai|orang Yunani", servant: "hamba|hamba-hamba|pelayan", name: "nama", word: "firman|kata|kata-kata|perkataan|suara|berkata|sabda", news: "Injil|berita|memberitakan|bersaksi|kesaksian|saksi|khabar baik", heart: "hati", life: "hidup|kehidupan|kebangkitan|membangkitkan|hayat", rest: "rehat|kerehatan|Sabat|tidur|kelegaan|tenang|ketenteraman",
+  work: "pekerjaan|perbuatan|bekerja|kerja|ciptaan|jerih lelah", tear: "menangis|tangisan|air mata|dukacita|kesedihan|perkabungan|ratapan|bersedih|derita", healing: "menyembuhkan|sembuh|disembuhkan", washing: "membasuh|dibaptis|baptis|menyucikan|bersih|disucikan|basuhlah|baptisan", wings: "sayap|burung merpati|merpati|helang|rajawali", tomb: "kubur|bangkit|dibangkitkan|membangkitkan|kebangkitan", cross: "salib|disalib|menyalib", earth: "bumi|dunia|ciptaan",
+  covenant: "perjanjian|bersumpah", prophet: "nabi|bernubuat|nubuat|nabiah", disciple: "murid|murid-murid|rasul|rasul-rasul", angel: "malaikat", glory: "kemuliaan|mulia|dimuliakan|memuliakan|termulia", blessing: "memberkati|diberkati|berkat|pujilah|memuji|terpuji|berkatilah", inherit: "warisan|mewarisi|pusaka", save: "selamat|diselamatkan|menyelamatkan|keselamatan|penyelamat|juruselamat|melepaskan|menebus|kemenangan|penyelamatan", soul: "jiwa|roh", mouth: "mulut|bibir|lidah|lidah-lidah|bahasa", family: "ibu|isteri|suami|keluarga|kaum|turun-temurun|keturunan|melahirkan",
   sabbath: "hari sabat|sabat|hari ketujuh|peristirahatan", dance: "tarian|menari-nari|menari", shofar: "sangkakala|nafiri|trompet", timbrel: "rebana|tamborin|gendang", cymbal: "simbal|ceracap|gembereng",
   strings: "alat bertali|alat muzik|kecapi|gambus|seruling|dawai|lira|harpa"
 };
@@ -2865,6 +2943,120 @@ var CREED = {
 };
 if (typeof module !== "undefined" && module.exports) module.exports = CREED;
 
+/* Two pages to pray and read with, in English, Chinese and Malay: "Gather round this verse" and the Lord's Prayer.
+   A verse is [book, chapter, verse]. AT: the tile of a line and the verse that opens. REST: the passage that each step or line rests on, in the
+   order of the steps, each read in its setting; the page shows it, and a tap opens it. {A} in the first step is the short prayer, from Psalm 119:18.
+   The lines of the prayer are the Bible's own words (Matthew 6:9-13), only cut into lines; tests/pages-test.js puts them together again. */
+var PAGES = { 
+  GATHER: { 
+    REST: { home: [[6, 24, 15]], group: [[58, 10, 25]], H: [[[19, 119, 18]], [[16, 8, 8]], [[6, 4, 6]], [[5, 6, 7], [59, 1, 5]], [[54, 2, 1]], [[59, 1, 22]]], G: [[[19, 100, 4], [19, 119, 18]], [[54, 4, 13], [44, 17, 11]], [[16, 8, 8]], [[6, 4, 7]], [[55, 3, 16]], [[59, 5, 16]], [[59, 1, 22], [52, 5, 11]], [[40, 6, 9]]], tiles: [[40, 4, 10]], free: [[59, 1, 19]], safe: [[20, 11, 13], [23, 1, 17]], hard: [[16, 8, 8]] }, 
+    en: { title: "Gather round this verse", row: "For a family or a cell group", goal: "One person leads and reads each step aloud. All you need is this page.", home: "At home", group: "In a group", pray: "Lord, open our eyes to see the wonderful things in your word.", H: [
+        ["Pray", "Say together: “{A}”"],
+        ["Read", "One person reads the verse aloud. Someone else reads it again, slowly."],
+        ["Choose a tile", "Each one chooses a tile with a picture, the youngest first. Say what you see. Then find its words in the verse."],
+        ["Talk", "What does this verse tell us about God? What would you like to ask him?"],
+        ["Pray for one another", "Thank God for one thing. Then pray for the person beside you."],
+        ["Do", "Choose one thing to do together this week."]], G: [
+        ["Give thanks and pray", "Each one names one thing to thank God for. Then say together: “{A}”"],
+        ["Read", "Two people read the verse aloud. Then read what stands before and after it, in your own Bible."],
+        ["Tell it again", "Someone tells it in their own words. The others may add what was left out."],
+        ["Choose a tile", "Each one chooses a tile with a picture and says which words of the verse it brings to mind."],
+        ["Talk", "What does this verse tell us about God? What does it tell us about ourselves? What does God promise us here, or ask of us?"],
+        ["Pray for one another", "In twos or threes, ask: how can I pray for you? Then pray."],
+        ["Do", "Each one names one thing to do this week, and one person to encourage."],
+        ["End together", "Pray the Lord’s Prayer aloud."]], toPrayer: "Open the Lord’s Prayer", tiles: "The tiles only remind us. We pray to God alone.", free: "Nobody has to speak. It is good to listen too.", safe: "What is shared here stays here. But if someone is in danger, get help at once.", hard: "This is a hard verse. Read the whole passage before you meet, and choose another verse when children are with you.", send: "Send this page on WhatsApp", print: "Print the tiles and the steps", cut: "Cut out the tiles and lay them on the table.", back: "Back to the steps", sheet: "Two A4 pages, ready to print: the tiles, each {mm} × {mm} mm, and the steps.", restT: "Every step rests on a passage of the Bible. Tap a passage to read it." }, 
+    zh: { title: "一起读这节经文", row: "给家庭或小组", goal: "由一个人带领，把每一步读出来。只需要这一页。", home: "在家里", group: "在小组", pray: "主啊，求你开我们的眼睛，使我们看见你话语中的奇妙。", H: [
+        ["祷告", "一起说：“{A}”"],
+        ["读经", "一个人把经文读出来，另一个人再慢慢读一遍。"],
+        ["选一块花砖", "每人选一块有图案的花砖，最小的先选。说说看见什么，再在经文里找出它的字。"],
+        ["谈一谈", "这节经文告诉我们，神是怎样的神？你想问他什么？"],
+        ["彼此代祷", "为一件事感谢神，再为身边的人祷告。"],
+        ["去行", "选一件事，这个星期一起去做。"]], G: [
+        ["感恩和祷告", "每人说一件要感谢神的事，然后一起说：“{A}”"],
+        ["读经", "两个人先后把经文读出来，再打开自己的圣经，读前后的经文。"],
+        ["再说一遍", "请一个人用自己的话说一遍，别人可以补充。"],
+        ["选一块花砖", "每人选一块有图案的花砖，说说它让你想起经文里的哪几个字。"],
+        ["谈一谈", "这节经文告诉我们，神是怎样的神？它怎样说到我们自己？神在这里应许我们什么，或要我们作什么？"],
+        ["彼此代祷", "两三个人一组，彼此问：“我可以怎样为你祷告？”然后祷告。"],
+        ["去行", "每人说一件这个星期要做的事，和一个要去鼓励的人。"],
+        ["一起结束", "同声念主祷文。"]], toPrayer: "打开主祷文", tiles: "花砖只是提醒我们。我们只向神祷告。", free: "不一定要开口，静静地听也很好。", safe: "在这里分享的，就留在这里。但若有人有危险，请马上找人帮助。", hard: "这是一节不容易读的经文。聚会以前，请先读完整段；有孩子在场时，请另选一节。", send: "用 WhatsApp 发送这一页", print: "打印花砖和步骤", cut: "把花砖剪下来，摆在桌上。", back: "回到步骤", sheet: "两张 A4 纸，可以直接打印：一张是花砖，每块 {mm} × {mm} 毫米；一张是步骤。", restT: "每一步都以圣经经文为根据。点一节，就能读。" }, 
+    ms: { title: "Baca ayat ini bersama-sama", row: "Untuk keluarga atau kumpulan sel", goal: "Seorang memimpin dan membaca setiap langkah dengan kuat. Halaman ini sahaja sudah cukup.", home: "Di rumah", group: "Dalam kumpulan", pray: "Ya Tuhan, bukalah mata kami supaya kami melihat perkara yang ajaib dalam firman-Mu.", H: [
+        ["Berdoa", "Sebutlah bersama-sama: “{A}”"],
+        ["Baca", "Seorang membaca ayat ini dengan kuat. Seorang lagi membacanya sekali lagi, perlahan-lahan."],
+        ["Pilih satu jubin", "Setiap orang memilih satu jubin yang bergambar, yang paling muda dahulu. Katakan apa yang dilihat. Kemudian cari perkataannya dalam ayat."],
+        ["Berbual", "Apakah yang ayat ini beritahu kita tentang Tuhan? Apakah yang ingin anda tanya kepada-Nya?"],
+        ["Saling mendoakan", "Ucapkan syukur kepada Tuhan untuk satu perkara. Kemudian doakan orang di sebelah anda."],
+        ["Lakukan", "Pilih satu perkara untuk dilakukan bersama-sama minggu ini."]], G: [
+        ["Bersyukur dan berdoa", "Setiap orang menyebut satu perkara yang disyukuri. Kemudian sebutlah bersama-sama: “{A}”"],
+        ["Baca", "Dua orang membaca ayat ini dengan kuat. Kemudian baca ayat sebelum dan selepasnya dalam Alkitab anda sendiri."],
+        ["Ceritakan semula", "Seorang menceritakannya dengan kata-kata sendiri. Yang lain boleh menambah apa yang tertinggal."],
+        ["Pilih satu jubin", "Setiap orang memilih satu jubin yang bergambar dan menyebut perkataan dalam ayat yang diingatkan olehnya."],
+        ["Berbual", "Apakah yang ayat ini beritahu kita tentang Tuhan? Apakah yang diberitahu tentang diri kita? Apakah yang Tuhan janjikan di sini, atau minta daripada kita?"],
+        ["Saling mendoakan", "Dalam kumpulan dua atau tiga orang, tanyalah: bagaimana saya boleh mendoakan anda? Kemudian berdoalah."],
+        ["Lakukan", "Setiap orang menyebut satu perkara untuk dilakukan minggu ini, dan seorang yang akan digalakkan."],
+        ["Tutup bersama-sama", "Sebutlah Doa Bapa Kami dengan kuat."]], toPrayer: "Buka Doa Bapa Kami", tiles: "Jubin ini hanya mengingatkan kita. Kita berdoa kepada Tuhan sahaja.", free: "Tiada sesiapa yang mesti bercakap. Mendengar pun baik.", safe: "Apa yang dikongsi di sini kekal di sini. Tetapi jika seseorang dalam bahaya, dapatkan bantuan segera.", hard: "Ayat ini sukar. Bacalah seluruh petikan sebelum berkumpul, dan pilih ayat lain apabila ada kanak-kanak bersama.", send: "Hantar halaman ini melalui WhatsApp", print: "Cetak jubin dan langkah", cut: "Gunting jubin dan susunkannya di atas meja.", back: "Kembali ke langkah", sheet: "Dua halaman A4, sedia untuk dicetak: jubin, setiap satu {mm} × {mm} mm, dan langkah-langkahnya.", restT: "Setiap langkah berdasarkan petikan Alkitab. Ketik satu petikan untuk membacanya." } }, 
+  PRAYER: { 
+    AT: [
+      ["q-child", 62, 3, 1],
+      ["d-name", 19, 34, 3],
+      ["d-crown", 40, 6, 33],
+      ["v-obey", 40, 26, 39],
+      ["q-needs", 50, 4, 19],
+      ["v-forgive", 49, 4, 32],
+      ["q-wayout", 46, 10, 13],
+      ["q-keep", 53, 3, 3],
+      ["d-glory", 13, 29, 11]], 
+    REST: { 4: [[48, 2, 10]], 5: [[62, 1, 9]] }, 
+    en: { title: "The Lord’s Prayer", row: "How Jesus taught us to pray", goal: "Jesus taught his disciples to pray like this. Say a line, then pray it in your own words. Tap a line to see its verse in tiles.", L: [
+        "Our Father which art in heaven,",
+        "Hallowed be thy name.",
+        "Thy kingdom come.",
+        "Thy will be done in earth, as it is in heaven.",
+        "Give us this day our daily bread.",
+        "And forgive us our debts, as we forgive our debtors.",
+        "And lead us not into temptation,",
+        "but deliver us from evil:",
+        "For thine is the kingdom, and the power, and the glory, for ever. Amen."], how: [
+        "Come as a child to a Father who loves you.",
+        "Praise him first. Ask that his name be honoured, and in your life too.",
+        "Ask him to rule in your heart, your home and the world.",
+        "Jesus prayed this himself, on the night before he died.",
+        "Ask for what you need today. Remember those who have little.",
+        "Tell him what you have done wrong. Ask his help to forgive others.",
+        "Ask him to lead you away from what would make you fall.",
+        "Ask him to keep you, and those you love, from evil.",
+        "End with praise. Amen means: so be it."], notes: { 5: "Some churches say “trespasses” for “debts”. Both mean our sins.", 8: "Some Bibles leave out this line or put it in a note. Christians have long ended the prayer with words like these." }, from: "Matthew 6:9-13, King James Version", back: "Back to the Lord’s Prayer" }, 
+    zh: { title: "主祷文", row: "耶稣教我们怎样祷告", goal: "耶稣教门徒这样祷告。念一句，再用自己的话祷告。点一句，就看见它的经文花砖。", L: ["我们在天上的父：", "愿人都尊你的名为圣。", "愿你的国降临；", "愿你的旨意行在地上，如同行在天上。", "我们日用的饮食，今日赐给我们。", "免我们的债，如同我们免了人的债。", "不叫我们遇见试探；", "救我们脱离凶恶。", "因为国度、权柄、荣耀，全是你的，直到永远。阿们！"], how: [
+        "像孩子一样，来到爱你的父面前。",
+        "先赞美他。求他的名得尊崇，也在你的生活里得尊崇。",
+        "求他在你心里、家里和世上作王。",
+        "耶稣受死的前一夜，自己也这样祷告。",
+        "求今天所需用的，也记念缺乏的人。",
+        "把自己的过犯告诉他，也求他帮助你饶恕别人。",
+        "求他领你避开叫你跌倒的事。",
+        "求他保守你和你所爱的人，脱离凶恶。",
+        "用赞美结束。“阿们”的意思是：诚心所愿。"], notes: { 5: "“债”在这里是指我们的罪。", 8: "有的圣经没有这一句，或放在注解里。基督徒很早就用这样的话结束这个祷告。" }, from: "马太福音 6:9-13，和合本", back: "回到主祷文" }, 
+    ms: { title: "Doa Bapa Kami", row: "Cara Yesus mengajar kita berdoa", goal: "Yesus mengajar murid-murid-Nya berdoa begini. Sebutlah satu baris, kemudian berdoalah dengan kata-kata sendiri. Ketik satu baris untuk melihat jubin ayatnya.", L: [
+        "Ya Bapa kami yang di syurga,",
+        "sucilah nama-Mu.",
+        "Datanglah kerajaan-Mu.",
+        "Terlaksanalah kehendak-Mu di bumi sebagaimana di syurga.",
+        "Berilah kami makanan untuk hari ini.",
+        "Ampunkanlah kesalahan kami sebagaimana kami mengampuni mereka yang bersalah terhadap kami.",
+        "Janganlah biarkan kami tergoda,",
+        "tetapi selamatkanlah kami daripada yang jahat.",
+        "Engkaulah yang empunya kerajaan, kekuasaan dan kemuliaan selama-lamanya. Amin."], how: [
+        "Datanglah seperti seorang anak kepada Bapa yang mengasihi anda.",
+        "Pujilah Dia dahulu. Mintalah supaya nama-Nya dimuliakan, dalam hidup anda juga.",
+        "Mintalah Dia memerintah dalam hati, rumah dan dunia ini.",
+        "Yesus sendiri berdoa begini pada malam sebelum Dia mati.",
+        "Mintalah apa yang anda perlukan hari ini. Ingatlah mereka yang kekurangan.",
+        "Beritahulah Dia kesalahan anda. Mintalah pertolongan-Nya untuk mengampuni orang lain.",
+        "Mintalah Dia memimpin anda menjauhi apa yang menjatuhkan anda.",
+        "Mintalah Dia melindungi anda dan orang yang anda kasihi daripada yang jahat.",
+        "Tutuplah dengan pujian. Amin bermaksud: jadilah demikian."], notes: { 8: "Sesetengah Alkitab tidak memuatkan baris ini, atau meletakkannya dalam nota. Orang Kristian sudah lama menutup doa ini dengan kata-kata seperti ini." }, from: "Matius 6:9-13, AVB", back: "Kembali ke Doa Bapa Kami" } } };
+if (typeof module !== "undefined" && module.exports) module.exports = PAGES;
+
 /* The blessings. Three verses in four have no value tile of their own and carry The Word: the open Bible for faith, the gold buds
    for hope, the heart-shaped leaves for love (1 Corinthians 13:13). Under such a verse stands one short blessing from Scripture,
    under a heading of its own, because it is a gift to the reader and not the meaning of the verse.
@@ -3189,9 +3381,10 @@ if(typeof module!=="undefined"&&module.exports)module.exports=API;else root.DOOR
 })(typeof self!=="undefined"?self:this);
 
 /* A page to print, made on the phone, offline, with nothing from outside.
-   PDF.sheet({ svg, across, down, name, note, fill })  -> Promise of { blob, look, mm, wide }
+   PDF.sheet({ svg, across, down, name, note, more })  -> Promise of { blob, look, mm, wide }
      svg     the set, or one tile, as an <img> can show it      across, down   how many tiles it holds
      max     the largest a tile may come out, in mm (150)       note(mm)       the line under the tiles, given the size a tile comes out
+     more    a second page, of words (written, below)
    PDF.plan(across, down, max)  -> where the picture stands on A4, in mm, with the tile in whole steps of 5 mm
    PDF.wrap(jpegBytes, w, h, wide, title)  -> the PDF itself: one A4 page that holds one picture, at 100% (PrintScaling None)
    The sheet is painted at 300 dots an inch: 2480 x 3508, about half of what an iPhone's canvas can hold. The words are painted
@@ -3246,7 +3439,30 @@ function sheet(o) {
     };
     im.onerror = function () { no(new Error("svg")); };
     im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '));
-  }).then(function (jpeg) { return read(jpeg).then(function (b) { return { blob: new Blob(wrap(b, W, H, p.wide, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; }); });
+  }).then(function (jpeg) { return read(jpeg).then(function (b) {
+    var pages = [{ jpeg: b, w: W, h: H, wide: p.wide ? LONG : SHORT, tall: p.wide ? SHORT : LONG }];
+    return (o.more ? written(o.more).then(function (q) { pages.push(q); }) : Promise.resolve()).then(function () { return { blob: new Blob(book(pages, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; });
+  }); });
+}
+/* a page of words, A4. list: { s: words, big | head | small, gap: some room above it, then: words that stay with it }. They are set as
+   large as the page allows, all alike, to be read across a table */
+function written(list) {
+  var dot = function (mm) { return Math.round(mm * DPI / 25.4); }, c = document.createElement("canvas"), g = c.getContext("2d"), M = 18, all = [];
+  list.forEach(function (x) { all.push(x); if (x.then) all.push(x.then); }); c.width = dot(SHORT); c.height = dot(LONG);
+  function lay(k, paint) {
+    var y = 16;
+    all.forEach(function (x) {
+      var mm = (x.big ? 8 : x.head ? 5.6 : x.small ? 4.2 : 4.9) * k, line = "", out = [];
+      g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? 'Georgia,"Songti SC","Noto Serif SC",serif' : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
+      (x.s.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+\s*|\s+/g) || []).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
+      if (line) out.push(line); y += (x.big ? 2 : x.head ? 3.4 : x.gap ? 4 : 1) * k;
+      out.forEach(function (s) { y += mm * 1.38; if (paint) g.fillText(s, dot(M), dot(y)); });
+    });
+    return y;
+  }
+  var k = 1.5; while (k > .5 && lay(k) > LONG - 16) k -= .04;
+  g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height); g.textAlign = "left"; g.textBaseline = "alphabetic"; lay(k, true);
+  return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .93); }).then(read).then(function (b) { var q = { jpeg: b, w: c.width, h: c.height, wide: SHORT, tall: LONG }; c.width = c.height = 1; return q; });
 }
 /* ---------- the file for a tile maker ----------
    One PDF: a first page (A4) with the wall, the sizes and how many of each tile, then every design once, on a page of its own at real
@@ -3288,7 +3504,7 @@ function maker(o) {
   }
   return o.tiles.reduce(function (job, x) { return job.then(function () { if (mine !== turn) { c.width = c.height = 1; throw new Error("another file is wanted"); } return one(x); }); }, first()).then(function () { c.width = c.height = 1; return { blob: new Blob(book(pages, o.title), { type: "application/pdf" }), mm: o.mm, pages: pages.length }; });
 }
-var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, maker: maker, MAKER: MAKER };
+var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, written: written, maker: maker, MAKER: MAKER };
 if (typeof module !== "undefined" && module.exports) module.exports = PDF; else root.PDF = PDF;
 })(typeof self !== "undefined" ? self : this);
 
@@ -4046,7 +4262,7 @@ function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps"
 function bookPic(n) { return pic(VT.bookId(n)); }
 function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
 /* where a long name may break under its picture */
-function soft(s) { return s.replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)/, "$&\u00ad"); }
+function soft(s) { return s.replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
 function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; for (var n = from; n <= to; n++) if (!only || only(n)) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
@@ -4105,8 +4321,9 @@ function within(s) { return "(" + s.replace(" (", ", ").replace(")", "") + ")"; 
 function caption() {
   var x = verseText(S.b, S.c, S.v), h = hopeFor() || blessFor();
   return (S.quiet ? t.sorry + "\n\n" : S.wish ? t.wish[S.wish] + "\n\n" : "") + held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n" + within(credit(x)) : "") +
-    (h ? "\n\n" + h.label + (lang === "zh" ? "：" : ": ") + h.ref + (h.text ? "\n" + h.text + (h.version ? "\n" + within(h.version) : "") : "") : "") + "\n\n" + APP_URL + "#" + hash(current().value);
+    (h ? hopeWords(h) : "") + "\n\n" + APP_URL + "#" + hash(current().value);
 }
+function hopeWords(h) { return "\n\n" + h.label + (lang === "zh" ? "：" : ": ") + h.ref + (h.text ? "\n" + h.text + (h.version ? "\n" + within(h.version) : "") : ""); }
 /* Sin, Death and Judgment never go out alone. version: only where it is another Bible than the verse above it */
 function hopeFor() { var r = MATCH.HOPE[current().value]; return !r || r.join() === [S.b, S.c, S.v].join() ? null : besideIt(t.hopeC, r); }
 /* a blessing goes with The Word where no value, promise or sign fits the verse itself (src/bless.js). Never with a verse of hope,
@@ -4218,7 +4435,7 @@ function buildStatic() {
   $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
   $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
   fam = prom = day = mom = null; $("#readyList").innerHTML = $("#lifeList").innerHTML = $("#greatList").innerHTML = $("#promList").innerHTML = "";
-  $("#creedPic").src = src("d-cross"); $("#logo").innerHTML = pic("v-love"); $("#titleBtn").setAttribute("aria-label", t.app + (lang === "zh" ? "：" : ": ") + t.logoT); drawTitle(); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
+  $("#creedPic").src = src("d-cross"); $("#prayerPic").src = src("v-prayer"); buildPages(); $("#logo").innerHTML = pic("v-love"); $("#titleBtn").setAttribute("aria-label", t.app + (lang === "zh" ? "：" : ": ") + t.logoT); drawTitle(); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
   $("#ks3").innerHTML = setPic([["b4", "k43", "b3"]], { pad: 0 }); $("#k43").textContent = "43 = " + names[42];
   $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + pic("f" + d) + d + morse(d) + "</div>"; }).join("");
   $("#blist").innerHTML = ""; $("#bookGrid").innerHTML = ""; lists();
@@ -4338,15 +4555,97 @@ function drawCreed() {
   }).join("") + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
   if (h !== creedNow) $("#creed").innerHTML = creedNow = h;     /* unchanged: the page keeps its pictures and its place */
 }
-/* the way back on a verse that another screen opened: a line of the Creed, or "find" for the verses of a tile; null: none */
+/* the way back on a verse that another screen opened; null: none */
 var fromCreed = null;
-function wayBack(x) { fromCreed = x; $("#backTo").textContent = x === "find" ? t.findBack : t.creedBack; $("#creedBack").hidden = x === null; }
+function wayBack(x) { var k = wayOf(x); fromCreed = x; $("#backTo").textContent = k === "find" ? t.findBack : k === "creed" ? t.creedBack : words(k).back; $("#creedBack").hidden = x === null; }
+/* the screen it leads to: a number is a line of the Creed, "prayer-3" a line of the Lord's Prayer, "gather" the steps to read together */
+function wayOf(x) { return typeof x === "string" ? x.split("-")[0] : "creed"; }
 $("#creed").onclick = function (e) {
   var x = e.target.closest("[data-line]"); if (!x) return; var i = +x.dataset.line, q = CREED.LINES[i];
   visit("make"); go(q[1], q[2], q[3]);
   layTile(q[0]); wayBack(i);
 };
-$("#creedBack").onclick = function () { var i = fromCreed; if (at && STEPS[at - 1] && STEPS[at - 1].p === (i === "find" ? "find" : "creed")) { goBack(); return; } if (i === "find") { findOpen(FIND.id); return; } turn("creed"); var x = $('#creed [data-line="' + i + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+$("#creedBack").onclick = function () { var i = fromCreed, k = wayOf(i); if (at && STEPS[at - 1] && STEPS[at - 1].p === k) { goBack(); return; } if (k === "find") { findOpen(FIND.id); return; } turn(k); var x = $("#" + k + ' [data-line="' + (k === "creed" ? i : i.split("-")[1]) + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
+/* ---------- the Lord's Prayer, "Gather round this verse" and the good news (src/pages.js, src/news.js) ----------
+   Each is a page with an address of its own, opened from Make like the Creed. The good news is there only when build.py takes it in. */
+var GOOD = typeof NEWS === "undefined" ? null : NEWS, SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
+var FORM = "home", prayerNow = "", newsNow = "", gatherNow = "";     /* FORM: the steps for home or for a group */
+function words(k) { return (k === "news" ? GOOD : PAGES[k.toUpperCase()])[lang || "en"]; }
+/* the passages that a step or a line rests on; a tap opens one */
+function passages(list) { return list && list.length ? '<div class="pass">' + list.map(function (r) { return '<button type="button" data-rest="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div>" : ""; }
+function buildPages() {
+  var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i aria-hidden="true">›</i></button>'; };
+  $("#prayerName").textContent = $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
+  $("#gatherT").textContent = g.title; $("#gatherGoal").textContent = g.goal; $("#gatherPrint").textContent = g.print; $("#gatherSend").textContent = g.send;
+  $("#gatherCard").innerHTML = row("gather", "v-unity", g) + (GOOD ? row("news", "d-news", words("news")) : "");
+  if (GOOD) { $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send; }
+}
+/* a line with its tile, its words, one line on it and its verse */
+function lineRow(i, q, head, own, say) {
+  var x = verseText(q[1], q[2], q[3]);
+  return '<button type="button" data-line="' + i + '">' + pic(q[0]) + '<span><b lang="' + (own && lang === "zh" ? "zh-Hans" : t.html) + '">' + esc(soft(head)) + "</b><span>" + esc(say) + '</span><span class="at">' + esc(held(q[1], q[2], q[3], x)) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>";
+}
+function drawPages() {
+  var P = PAGES.PRAYER, w, h, x, q, hard, G2;
+  if (page === "prayer") { w = words("prayer");
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
+    if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
+  if (page === "news" && GOOD) { w = words("news");
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, GOOD.AT[i], s[0], false, s[1]) + hopeBox(GOOD.AT[i][0].slice(2)) + passages(GOOD.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(GOOD.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(GOOD.REST.sendNote) + "</div>";
+    if (h !== newsNow) $("#news").innerHTML = newsNow = h; }
+  if (page === "gather") { w = words("gather"); G2 = PAGES.GATHER.REST; x = verseText(S.b, S.c, S.v); hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
+    $("#gatherForm").innerHTML = ["home", "group"].map(function (k) { return '<button type="button" class="b" data-form="' + k + '" aria-pressed="' + (FORM === k) + '">' + esc(w[k]) + "</button>"; }).join("");
+    $("#gatherHard").hidden = !hard; $("#gatherHard").innerHTML = hard ? '<div class="card"><p>' + esc(w.hard) + "</p>" + passages(G2.hard) + "</div>" : "";
+    q = inTone(S.quiet, function () { return setPic(rows(), null, refName(S.b, S.c, S.v)); });
+    h = "<h3>" + esc(held(S.b, S.c, S.v, x)) + '</h3><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p><p>" + esc(vSrc(x)) + "</p>" + hopeBox(current().value);
+    $("#gatherVerse").innerHTML = h; $("#gatherPic").innerHTML = q;
+    h = "<div><h3>" + esc(w[FORM]) + "</h3>" + passages(G2[FORM]) + "</div><p>" + esc(w.restT) + '</p><ol class="doing">' + stepsNow().map(function (s, i, a) { return "<li><div><b>" + esc(s.t) + "</b><p>" + esc(s.s) + "</p>" + passages(s.at) + (FORM === "group" && i === a.length - 1 ? '<button type="button" class="b" data-pray="1">' + esc(w.toPrayer) + "</button>" : "") + "</div></li>"; }).join("") + '</ol><div class="card stack words2">' + ["free"].concat(FORM === "group" ? "safe" : [], "tiles").map(function (k) { return "<div><p>" + esc(w[k]) + "</p>" + passages(G2[k]) + "</div>"; }).join("") + "</div>";
+    if (h !== gatherNow) $("#gather").innerHTML = gatherNow = h;
+    $("#gatherSend").href = "https://wa.me/?text=" + encodeURIComponent(gatherCaption()); }
+}
+/* the steps of the open form, as { t: title, s: what to do, at: the passages }. A hard verse carries no word tiles, so nobody is asked to choose one */
+function stepsNow() {
+  var w = words("gather"), k = FORM === "group" ? "G" : "H", pick = FORM === "group" ? 3 : 2, hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
+  return w[k].map(function (s, i) { return { t: s[0], s: s[1].replace("{A}", w.pray), at: PAGES.GATHER.REST[k][i] }; }).filter(function (s, i) { return !hard || i !== pick; });
+}
+function refsIn(list) { return " (" + list.map(function (r) { return refName(r[0], r[1], r[2]); }).join(lang === "zh" ? "；" : "; ") + ")"; }
+/* what goes to WhatsApp from this page: the verse as always, then the steps of the open form, and the link that opens them */
+function gatherCaption() {
+  var w = words("gather"), x = verseText(S.b, S.c, S.v), h = hopeFor(), hard = !!TEXT.kjv && !may(S.b, S.c, S.v), R = PAGES.GATHER.REST;
+  return w.title + "\n\n" + held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n" + within(credit(x)) : "") + (h ? hopeWords(h) : "") + (hard ? "\n\n" + w.hard + refsIn(R.hard) : "") +
+    "\n\n" + stepsNow().map(function (s, i) { return i + 1 + ". " + s.t + (lang === "zh" ? "：" : ": ") + s.s + refsIn(s.at); }).join("\n") + (FORM === "group" ? "\n\n" + w.safe + refsIn(R.safe) : "") + "\n\n" + APP_URL + "#" + gatherHash();
+}
+function gatherHash() { return FORM + "-" + hash(current().value); }
+function gatherAsked() { var m = /^#(home|group)-([vm]-.+)$/.exec(location.hash); if (!m || !fromHash(m[2])) return false; FORM = m[1]; return true; }
+/* the screen that the address asks for, other than a verse; null: none */
+function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" && GOOD ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
+["prayer", "news", "gather"].forEach(function (k) {
+  $("#p-" + k).addEventListener("click", function (e) {
+    var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray]"), d = x && x.dataset, r, i; if (!x) return;
+    if (d.form) { FORM = d.form; drawPages(); getReady(); mark("replaceState"); return; }
+    if (d.pray) { visit("prayer"); return; }
+    if (d.rest) { r = d.rest.split("-"); i = x.closest("li") && x.closest("li").querySelector("[data-line]"); visit("make"); go(+r[0], +r[1], +r[2]); wayBack(k + (k === "gather" ? "" : "-" + (i ? i.dataset.line : 0))); return; }
+    r = (k === "news" ? GOOD : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
+  });
+});
+$("#gatherPic").addEventListener("click", function (e) { var i = e.target.closest("img"); if (i) knowTile(tileAt(i, e.clientX, e.clientY), null); });
+/* to print: the sheet with the tiles, as from Make, and a second page with the steps */
+$("#gatherPrint").onclick = function () {
+  var r = rows(), svg = finestSet(), w = words("gather"), name = refName(S.b, S.c, S.v), R = PAGES.GATHER.REST, x = verseText(S.b, S.c, S.v), h = hopeFor(), hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
+  var more = [{ s: w.title + (lang === "zh" ? "：" : ": ") + w[FORM], big: 1 }, { s: w.goal }, { s: held(S.b, S.c, S.v, x), head: 1 }].concat(x.state === "ok" ? [{ s: x.text }, { s: credit(x), small: 1 }] : [], h ? [{ s: h.label + (lang === "zh" ? "：" : ": ") + h.ref + (h.text ? " " + h.text : ""), small: 1 }] : [], hard ? [{ s: w.hard + refsIn(R.hard) }] : [],
+    stepsNow().map(function (s, i) { return { s: i + 1 + ". " + s.t, head: 1, then: { s: s.s + refsIn(s.at) } }; }), ["free"].concat(FORM === "group" ? "safe" : [], "tiles").map(function (k, i) { return { s: w[k] + refsIn(R[k]), small: 1, gap: !i }; }), [{ s: w.cut, small: 1 }]);
+  var one = prints(svg, r[0].length, r.length, fileName() + "-" + FORM, name, fill(t.inTiles, { r: name }), [].concat.apply([], r), S.quiet)[0];
+  one.say = function (apple) { return fill(w.sheet, { mm: PDF.plan(r[0].length, r.length).mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : ""); };
+  one.make = function () { return PDF.sheet({ svg: svg, across: r[0].length, down: r.length, name: name, note: function (mm) { return [name, fill(t.pdfNote, { mm: mm })]; }, more: more }); };
+  save([one], this, 0, w.title);
+};
+/* the good news goes out as its seven tiles in one row of pictures, with the verses named in the words */
+function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = GOOD.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
+if (GOOD) $("#newsSend").onclick = function (e) {
+  if (!canSend()) { this.href = "https://wa.me/?text=" + encodeURIComponent(newsCaption()); return; } e.preventDefault();
+  var a = GOOD.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
+  toPicture(q.svg, q.w, q.h, q.h, "image/jpeg").then(function (b) { return navigator.share({ files: [new File([b], "good-news.jpg", { type: "image/jpeg" })], text: say }); }).catch(function (e) { if (e && e.name !== "AbortError") sendSay("waFail"); });
+};
 /* ---------- every verse with one tile, book by book ----------
    A word tile: every verse whose King James words hold it, also where the app laid other tiles, or none because the verse is hard.
    A value, a promise or a great day: the verses it fits, the same ones that offer it on Make. */
@@ -4449,8 +4748,8 @@ function lists() {
 }
 ["#bookPick", "#kindPick", "#ready", "#proms", "#life", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
 $("#seek").addEventListener("toggle", function () { retry(); if (!SEEN) seekShow(); });
-function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawFind(); SEEN = null; seekShow(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
-function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawFind(); seekShow(); if (G) drawPlay(); }
+function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawPages(); drawFind(); SEEN = null; seekShow(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
+function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawPages(); drawFind(); seekShow(); if (G) drawPlay(); }
 /* both files at once, and each is shown as it comes */
 function ensureText() { need().forEach(function (id) { if (!TEXT[id]) load(id).then(drawTexts); }); }
 window.addEventListener("online", retryNow);
@@ -4698,9 +4997,9 @@ $("#p-play").onclick = function (e) {
 };
 
 /* ---------- pages, text size, dialogs ---------- */
-/* the Creed is none of the four screens of the bar, so none is marked there: every one of them leads out of it */
-function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
-$$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset.page !== "creed" || !twice()) turn(x.dataset.page); }; });
+/* the Creed and the other pages in SIDE are none of the four screens of the bar, so none is marked there: every one of them leads out */
+function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawPages(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+document.addEventListener("click", function (e) { var x = e.target.closest("button[data-page]"); if (x && (!SIDE[x.dataset.page] || !twice())) turn(x.dataset.page); });
 /* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
    do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it.
    Leaving a screen leaves it for good. A button of the bar never adds a second step for a screen that already has one: it goes
@@ -4708,7 +5007,7 @@ $$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset
    Creed, Make is one step again, not three, and going round the four buttons never makes a chain to walk back through. */
 var STEPS = [], at = 0, hist = true, turned = 0;
 function verseNow() { return { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice(), quiet: S.quiet, wish: S.wish }; }
-function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? verseNow() : null, line: $("#creedBack").hidden ? null : fromCreed, f: page === "find" ? { id: FIND.id, open: FIND.open && FIND.open.slice() } : null }; }
+function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" || page === "gather" ? verseNow() : null, form: FORM, line: $("#creedBack").hidden ? null : fromCreed, f: page === "find" ? { id: FIND.id, open: FIND.open && FIND.open.slice() } : null }; }
 /* The screen changes at once; the phone's history follows, one move after the other, since it goes back only after a moment.
    So a quick second tap can never be undone by a move that was still on its way. */
 var MOVES = [], waits = null, rescue = 0;
@@ -4719,7 +5018,7 @@ function pump() {
 /* the phone's history did not answer: the step that stands there takes the name of the screen that is shown */
 function late() { waits = null; MOVES.unshift({ how: "replaceState", state: stateNow(), url: urlNow() }); pump(); }
 function stateNow(win) { var o = { vt: 1, n: at, p: page, way: STEPS.slice(0, at) }; if (page === "find") o.f = FIND; if (win) o.win = 1; return o; }
-function urlNow() { return location.pathname + location.search + (page === "creed" ? "#creed" : page === "find" ? "#tile-" + FIND.id : ""); }
+function urlNow() { return location.pathname + location.search + (page === "gather" ? "#" + gatherHash() : SIDE[page] ? "#" + page : page === "find" ? "#tile-" + FIND.id : ""); }
 function mark(how, win) { MOVES.push({ how: how, state: stateNow(win), url: urlNow() }); pump(); }
 /* An open window is a step of its own too, so the phone's Back closes it, on the first screen as well. Closed by its cross, its
    step is left over (top = 2): the next screen or window takes its place, and a Back that meets it goes one further. */
@@ -4730,8 +5029,8 @@ function visit(p) { if (p === page) { show(p); return; } note(); show(p); STEPS.
 function turn(p) {
   if (p === page) { show(p); return; }
   for (var j = at - 1; j >= 0; j--) if (STEPS[j] && STEPS[j].p === p) {
-    /* the verse seen last stays; only the Creed gives back the verse that stood there before it */
-    if (p === "make" && page !== "creed" && JSON.stringify(STEPS[j].s) !== JSON.stringify(verseNow())) STEPS[j] = { p: p, y: 0, s: verseNow(), line: null };
+    /* the verse seen last stays; only the Creed and its like give back the verse that stood there before them */
+    if (p === "make" && !SIDE[page] && JSON.stringify(STEPS[j].s) !== JSON.stringify(verseNow())) STEPS[j] = { p: p, y: 0, s: verseNow(), line: null };
     leap(j); return;
   }
   if (page === "make") { visit(p); return; }
@@ -4742,7 +5041,7 @@ function turn(p) {
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
   if (o.s) { S = o.s; S.quiet = S.quiet === true; openPick(null); drawMake(); wayBack(o.line === undefined ? null : o.line); }
-  if (o.f) { FIND = o.f; findNow = ""; }
+  if (o.f) { FIND = o.f; findNow = ""; } if (o.form) FORM = o.form;
   show(o.p); fitMini(); fitRefs();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
@@ -4866,7 +5165,7 @@ function finestSet() { return inTone(S.quiet, function () { return finest(functi
 var sending = { key: "", file: null }, sendTimer = 0, waiting = false;     /* waiting: Send was tapped before the words were there */
 function canSend() { try { return navigator.maxTouchPoints > 0 && !!navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] }); } catch (e) { return false; } }
 function isApple() { return /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; }
-function sendSay(k, alone) { k = [].concat(k || []); $("#sendNote").textContent = k.map(function (x) { return t[x]; }).join(lang === "zh" ? "" : " "); $("#sendNote").hidden = !k.length; $("#sendAlone").hidden = !alone; }
+function sendSay(k, alone) { k = [].concat(k || []); var s = k.map(function (x) { return t[x]; }).join(lang === "zh" ? "" : " "); $$(".sendnote").forEach(function (x) { x.textContent = s; x.hidden = !s; }); $$(".sendalone").forEach(function (x) { x.hidden = !alone; }); }
 /* the picture belongs to one verse, one language and the very tiles on the screen: word tiles and the verse of hope can come later than the verse, with the King James text */
 function picKey() { return lang + " " + verseText(S.b, S.c, S.v).state + " " + hash(current().value) + " " + rows().join("|") + " " + ((hopeFor() || {}).text || ""); }
 /* the door carries the verse too, so it needs the Bible text; without it, or if the phone cannot draw the door, the tiles go alone */
@@ -4898,26 +5197,26 @@ function getReady() {
   sendTimer = setTimeout(function () { var job = sendPicture(); if (late) job.then(function (x) { if (x === sending) sendSay("waAgain"); }); }, late ? 0 : 600);
 }
 function send(alone) {
-  var words = caption(), apple = isApple();
+  var says = page === "gather" ? gatherCaption() : caption(), apple = isApple();
   function go(x) {
     var bare = verseText(S.b, S.c, S.v).state !== "ok", more = bare ? ["waNoWords"] : alone ? [] : ["waMissing"];
     if (apple) {
       sendSay((bare ? [] : ["waCopied"]).concat(more), !alone);
-      try { navigator.clipboard.writeText(words).catch(function () { sendSay(more, !alone); }); } catch (e) { sendSay(more, !alone); }
+      try { navigator.clipboard.writeText(says).catch(function () { sendSay(more, !alone); }); } catch (e) { sendSay(more, !alone); }
     } else sendSay(bare ? ["waNoWords", "waPick"] : "waPick");
-    return navigator.share(alone ? { files: [x.file] } : { files: [x.file], text: words });
+    return navigator.share(alone ? { files: [x.file] } : { files: [x.file], text: says });
   }
   function wrong(e) { if (e && e.name === "AbortError") return; console.warn(e); sendSay(e && e.name === "NotAllowedError" ? "waAgain" : "waFail"); }
   try { if (sending.key === picKey() && sending.file) go(sending).catch(wrong); else { sendSay("making"); sendPicture().then(go).catch(wrong); } } catch (e) { wrong(e); }
 }
-$("#sendSet").onclick = function (e) {
+$$(".sendset").forEach(function (x) { x.onclick = function (e) {
   if (onTheWay()) { e.preventDefault(); waiting = true; sendSay("waWait"); return; }     /* never a verse without its words while they are on their way */
   if (canSend()) { e.preventDefault(); send(false); return; }
   if (window.claude && window.claude.use || isApple()) return;    /* the private preview cannot save by itself; on an old iPhone a download would cover the app */
   /* the link opens WhatsApp with the words; the picture is saved, to be attached there */
   sendSay("making"); sendPicture().then(function (x) { var u = URL.createObjectURL(x.file), a = document.createElement("a"); a.href = u; a.download = x.file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); sendSay(verseText(S.b, S.c, S.v).state === "ok" ? "waSaved" : ["waNoWords", "waSaved"]); }).catch(function () { sendSay("waFail"); });
-};
-$("#sendAlone").onclick = function () { send(true); };
+}; });
+$$(".sendalone").forEach(function (x) { x.onclick = function () { send(true); }; });
 function said(k, ios) { return function (apple) { return t[apple ? ios : k]; }; }
 /* old iPhones paint no picture above 16.7 million dots, so a long one is made narrower */
 function picture(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg); w = Math.min(w, Math.floor(Math.sqrt(14e6 * m[3] / m[4]))); var q = sized(svg, w); return function () { return toPNG(q.svg, q.w, q.h).then(function (b) { return { blob: b }; }); }; }
@@ -4955,15 +5254,15 @@ function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
 setSize();
-if (!fromHash(location.hash)) fromHash(store.get("last"));
+if (!fromHash(location.hash) && !gatherAsked()) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }
 /* loaded again, for a new version too: the same screen, with the same steps behind it */
 var was = history.state && history.state.vt ? history.state : null; if (was) { at = was.n; STEPS = was.way || []; top = was.win ? 2 : 0; }
-var asked = tileAsked(was && was.f); redraw(); show(location.hash === "#creed" ? "creed" : asked ? "find" : was && was.p !== "creed" && $("#p-" + was.p) ? was.p : "make"); if (!top) mark("replaceState"); ensureText();
+var asked = asks(was && was.f); redraw(); show(asked || (was && !SIDE[was.p] && $("#p-" + was.p) ? was.p : "make")); if (!top) mark("replaceState"); ensureText();
 if (!lang) { $("#firstPic").innerHTML = setPic(VT.encode(43, 3, 16, "love"), { pad: 14 }); $("#first").hidden = false; still(); }
 window.addEventListener("hashchange", function () {
   if (history.state && history.state.vt) return;     /* one of the app's own steps */
-  note(); if (location.hash === "#creed") show("creed"); else if (tileAsked()) show("find"); else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
+  note(); var to = asks(); if (to) { if (to === "gather") drawMake(); show(to); } else if (fromHash(location.hash)) { $("#creedBack").hidden = true; openPick(null); drawMake(); show("make"); }
   STEPS.length = ++at; mark("replaceState"); top = 0;
 });
 

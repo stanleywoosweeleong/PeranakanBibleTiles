@@ -1,7 +1,8 @@
 /* A page to print, made on the phone, offline, with nothing from outside.
-   PDF.sheet({ svg, across, down, name, note, fill })  -> Promise of { blob, look, mm, wide }
+   PDF.sheet({ svg, across, down, name, note, more })  -> Promise of { blob, look, mm, wide }
      svg     the set, or one tile, as an <img> can show it      across, down   how many tiles it holds
      max     the largest a tile may come out, in mm (150)       note(mm)       the line under the tiles, given the size a tile comes out
+     more    a second page, of words (written, below)
    PDF.plan(across, down, max)  -> where the picture stands on A4, in mm, with the tile in whole steps of 5 mm
    PDF.wrap(jpegBytes, w, h, wide, title)  -> the PDF itself: one A4 page that holds one picture, at 100% (PrintScaling None)
    The sheet is painted at 300 dots an inch: 2480 x 3508, about half of what an iPhone's canvas can hold. The words are painted
@@ -56,7 +57,30 @@ function sheet(o) {
     };
     im.onerror = function () { no(new Error("svg")); };
     im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '));
-  }).then(function (jpeg) { return read(jpeg).then(function (b) { return { blob: new Blob(wrap(b, W, H, p.wide, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; }); });
+  }).then(function (jpeg) { return read(jpeg).then(function (b) {
+    var pages = [{ jpeg: b, w: W, h: H, wide: p.wide ? LONG : SHORT, tall: p.wide ? SHORT : LONG }];
+    return (o.more ? written(o.more).then(function (q) { pages.push(q); }) : Promise.resolve()).then(function () { return { blob: new Blob(book(pages, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; });
+  }); });
+}
+/* a page of words, A4. list: { s: words, big | head | small, gap: some room above it, then: words that stay with it }. They are set as
+   large as the page allows, all alike, to be read across a table */
+function written(list) {
+  var dot = function (mm) { return Math.round(mm * DPI / 25.4); }, c = document.createElement("canvas"), g = c.getContext("2d"), M = 18, all = [];
+  list.forEach(function (x) { all.push(x); if (x.then) all.push(x.then); }); c.width = dot(SHORT); c.height = dot(LONG);
+  function lay(k, paint) {
+    var y = 16;
+    all.forEach(function (x) {
+      var mm = (x.big ? 8 : x.head ? 5.6 : x.small ? 4.2 : 4.9) * k, line = "", out = [];
+      g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? 'Georgia,"Songti SC","Noto Serif SC",serif' : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
+      (x.s.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+\s*|\s+/g) || []).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
+      if (line) out.push(line); y += (x.big ? 2 : x.head ? 3.4 : x.gap ? 4 : 1) * k;
+      out.forEach(function (s) { y += mm * 1.38; if (paint) g.fillText(s, dot(M), dot(y)); });
+    });
+    return y;
+  }
+  var k = 1.5; while (k > .5 && lay(k) > LONG - 16) k -= .04;
+  g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height); g.textAlign = "left"; g.textBaseline = "alphabetic"; lay(k, true);
+  return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .93); }).then(read).then(function (b) { var q = { jpeg: b, w: c.width, h: c.height, wide: SHORT, tall: LONG }; c.width = c.height = 1; return q; });
 }
 /* ---------- the file for a tile maker ----------
    One PDF: a first page (A4) with the wall, the sizes and how many of each tile, then every design once, on a page of its own at real
@@ -98,6 +122,6 @@ function maker(o) {
   }
   return o.tiles.reduce(function (job, x) { return job.then(function () { if (mine !== turn) { c.width = c.height = 1; throw new Error("another file is wanted"); } return one(x); }); }, first()).then(function () { c.width = c.height = 1; return { blob: new Blob(book(pages, o.title), { type: "application/pdf" }), mm: o.mm, pages: pages.length }; });
 }
-var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, maker: maker, MAKER: MAKER };
+var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, written: written, maker: maker, MAKER: MAKER };
 if (typeof module !== "undefined" && module.exports) module.exports = PDF; else root.PDF = PDF;
 })(typeof self !== "undefined" ? self : this);

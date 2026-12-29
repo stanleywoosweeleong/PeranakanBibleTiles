@@ -1,0 +1,113 @@
+/* Two pages to pray and read with, in English, Chinese and Malay: "Gather round this verse" and the Lord's Prayer.
+   A verse is [book, chapter, verse]. AT: the tile of a line and the verse that opens. REST: the passage that each step or line rests on, in the
+   order of the steps, each read in its setting; the page shows it, and a tap opens it. {A} in the first step is the short prayer, from Psalm 119:18.
+   The lines of the prayer are the Bible's own words (Matthew 6:9-13), only cut into lines; tests/pages-test.js puts them together again. */
+var PAGES = { 
+  GATHER: { 
+    REST: { home: [[6, 24, 15]], group: [[58, 10, 25]], H: [[[19, 119, 18]], [[16, 8, 8]], [[6, 4, 6]], [[5, 6, 7], [59, 1, 5]], [[54, 2, 1]], [[59, 1, 22]]], G: [[[19, 100, 4], [19, 119, 18]], [[54, 4, 13], [44, 17, 11]], [[16, 8, 8]], [[6, 4, 7]], [[55, 3, 16]], [[59, 5, 16]], [[59, 1, 22], [52, 5, 11]], [[40, 6, 9]]], tiles: [[40, 4, 10]], free: [[59, 1, 19]], safe: [[20, 11, 13], [23, 1, 17]], hard: [[16, 8, 8]] }, 
+    en: { title: "Gather round this verse", row: "For a family or a cell group", goal: "One person leads and reads each step aloud. All you need is this page.", home: "At home", group: "In a group", pray: "Lord, open our eyes to see the wonderful things in your word.", H: [
+        ["Pray", "Say together: “{A}”"],
+        ["Read", "One person reads the verse aloud. Someone else reads it again, slowly."],
+        ["Choose a tile", "Each one chooses a tile with a picture, the youngest first. Say what you see. Then find its words in the verse."],
+        ["Talk", "What does this verse tell us about God? What would you like to ask him?"],
+        ["Pray for one another", "Thank God for one thing. Then pray for the person beside you."],
+        ["Do", "Choose one thing to do together this week."]], G: [
+        ["Give thanks and pray", "Each one names one thing to thank God for. Then say together: “{A}”"],
+        ["Read", "Two people read the verse aloud. Then read what stands before and after it, in your own Bible."],
+        ["Tell it again", "Someone tells it in their own words. The others may add what was left out."],
+        ["Choose a tile", "Each one chooses a tile with a picture and says which words of the verse it brings to mind."],
+        ["Talk", "What does this verse tell us about God? What does it tell us about ourselves? What does God promise us here, or ask of us?"],
+        ["Pray for one another", "In twos or threes, ask: how can I pray for you? Then pray."],
+        ["Do", "Each one names one thing to do this week, and one person to encourage."],
+        ["End together", "Pray the Lord’s Prayer aloud."]], toPrayer: "Open the Lord’s Prayer", tiles: "The tiles only remind us. We pray to God alone.", free: "Nobody has to speak. It is good to listen too.", safe: "What is shared here stays here. But if someone is in danger, get help at once.", hard: "This is a hard verse. Read the whole passage before you meet, and choose another verse when children are with you.", send: "Send this page on WhatsApp", print: "Print the tiles and the steps", cut: "Cut out the tiles and lay them on the table.", back: "Back to the steps", sheet: "Two A4 pages, ready to print: the tiles, each {mm} × {mm} mm, and the steps.", restT: "Every step rests on a passage of the Bible. Tap a passage to read it." }, 
+    zh: { title: "一起读这节经文", row: "给家庭或小组", goal: "由一个人带领，把每一步读出来。只需要这一页。", home: "在家里", group: "在小组", pray: "主啊，求你开我们的眼睛，使我们看见你话语中的奇妙。", H: [
+        ["祷告", "一起说：“{A}”"],
+        ["读经", "一个人把经文读出来，另一个人再慢慢读一遍。"],
+        ["选一块花砖", "每人选一块有图案的花砖，最小的先选。说说看见什么，再在经文里找出它的字。"],
+        ["谈一谈", "这节经文告诉我们，神是怎样的神？你想问他什么？"],
+        ["彼此代祷", "为一件事感谢神，再为身边的人祷告。"],
+        ["去行", "选一件事，这个星期一起去做。"]], G: [
+        ["感恩和祷告", "每人说一件要感谢神的事，然后一起说：“{A}”"],
+        ["读经", "两个人先后把经文读出来，再打开自己的圣经，读前后的经文。"],
+        ["再说一遍", "请一个人用自己的话说一遍，别人可以补充。"],
+        ["选一块花砖", "每人选一块有图案的花砖，说说它让你想起经文里的哪几个字。"],
+        ["谈一谈", "这节经文告诉我们，神是怎样的神？它怎样说到我们自己？神在这里应许我们什么，或要我们作什么？"],
+        ["彼此代祷", "两三个人一组，彼此问：“我可以怎样为你祷告？”然后祷告。"],
+        ["去行", "每人说一件这个星期要做的事，和一个要去鼓励的人。"],
+        ["一起结束", "同声念主祷文。"]], toPrayer: "打开主祷文", tiles: "花砖只是提醒我们。我们只向神祷告。", free: "不一定要开口，静静地听也很好。", safe: "在这里分享的，就留在这里。但若有人有危险，请马上找人帮助。", hard: "这是一节不容易读的经文。聚会以前，请先读完整段；有孩子在场时，请另选一节。", send: "用 WhatsApp 发送这一页", print: "打印花砖和步骤", cut: "把花砖剪下来，摆在桌上。", back: "回到步骤", sheet: "两张 A4 纸，可以直接打印：一张是花砖，每块 {mm} × {mm} 毫米；一张是步骤。", restT: "每一步都以圣经经文为根据。点一节，就能读。" }, 
+    ms: { title: "Baca ayat ini bersama-sama", row: "Untuk keluarga atau kumpulan sel", goal: "Seorang memimpin dan membaca setiap langkah dengan kuat. Halaman ini sahaja sudah cukup.", home: "Di rumah", group: "Dalam kumpulan", pray: "Ya Tuhan, bukalah mata kami supaya kami melihat perkara yang ajaib dalam firman-Mu.", H: [
+        ["Berdoa", "Sebutlah bersama-sama: “{A}”"],
+        ["Baca", "Seorang membaca ayat ini dengan kuat. Seorang lagi membacanya sekali lagi, perlahan-lahan."],
+        ["Pilih satu jubin", "Setiap orang memilih satu jubin yang bergambar, yang paling muda dahulu. Katakan apa yang dilihat. Kemudian cari perkataannya dalam ayat."],
+        ["Berbual", "Apakah yang ayat ini beritahu kita tentang Tuhan? Apakah yang ingin anda tanya kepada-Nya?"],
+        ["Saling mendoakan", "Ucapkan syukur kepada Tuhan untuk satu perkara. Kemudian doakan orang di sebelah anda."],
+        ["Lakukan", "Pilih satu perkara untuk dilakukan bersama-sama minggu ini."]], G: [
+        ["Bersyukur dan berdoa", "Setiap orang menyebut satu perkara yang disyukuri. Kemudian sebutlah bersama-sama: “{A}”"],
+        ["Baca", "Dua orang membaca ayat ini dengan kuat. Kemudian baca ayat sebelum dan selepasnya dalam Alkitab anda sendiri."],
+        ["Ceritakan semula", "Seorang menceritakannya dengan kata-kata sendiri. Yang lain boleh menambah apa yang tertinggal."],
+        ["Pilih satu jubin", "Setiap orang memilih satu jubin yang bergambar dan menyebut perkataan dalam ayat yang diingatkan olehnya."],
+        ["Berbual", "Apakah yang ayat ini beritahu kita tentang Tuhan? Apakah yang diberitahu tentang diri kita? Apakah yang Tuhan janjikan di sini, atau minta daripada kita?"],
+        ["Saling mendoakan", "Dalam kumpulan dua atau tiga orang, tanyalah: bagaimana saya boleh mendoakan anda? Kemudian berdoalah."],
+        ["Lakukan", "Setiap orang menyebut satu perkara untuk dilakukan minggu ini, dan seorang yang akan digalakkan."],
+        ["Tutup bersama-sama", "Sebutlah Doa Bapa Kami dengan kuat."]], toPrayer: "Buka Doa Bapa Kami", tiles: "Jubin ini hanya mengingatkan kita. Kita berdoa kepada Tuhan sahaja.", free: "Tiada sesiapa yang mesti bercakap. Mendengar pun baik.", safe: "Apa yang dikongsi di sini kekal di sini. Tetapi jika seseorang dalam bahaya, dapatkan bantuan segera.", hard: "Ayat ini sukar. Bacalah seluruh petikan sebelum berkumpul, dan pilih ayat lain apabila ada kanak-kanak bersama.", send: "Hantar halaman ini melalui WhatsApp", print: "Cetak jubin dan langkah", cut: "Gunting jubin dan susunkannya di atas meja.", back: "Kembali ke langkah", sheet: "Dua halaman A4, sedia untuk dicetak: jubin, setiap satu {mm} × {mm} mm, dan langkah-langkahnya.", restT: "Setiap langkah berdasarkan petikan Alkitab. Ketik satu petikan untuk membacanya." } }, 
+  PRAYER: { 
+    AT: [
+      ["q-child", 62, 3, 1],
+      ["d-name", 19, 34, 3],
+      ["d-crown", 40, 6, 33],
+      ["v-obey", 40, 26, 39],
+      ["q-needs", 50, 4, 19],
+      ["v-forgive", 49, 4, 32],
+      ["q-wayout", 46, 10, 13],
+      ["q-keep", 53, 3, 3],
+      ["d-glory", 13, 29, 11]], 
+    REST: { 4: [[48, 2, 10]], 5: [[62, 1, 9]] }, 
+    en: { title: "The Lord’s Prayer", row: "How Jesus taught us to pray", goal: "Jesus taught his disciples to pray like this. Say a line, then pray it in your own words. Tap a line to see its verse in tiles.", L: [
+        "Our Father which art in heaven,",
+        "Hallowed be thy name.",
+        "Thy kingdom come.",
+        "Thy will be done in earth, as it is in heaven.",
+        "Give us this day our daily bread.",
+        "And forgive us our debts, as we forgive our debtors.",
+        "And lead us not into temptation,",
+        "but deliver us from evil:",
+        "For thine is the kingdom, and the power, and the glory, for ever. Amen."], how: [
+        "Come as a child to a Father who loves you.",
+        "Praise him first. Ask that his name be honoured, and in your life too.",
+        "Ask him to rule in your heart, your home and the world.",
+        "Jesus prayed this himself, on the night before he died.",
+        "Ask for what you need today. Remember those who have little.",
+        "Tell him what you have done wrong. Ask his help to forgive others.",
+        "Ask him to lead you away from what would make you fall.",
+        "Ask him to keep you, and those you love, from evil.",
+        "End with praise. Amen means: so be it."], notes: { 5: "Some churches say “trespasses” for “debts”. Both mean our sins.", 8: "Some Bibles leave out this line or put it in a note. Christians have long ended the prayer with words like these." }, from: "Matthew 6:9-13, King James Version", back: "Back to the Lord’s Prayer" }, 
+    zh: { title: "主祷文", row: "耶稣教我们怎样祷告", goal: "耶稣教门徒这样祷告。念一句，再用自己的话祷告。点一句，就看见它的经文花砖。", L: ["我们在天上的父：", "愿人都尊你的名为圣。", "愿你的国降临；", "愿你的旨意行在地上，如同行在天上。", "我们日用的饮食，今日赐给我们。", "免我们的债，如同我们免了人的债。", "不叫我们遇见试探；", "救我们脱离凶恶。", "因为国度、权柄、荣耀，全是你的，直到永远。阿们！"], how: [
+        "像孩子一样，来到爱你的父面前。",
+        "先赞美他。求他的名得尊崇，也在你的生活里得尊崇。",
+        "求他在你心里、家里和世上作王。",
+        "耶稣受死的前一夜，自己也这样祷告。",
+        "求今天所需用的，也记念缺乏的人。",
+        "把自己的过犯告诉他，也求他帮助你饶恕别人。",
+        "求他领你避开叫你跌倒的事。",
+        "求他保守你和你所爱的人，脱离凶恶。",
+        "用赞美结束。“阿们”的意思是：诚心所愿。"], notes: { 5: "“债”在这里是指我们的罪。", 8: "有的圣经没有这一句，或放在注解里。基督徒很早就用这样的话结束这个祷告。" }, from: "马太福音 6:9-13，和合本", back: "回到主祷文" }, 
+    ms: { title: "Doa Bapa Kami", row: "Cara Yesus mengajar kita berdoa", goal: "Yesus mengajar murid-murid-Nya berdoa begini. Sebutlah satu baris, kemudian berdoalah dengan kata-kata sendiri. Ketik satu baris untuk melihat jubin ayatnya.", L: [
+        "Ya Bapa kami yang di syurga,",
+        "sucilah nama-Mu.",
+        "Datanglah kerajaan-Mu.",
+        "Terlaksanalah kehendak-Mu di bumi sebagaimana di syurga.",
+        "Berilah kami makanan untuk hari ini.",
+        "Ampunkanlah kesalahan kami sebagaimana kami mengampuni mereka yang bersalah terhadap kami.",
+        "Janganlah biarkan kami tergoda,",
+        "tetapi selamatkanlah kami daripada yang jahat.",
+        "Engkaulah yang empunya kerajaan, kekuasaan dan kemuliaan selama-lamanya. Amin."], how: [
+        "Datanglah seperti seorang anak kepada Bapa yang mengasihi anda.",
+        "Pujilah Dia dahulu. Mintalah supaya nama-Nya dimuliakan, dalam hidup anda juga.",
+        "Mintalah Dia memerintah dalam hati, rumah dan dunia ini.",
+        "Yesus sendiri berdoa begini pada malam sebelum Dia mati.",
+        "Mintalah apa yang anda perlukan hari ini. Ingatlah mereka yang kekurangan.",
+        "Beritahulah Dia kesalahan anda. Mintalah pertolongan-Nya untuk mengampuni orang lain.",
+        "Mintalah Dia memimpin anda menjauhi apa yang menjatuhkan anda.",
+        "Mintalah Dia melindungi anda dan orang yang anda kasihi daripada yang jahat.",
+        "Tutuplah dengan pujian. Amin bermaksud: jadilah demikian."], notes: { 8: "Sesetengah Alkitab tidak memuatkan baris ini, atau meletakkannya dalam nota. Orang Kristian sudah lama menutup doa ini dengan kata-kata seperti ini." }, from: "Matius 6:9-13, AVB", back: "Kembali ke Doa Bapa Kami" } } };
+if (typeof module !== "undefined" && module.exports) module.exports = PAGES;
