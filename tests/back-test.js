@@ -42,6 +42,9 @@ const swipe=async p=>{const at=new Promise(r=>p.w.addEventListener('popstate',r,
     const open=[...x.w.document.querySelectorAll('#p-read button')].find(b=>b.textContent===X.openSet);if(open){open.click();const found=x.ref();x.click('.nav [data-page=read]');await wait(60);x.click('.nav [data-page=make]');await wait(60);ok(x.ref()===found,l+' the found verse stays: '+x.ref());await home(x,'found verse')}
     ok(!x.errs.length,l+' errors '+x.errs)}
   {const x=await start('#read');ok(x.on()==='read',l+' the address #read, where the scan leads back to, is Look up');await x.tap('.nav [data-page=make]');await home(x,'opened on Look up')}
+  {const x=await start('#read'),o=l==='zh'?'ms':'zh',come=kept=>{const e=new x.w.Event('pageshow');Object.defineProperty(e,'persisted',{value:kept});x.w.dispatchEvent(e)};
+    x.w.localStorage.setItem('versetiles.lang',o);x.w.localStorage.setItem('versetiles.size','2');come(false);ok(x.w.document.documentElement.dataset.z!=='2',l+' a page opened anew is left alone');come(true);
+    ok(x.on()==='read'&&x.q('#scanCard').textContent.includes(T[o].scanT)&&x.w.document.documentElement.dataset.z==='2',l+' back from the scan in another language and text size: Look up follows');ok(!x.errs.length,l+' and no errors '+x.errs)}
   {const x=await start('#creed');await x.tap('.nav [data-page=make]');await home(x,'opened in the Creed, left by the bar')}
   /* sheets: the cross, the space beside, and the back swipe, which leaves the page where it is */
   p.click('[data-page=key]');for(const [b,d] of [['#langBtn','#langDlg'],['#shareBtn','#shareDlg']]){p.click(b);ok(!p.q(d).hidden,l+d+' opens');p.click(d+' [data-close]');ok(p.q(d).hidden,l+d+' cross');p.click(b);p.q(d).click();ok(p.q(d).hidden,l+d+' beside');

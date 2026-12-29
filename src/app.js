@@ -1012,6 +1012,8 @@ window.addEventListener("popstate", function (e) {
 $$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
 function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitRefs(); fitEnd(); }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
+/* back from the scan to a page that the phone kept as it was: the language and the text size may have been changed there */
+window.addEventListener("pageshow", function (e) { if (!e.persisted || PREVIEW) return; var l = store.get("lang"), z = +store.get("size"); if ([1, 2, 0].indexOf(z) >= 0 && z !== size) { size = z; setSize(); } if (T[l] && l !== lang) setLang(l); });
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */
 function still() { var on = $$(".sheet,.first").some(function (x) { return !x.hidden; }); document.documentElement.classList.toggle("still", on); $$(".top,main,.nav,#toast,#once").forEach(function (x) { if (on) x.setAttribute("inert", ""); else x.removeAttribute("inert"); }); }
