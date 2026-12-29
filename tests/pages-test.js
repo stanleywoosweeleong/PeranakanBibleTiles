@@ -5,7 +5,7 @@ const bible=k=>{const a=file('text/'+k+'-1.txt').split('\n');return(b,c,v)=>a[C.
 const at=r=>r.join('-'),every=o=>Array.isArray(o)&&typeof o[0]==='number'?[o]:Object.values(o).flatMap(every),errs=(p,l)=>ok(!p.log.errs.length,l+' no errors '+p.log.errs);
 const DO={
  async words(){
-  const css=file('src/template.html').replace(/\/\*[^]*?\*\//g,'');ok(!/overflow-[xy]:clip|content-visibility/.test(css)&&/body\{overflow:clip/.test(css),'no clip on one side only, and no guessed heights: both make an iPhone tremble while it scrolls');
+  const css=file('src/template.html').replace(/\/\*[^]*?\*\//g,'');ok(!/overflow-[xy]:clip|content-visibility/.test(css)&&/body\{overflow:clip/.test(css),'no clip on one side only, and no guessed heights: both make an iPhone tremble while it scrolls');ok(css.includes('#creed,#prayer,#news{scroll-margin-top:100vh}'),'a link to a page opens at its top');
   const mt=f=>flat([9,10,11,12,13].map(v=>f(40,6,v)).join(''));
   ok(mt(K).endsWith(flat(P.PRAYER.en.L.join(''))),'the prayer is the King James text');ok(mt(Z).endsWith(flat(P.PRAYER.zh.L.join(''))),'the prayer is the Chinese Union text');ok(mt((b,c,v)=>AVB[at([b,c,v])]).endsWith(flat(P.PRAYER.ms.L.join(''))),'the prayer is the AVB text');
   const shape=o=>JSON.stringify(o,(k,v)=>typeof v==='string'?'s':k==='notes'?1:v);for(const k of ['GATHER','PRAYER'])for(const l of ['zh','ms'])ok(shape(P[k].en)===shape(P[k][l]),k+' '+l+' says as much as the English');for(const l of ['zh','ms'])ok(shape(N.en)===shape(N[l]),'the good news '+l+' says as much as the English');
