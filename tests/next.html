@@ -317,7 +317,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .sheet-card h2{font-size:1.3rem;padding:0 44px}
 /* lines break evenly in a window, and nowhere is one word left alone; in Chinese between words, and first after a stop (src/lines.js) */
 p,li,.lab{text-wrap:pretty}.sheet-card>p,.sheet-card>div>p,.sheet-card h2,.once p,h1,h2,h3,button,.b{text-wrap:balance}
-.phrased{word-break:keep-all;overflow-wrap:anywhere}one-part{display:inline-block;max-width:100%}.ends{max-width:calc(100% - .5em);margin-right:-.5em}
+.phrased{word-break:keep-all;overflow-wrap:anywhere}one-part{display:inline-block;max-width:100%}.ends{margin-right:-.5em}.hung{padding-left:.5em;padding-right:.5em}
 .sheet-card .go{width:100%}.sheet-card>*{max-width:100%}
 .qr-box{background:#fff;padding:9px;border-radius:10px;width:min(180px,48vw);border:1.5px solid var(--line)}
 .qr-box svg{display:block;width:100%;height:auto}
@@ -982,7 +982,7 @@ var LINES = (function () {
     if (!cutter) return; box = document.createDocumentFragment(); mid = !p.closest(".hope") && p.closest(".sheet-card,.once,.aloud"); end = mid && !mid.matches(".aloud") && !n.nextSibling && /。$/.test(s); if (end) s = s.slice(0, -1);
     parts = s.length < 46 && mid ? s.match(/[^，；：。！？]+[，；：。！？”’」』）》]*|[，；：。！？”’」』）》]+/g) : [s];
     parts.forEach(function (x, i) { var b = parts.length > 1 || end ? document.createElement("one-part") : box, z; pieces(b, x); if (end && i === parts.length - 1) { z = document.createTextNode("。"); done.add(z); b.append(z); b.className = "ends"; } if (b !== box) box.append(b); });
-    p.classList.add("phrased"); n.replaceWith(box);
+    p.classList.add("phrased"); if (end) p.classList.add("hung"); n.replaceWith(box);
   }
   function walk(el) { if (el.nodeType === 3) return set(el); if (el.nodeType !== 1) return; var w = document.createTreeWalker(el, 4), list = [], n; while ((n = w.nextNode())) list.push(n); list.forEach(set); }
   function keep(roots, on) {
