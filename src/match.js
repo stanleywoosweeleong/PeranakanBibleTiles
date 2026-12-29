@@ -52,6 +52,7 @@ var ALSO = {
    The ten commandments: Exodus 20 and Deuteronomy 5, and passages that say the same; no punishment, and nothing that mocks what others worship.
    Miracles and parables: each its own passage and the places in the Bible that tell the same; no other healing or story borrows the tile.
    Christian mission: the verses themselves and a few that say the same; no country, people or organisation is named.
+   The feasts of Israel: the places in the law that set them, and New Testament verses that name them; no date and no reading of the times.
    For Christians who suffer: no verse that lays blame on a people or asks for revenge, and none that promises a return for a gift (2 Corinthians 9:6 and
    9:8, Proverbs 19:17).
    In LIFE the tile comes first; in LATE another tile keeps the first place and this one can be chosen beside it. */
@@ -128,7 +129,14 @@ var LIFE = {
   comeover: "44.16.9 44.16.10",
   goodfeet: "45.10.15 23.52.7 34.1.15",
   helpers: "64.1.8 64.1.7 46.3.9 50.4.3 47.8.23 45.16.3 40.10.40",
-  everynation: "66.7.9 66.7.10 19.22.27 19.67.3 19.86.9 66.15.4 19.117.1"
+  everynation: "66.7.9 66.7.10 19.22.27 19.67.3 19.86.9 66.15.4 19.117.1",
+  passover: "3.23.5 2.12.5 2.12.11 2.12.14 2.12.27 5.16.1 4.9.2",
+  unleavened: "3.23.6 2.12.17 2.12.39 2.13.7 46.5.8 5.16.3",
+  firstfruits: "3.23.10 3.23.11 46.15.23 2.23.19",
+  weeks: "3.23.16 3.23.17 3.23.15 5.16.10 2.34.22",
+  trumpets: "3.23.24 4.29.1 4.10.10 4.10.2",
+  atoneday: "3.23.27 3.23.28 3.16.34 3.16.30 58.9.7",
+  booths: "3.23.34 3.23.40 3.23.42 3.23.43 5.16.13 16.8.15 16.8.17 43.7.2"
 };
 var LATE = {
   christ: "43.15.13 43.15.9 43.13.34 43.10.11 45.5.8 45.8.37 45.8.39 49.5.2 62.3.16 54.1.14 62.4.9 62.4.10",
@@ -156,7 +164,7 @@ var LATE = {
   gather: "2.35.5 13.29.9",
   cheer: "2.35.5 2.35.21 13.29.9 47.8.3", tithe: "20.3.9 5.26.10", secret: "45.12.8", pity: "42.12.33 20.14.21 20.14.31 23.58.7 59.1.27 42.19.8 62.3.17 48.2.10",
   cost: "47.8.3 41.12.44 58.13.16 42.19.8", yourself: "46.6.20 46.6.19 23.6.8 14.29.31", free: "45.8.2 45.6.18 45.6.22 43.8.36", spiritual: "45.8.32 49.2.6 61.1.4 19.103.2", rich: "51.1.27 49.1.18 49.2.7 66.2.9 54.6.18", supplied: "40.6.33 11.17.16",
-  teach: "40.11.29 19.32.8 20.19.20", account: "21.4.9 21.4.10 48.6.2 58.3.13 58.10.24 51.3.16 52.5.11", answer: "47.5.10 21.12.14", giving: "47.9.7", sacrifice: "45.12.1", manna: "43.6.32 2.16.16", oilstay: "42.4.26", calm: "19.107.29 19.65.7 19.89.9", sight: "43.9.3 43.9.5", prodigal: "42.15.18 42.15.21", lamps: "42.12.35", talents: "42.19.13 42.19.17", setapart: "44.13.3", goodfeet: "49.6.15", helpers: "64.1.6 64.1.5"
+  teach: "40.11.29 19.32.8 20.19.20", account: "21.4.9 21.4.10 48.6.2 58.3.13 58.10.24 51.3.16 52.5.11", answer: "47.5.10 21.12.14", giving: "47.9.7", sacrifice: "45.12.1", manna: "43.6.32 2.16.16", oilstay: "42.4.26", calm: "19.107.29 19.65.7 19.89.9", sight: "43.9.3 43.9.5", prodigal: "42.15.18 42.15.21", lamps: "42.12.35", talents: "42.19.13 42.19.17", setapart: "44.13.3", goodfeet: "49.6.15", helpers: "64.1.6 64.1.5", passover: "46.5.7", firstfruits: "46.15.20 5.26.2", weeks: "44.2.1", atoneday: "58.9.12", booths: "43.7.37 38.14.16"
 };
 /* A verse for this moment: the groups of the card, each thing with its tile and its verses. A verse opens with that tile where the tile
    fits it, and with its own tile otherwise. The verses for a family in mourning open in the colours of mourning (src/quiet.js) */
@@ -336,7 +344,7 @@ function read(s) {
    so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
 function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { commission: "40.28.20", sendme: "23.6.6", setapart: "44.13.4", goodfeet: "23.52.7", helpers: "64.1.6", everynation: "66.7.9", seadry: "2.14.22", manna: "2.16.14", cana: "43.2.7", loaves: "40.14.20", lazarus: "43.11.44", samaritan: "42.10.34", prodigal: "42.15.22", mustard: "40.13.32", onepearl: "40.13.46", lamps: "40.25.4", talents: "40.25.14", nogods: "2.20.3", noidol: "2.20.4", holyname: "2.28.36", keepday: "2.20.10", parents: "2.20.12", nokill: "2.20.13", noadult: "2.20.14", nosteal: "2.20.15", nolie: "20.25.18", nocovet: "2.20.17", spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
+var SIGN = { passover: "2.12.11", unleavened: "3.23.6", firstfruits: "46.15.20", weeks: "3.23.15", trumpets: "4.10.10", atoneday: "3.16.12", booths: "43.7.37", commission: "40.28.20", sendme: "23.6.6", setapart: "44.13.4", goodfeet: "23.52.7", helpers: "64.1.6", everynation: "66.7.9", seadry: "2.14.22", manna: "2.16.14", cana: "43.2.7", loaves: "40.14.20", lazarus: "43.11.44", samaritan: "42.10.34", prodigal: "42.15.22", mustard: "40.13.32", onepearl: "40.13.46", lamps: "40.25.4", talents: "40.25.14", nogods: "2.20.3", noidol: "2.20.4", holyname: "2.28.36", keepday: "2.20.10", parents: "2.20.12", nokill: "2.20.13", noadult: "2.20.14", nosteal: "2.20.15", nolie: "20.25.18", nocovet: "2.20.17", spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */

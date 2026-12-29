@@ -213,6 +213,18 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Working together | 一同作工 | Rakan sekerja | Carrying pole with two baskets, the kandar: one load, borne together, food for the way; Lantern: light for their road; Hearts: we help them, and share in the work | 3 John 1:6 | 3 John 1:8 | 3 John 1:7, 1 Corinthians 3:9, Philippians 4:3 |
 | Every nation and tongue | 各国各族各民各方 | Segala bangsa dan bahasa | Cloth of many patterns, in one circle: every nation, kindred, people and tongue; White robes: they stand before the throne; One light in the middle: the Lamb | Revelation 7:9 | Revelation 7:9 | Revelation 7:10, Psalm 22:27, Psalm 67:3 |
 
+## The feasts of Israel
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| Passover | 逾越节 | Paskah | Cross in the middle: the body is of Christ; Full moons in the evening sky: the fourteenth day, at even; White curls of fleece: a lamb without blemish; Staffs: ready to go out that same night | Exodus 12:11 | Leviticus 23:5 | Exodus 12:5, Exodus 12:11, Exodus 12:14 |
+| Unleavened Bread | 无酵节 | Roti Tidak Beragi | Cross in the middle: the body is of Christ; Flat round cakes: bread without leaven; Seven marks on each: seven days | Leviticus 23:6 | Leviticus 23:6 | Exodus 12:17, Exodus 12:39, Exodus 13:7 |
+| Firstfruits | 初熟节 | Hasil Pertama | Cross in the middle: the body is of Christ; Sheaves, waved: the first of the harvest, brought to God; Seed that has come up: Christ is risen, the firstfruits | 1 Corinthians 15:20 | Leviticus 23:10 | Leviticus 23:11, 1 Corinthians 15:23, Exodus 23:19 |
+| Pentecost, the feast of weeks | 五旬节（七七节） | Pentakosta, perayaan tujuh minggu | Cross in the middle: the body is of Christ; Two loaves side by side: the new bread of the wheat harvest; Forty-nine beads round the edge, every seventh gold: seven weeks, and then the day | Leviticus 23:15 | Leviticus 23:16 | Leviticus 23:17, Leviticus 23:15, Deuteronomy 16:10 |
+| Trumpets | 吹角节 | Bunyi Nafiri | Cross in the middle: the body is of Christ; Silver trumpets, two and two: a memorial of blowing of trumpets; Arcs: the sound going out | Numbers 10:10 | Leviticus 23:24 | Numbers 29:1, Numbers 10:10, Numbers 10:2 |
+| The Day of Atonement | 赎罪日 | Hari Pendamaian | Cross in the middle: the body is of Christ; Perfect square: the most holy place; Censers with a cloud of incense: how the high priest went in, once a year | Leviticus 16:12 | Leviticus 23:27 | Leviticus 23:28, Leviticus 16:34, Leviticus 16:30 |
+| Tabernacles | 住棚节 | Pondok Daun | Cross in the middle: the body is of Christ; Booths roofed with leaves: seven days in shelters of branches; Falling water: If any man thirst, let him come unto me, and drink | John 7:37 | Leviticus 23:34 | Leviticus 23:40, Leviticus 23:42, Leviticus 23:43 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24; Accountable to God, 1 John 2:1; No other gods before me, 1 John 1:9; No graven image, 1 John 1:9; Take not his name in vain, 1 John 1:9; Thou shalt not kill, 1 John 1:9; Thou shalt not commit adultery, 1 John 1:9; Thou shalt not steal, 1 John 1:9; Thou shalt not bear false witness, 1 John 1:9; Thou shalt not covet, 1 John 1:9.
