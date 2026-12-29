@@ -316,7 +316,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .sheet-x{position:sticky;top:-18px;z-index:1;flex:none;align-self:flex-end;margin:-18px -12px -38px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:30px;line-height:1}
 .sheet-card h2{font-size:1.3rem;padding:0 44px}
 /* lines break evenly in a window, and nowhere is one word left alone; in Chinese between words, and first after a stop (src/lines.js) */
-p,li,.lab{text-wrap:pretty}.sheet-card>p,.sheet-card>div>p,.sheet-card h2,.once p{text-wrap:balance}
+p,li,.lab{text-wrap:pretty}.sheet-card>p,.sheet-card>div>p,.sheet-card h2,.once p,h1,h2,h3,button,.b{text-wrap:balance}
 .phrased{word-break:keep-all;overflow-wrap:anywhere}one-part{display:inline-block;max-width:100%;text-wrap:wrap}one-stop,.ends{margin-right:-.5em}
 .sheet-card .go{width:100%}.sheet-card>*{max-width:100%}
 .qr-box{background:#fff;padding:9px;border-radius:10px;width:min(180px,48vw);border:1.5px solid var(--line)}
@@ -978,7 +978,7 @@ var LINES = (function () {
   function pieces(box, s) { tail(words(s)).forEach(function (w, i) { if (i) box.append(document.createElement("wbr")); var n = document.createTextNode(w); done.add(n); box.append(n); }); }
   function set(n) {
     var s = n.nodeValue, p = n.parentElement, box, parts, end, mid; if (done.has(n) || !p || s.length < 4 || p.closest("one-line,one-part,script,style,svg,button,a")) return;
-    if (!HAN.test(s)) { parts = /^([^]*\S\s+\S+\s+)(\S+\s\S+)$/.exec(s); if (!parts || n.nextSibling || parts[2].length > 20 || !p.closest("p,small")) return; box = document.createElement("one-line"); end = document.createTextNode(parts[2]); done.add(end); done.add(n); box.append(end); n.nodeValue = parts[1]; n.after(box); return; }
+    if (!HAN.test(s)) { parts = /^([^]*\S\s+\S+\s+)(\S+\s\S+)$/.exec(s); if (!parts || n.nextSibling || parts[2].length > 20 || !p.closest("p,small,.lab")) return; box = document.createElement("one-line"); end = document.createTextNode(parts[2]); done.add(end); done.add(n); box.append(end); n.nodeValue = parts[1]; n.after(box); return; }
     if (!cutter) return; box = document.createDocumentFragment(); mid = !p.closest(".hope") && p.closest(".sheet-card,.once,.aloud"); end = mid && !mid.matches(".aloud") && !n.nextSibling && /。$/.test(s); if (end) s = s.slice(0, -1);
     parts = s.length < 46 && mid ? s.match(/[^，；：。！？]+[，；：。！？”’」』）》]*|[，；：。！？”’」』）》]+/g) : [s];
     parts.forEach(function (x, i) { var b = parts.length > 1 ? document.createElement("one-part") : box; pieces(b, x); if (end && i === parts.length - 1) { if (b === box) stop(b); else { var z = document.createTextNode("。"); done.add(z); b.append(z); b.className = "ends"; } } if (b !== box) box.append(b); });
