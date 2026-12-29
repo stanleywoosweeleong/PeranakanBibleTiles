@@ -469,6 +469,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <button type="button" class="sheet-x" data-close data-label="close">×</button>
   <h2 id="saveTitle" data-t="saveTitle"></h2>
   <div class="grid2" id="savePick" style="width:100%" role="group" aria-labelledby="saveTitle" hidden></div>
+  <div class="grid3" id="saveSize" style="width:100%" role="group" data-label="mkSize" hidden></div>
   <img class="savepic" id="saveImg" alt="">
   <p id="saveHint"></p>
   <button type="button" class="go" id="saveGo" data-t="save"></button>
@@ -500,7 +501,7 @@ en: {
   reads: "How this set reads", rBook: "Gold tiles: {d} is book {n}, {name}", rPic: "The tile between them is the sign of {name}: {m}", rVal: "Heart of the verse: {v}. {d}.", rWear: "Peranakan clothing, not part of the number: {w}", noVal: "Numbers fill all nine places here, so the value tile shows only in the Wall layout.", rCh: "Red tiles: chapter {n}", rVs: "Blue tiles: verse {n}",
   savePic: "Save picture", savePrint: "Print tiles", sendSet: "Send on WhatsApp", order: "Tiles in this set ({n})", orderHint: "Tap a tile to know it, or to print it.", moreT: "More verses by tile", moreMore: "{n} more tiles",
   waPick: "Choose WhatsApp in the list that opens.", waCopied: "The verse is copied too. If the words are missing under the picture, paste them there.", waMissing: "If the picture is missing, send it alone.", waAlone: "Send only the picture", waAgain: "The picture is ready now. Tap the green button once more.", waSaved: "The picture is saved on this device. WhatsApp opens with the verse: attach the picture there.", waFail: "The picture could not be handed over. Use Save picture, then attach it in WhatsApp.", merged: "The Chinese Union Version joins these verses, so they are shown together.", src: "King James Version", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
-  pickDoor: "Door frame", pickTiles: "Tiles only", pickPdf: "To print (PDF)", pickSvg: "Tile printer (SVG)", shareSave: "Save or share", sharePrint: "Print or save", shareFail: "The list did not open. Please tap the button again.", picIos: "Tap the button, then choose Save Image.", pdfWait: "An A4 page, ready to print.", pdfHint: "An A4 page, ready to print. Each tile comes out {mm} × {mm} mm.", pdfIos: "Tap the button, then choose Print or Save to Files.", pdfNote: "Each tile {mm} × {mm} mm on A4 paper, printed at 100%", svgIos: "A line drawing for tile printers. An iPhone cannot show it. In the file each tile is {mm} mm wide. Tap the button, then send it or choose Save to Files.", oneTile: "Verse Tiles", srcShort: "King James Version",
+  pickDoor: "Door frame", pickTiles: "Tiles only", pickPdf: "To print (PDF)", pickMaker: "Tile maker (PDF)", pickSvg: "Drawing (SVG)", shareSave: "Save or share", sharePrint: "Print or save", shareFail: "The list did not open. Please tap the button again.", picIos: "Tap the button, then choose Save Image.", pdfWait: "An A4 page, ready to print.", pdfHint: "An A4 page, ready to print. Each tile comes out {mm} × {mm} mm.", pdfIos: "Tap the button, then choose Print or Save to Files.", pdfNote: "Each tile {mm} × {mm} mm on A4 paper, printed at 100%", svgIos: "A line drawing for tile printers. An iPhone cannot show it. In the file each tile is {mm} mm wide. Tap the button, then send it or choose Save to Files.", oneTile: "Verse Tiles", srcShort: "King James Version",
   hopeC: "A verse of hope", again: "Try again", psName: "Plain green tile", inTiles: "{r} in tiles", waWait: "The words of the verse are still loading. They will go with the picture.", waNoWords: "The words of the verse could not load, so only the tiles and the reference go.", doorNo: "The door frame could not be drawn here, so these are the tiles alone.", doorNoText: "The words of the verse could not load, so these are the tiles without the door frame.",
   saveTitle: "Save", saveHint: "Press and hold the picture to save it, or use the button.", save: "Save file", shareFile: "Share", saved: "Saved.", saveFail: "This browser would not save the file. Press and hold the picture instead.", making: "Drawing…",
   printHint: "This is a line drawing file (SVG). It stays sharp at any tile size, and a tile printer can open it. In the file each tile is {mm} mm wide.",
@@ -538,7 +539,7 @@ zh: {
   reads: "这组花砖怎么读", rBook: "金色花砖：{d}，第{n}卷，{name}", rPic: "中间那块是{name}的记号：{m}", rVal: "经文的重点：{v}。{d}。", rWear: "娘惹服饰，不算在数字里：{w}", noVal: "这一节的九个位置都放了数字，所以主题砖只出现在“整面墙”的排法里。", rCh: "红色花砖：第{n}章", rVs: "蓝色花砖：第{n}节",
   savePic: "保存图片", savePrint: "打印花砖", sendSet: "用 WhatsApp 发送", order: "这组用到的花砖（{n}块）", orderHint: "点一块花砖，看它的意思，也可以打印。", moreT: "按花砖找更多经文", moreMore: "还有{n}块花砖",
   waPick: "在打开的列表里选 WhatsApp。", waCopied: "经文也已经复制。如果图片下面没有经文，就在那里粘贴。", waMissing: "如果图片没有出现，就单独发送图片。", waAlone: "只发送图片", waAgain: "图片准备好了，请再按一次绿色按钮。", waSaved: "图片已保存在这个设备上。WhatsApp 会带着经文打开，请在那里附上图片。", waFail: "图片发送不了。请先按“保存图片”，再到 WhatsApp 里附上。", merged: "和合本把这几节合在一起，所以一起显示。", src: "和合本", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
-  pickDoor: "门框图", pickTiles: "只要花砖", pickPdf: "打印用（PDF）", pickSvg: "花砖厂用（SVG）", shareSave: "保存或分享", sharePrint: "打印或保存", shareFail: "列表没有打开，请再按一次按钮。", picIos: "点按钮，再选“存储图像”。", pdfWait: "一张 A4 纸，可以直接打印。", pdfHint: "一张 A4 纸，可以直接打印。每块花砖印出来是 {mm} × {mm} 毫米。", pdfIos: "点按钮，再选“打印”或“存储到文件”。", pdfNote: "用 A4 纸按 100% 打印，每块花砖 {mm} × {mm} 毫米", svgIos: "这是给花砖厂用的线条图，iPhone 打不开。文件里每块花砖宽{mm}毫米。点按钮，再发送给厂家，或选“存储到文件”。", oneTile: "经文花砖", srcShort: "和合本",
+  pickDoor: "门框图", pickTiles: "只要花砖", pickPdf: "打印用（PDF）", pickMaker: "花砖厂用（PDF）", pickSvg: "线条图（SVG）", shareSave: "保存或分享", sharePrint: "打印或保存", shareFail: "列表没有打开，请再按一次按钮。", picIos: "点按钮，再选“存储图像”。", pdfWait: "一张 A4 纸，可以直接打印。", pdfHint: "一张 A4 纸，可以直接打印。每块花砖印出来是 {mm} × {mm} 毫米。", pdfIos: "点按钮，再选“打印”或“存储到文件”。", pdfNote: "用 A4 纸按 100% 打印，每块花砖 {mm} × {mm} 毫米", svgIos: "这是给花砖厂用的线条图，iPhone 打不开。文件里每块花砖宽{mm}毫米。点按钮，再发送给厂家，或选“存储到文件”。", oneTile: "经文花砖", srcShort: "和合本",
   hopeC: "盼望的经文", again: "再试一次", psName: "素绿花砖", inTiles: "{r}的花砖", waWait: "经文还在载入，会和图片一起发送。", waNoWords: "经文载入不了，所以只发送花砖和经文出处。", doorNo: "这里画不了门框，所以只有花砖。", doorNoText: "经文载入不了，所以只有花砖，没有门框。",
   saveTitle: "保存", saveHint: "长按图片就能保存，也可以按下面的按钮。", save: "保存文件", shareFile: "分享", saved: "已保存。", saveFail: "这个浏览器保存不了文件，请长按图片保存。", making: "正在画……",
   printHint: "这是线条图文件（SVG），印多大都清楚，印花砖的厂家可以直接打开。文件里每块花砖宽{mm}毫米。",
@@ -576,7 +577,7 @@ ms: {
   reads: "Cara membaca set ini", rBook: "Jubin emas: {d} ialah kitab {n}, {name}", rPic: "Jubin di antaranya ialah lambang {name}: {m}", rVal: "Inti ayat: {v}. {d}.", rWear: "Pakaian Peranakan, bukan sebahagian daripada nombor: {w}", noVal: "Nombor mengisi kesembilan-sembilan tempat di sini, jadi jubin nilai hanya muncul dalam susunan Dinding.", rCh: "Jubin merah: bab {n}", rVs: "Jubin biru: ayat {n}",
   savePic: "Simpan gambar", savePrint: "Cetak jubin", sendSet: "Hantar di WhatsApp", order: "Jubin dalam set ini ({n})", orderHint: "Ketik satu jubin untuk mengenalnya atau mencetaknya.", moreT: "Cari ayat ikut jubin", moreMore: "{n} jubin lagi",
   waPick: "Pilih WhatsApp dalam senarai yang dibuka.", waCopied: "Ayat ini turut disalin. Jika ayat tiada di bawah gambar, tampalkannya di situ.", waMissing: "Jika gambar tiada, hantar gambar sahaja.", waAlone: "Hantar gambar sahaja", waAgain: "Gambar sudah siap. Ketik butang hijau sekali lagi.", waSaved: "Gambar disimpan pada peranti ini. WhatsApp dibuka dengan ayat ini: lampirkan gambar di situ.", waFail: "Gambar tidak dapat dihantar. Guna Simpan gambar, kemudian lampirkannya dalam WhatsApp.", merged: "Versi Cina menggabungkan ayat-ayat ini, jadi semuanya ditunjukkan bersama.", src: "Bahasa Inggeris: King James Version. Ayat ini belum ada di sini dalam bahasa Melayu (AVB), jadi sila baca ayat ini dalam Alkitab anda.", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
-  pickDoor: "Bingkai pintu", pickTiles: "Jubin sahaja", pickPdf: "Cetak (PDF)", pickSvg: "Pencetak jubin (SVG)", shareSave: "Simpan atau kongsi", sharePrint: "Cetak atau simpan", shareFail: "Senarai tidak dibuka. Sila ketik butang sekali lagi.", picIos: "Ketik butang, kemudian pilih Simpan Imej.", pdfWait: "Sehelai A4, sedia untuk dicetak.", pdfHint: "Sehelai A4, sedia untuk dicetak. Setiap jubin berukuran {mm} × {mm} mm.", pdfIos: "Ketik butang, kemudian pilih Print atau Save to Files.", pdfNote: "Setiap jubin {mm} × {mm} mm pada kertas A4, dicetak pada 100%", svgIos: "Lukisan garis untuk pencetak jubin, {mm} mm setiap jubin. iPhone tidak dapat memaparkannya. Ketik butang, kemudian hantar atau pilih Save to Files.", oneTile: "Jubin Ayat", srcShort: "King James Version (bahasa Inggeris)",
+  pickDoor: "Bingkai pintu", pickTiles: "Jubin sahaja", pickPdf: "Cetak (PDF)", pickMaker: "Pembuat jubin (PDF)", pickSvg: "Lukisan (SVG)", shareSave: "Simpan atau kongsi", sharePrint: "Cetak atau simpan", shareFail: "Senarai tidak dibuka. Sila ketik butang sekali lagi.", picIos: "Ketik butang, kemudian pilih Simpan Imej.", pdfWait: "Sehelai A4, sedia untuk dicetak.", pdfHint: "Sehelai A4, sedia untuk dicetak. Setiap jubin berukuran {mm} × {mm} mm.", pdfIos: "Ketik butang, kemudian pilih Print atau Save to Files.", pdfNote: "Setiap jubin {mm} × {mm} mm pada kertas A4, dicetak pada 100%", svgIos: "Lukisan garis untuk pencetak jubin, {mm} mm setiap jubin. iPhone tidak dapat memaparkannya. Ketik butang, kemudian hantar atau pilih Save to Files.", oneTile: "Jubin Ayat", srcShort: "King James Version (bahasa Inggeris)",
   hopeC: "Ayat pengharapan", again: "Cuba lagi", psName: "Jubin hijau kosong", inTiles: "{r} dalam jubin", waWait: "Teks ayat masih dimuatkan. Ia akan dihantar bersama gambar.", waNoWords: "Teks ayat tidak dapat dimuatkan, jadi hanya jubin dan rujukannya dihantar.", doorNo: "Bingkai pintu tidak dapat dilukis di sini, jadi hanya jubin dipaparkan.", doorNoText: "Teks ayat tidak dapat dimuatkan, jadi hanya jubin dipaparkan tanpa bingkai pintu.",
   saveTitle: "Simpan", saveHint: "Tekan lama pada gambar untuk menyimpannya, atau guna butang di bawah.", save: "Simpan", shareFile: "Kongsi", saved: "Disimpan.", saveFail: "Pelayar ini tidak dapat menyimpannya. Tekan lama pada gambar.", making: "Sedang melukis…",
   printHint: "Ini lukisan garis (SVG). Ia kekal tajam pada semua saiz, dan pencetak jubin boleh membukanya. Dalam lukisan ini setiap jubin selebar {mm} mm.",
@@ -628,6 +629,7 @@ en: {
   words: "Words of the verse", wordsNone: "No word tile fits this verse, and that is normal. The number tiles still give the book, chapter and verse.", wordsFail: "The word tiles could not load. The app asks for them again at the next verse.", wordsHard: "No word tile is laid on this verse. Tap one below to add it.", wordsHint: "Tap to add or take away.", wordsMax: "Six is the most. Take one away first.",
   rWord: "Jade green tiles: what the verse speaks of, in its order: {w}. They picture the verse and are not part of the number.", rProm: "A promise of God: {v}. {d}",
   whyProm: "This verse holds a promise of God.", whySpirit: "This verse speaks of the Holy Spirit.", spiritD: "A white dove, because the Spirit of God came down like a dove, Matthew 3:16", says: "Your verse in tiles: gold is the book, red the chapter, blue the verse.", swipe: "Tap a tile to know it. Swipe left or right for another verse.", onePet: ["An empty ring is 0.", "1 petal, the number 1.", "{n} petals, the number {n}."], oneC: "Red tiles: {d} is chapter {n}", oneE: "Blue tiles: {d} is verse {n}", oneMorse: "The beads and bars on each side say {n} in Morse code.", oneBook: "The sign of this book: {m}", oneWord: "The verse speaks of it:", prevV: "Verse before", nextV: "Next verse", promFind: "Find a promise of God", promPick: "What do you need to hear today? Tap a promise.", promBack: "Show all {n} promises", tileT: "Verses with this tile", findAll: "See every verse with this tile", findPrint: "Print or save this tile", findBack: "Back to the verses of this tile", findTap: "Tap a tile to see every verse that has it.", findOne: "1 verse", findMany: "{n} verses", findIn: "{v} in 1 book", findIns: "{v} in {b} books", findD: "Every verse where the King James Version has a word of this tile. The word is marked.", findV: "The verses this tile fits, by their meaning and by the words of the King James Version.", findH: "The verses this tile fits, chosen by their meaning.", findQ: "The verses that hold this promise.", findNo: "The Bible text is needed for this list, and it could not load.",
+  mkSize: "Size of a tile", mkHint: "For a tile maker: every design on a page of its own, {mm} × {mm} mm in real size, with {cut} mm more on each side to cut off. The first page shows the wall and how many of each.", mkIos: "Tap the button, then send it or choose Save to Files.", mkFor: "Verse Tiles: for the tile maker", mkSum: "{n} tiles, {d} designs", mkTile: "A finished tile: {mm} × {mm} mm", mkCut: "Each tile page: {all} × {all} mm, so cut {cut} mm off every side. Print at 100%.", mkWall: "The wall, edge to edge: {w} × {h} mm, without joints", mkTest: "Colours can change in the kiln. Fire one test tile first.", mkPage: "page {n}",
   seekT: "Find a verse by its words", seekL: "Type the words you remember.", seekIn: "All {n} verses of the King James Version are searched.", seekAvb: "From the {n} AVB verses in this app.", seekMost: "No verse has all these words. These come closest.", seekNo: "No verse found. Try fewer words, or another word.", seekMore: "Show more verses",
   greatT: "The great days of the Gospel", greatPick: "From the birth of Jesus to his return, in the order of the Gospel. Tap a day.", greatBack: "Show all the great days",
   gd: { christmas: ["Christmas", "Jesus Christ is born in Bethlehem."], baptism: ["The baptism of Jesus", "The Spirit comes down like a dove, and the Father speaks from heaven."], palms: ["Palm Sunday", "Jesus rides into Jerusalem as King, and the people lay branches and garments in his way."], supper: ["The Lord’s Supper", "On the night he was betrayed, Jesus gives his disciples the bread and the cup, to remember him."], friday: ["Good Friday", "Jesus dies on the cross for our sins."], easter: ["Easter", "On the third day Jesus rises from the dead."], ascension: ["The Ascension", "Forty days after he rose, Jesus is taken up into heaven."], pentecost: ["Pentecost", "The Holy Spirit comes upon the disciples in Jerusalem."], again: ["Christ’s return", "Jesus will come again, as he promised."] }, promWho: "To whom: {w}",
@@ -646,6 +648,7 @@ zh: {
   words: "经文里的字", wordsNone: "这一节没有适合的字砖，这很正常。数字砖仍然写明是哪一卷、哪一章、哪一节。", wordsFail: "字砖载入不了。到下一节经文时，软件会再试一次。", wordsHard: "这一节没有放字砖。点下面的字砖，就能加上。", wordsHint: "点一下加上或拿掉。", wordsMax: "最多六块。请先拿掉一块。",
   rWord: "玉绿色花砖：经文说到的事物，按经文的次序：{w}。它们只画出经文的内容，不算在数字里。", rProm: "神的应许：{v}。{d}",
   whyProm: "这节经文里有神的应许。", whySpirit: "这节经文说到圣灵。", spiritD: "白色的鸽子，因为神的灵仿佛鸽子降下（马太福音3:16）", says: "您的经文变成花砖：金色是书卷，红色是章，蓝色是节。", swipe: "点一块花砖，看它的意思。左右滑动，换一节经文。", onePet: ["空圆圈，数字0。", "1片花瓣，数字1。", "{n}片花瓣，数字{n}。"], oneC: "红色花砖：{d}，第{n}章", oneE: "蓝色花砖：{d}，第{n}节", oneMorse: "每边的珠子和短条，是{n}的摩尔斯电码。", oneBook: "这卷书的记号：{m}", oneWord: "经文说到它：", prevV: "上一节", nextV: "下一节", promFind: "找一个神的应许", promPick: "今天您需要听见什么？点一个应许。", promBack: "再看全部{n}个应许", tileT: "有这块花砖的经文", findAll: "看有这块花砖的所有经文", findPrint: "打印或保存这块花砖", findBack: "返回这块花砖的经文", findTap: "点一块花砖，看有它的所有经文。", findOne: "1节经文", findMany: "{n}节经文", findIn: "1卷书里有{v}", findIns: "{b}卷书里有{v}", findD: "英文钦定本里用到这个字的每一节。中文里有这个字就标出，译法不同的不标。", findV: "适合这块花砖的经文，按意思和英文钦定本的用词选出。", findH: "适合这块花砖的经文，按意思选出。", findQ: "有这个应许的经文。", findNo: "这份清单需要圣经经文，但是经文载入不了。",
+  mkSize: "花砖的大小", mkHint: "给花砖厂：每种花砖各一页，实际大小 {mm} × {mm} 毫米，每边多{cut}毫米，用来裁切。第一页有整面墙的图，和每种要几块。", mkIos: "点按钮，再发送，或选“存储到文件”。", mkFor: "经文花砖：给花砖厂", mkSum: "共{n}块，{d}种", mkTile: "成品每块：{mm} × {mm} 毫米", mkCut: "每页：{all} × {all} 毫米，每边裁去{cut}毫米。按100%打印。", mkWall: "整面墙，一块贴一块：{w} × {h} 毫米，不含砖缝", mkTest: "烧制后颜色可能不同，请先试烧一块。", mkPage: "第{n}页",
   seekT: "用几个字找经文", seekL: "输入您记得的字。", seekIn: "在和合本的{n}节经文里找。", seekAvb: "只在本软件的{n}节 AVB 经文里找。", seekMost: "没有一节有全部这些字。下面的最接近。", seekNo: "没有找到。少输入几个字，或换一个字试试。", seekMore: "再看更多经文",
   greatT: "福音里的大日子", greatPick: "从耶稣降生到他再来，照福音的次序。点一个日子。", greatBack: "再看所有的大日子",
   gd: { christmas: ["圣诞节", "耶稣基督降生在伯利恒。"], baptism: ["耶稣受洗", "圣灵仿佛鸽子降下，天父从天上说话。"], palms: ["棕枝主日", "耶稣骑驴进耶路撒冷，百姓把衣服和树枝铺在路上，迎接他们的王。"], supper: ["圣餐", "耶稣被卖的那一夜，把饼和杯给门徒，叫他们记念他。"], friday: ["受难日", "耶稣为我们的罪死在十字架上。"], easter: ["复活节", "第三天，耶稣从死里复活。"], ascension: ["耶稣升天", "耶稣复活后四十天，被接到天上。"], pentecost: ["五旬节", "圣灵在耶路撒冷降临在门徒身上。"], again: ["基督再来", "耶稣必照他的应许再来。"] }, promWho: "给谁的应许：{w}",
@@ -664,6 +667,7 @@ ms: {
   words: "Perkataan dalam ayat", wordsNone: "Tiada jubin perkataan yang sesuai dengan ayat ini, dan itu biasa. Jubin nombor tetap menunjukkan kitab, bab dan ayatnya.", wordsFail: "Jubin perkataan tidak dapat dimuatkan. Aplikasi akan mencuba lagi pada ayat seterusnya.", wordsHard: "Tiada jubin perkataan diletakkan pada ayat ini. Ketik satu di bawah untuk menambahnya.", wordsHint: "Ketik untuk menambah atau membuang.", wordsMax: "Paling banyak enam. Buang satu dahulu.",
   rWord: "Jubin hijau jed: perkara yang disebut ayat ini, mengikut susunannya: {w}. Ia menggambarkan ayat dan bukan sebahagian daripada nombor.", rProm: "Janji Tuhan: {v}. {d}",
   whyProm: "Ayat ini mengandungi janji Tuhan.", whySpirit: "Ayat ini menyebut tentang Roh Kudus.", spiritD: "Burung merpati putih, kerana Roh Tuhan turun seperti burung merpati, Matius 3:16", says: "Ayat anda dalam jubin: emas kitab, merah bab, biru ayat.", swipe: "Ketik satu jubin untuk mengenalnya. Leret ke kiri atau ke kanan untuk ayat lain.", onePet: ["Gelang kosong, nombor 0.", "1 kelopak, nombor 1.", "{n} kelopak, nombor {n}."], oneC: "Jubin merah: {d} ialah bab {n}", oneE: "Jubin biru: {d} ialah ayat {n}", oneMorse: "Manik dan palang di setiap sisi menyebut {n} dalam kod Morse.", oneBook: "Lambang kitab ini: {m}", oneWord: "Ayat ini menyebutnya:", prevV: "Ayat sebelumnya", nextV: "Ayat seterusnya", promFind: "Cari janji Tuhan", promPick: "Apa yang anda perlu dengar hari ini? Ketik satu janji.", promBack: "Lihat kesemua {n} janji", tileT: "Ayat dengan jubin ini", findAll: "Lihat semua ayat dengan jubin ini", findPrint: "Cetak atau simpan jubin ini", findBack: "Kembali ke ayat jubin ini", findTap: "Ketik satu jubin untuk melihat semua ayatnya.", findOne: "1 ayat", findMany: "{n} ayat", findIn: "{v} dalam 1 kitab", findIns: "{v} dalam {b} kitab", findD: "Setiap ayat yang ada perkataan jubin ini dalam King James Version, Alkitab bahasa Inggeris. Perkataan itu ditandakan; ayat bahasa Melayu mungkin memakai perkataan lain.", findV: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya dan perkataan King James Version, Alkitab bahasa Inggeris.", findH: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya.", findQ: "Ayat yang mengandungi janji ini.", findNo: "Senarai ini memerlukan teks Alkitab, tetapi teks itu tidak dapat dimuatkan.",
+  mkSize: "Saiz jubin", mkHint: "Untuk pembuat jubin: setiap corak pada halamannya sendiri, saiz sebenar {mm} × {mm} mm, dengan tambahan {cut} mm di setiap sisi untuk dipotong. Halaman pertama menunjukkan dinding dan bilangan setiap jubin.", mkIos: "Ketik butang, kemudian hantar atau pilih Save to Files.", mkFor: "Jubin Ayat: untuk pembuat jubin", mkSum: "{n} jubin, {d} corak", mkTile: "Jubin siap: {mm} × {mm} mm", mkCut: "Setiap halaman jubin: {all} × {all} mm, jadi potong {cut} mm di setiap sisi. Cetak pada 100%.", mkWall: "Dinding, jubin rapat: {w} × {h} mm, tanpa ruang antara jubin", mkTest: "Warna boleh berubah selepas dibakar. Bakar satu jubin percubaan dahulu.", mkPage: "halaman {n}",
   seekT: "Cari ayat melalui perkataannya", seekL: "Taip perkataan yang anda ingat.", seekIn: "Hanya {n} ayat AVB dalam aplikasi ini dicari. Ayat lain belum ada dalam bahasa Melayu di sini.", seekAvb: "Daripada {n} ayat AVB dalam aplikasi ini.", seekMost: "Tiada ayat yang mengandungi semua perkataan ini. Yang berikut paling hampir.", seekNo: "Tiada ayat ditemui. Cuba kurangkan perkataan, atau guna perkataan lain.", seekMore: "Lihat lebih banyak ayat",
   greatT: "Hari-hari besar dalam Injil", greatPick: "Daripada kelahiran Yesus hingga kedatangan-Nya kembali, mengikut urutan Injil. Ketik satu hari.", greatBack: "Lihat semua hari besar",
   gd: { christmas: ["Krismas", "Yesus Kristus dilahirkan di Betlehem."], baptism: ["Pembaptisan Yesus", "Roh Kudus turun seperti burung merpati, dan Bapa bersabda dari syurga."], palms: ["Minggu Palma", "Yesus menunggang keldai ke Yerusalem sebagai Raja, dan orang ramai menghamparkan dahan dan pakaian di jalan."], supper: ["Perjamuan Kudus", "Pada malam Dia diserahkan, Yesus memberikan roti dan cawan kepada murid-murid-Nya, sebagai peringatan akan Dia."], friday: ["Jumaat Agung", "Yesus mati di kayu salib kerana dosa kita."], easter: ["Paskah", "Pada hari ketiga Yesus bangkit daripada kematian."], ascension: ["Kenaikan Yesus", "Empat puluh hari selepas bangkit, Yesus diangkat ke syurga."], pentecost: ["Pentakosta", "Roh Kudus turun ke atas murid-murid di Yerusalem."], again: ["Kedatangan Kristus kembali", "Yesus akan datang kembali, seperti janji-Nya."] }, promWho: "Kepada siapa: {w}",
@@ -2839,21 +2843,26 @@ function plan(across, down, max) {
 }
 function bytes(s) { var a = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; }
 function hex(s) { var o = "FEFF", i; for (i = 0; i < s.length; i++) o += ("000" + s.charCodeAt(i).toString(16)).slice(-4); return "<" + o.toUpperCase() + ">"; }
-function wrap(jpeg, w, h, wide, title) {
-  var pt = function (mm) { return (mm * 72 / 25.4).toFixed(2); }, PW = pt(wide ? LONG : SHORT), PH = pt(wide ? SHORT : LONG), parts = [], at = [], n = 0;
+/* a PDF of pictures: one page for each, at its own real size. pages: { jpeg (bytes), w, h (dots), wide, tall (mm), cut (mm to cut
+   off on every side; the page then names its finished size as TrimBox, which programs of printers read) } */
+function book(pages, title) {
+  var pt = function (mm) { return (mm * 72 / 25.4).toFixed(2); }, parts = [], at = [], n = 0, info = 3 + pages.length * 3;
   function put(x) { x = typeof x === "string" ? bytes(x) : x; parts.push(x); n += x.length; }
   function obj(s) { at.push(n); put(at.length + " 0 obj\n" + s + "\nendobj\n"); }
-  var draw = "q " + PW + " 0 0 " + PH + " 0 0 cm /P Do Q";
   put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
   obj("<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>");
-  obj("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-  obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /XObject << /P 5 0 R >> >> /Contents 4 0 R >>");
-  obj("<< /Length " + draw.length + " >>\nstream\n" + draw + "\nendstream");
-  at.push(n); put("5 0 obj\n<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n"); put(jpeg); put("\nendstream\nendobj\n");
+  obj("<< /Type /Pages /Kids [" + pages.map(function (p, i) { return 3 + i * 3 + " 0 R"; }).join(" ") + "] /Count " + pages.length + " >>");
+  pages.forEach(function (p, i) {
+    var PW = pt(p.wide), PH = pt(p.tall), k = 3 + i * 3, draw = "q " + PW + " 0 0 " + PH + " 0 0 cm /P Do Q", c = p.cut;
+    obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "]" + (c ? " /BleedBox [0 0 " + PW + " " + PH + "] /TrimBox [" + [c, c, p.wide - c, p.tall - c].map(pt).join(" ") + "]" : "") + " /Resources << /XObject << /P " + (k + 2) + " 0 R >> >> /Contents " + (k + 1) + " 0 R >>");
+    obj("<< /Length " + draw.length + " >>\nstream\n" + draw + "\nendstream");
+    at.push(n); put(k + 2 + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + p.w + " /Height " + p.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + p.jpeg.length + " >>\nstream\n"); put(p.jpeg); put("\nendstream\nendobj\n");
+  });
   obj("<< /Title " + hex(title) + " /Creator (Verse Tiles) >>");
-  var x = n; put("xref\n0 " + (at.length + 1) + "\n0000000000 65535 f \n" + at.map(function (a) { return ("000000000" + a).slice(-10) + " 00000 n \n"; }).join("") + "trailer\n<< /Size " + (at.length + 1) + " /Root 1 0 R /Info 6 0 R >>\nstartxref\n" + x + "\n%%EOF\n");
+  var x = n; put("xref\n0 " + (at.length + 1) + "\n0000000000 65535 f \n" + at.map(function (a) { return ("000000000" + a).slice(-10) + " 00000 n \n"; }).join("") + "trailer\n<< /Size " + (at.length + 1) + " /Root 1 0 R /Info " + info + " 0 R >>\nstartxref\n" + x + "\n%%EOF\n");
   return parts;
 }
+function wrap(jpeg, w, h, wide, title) { return book([{ jpeg: jpeg, w: w, h: h, wide: wide ? LONG : SHORT, tall: wide ? SHORT : LONG }], title); }
 function read(blob) { return new Promise(function (ok, no) { var f = new FileReader(); f.onload = function () { ok(new Uint8Array(f.result)); }; f.onerror = no; f.readAsArrayBuffer(blob); }); }
 function sheet(o) {
   var p = plan(o.across, o.down, o.max), px = function (mm) { return Math.round(mm * DPI / 25.4); }, W = px(p.pw), H = px(p.ph), w = px(p.w), h = px(p.h);
@@ -2872,7 +2881,46 @@ function sheet(o) {
     im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '));
   }).then(function (jpeg) { return read(jpeg).then(function (b) { return { blob: new Blob(wrap(b, W, H, p.wide, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; }); });
 }
-var PDF = { plan: plan, wrap: wrap, sheet: sheet };
+/* ---------- the file for a tile maker ----------
+   One PDF: a first page (A4) with the wall, the sizes and how many of each tile, then every design once, on a page of its own at real
+   size. The four numbers below are all there is to change: the sizes to choose from and the one chosen at first, in mm; the edge that
+   is cut off on every side; the dots an inch. The edge is the tile's own rim, mirrored outwards, so a cut a little off shows no white.
+   No tile maker has been asked yet: 150 mm, 3 mm and 300 are the usual ones for printed work, not a maker's own. */
+var MAKER = { sizes: [100, 150, 200], size: 150, cut: 3, dpi: 300 };
+function px(mm) { return Math.round(mm * MAKER.dpi / 25.4); }
+function painted(svg, w, h) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error("svg")); }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" ')); }); }
+/* o: { tiles: [{ svg, name, many }], wall (svg), across, down, mm, title, lines (words under the wall), page(n) }. One canvas serves
+   every page, and only the finished JPEG of a page is kept, so an old iPhone never holds two pages at once */
+function maker(o) {
+  var c = document.createElement("canvas"), g = c.getContext("2d"), pages = [], cut = MAKER.cut, serif = 'Georgia,"Songti SC","Noto Serif SC",serif', sans = "system-ui,-apple-system,sans-serif";
+  function size(w, h) { c.width = w; c.height = h; g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, w, h); }
+  function keep(wide, tall, edge) { return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .95); }).then(read).then(function (b) { pages.push({ jpeg: b, w: c.width, h: c.height, wide: wide, tall: tall, cut: edge }); }); }
+  function one(x) {
+    var T = px(o.mm), e = px(cut), W = T + 2 * e;
+    return painted(x.svg(), T, T).then(function (im) {
+      size(W, W); g.drawImage(im, e, e, T, T);
+      /* the rim, mirrored: left and right first, then above and below over the whole width */
+      [[0, 1], [W, -1]].forEach(function (q) { g.save(); if (q[0]) { g.translate(2 * W - 2 * e, 0); g.scale(-1, 1); g.drawImage(c, W - 2 * e, 0, e, W, W - 2 * e, 0, e, W); } else { g.translate(2 * e, 0); g.scale(-1, 1); g.drawImage(c, e, 0, e, W, e, 0, e, W); } g.restore(); });
+      [0, 1].forEach(function (q) { g.save(); if (q) { g.translate(0, 2 * W - 2 * e); g.scale(1, -1); g.drawImage(c, 0, W - 2 * e, W, e, 0, W - 2 * e, W, e); } else { g.translate(0, 2 * e); g.scale(1, -1); g.drawImage(c, 0, e, W, e, 0, e, W, e); } g.restore(); });
+      return keep(o.mm + 2 * cut, o.mm + 2 * cut, cut);
+    });
+  }
+  function text(s, x, y, mm, bold, face, room) { g.font = (bold ? "700 " : "500 ") + px(mm) + "px " + (face || sans); g.fillText(s, px(x), px(y), room ? px(room) : undefined); }
+  function first() {
+    var M = 14, W = SHORT - 2 * M, box = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(o.wall), k = Math.min(W / box[3], 104 / box[4]), w = box[3] * k, h = box[4] * k, y = 34 + h + 9;
+    size(px(SHORT), px(LONG));
+    return painted(o.wall, px(w), px(h)).then(function (im) {
+      g.drawImage(im, px((SHORT - w) / 2), px(34), px(w), px(h)); g.fillStyle = "#2B1118"; g.textBaseline = "alphabetic"; g.textAlign = "left";
+      text(o.title, M, 20, 7, true, serif, W); text(o.lines[0], M, 28, 4, false, null, W);
+      o.lines.slice(1).forEach(function (s, i) { text(s, M, y + i * 6.4, 4, !i, null, W); }); y += (o.lines.length - 1) * 6.4 + 1;
+      var col = W / 3; return o.tiles.reduce(function (job, x, i) { return job.then(function () { return painted(x.svg(), px(14), px(14)); }).then(function (im) {
+        var X = M + i % 3 * col, Y = y + Math.floor(i / 3) * 17.5; g.drawImage(im, px(X), px(Y), px(14), px(14)); text(x.many + " × " + x.name, X + 16.5, Y + 6, 3.8, true, null, col - 18); text(o.page(i + 2), X + 16.5, Y + 11.5, 3.6, false, null, col - 18);
+      }); }, Promise.resolve());
+    }).then(function () { return keep(SHORT, LONG, 0); });
+  }
+  return o.tiles.reduce(function (job, x) { return job.then(function () { return one(x); }); }, first()).then(function () { c.width = c.height = 1; return { blob: new Blob(book(pages, o.title), { type: "application/pdf" }), mm: o.mm, pages: pages.length }; });
+}
+var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, maker: maker, MAKER: MAKER };
 if (typeof module !== "undefined" && module.exports) module.exports = PDF; else root.PDF = PDF;
 })(typeof self !== "undefined" ? self : this);
 
@@ -4259,7 +4307,7 @@ function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), 
 var picks = null;
 function save(list, from, at, title) {
   picks = list; $("#savePick").hidden = list.length < 2;
-  $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
+  $("#savePick").className = list.length > 2 ? "grid3" : "grid2"; $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
   $("#saveTitle").textContent = title || (from && from.id === "savePrint" ? t.savePrint : t.saveTitle);     /* the window says what the button said */
   openD($("#saveDlg"), from);
   /* the line under the picture keeps the room of the longest one, so the window stands still while one chooses */
@@ -4272,6 +4320,7 @@ function showPick(i) {
   var o = picks[i], im = $("#saveImg"), mine = job = {}, apple = isApple();
   $$("#savePick button").forEach(function (x, k) { x.setAttribute("aria-pressed", k === i); });
   $("#saveHint").textContent = o.say(false); saveSay(o.wait && o.wait() ? t.loading : t.making, true); im.alt = o.alt; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
+  $("#saveSize").hidden = !o.sizes; if (o.sizes) $("#saveSize").innerHTML = PDF.MAKER.sizes.map(function (n) { return '<button type="button" class="b" data-mm="' + n + '" aria-pressed="' + (n === mmNow()) + '">' + n + " mm</button>"; }).join("");
   if (o.look) im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.look); im.hidden = !o.look;
   var box = /viewBox="\S+ \S+ (\S+) (\S+)"/.exec(o.look || ""); im.style.minHeight = box && box[1] > 2 * box[2] ? "0" : "";     /* one long row: no empty frame above and below it */
   o.make().then(function (r) {
@@ -4284,6 +4333,9 @@ function showPick(i) {
   }).catch(function (e) { console.warn(e); if (job === mine) saveSay(t.saveFail); });
 }
 $("#savePick").onclick = function (e) { var x = e.target.closest("[data-pick]"); if (x && picks) { showPick(+x.dataset.pick); if (picks[0].pick === "pickDoor") store.set("pic", x.dataset.pick); } };
+/* the size of a tile in the tile maker's file; the choice stays */
+function mmNow() { var n = +store.get("mm"); return PDF.MAKER.sizes.indexOf(n) < 0 ? PDF.MAKER.size : n; }
+$("#saveSize").onclick = function (e) { var x = e.target.closest("[data-mm]"); if (x && picks) { store.set("mm", x.dataset.mm); showPick(+$('#savePick [aria-pressed="true"]').dataset.pick); } };
 var host = null;                                  /* the private preview page saves through its host */
 if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { host = d; }, function () { });
 $("#saveGo").onclick = function () {
@@ -4362,11 +4414,19 @@ function picture(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg)
 /* a program for drawings goes by the size written in the file: 150 mm a tile, the joints in step */
 var MM = 150;
 function drawing(svg) { var s = svg.replace(/viewBox="(\S+) (\S+) (\S+) (\S+)"/, function (m, x, y, w, h) { return m + ' width="' + w * MM / 200 + 'mm" height="' + h * MM / 200 + 'mm"'; }); return function () { return Promise.resolve({ blob: new Blob([s], { type: "image/svg+xml" }) }); }; }
-/* a page to print, and the line drawing for a tile printer. Both show the tiles themselves, as large as the window allows (keep: not
+/* a page to print, the file for a tile maker, and the line drawing. All show the tiles themselves, as large as the window allows (keep: not
    the page with its white margins); the line under the picture says the paper and the size */
-function prints(svg, across, down, name, title, alt) {
+/* the file for a tile maker (PDF.maker in src/pdf.js): every design of the set once, in the order of the wall, and how many of each */
+function forMaker(svg, ids, across, down, title) {
+  var many = {}, list = [], mm = mmNow(), cut = PDF.MAKER.cut, all = mm + 2 * cut; ids.forEach(function (id) { if (!many[id]) list.push(id); many[id] = (many[id] || 0) + 1; });
+  return PDF.maker({ wall: svg, across: across, down: down, mm: mm, title: title, page: function (n) { return fill(t.mkPage, { n: n }); },
+    tiles: list.map(function (id) { return { name: tileName(id), many: many[id], svg: function () { return finest(function () { return VT.tileSVG(id); }); } }; }),
+    lines: [t.mkFor, fill(t.mkSum, { n: ids.length, d: list.length }), fill(t.mkTile, { mm: mm }), fill(t.mkCut, { all: all, cut: cut })].concat(ids.length > 1 ? fill(t.mkWall, { w: across * mm, h: down * mm }) : [], t.mkTest) });
+}
+function prints(svg, across, down, name, title, alt, ids) {
   return [{ pick: "pickPdf", alt: alt, name: name, ext: ".pdf", look: svg, keep: true, print: true, say: function (apple, r) { return r ? fill(t.pdfHint, { mm: r.mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : "") : t.pdfWait; },
       make: function () { return PDF.sheet({ svg: svg, across: across, down: down, name: title, note: function (mm) { return [title, fill(t.pdfNote, { mm: mm })]; } }); } },
+    { pick: "pickMaker", alt: alt, name: name + "-tile-maker", ext: ".pdf", look: svg, keep: true, sizes: true, say: function (apple, r) { return fill(t.mkHint, { mm: mmNow(), cut: PDF.MAKER.cut }) + (apple && r ? (lang === "zh" ? "" : " ") + t.mkIos : ""); }, make: function () { return forMaker(svg, ids, across, down, title); } },
     { pick: "pickSvg", alt: alt, name: name, ext: ".svg", look: svg, say: function (apple) { return fill(t[apple ? "svgIos" : "printHint"], { mm: MM }); }, make: drawing(svg) }];
 }
 $("#savePic").onclick = function () {
@@ -4374,10 +4434,10 @@ $("#savePic").onclick = function () {
   save([{ pick: "pickDoor", alt: fill(t.inTiles, { r: held(S.b, S.c, S.v, verseText(S.b, S.c, S.v)) }), wait: late, name: name, ext: ".jpg", say: said("saveHint", "picIos"), make: function () { return (late() ? Promise.all(need().map(load)) : Promise.resolve()).then(sendPicture).then(function (x) { return { blob: x.file, warn: x.bare }; }); } },
     { pick: "pickTiles", alt: alt, name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, store.get("pic") === "1" ? 1 : 0);
 };
-$("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) })), this); };
+$("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) }), [].concat.apply([], r)), this); };
 $("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) knowTile(x.dataset.tile, x); };
 /* one tile: to print and to save */
-function oneTile(id, from) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id)), from, 0, tileName(id)); }
+function oneTile(id, from) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id), [id]), from, 0, tileName(id)); }
 $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pick: "", alt: t.keyTitle, name: "verse-tiles-key-" + (lang || "en"), ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, 1800) }], this); };
 
 /* the address of a tile's verses, such as #tile-d-water */
