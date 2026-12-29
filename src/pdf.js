@@ -51,7 +51,7 @@ function sheet(o) {
         var c = document.createElement("canvas"); c.width = W; c.height = H; var g = c.getContext("2d");
         g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H); g.drawImage(im, px(p.x), px(p.y), w, h);
         var lines = o.note(p.mm), size = px(5); g.fillStyle = "#2B1118"; g.textAlign = "center"; g.textBaseline = "alphabetic";
-        lines.forEach(function (s, i) { g.font = (i ? "500 " : "700 ") + (i ? px(3.8) : size) + "px " + (i ? "system-ui,-apple-system,sans-serif" : 'Georgia,"Songti SC","Noto Serif SC",serif'); g.fillText(s, W / 2, px(p.y + p.h + 9 + i * 6.5), W - 2 * px(EDGE)); });
+        lines.forEach(function (s, i) { g.font = (i ? "500 " : "700 ") + (i ? px(3.8) : size) + "px " + (i ? "system-ui,-apple-system,sans-serif" : TITLES); g.fillText(s, W / 2, px(p.y + p.h + 9 + i * 6.5), W - 2 * px(EDGE)); });
         c.toBlob(function (b) { c.width = c.height = 1; b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .93);
       } catch (e) { no(e); }
     };
@@ -77,7 +77,7 @@ function written(list) {
     var y = 16;
     all.forEach(function (x) {
       var mm = (x.big ? 8 : x.head ? 5.6 : x.small ? 4.2 : 4.9) * k, line = "", out = [];
-      g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? 'Georgia,"Songti SC","Noto Serif SC",serif' : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
+      g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? TITLES : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
       pieces(x.s).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
       if (line) out.push(line); y += (x.big ? 2 : x.head ? 3.4 : x.gap ? 4 : 1) * k;
       out.forEach(function (s) { y += mm * 1.38; if (paint) g.fillText(s, dot(M), dot(y)); });
@@ -100,7 +100,7 @@ function painted(svg, w, h) { return new Promise(function (ok, no) { var im = ne
    every page, and only the finished JPEG of a page is kept, so an old iPhone never holds two pages at once */
 var turn = 0;     /* another size chosen meanwhile: the file that was being made stops at its next page */
 function maker(o) {
-  var mine = ++turn, c = document.createElement("canvas"), g = c.getContext("2d"), pages = [], cut = MAKER.cut, serif = 'Georgia,"Songti SC","Noto Serif SC",serif', sans = "system-ui,-apple-system,sans-serif";
+  var mine = ++turn, c = document.createElement("canvas"), g = c.getContext("2d"), pages = [], cut = MAKER.cut, serif = TITLES, sans = "system-ui,-apple-system,sans-serif";
   function size(w, h) { c.width = w; c.height = h; g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, w, h); }
   function keep(wide, tall, edge) { return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .95); }).then(read).then(function (b) { pages.push({ jpeg: b, w: c.width, h: c.height, wide: wide, tall: tall, cut: edge }); }); }
   function one(x) {
@@ -128,6 +128,8 @@ function maker(o) {
   }
   return o.tiles.reduce(function (job, x) { return job.then(function () { if (mine !== turn) { c.width = c.height = 1; throw new Error("another file is wanted"); } return one(x); }); }, first()).then(function () { c.width = c.height = 1; return { blob: new Blob(book(pages, o.title), { type: "application/pdf" }), mm: o.mm, pages: pages.length }; });
 }
+/* the face of the titles, with its own figures (src/template.html); a canvas needs it to be there before it writes */
+var TITLES = 'Figures,Georgia,"Songti SC","Noto Serif SC",serif'; try { document.fonts.load("700 20px Figures", "0123456789"); } catch (e) { }
 var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, written: written, maker: maker, MAKER: MAKER };
 if (typeof module !== "undefined" && module.exports) module.exports = PDF; else root.PDF = PDF;
 })(typeof self !== "undefined" ? self : this);

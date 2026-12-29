@@ -36,15 +36,17 @@ function load(id) {
     .then(function () { clearTimeout(clock); busy[id] = null; });
 }
 /* the Bible that is shown, and the King James text, which chooses the word tiles in every language */
-function need() { return lang === "zh" ? ["cuv", "kjv"] : ["kjv"]; }
+function need() { return lang === "zh" || HAN ? ["cuv", "kjv"] : ["kjv"]; }
+var HAN = false;     /* Chinese words were typed in the search, whatever language the app is in: then the Chinese text is needed too */
 /* a text that did not come is asked for again: at the next verse or screen, when the phone is online again, or by the button */
 function retry() { if (!need().some(function (id) { return failed[id]; })) return false; ensureText(); return true; }
 function retryNow() { if (retry()) drawTexts(); }
 /* Chinese: "<" means the words sit in the verse before, ">" in the verse after */
-function verseText(b, c, v) {
-  var avb = lang === "ms" && AVB[[b, c, v].join("-")];
-  if (avb) return { state: "ok", text: avb, merged: false, avb: true };
-  var id = lang === "zh" ? "cuv" : "kjv", a = TEXT[id];
+function verseText(b, c, v) { return lang === "ms" && AVB[[b, c, v].join("-")] ? textIn("avb", b, c, v) : textIn(lang === "zh" ? "cuv" : "kjv", b, c, v); }
+/* the words of one Bible, whatever language the app is in: kjv, cuv or avb (only where the app has the verse) */
+function textIn(id, b, c, v) {
+  if (id === "avb") return { state: "ok", text: AVB[[b, c, v].join("-")], merged: false, avb: true };
+  var a = TEXT[id];
   if (!a) return { state: failed[id] ? "failed" : "loading" };
   var i = index(b, c, v), from, to;
   if (a[i] === ">") i++;
@@ -338,43 +340,83 @@ function promShow() {
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
-/* a verse from the words someone remembers (src/seek.js). SEEN is what is on the screen: the verses in their order, how many are
-   written, and the marks. It looks again when the words, the language or the text change, and a moment after the last letter */
+/* a verse from the words someone remembers (src/seek.js), typed in any of the three languages, whatever language the app is in: Chinese
+   signs are looked for in the Chinese text, Latin letters in the English and in the Malay, and each verse stands in the Bible it was
+   found in. SEEN is what is on the screen: parts, each { by: the texts a verse is shown in, list, n: how many are written, spots }.
+   It looks again when the words, the language or the text change, and a moment after the last letter */
 var SEEN = null, AVBAT = Object.keys(AVB).map(function (k) { return k.split("-").map(Number); }).sort(function (a, b) { return index(a[0], a[1], a[2]) - index(b[0], b[1], b[2]); }), KNOWN = {}, seekClock;
 Object.keys(READY).forEach(function (k) { READY[k].forEach(function (r) { KNOWN[index(r[0], r[1], r[2])] = 1; }); }); AVBAT.forEach(function (r) { KNOWN[index(r[0], r[1], r[2])] = 1; });
+var AVBTEXT = AVBAT.map(function (r) { return AVB[r.join("-")]; }), FILE = { en: "kjv", zh: "cuv", ms: "avb" }, SHORT = { kjv: "KJV", cuv: "CUV", avb: "AVB" };
 function lineAt(i) { for (var b = 1; b < 66 && START[b][0] <= i; ) b++; var p = place(b, i); return [b, p[0], p[1]]; }
-/* someone may type the reference itself: John 3:16, 约翰福音3:16 */
+/* someone may type the reference itself, with the book's name in any of the languages: John 3:16, 约翰福音3:16, Yohanes 3:16 -> [b, c, v, language] */
 function named(q) {
-  var m = /^(.*?[^\d\s:.])[\s第]*(\d+)(?:[\s:.：章篇第]+(\d+))?[\s节章篇]*$/.exec(q.trim()), k, b, c, v; if (!m) return null;
-  k = m[1].toLowerCase().replace(/[\s.]/g, "").replace(/^psalm$/, "psalms"); if (k.length < 2) return null;
-  [names, BOOKS.en].some(function (list) { b = list.map(function (n) { return n.toLowerCase().replace(/\s/g, ""); }); b = b.indexOf(k) + 1 || b.findIndex(function (n) { return n.indexOf(k) === 0; }) + 1; return b; });
+  var m = /^(.*?[^\d\s:.])[\s第]*(\d+)(?:[\s:.：章篇第]+(\d+))?[\s节章篇]*$/.exec(q.trim()), k, b = 0, l, c, v; if (!m) return null;
+  k = m[1].toLowerCase().replace(/[\s.-]/g, "").replace(/^psalm$/, "psalms"); if (k.length < 2) return null;
+  var all = [lang || "en", "en", "ms", "zh"], at = function (x, whole) { return BOOKS[x].findIndex(function (n) { n = n.toLowerCase().replace(/[\s-]/g, ""); return whole ? n === k : n.indexOf(k) === 0; }) + 1; };
+  [true, false].some(function (whole) { return all.some(function (x) { b = at(x, whole); l = x; return b; }); });
   if (b && COUNTS[b - 1].length === 1 && !m[3]) { c = 1; v = +m[2]; } else { c = +m[2]; v = +(m[3] || 1); }
-  return b && valid(b, c, v) ? [b, c, v] : null;
+  return b && valid(b, c, v) ? [b, c, v, l] : null;
 }
-function seekRow(r) {
-  var x = verseText(r[0], r[1], r[2]), out = "", from = 0; if (x.state !== "ok") return "";
-  SEEN.spots(x.text).forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
-  return '<button type="button" data-verse="' + r.join("-") + '"><b>' + esc(held(r[0], r[1], r[2], x)) + '</b><span lang="' + vLang(x) + '">' + out + esc(x.text.slice(from)) + "</span></button>";
+/* one verse found: its place, the Bible it stands in, and its words with the marks; twice or three times where the words came from more than one text */
+function seekRow(p, r) {
+  var h = p.by.map(function (l) {
+    var id = FILE[l]; if (id === "avb" && !AVB[r.join("-")]) return "";
+    var x = textIn(id, r[0], r[1], r[2]), out = "", from = 0, spots; if (x.state !== "ok") return ""; spots = p.spots(x.text, l); if (p.by.length > 1 && !spots.length) return "";
+    spots.forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
+    return "<b>" + esc(held(r[0], r[1], r[2], x)) + " · " + (l === "zh" && lang === "zh" ? "和合本" : SHORT[id]) + '</b><span lang="' + (l === "zh" ? "zh-Hans" : l) + '">' + out + esc(x.text.slice(from)) + "</span>";
+  }).join("");
+  return h && '<button type="button" data-verse="' + r.join("-") + '">' + h + "</button>";
+}
+function seekPart(p, i) {
+  return (p.head ? '<div class="lab">' + esc(p.head) + "</div>" : "") + p.list.slice(0, p.n).map(function (r) { return seekRow(p, r); }).join("") + seekMore(p, i) + (p.by.indexOf("ms") >= 0 && p.list.length ? "<p>" + esc(t.srcAvb) + "</p>" : "");
+}
+function seekMore(p, i) { return p.list.length > p.n ? '<button type="button" class="go" data-more="' + i + '">' + esc(t.seekMore) + "</button>" : ""; }
+function many(n) { return n === 1 ? t.findOne : fill(t.findMany, { n: much(n) }); }
+/* the parts for these words, and what to say of them; null: too little was typed */
+function seekFor(q) {
+  var han = /[㐀-鿿]/.test(q), latin = /[a-z]/i.test(q), first = function (i) { return KNOWN[i]; }, sp = lang === "zh" ? "" : " ", X = {}, on, cross, best;
+  function look(l) { var x = l === "ms" ? SEEK.find(l, q, AVBTEXT, function () { return true; }) : SEEK.find(l, q, TEXT[FILE[l]], first); return x && { by: [l], list: x.list.map(l === "ms" ? function (i) { return AVBAT[i]; } : lineAt), n: 20, spots: x.spots, most: x.most, best: x.best, share: x.list.length / (l === "ms" ? AVBAT.length : 31102) }; }
+  function told(p) { return t.seekBy[p.by[0]] + many(p.list.length) + (p.by[0] === "ms" ? (lang === "zh" ? "。" : ". ") + fill(t.seekAvb, { n: AVBAT.length }) : ""); }
+  function mixed() {
+    var ms = new Array(31102), zh = TEXT.cuv; AVBAT.forEach(function (r, i) { ms[index(r[0], r[1], r[2])] = AVBTEXT[i]; }); for (var i = 0; i < 31102; i++) if (!ms[i]) ms[i] = "";
+    var x = SEEK.cross(q, TEXT.kjv, zh, ms, first); return x.list.length ? { by: [lang].concat(["zh", "en", "ms"].filter(function (l) { return l !== lang; })), list: x.list.map(lineAt), n: 20, spots: x.spots } : null;
+  }
+  (han ? ["zh"] : []).concat(latin ? ["en", "ms"] : []).forEach(function (l) { X[l] = look(l); });
+  if (!Object.keys(X).some(function (l) { return X[l]; })) return null;
+  if (han && latin) { cross = mixed(); if (cross) return { says: fill(t.seekMix, { n: many(cross.list.length) }), parts: [cross] }; }
+  on = Object.keys(X).map(function (l) { return X[l]; }).filter(function (p) { return p && p.list.length && !p.most; });
+  /* a language that has only longer words beginning so gives way to one that has the word itself: dia is Malay, and not the diadem */
+  best = Math.min.apply(null, on.map(function (p) { return p.best; })); if (!han && on.length > 1 && best < 3) on = on.filter(function (p) { return p.best < 3; });
+  on.sort(function (a, b) { return (b.by[0] === lang) - (a.by[0] === lang) || b.share - a.share; });
+  if (on.length > 1) { on.forEach(function (p) { p.n = 10; p.head = told(p); }); return { says: han ? t.seekMost : t.seekTwo, parts: on }; }
+  if (on.length) return { says: (han && latin ? t.seekMost + sp : "") + told(on[0]), parts: on };
+  if (!han && (cross = mixed())) return { says: fill(t.seekMix, { n: many(cross.list.length) }), parts: [cross] };
+  on = Object.keys(X).map(function (l) { return X[l]; }).filter(function (p) { return p && p.list.length; }).sort(function (a, b) { return (b.by[0] === lang) - (a.by[0] === lang); }).slice(0, 1);
+  return on.length ? { says: t.seekMost, parts: on } : { says: "", parts: [] };
 }
 function seekShow() {
   if (!$("#seek").open) return;
-  var q = $("#seekIn").value, id = lang === "zh" ? "cuv" : "kjv", says = fill(t.seekIn, { n: much(lang === "ms" ? AVBAT.length : 31102) }), r = named(q), x, h = "";
-  SEEN = null;
-  if (r) SEEN = { list: [r], n: 20, spots: function () { return []; } };
-  else if (lang !== "ms" && !TEXT[id]) { if (q.trim()) { says = failed[id] ? t.textFail : t.loading; h = failed[id] ? '<button type="button" data-again="1"><b>' + esc(t.again) + "</b></button>" : ""; } }
-  else {
-    x = SEEK.find(lang, q, lang === "ms" ? AVBAT.map(function (r) { return AVB[r.join("-")]; }) : TEXT[id], function (i) { return KNOWN[i] || lang === "ms"; });
-    if (x) { SEEN = { list: x.list.map(lang === "ms" ? function (i) { return AVBAT[i]; } : lineAt), n: 20, spots: x.spots }; says = !x.list.length ? t.seekNo + (lang === "zh" ? "" : " ") + says : x.most ? t.seekMost : x.list.length === 1 ? t.findOne : fill(t.findMany, { n: much(x.list.length) }); if (lang === "ms" && x.list.length) says += (x.most ? " " : ". ") + fill(t.seekAvb, { n: AVBAT.length }); }
-    else if (q.trim().length > 1) says = t.seekNo + (lang === "zh" ? "" : " ") + says;
-  }
-  $("#seekSays").textContent = says; $("#seekList").innerHTML = SEEN ? SEEN.list.slice(0, SEEN.n).map(seekRow).join("") : h; $("#seekMore").hidden = !SEEN || SEEN.list.length <= SEEN.n;
+  var q = $("#seekIn").value, all = fill(t.seekIn, { n: much(31102), m: AVBAT.length }), says = all, r = named(q), x, h = "", lost;
+  SEEN = null; HAN = r ? r[3] === "zh" : /[㐀-鿿]/.test(q); lost = (HAN ? ["cuv"] : []).concat((r ? !HAN : /[a-z]/i.test(q)) ? ["kjv"] : []).filter(function (id) { return !TEXT[id]; });
+  if (lost.length) { ensureText(); says = lost.some(function (id) { return failed[id]; }) ? t.textFail : t.loading; h = says === t.textFail ? '<button type="button" data-again="1"><b>' + esc(t.again) + "</b></button>" : ""; }
+  else if (r) { x = r[3] === "ms" && !AVB[r.slice(0, 3).join("-")] ? lang === "zh" && TEXT.cuv ? "zh" : "en" : r[3]; SEEN = [{ by: [x], list: [r.slice(0, 3)], n: 20, spots: function () { return []; } }]; says = t.seekBy[x] + t.findOne; }
+  else if ((x = seekFor(q))) { SEEN = x.parts; says = x.says || t.seekNo + (lang === "zh" ? "" : " ") + all; }
+  else if (q.trim().length > 1) says = t.seekNo + (lang === "zh" ? "" : " ") + all;
+  $("#seekSays").textContent = says; $("#seekList").innerHTML = SEEN ? SEEN.map(seekPart).join("") : h;
 }
 $("#seekIn").addEventListener("input", function (e) { if (e.isComposing) return; clearTimeout(seekClock); seekClock = setTimeout(seekShow, 180); });
 $("#seekIn").addEventListener("compositionend", function () { clearTimeout(seekClock); seekClock = setTimeout(seekShow, 30); });
 $("#seekIn").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { clearTimeout(seekClock); seekShow(); e.target.blur(); } });     /* the keyboard goes, the verses stay */
-$("#seekMore").onclick = function () { var a = SEEN.n; SEEN.n += 20; $("#seekList").insertAdjacentHTML("beforeend", SEEN.list.slice(a, SEEN.n).map(seekRow).join("")); this.hidden = SEEN.list.length <= SEEN.n; };
+/* the bar at the foot gives way while the keyboard is up, and comes back with it gone, however it goes */
+function typing() { var v = window.visualViewport; document.documentElement.classList.toggle("typing", !!v && document.activeElement === $("#seekIn") && v.height < window.innerHeight - 120); }
+if (window.visualViewport) window.visualViewport.addEventListener("resize", typing);
+["focus", "blur"].forEach(function (n) { $("#seekIn").addEventListener(n, function () { setTimeout(typing, 0); }); });
 /* the words and the verses found stay in the closed row, for the next look */
-$("#seekList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; } var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up(); };
+$("#seekList").onclick = function (e) {
+  var x = e.target.closest("button"), p, a; if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; }
+  if (x.dataset.more) { p = SEEN[x.dataset.more]; a = p.n; p.n += 20; x.insertAdjacentHTML("beforebegin", p.list.slice(a, p.n).map(function (r) { return seekRow(p, r); }).join("")); if (p.list.length <= p.n) x.remove(); return; }
+  var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up();
+};
 /* a verse for this moment (MATCH.MOMENTS): praise, a Christian's day, church life, those who suffer, hard times, a family in mourning. mom is the thing being looked at,
    as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
 var mom = null;
@@ -456,7 +498,7 @@ function drawPages() {
     h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
     if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
   if (page === "news") { w = words("news");
-    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(NEWS.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><p>" + esc(s) + "</p>" + (w.end[i + 1] ? "" : '<blockquote class="aloud">' + w.pray.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</blockquote>") + passages(NEWS.REST.end[i]) + "</li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
     if (h !== newsNow) $("#news").innerHTML = newsNow = h; }
   if (page === "gather") { w = words("gather"); G2 = PAGES.GATHER.REST; x = verseText(S.b, S.c, S.v); hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
     $("#gatherForm").innerHTML = ["home", "group"].map(function (k) { return '<button type="button" class="b" data-form="' + k + '" aria-pressed="' + (FORM === k) + '">' + esc(w[k]) + "</button>"; }).join("");
@@ -464,7 +506,7 @@ function drawPages() {
     q = inTone(S.quiet, function () { return setPic(rows(), null, refName(S.b, S.c, S.v)); });
     h = "<h3>" + esc(held(S.b, S.c, S.v, x)) + '</h3><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p><p>" + esc(vSrc(x)) + "</p>" + hopeBox(current().value);
     $("#gatherVerse").innerHTML = h; $("#gatherPic").innerHTML = q;
-    h = "<div><h3>" + esc(w[FORM]) + "</h3>" + passages(G2[FORM]) + "</div><p>" + esc(w.restT) + '</p><ol class="doing">' + stepsNow().map(function (s, i, a) { return "<li><div><b>" + esc(s.t) + "</b><p>" + esc(s.s) + "</p>" + passages(s.at) + (FORM === "group" && i === a.length - 1 ? '<button type="button" class="b" data-pray="1">' + esc(w.toPrayer) + "</button>" : "") + "</div></li>"; }).join("") + '</ol><div class="card stack words2">' + ["free"].concat(FORM === "group" ? "safe" : [], "tiles").map(function (k) { return "<div><p>" + esc(w[k]) + "</p>" + passages(G2[k]) + "</div>"; }).join("") + "</div>";
+    h = "<div><h3>" + esc(w[FORM]) + "</h3>" + passages(G2[FORM]) + "</div><p>" + esc(w.restT) + '</p><ol class="doing">' + stepsNow().map(function (s, i, a) { return "<li><b>" + esc(s.t) + "</b><p>" + esc(s.s) + "</p>" + passages(s.at) + (FORM === "group" && i === a.length - 1 ? '<button type="button" class="b" data-pray="1">' + esc(w.toPrayer) + "</button>" : "") + "</li>"; }).join("") + '</ol><div class="card stack words2">' + ["free"].concat(FORM === "group" ? "safe" : [], "tiles").map(function (k) { return "<div><p>" + esc(w[k]) + "</p>" + passages(G2[k]) + "</div>"; }).join("") + "</div>";
     if (h !== gatherNow) $("#gather").innerHTML = gatherNow = h;
     $("#gatherSend").href = "https://wa.me/?text=" + encodeURIComponent(gatherCaption()); }
 }
@@ -505,7 +547,7 @@ $("#gatherPrint").onclick = function () {
   save([one], this, 0, w.title);
 };
 /* the good news goes out as its seven tiles in one row of pictures, with the verses named in the words */
-function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
+function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s, i) { return (i + 1) + ". " + s; }).join("\n") + "\n\n" + w.pray.join("\n") + "\n\n" + APP_URL + "#news"; }
 $("#newsSend").onclick = function (e) {
   if (!canSend()) { this.href = "https://wa.me/?text=" + encodeURIComponent(newsCaption()); return; } e.preventDefault();
   var a = NEWS.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
@@ -621,7 +663,7 @@ window.addEventListener("online", retryNow);
 document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") retryNow(); });
 $("#again").onclick = retryNow;
 function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
-$$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
+$$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); offerOnce(); }; });
 $("#prevV").onclick = function () { step(-1); }; $("#nextV").onclick = function () { step(1); };
 var swiped = 0;
 /* a sideways swipe on the picture. It never blocks scrolling, starts away from the screen's edge (the phone's own swipe back) and moves one verse at a time */
@@ -862,7 +904,7 @@ $("#p-play").onclick = function (e) {
 
 /* ---------- pages, text size, dialogs ---------- */
 /* the Creed and the other pages in SIDE are none of the four screens of the bar, so none is marked there: every one of them leads out */
-function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawPages(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawPages(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } offerOnce(); }
 document.addEventListener("click", function (e) { var x = e.target.closest("button[data-page]"); if (x && (!SIDE[x.dataset.page] || !twice())) turn(x.dataset.page); });
 /* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
    do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it.
@@ -930,7 +972,7 @@ function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15,
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */
-function still() { var on = $$(".sheet,.first").some(function (x) { return !x.hidden; }); document.documentElement.classList.toggle("still", on); $$(".top,main,.nav,#toast").forEach(function (x) { if (on) x.setAttribute("inert", ""); else x.removeAttribute("inert"); }); }
+function still() { var on = $$(".sheet,.first").some(function (x) { return !x.hidden; }); document.documentElement.classList.toggle("still", on); $$(".top,main,.nav,#toast,#once").forEach(function (x) { if (on) x.setAttribute("inert", ""); else x.removeAttribute("inert"); }); }
 $$(".sheet,.first").forEach(function (x) { x.addEventListener("touchmove", function (e) { var c = e.target.closest(".sheet-card"); if (e.touches.length < 2 && e.cancelable && !(c && c.scrollHeight > c.clientHeight)) e.preventDefault(); }, { passive: false }); });
 function openD(d, from) {
   back = from || null; d.hidden = false; still(); d.querySelector(".sheet-x").focus();
@@ -965,9 +1007,22 @@ function drawInstall() {
   if (INSTALL.done()) installSays("inOk");
 }
 function installSays(k) { $("#installNote").textContent = t[k]; $("#installNote").hidden = false; }
-INSTALL.watch(function () { if (!$("#shareDlg").hidden) drawInstall(); });
+INSTALL.watch(function () { if (!$("#shareDlg").hidden) drawInstall(); offerOnce(); });
+/* the card on an Android phone: once, the first time the browser would install the app, after the language is chosen. Whatever is
+   answered, and also when nothing is, it does not come again; the button stays in Share */
+var onceOff = 0;
+function offerOnce() {
+  if (!$("#once").hidden) { if (!INSTALL.can() && !$("#onceAsk").hidden && INSTALL.done()) onceSays("inOk"); return; }
+  if (!lang || !INSTALL.can() || !INSTALL.first() || page === "play" || !$("#shareDlg").hidden) return;
+  INSTALL.seen(); $("#oncePic").innerHTML = pic("v-love"); $("#onceAsk").hidden = false; $("#onceSays").textContent = ""; $("#once").hidden = false;
+}
+/* the answer in one line, which goes by itself; nothing to say: the card goes at once */
+function onceSays(k) { $("#onceAsk").hidden = true; $("#onceSays").textContent = k ? t[k] : ""; $("#once").hidden = !k; clearTimeout(onceOff); if (k) onceOff = setTimeout(function () { $("#once").hidden = true; }, 9000); }
+$("#onceNo").onclick = function () { onceSays("onceL"); };
+$("#onceGo").onclick = function () { if (!INSTALL.can()) return; INSTALL.ask().then(function (r) { onceSays(r === "accepted" ? "inOk" : "onceL"); }, function () { onceSays("onceL"); }); };
+$("#once").addEventListener("click", function (e) { if ($("#onceAsk").hidden && !e.target.closest("button")) $("#once").hidden = true; });
 $("#installBtn").onclick = function () {
-  this.hidden = true; $("#installNote").hidden = true;
+  this.hidden = true; $("#installNote").hidden = true; INSTALL.seen(); if (!$("#once").hidden) onceSays("");
   INSTALL.ask().then(function (r) { installSays(r === "accepted" ? "inOk" : "inNo"); if (r !== "accepted") $("#install").open = true; }, function () { $("#install").open = true; });
 };
 $("#shareCopy").onclick = function () {
@@ -1134,6 +1189,7 @@ function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
 WHOLE.keep(document.body, function () { return names; }, soft);
+LINES.keep($$(".sheet-card,.once,.change,#news,#gather,#creed,#prayer"), function () { return !!lang; });
 setSize();
 if (!fromHash(location.hash) && !gatherAsked()) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }

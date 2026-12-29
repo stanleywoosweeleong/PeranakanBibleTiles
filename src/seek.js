@@ -3,6 +3,10 @@
           each, the verses this app knows best (first(i) is true), then the order of the Bible
    most   true when no line holds every word: then list has the few lines that hold most of them
    spots  where the words stand in a line, [from, length] each, to mark them
+   best   0 the words side by side, 1 the same as beginnings, 2 whole words apart, 3 only beginnings of words (dia in diadem)
+SEEK.cross(words, en, zh, ms) is for words of more than one language, "love 爱" or "Tuhan is my shepherd": the verses in which every
+   word stands in one of the three texts. The lines have the same places in all; an empty line is a verse that a text does not have.
+   spots(line, "en" or "zh" or "ms") marks what was found in that text.
    English is the King James Bible, so today's words find its words too: you finds thee, loves finds loveth, savior finds saviour. */
 var SEEK = (function () {
   "use strict";
@@ -52,7 +56,7 @@ var SEEK = (function () {
     });
     /* where the words stand apart, the small ones (the, of, in) stay without a mark */
     function marks(s) { var by = whole.every(function (r) { return r.test(s); }) ? whole : wide, some = U.some(function (x) { return x.big; }); return join([].concat.apply([], by.filter(function (r, i) { return !some || U[i].big; }).map(function (r) { return everywhere(r, s); }))); }
-    if (hits.length) { var side = T.length > 1; return { list: order(hits, first), most: false, spots: function (s) { return near.test(s) && side ? join(everywhere(near, s)) : marks(s); } }; }
+    if (hits.length) { var side = T.length > 1; return { list: order(hits, first), most: false, best: hits.reduce(function (a, h) { return Math.min(a, h[1]); }, 3), spots: function (s) { return near.test(s) && side ? join(everywhere(near, s)) : marks(s); } }; }
     var big = U.filter(function (x) { return x.big; }); if (U.length < 3 || big.length < 2) return { list: [], most: false, spots: function () { return []; } };
     var bre = big.map(function (x) { return edge(x.wide); }), pairs = T.slice(1).map(function (x, i) { return edge(T[i].wide + "[^a-z]+" + x.wide); });
     hits = nearest(texts, bre, function (s) { var now = 0, top = 0; pairs.forEach(function (p) { now = p.test(s) ? now + 1 : 0; top = Math.max(top, now); }); return top / pairs.length; }, .5, first);
@@ -76,6 +80,20 @@ var SEEK = (function () {
     return { list: hits, most: hits.length > 0, spots: spots(gaps(two)) };
   }
   function find(lang, q, texts, first) { return lang === "zh" ? chinese(q, texts, first) : latin(lang, q, texts, first); }
-  return { find: find };
+  /* a Latin word belongs to English where the King James text has it whole, and to Malay where the Malay verses have it; both may be true */
+  function cross(q, en, zh, ms, first) {
+    var T = [], good = true, marks = { en: [], zh: [], ms: [] }, han = q.replace(/上帝/g, "神").replace(/您|祢/g, "你").replace(/祂/g, "他").split(NOT).filter(Boolean).slice(0, 12), w = words(q.replace(/[㐀-鿿]+/g, " ")).slice(0, 24), one = {};
+    if (w.some(function (x) { return !SMALL.test(x); })) w = w.filter(function (x) { return !SMALL.test(x); });
+    w.forEach(function (x) {
+      if (one[x]) return; one[x] = 1; var e = edge(term(x, "en").whole), m = edge(term(x, "ms").whole), m2 = edge(term(x, "ms").wide), has = function (re, a) { return a.some(function (s) { return s && re.test(s); }); }, o = {};
+      if (has(e, en)) o.en = e; if (has(m, ms)) o.ms = m; else if (!o.en && has(m2, ms)) o.ms = m2;
+      if (o.en) marks.en.push(o.en); if (o.ms) marks.ms.push(o.ms); if (!o.en && !o.ms) good = false; T.push(o);
+    });
+    han.forEach(function (p) { var re = new RegExp("()(" + p.split("").join("[^㐀-鿿]*") + ")"); marks.zh.push(re); T.push({ zh: re }); });
+    if (!good || T.length < 2) return { list: [], spots: function () { return []; } };
+    var hits = []; en.forEach(function (s, i) { for (var j = 0; j < T.length; j++) { var o = T[j]; if (!(o.en && o.en.test(s) || o.ms && ms[i] && o.ms.test(ms[i]) || o.zh && zh && zh[i] && o.zh.test(zh[i]))) return; } hits.push([i, 0]); });
+    return { list: order(hits, first), spots: function (s, l) { return join([].concat.apply([], marks[l].map(function (r) { return everywhere(r, s); }))); } };
+  }
+  return { find: find, cross: cross };
 })();
 if (typeof module !== "undefined") module.exports = SEEK;

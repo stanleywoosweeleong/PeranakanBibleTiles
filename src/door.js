@@ -134,7 +134,9 @@ const lay=(s,z,w,l,bold)=>{const p=pieces(s,l),n=p.length,W=p.map(x=>wide(x,z,l,
   let g=null,x=0;for(let j=i-1;j>=0;j--){x+=W[j];if(x-end[i-1]>w&&j<i-1)break;const q=r?(best[j]||[])[r-1]:j===0?{c:0,b:[]}:null;if(!q)continue;const stop=/[，。；：！？,.;:!?]["”’」]?\s*$/.test(p[i-1]),c=q.c+Math.pow((goal-x)/goal,2)+(stop||i===n?0:l==='zh'?.03:.006);if(!g||c<g.c)g={c,b:q.b.concat(i)}}
   (best[i]=best[i]||[])[r]=g}
  const b=((best[n]||[])[k-1]||{b:[n]}).b;return b.map((e,i)=>p.slice(i?b[i-1]:0,e).join('').trim())};
-const txt=(x,y,z,s,f,o)=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" fill="${f}" ${o}>${esc(s)}</text>`;
+/* the figures of a reference: Georgia on an iPhone has only small old ones, and a picture cannot bring a face of its own; Times has tall ones, a little narrower */
+const figs=(s,o)=>/font-weight="700"/.test(o)?s.replace(/\d+(?:[:-]\d+)*/g,'<tspan font-family="\'Times New Roman\',Tinos,\'Liberation Serif\',serif">$&</tspan>'):s;
+const txt=(x,y,z,s,f,o)=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" fill="${f}" ${o}>${figs(esc(s),o)}</text>`;
 
 /* ---- the door, 1800 wide; its height follows the tiles and the words ---- */
 const lines=v=>[].concat(v||[]).filter(Boolean);
