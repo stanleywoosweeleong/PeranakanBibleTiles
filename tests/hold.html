@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles: the buttons stay under the thumb</title>
+<!-- Taps through verses with sets of different heights and measures in every frame where the tapped button stands, then does the same with swipes and the
+     picture. All sizes and languages one after the other, or those named: hold.html?440x863&en&z=1&next -->
+<style>body{margin:8px;font:16px/1.5 system-ui}iframe{border:1px solid #999}pre{white-space:pre-wrap}</style><pre id="out"></pre>
+<script>
+(async function () {
+  var q = location.search, m = /(\d+)x(\d+)/.exec(q) || [0, 440, 863], one = /\b(en|zh|ms)\b/.exec(q), zz = /z=(\d)/.exec(q), out = document.getElementById("out"), bad = 0, n = 0, old = {};
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }; ["lang", "size", "last"].forEach(function (k) { old[k] = localStorage.getItem("versetiles." + k); });
+  var f = document.createElement("iframe"); f.width = m[1]; f.height = m[2]; document.body.appendChild(f);
+  var FROM = [["42-22-64-auto-square", 12, "over the end of a chapter"], ["40-28-17-auto-square", 6, "over the end of a book"], ["52-5-25-auto-square", 6, "between two long names"], ["19-99-6-auto-square", 6, "into the Psalms above 99"], ["66-22-17-auto-square", 6, "at the last verse"], ["42-22-66-auto-wall", 8, "the wall"], ["42-22-66-auto-row", 8, "one row"]];
+  for (var l of one ? [one[1]] : ["en", "zh", "ms"]) for (var z of zz ? [zz[1]] : ["0", "1", "2"]) {
+    localStorage.setItem("versetiles.lang", l); localStorage.setItem("versetiles.size", z); var worst = 0, where = "", heights = {}, count = 0, pages = 0;
+    for (var o of FROM) for (var how of ["tap", "swipe", "top"]) {
+      f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + "#v-" + o[0]; await new Promise(function (r) { f.onload = r; }); await wait(700);
+      var w = f.contentWindow, d = w.document, $ = function (s) { return d.querySelector(s); }, e = $(how === "swipe" ? "#setpic" : ".sides"), top = function () { return e.getBoundingClientRect().top; }, head = $(".top").offsetHeight; pages++;
+      if (how === "tap") w.scrollBy(0, top() - head - 150); else if (how === "swipe") w.scrollTo(0, 60); else w.scrollTo(0, Math.max(0, top() - m[2] + 160));
+      await wait(60); var want = top(), run = true, seen = [], look = function () { if (!run) return; seen.push(top()); w.requestAnimationFrame(look); }; look();
+      for (var i = 0; i < o[1] * 2; i++) {
+        var next = i < o[1];
+        if (how === "swipe") { var p = $("#setpic"), T = function (t, x) { var v = new w.Event(t, { bubbles: true }); v.touches = t === "touchend" ? [] : [{ clientX: x, clientY: 300 }]; p.dispatchEvent(v); }; T("touchstart", 200); T("touchmove", next ? 170 : 230); T("touchmove", next ? 80 : 320); T("touchend", 0); }
+        else $(next ? "#nextV" : "#prevV").click();
+        seen.push(top()); await wait(i % 3 ? 25 : 140); heights[Math.round($("#setpic").offsetHeight)] = 1; count++;
+        if (how === "top" && top() < want - 1.5 && w.scrollY < 1) { want = top(); seen = []; }     /* no room above: the top of the page */
+        seen.forEach(function (y) { n++; var by = Math.abs(y - want); if (by > worst) { worst = by; where = o[2] + ", " + how + ", " + $("#ref").textContent; } if (by > 1.5) bad++; }); seen = [];
+      }
+      run = false;
+    }
+    out.textContent += l + " z" + z + ": " + count + " moves, sets " + Object.keys(heights).join(", ") + " high, moved at most " + worst.toFixed(2) + (worst > .01 ? " (" + where + ")" : "") + "\n";
+  }
+  for (var k in old) if (old[k] === null) localStorage.removeItem("versetiles." + k); else localStorage.setItem("versetiles." + k, old[k]);
+  out.textContent += bad ? bad + " of " + n + " FAILED" : "PASS " + n + " measurements"; document.title = "done";
+})();
+</script>
+</html>
