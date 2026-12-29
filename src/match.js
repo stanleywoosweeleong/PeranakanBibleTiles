@@ -42,6 +42,8 @@ var ALSO = {
    promise of how a child will turn out; Baptism has only verses that name it or tell of it, and none is used to say how or at what age.
    Giving: the tithe leaves out the verses that accuse (Malachi 3:8, Amos 4:4), Secret leaves out Proverbs 21:14, a gift to turn away anger, and
    Mary's perfume keeps to Bethany (not Luke 7). No verse is here to promise a return; Malachi 3:10 and Proverbs 19:17 speak for themselves.
+   Freedom and blessing: no verse is here to say that faith makes anyone wealthy (1 Timothy 6:9 warns of it); Set free keeps the verses for addiction.
+   A disciple: nothing on one person ruling another (not Hebrews 13:17), and no verse that threatens (not Matthew 12:36, Luke 12:47-48).
    For Christians who suffer: no verse that lays blame on a people or asks for revenge, and none that promises a return for a gift (2 Corinthians 9:6 and
    9:8, Proverbs 19:17).
    In LIFE the tile comes first; in LATE another tile keeps the first place and this one can be chosen beside it. */
@@ -55,7 +57,7 @@ var LIFE = {
   fasting: "40.6.17 40.6.18 29.2.12 44.13.3 40.6.16 44.13.2 44.14.23 15.8.21 15.8.23 16.1.4 27.9.3 14.20.3 17.4.16 19.35.13 29.1.14 32.3.5 40.4.2 40.9.15 40.17.21 42.2.37",
   gospel: "47.4.7 47.4.5 41.5.19 42.8.39 43.1.45 43.4.29 43.4.39 44.4.20 44.5.42 44.8.35 46.1.17 46.2.2 46.9.23 52.2.4 52.2.8 57.1.6 40.10.32",
   born: "43.3.3 43.3.5 47.5.17 60.1.23 43.1.13 43.3.6 43.3.7 43.3.8 48.6.15 49.4.24 51.3.10 59.1.18 60.1.3 62.5.1",
-  setfree: "43.8.36 48.5.1 45.6.14 45.6.18 45.6.22 45.8.2 47.3.17 19.124.7 19.116.16 19.118.5 19.119.45 19.142.7 19.146.7 19.18.19",
+  setfree: "43.8.36 45.6.14 45.6.18 45.6.22 45.8.2 19.124.7 19.118.5 19.119.45 19.142.7 19.18.19",
   pure: "40.5.8 19.51.10 20.22.11 19.73.1 54.1.5 54.4.12 55.2.22 60.1.22 62.3.3",
   near: "19.34.18 43.11.35 43.11.33 42.7.13 19.56.8 25.3.32 44.8.2 45.12.15",
   marriage: "1.2.24 43.2.2 40.19.5 49.5.31 43.2.1 43.2.11 41.10.8 49.5.28 49.5.32 49.5.33 1.24.67 22.2.16 28.2.19 66.19.7 66.19.9",
@@ -76,7 +78,15 @@ var LIFE = {
   pity: "20.19.17 5.15.11 20.31.20 20.22.9 5.15.8 3.23.22 3.19.10 5.24.19 44.9.36 44.10.2 44.10.4 44.10.31 42.14.13 19.112.9 47.9.9",
   cost: "10.24.24 47.8.2 13.21.24 44.4.37",
   perfume: "43.12.3 41.14.8 41.14.9 41.14.3 43.12.7 43.11.2 41.14.6 40.26.7 40.26.10 40.26.12 40.26.13",
-  yourself: "45.12.1 47.8.5 45.14.8 45.6.13 14.17.16 14.30.8"
+  yourself: "45.12.1 47.8.5 45.14.8 45.6.13 14.17.16 14.30.8",
+  free: "48.5.1 47.3.17 48.5.13 48.4.7 48.4.31 45.8.21 60.2.16 45.8.15",
+  bonds: "19.107.14 19.116.16 44.16.26 19.107.16 19.146.7 24.30.8 34.1.13 26.34.27 3.26.13 44.12.7",
+  spiritual: "49.1.3 43.1.16 61.1.3 45.15.29 48.3.14 48.3.9",
+  rich: "47.8.9 49.3.8 47.6.10 59.2.5 46.1.5 45.10.12 51.2.3",
+  supplied: "50.4.19 40.6.32 19.34.10 42.12.30 40.6.8 42.22.35 11.17.16 2.16.18 5.2.7 16.9.21",
+  teach: "20.9.9 19.25.4 20.25.12 19.25.5 19.25.9 19.86.11 19.143.10 19.27.11 19.119.66 20.1.5 20.1.8 20.4.13 20.8.33 20.15.31 23.50.4 23.50.5 42.10.39 44.17.11 59.1.21",
+  account: "20.27.17 59.5.16 48.6.1 20.27.6 20.27.5 20.27.9 40.18.15 45.15.14 49.5.21",
+  answer: "45.14.12 58.4.13 19.139.23 19.139.24 45.14.11 24.17.10 20.24.12 46.4.5"
 };
 var LATE = {
   christ: "43.15.13 43.15.9 43.13.34 43.10.11 45.5.8 45.8.37 45.8.39 49.5.2 62.3.16 54.1.14 62.4.9 62.4.10",
@@ -88,7 +98,7 @@ var LATE = {
   fasting: "29.2.13 23.58.6 40.4.4",
   gospel: "41.16.15 40.28.19 44.1.8 45.1.16 45.10.14 45.10.15 46.9.16 60.3.15 62.1.3 20.11.30 23.52.7 19.96.2 19.107.2 44.20.24",
   born: "43.1.12 56.3.5 45.6.4 49.2.5 51.2.13 26.36.26",
-  setfree: "43.8.32 23.61.1 42.4.18 46.10.13 48.5.13 45.7.25 19.40.2 19.107.14",
+  setfree: "43.8.32 23.61.1 42.4.18 46.10.13 48.5.1 48.5.13 45.7.25 19.40.2 19.107.14 47.3.17 19.116.16 19.146.7",
   pure: "19.24.4 19.119.9 50.4.8 59.4.8 59.3.17 47.7.1 54.5.22 46.6.19 46.6.20 20.4.23 45.13.14 52.4.3 52.4.7",
   near: "19.147.3 40.5.4 43.16.20 43.16.22 23.53.4 19.31.9 19.73.26 52.4.13 47.1.3",
   marriage: "21.4.9 21.4.12 49.5.25 51.3.14 46.13.4 46.13.7 46.13.8 46.13.13 22.2.4 22.8.7 23.62.5 23.61.10 66.21.2 6.24.15",
@@ -103,12 +113,17 @@ var LATE = {
   relief: "48.6.10 62.3.17 62.3.18 47.8.2 47.9.7 58.13.16 40.25.35 40.25.40 50.4.18 44.20.35 20.3.27",
   gather: "2.35.5 13.29.9",
   cheer: "2.35.5 2.35.21 13.29.9 47.8.3", tithe: "20.3.9 5.26.10", secret: "45.12.8", pity: "42.12.33 20.14.21 20.14.31 23.58.7 59.1.27 42.19.8 62.3.17 48.2.10",
-  cost: "47.8.3 41.12.44 58.13.16 42.19.8", yourself: "46.6.20 46.6.19 23.6.8 14.29.31", giving: "47.9.7", sacrifice: "45.12.1"
+  cost: "47.8.3 41.12.44 58.13.16 42.19.8", yourself: "46.6.20 46.6.19 23.6.8 14.29.31", free: "45.8.2 45.6.18 45.6.22 43.8.36", spiritual: "45.8.32 49.2.6 61.1.4 19.103.2", rich: "51.1.27 49.1.18 49.2.7 66.2.9 54.6.18", supplied: "40.6.33",
+  teach: "40.11.29 19.32.8 20.19.20", account: "21.4.9 21.4.10 48.6.2 58.3.13 58.10.24 51.3.16 52.5.11", answer: "47.5.10 21.12.14", giving: "47.9.7", sacrifice: "45.12.1"
 };
 /* A verse for this moment: the groups of the card, each thing with its tile and its verses. A verse opens with that tile where the tile
    fits it, and with its own tile otherwise. The verses for a family in mourning open in the colours of mourning (src/quiet.js) */
 var MOMENTS = [
   ["lead", { christ: ["v-christ", "49.3.19 45.8.35 48.2.20"], eternity: ["v-eternity", "19.90.2 43.17.3 58.13.8"] }],
+  ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
+    fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
+  ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
+    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }],
   ["praise", { praise: ["v-worship", "19.150.1 19.150.6 19.95.6 43.4.24"], sabbath: ["d-sabbath", "2.20.8 41.2.27 58.4.9"], sing: ["d-harp", "19.33.2 51.3.16"], dance: ["d-dance", "19.149.3 19.30.11 10.6.14"],
     shofar: ["d-shofar", "19.150.3 3.25.9 19.98.6"], trumpet: ["d-trumpet", "46.15.52"], timbrel: ["d-timbrel", "19.150.4 19.81.2 2.15.20"], cymbal: ["d-cymbal", "19.150.5 13.16.5 15.3.10"], strings: ["d-strings", "19.150.4 19.33.2 23.38.20"] }],
   ["day", { pray: ["v-prayer", "50.4.6 40.7.7 52.5.17"], encourage: ["v-encourage", "52.5.11 58.12.12 58.10.24"], bold: ["v-bold", "44.4.31 20.28.1 49.6.19"], meal: ["v-meal", "54.4.4 46.10.31 19.145.15"],
@@ -116,20 +131,18 @@ var MOMENTS = [
     gospel: ["v-gospel", "47.4.7 47.4.5 41.5.19 41.16.15"], born: ["v-born", "43.3.3 43.3.5 47.5.17 60.1.23"], pure: ["v-pure", "40.5.8 19.51.10 50.4.8"] }],
   ["church", { marriage: ["v-marriage", "1.2.24 21.4.12 51.3.14 43.2.2"], dedicate: ["v-dedicate", "9.1.27 9.1.28 41.10.14"], baptism: ["v-baptism", "40.28.19 45.6.4 48.3.27 40.3.16"],
     fellowship: ["v-fellowship", "44.2.42 19.133.1 45.15.7"], together: ["v-together", "19.122.1 40.18.20 60.2.5"] }],
-  ["suffer", { remember: ["v-remember", "58.13.3 46.12.26 51.4.18"], intercede: ["v-intercede", "44.12.5 47.1.11 19.79.11"], firm: ["v-firm", "47.4.8 47.4.9 40.5.10 60.4.16"], enemies: ["v-enemies", "40.5.44 40.5.45 45.12.14"],
-    relief: ["v-relief", "44.11.29 47.8.4 48.6.10"], gather: ["v-gather", "46.16.1 46.16.2 47.8.21"], never: ["q-never", "45.8.38 45.8.39"] }],
+  ["disciple", { obey: ["v-obey", "43.14.15 59.1.22"], teach: ["v-teach", "20.9.9 19.25.4 20.25.12"], account: ["v-account", "20.27.17 59.5.16 21.4.10"], answer: ["v-answer", "45.14.12 58.4.13"] }],
+  ["free", { free: ["v-free", "48.5.1 47.3.17 48.5.13"], bonds: ["v-bonds", "19.107.14 19.116.16 44.16.26"], spiritual: ["v-spiritual", "49.1.3 43.1.16 61.1.3"], rich: ["v-rich", "47.8.9 49.3.8 47.6.10"], supplied: ["v-supplied", "50.4.19 40.6.32 19.34.10"] }],
   ["give", { cheer: ["v-cheer", "47.9.7 2.35.29 47.8.12"], tithe: ["v-tithe", "39.3.10 3.27.30 1.28.22"], mites: ["v-mites", "41.12.43 41.12.44"], secret: ["v-secret", "40.6.3 40.6.4"], pity: ["v-pity", "20.19.17 5.15.11 20.31.20"],
     cost: ["v-cost", "10.24.24 47.8.2 47.8.3"], perfume: ["v-perfume", "43.12.3 41.14.8 41.14.9"], yourself: ["v-yourself", "45.12.1 47.8.5 45.14.8"] }],
-  ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
-    fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
-  ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
-    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }]
+  ["suffer", { remember: ["v-remember", "58.13.3 46.12.26 51.4.18"], intercede: ["v-intercede", "44.12.5 47.1.11 19.79.11"], firm: ["v-firm", "47.4.8 47.4.9 40.5.10 60.4.16"], enemies: ["v-enemies", "40.5.44 40.5.45 45.12.14"],
+    relief: ["v-relief", "44.11.29 47.8.4 48.6.10"], gather: ["v-gather", "46.16.1 46.16.2 47.8.21"], never: ["q-never", "45.8.38 45.8.39"] }]
 ];
 /* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before */
 var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
   friday: ["v-sacrifice", "43.19.18 43.19.30 23.53.6"], easter: ["d-tomb", "40.28.6 42.24.6 46.15.20"], ascension: ["v-ascension", "44.1.9 42.24.51 41.16.19"], pentecost: ["v-pentecost", "44.2.3 44.2.4 29.2.28"], again: ["q-again", "44.1.11 43.14.3 66.22.20"] };
-/* Sin, Death and Judgment never stand alone: each names a verse of hope beside it */
-var HOPE = { sin: [45, 6, 23], death: [46, 15, 57], judgment: [43, 5, 24] };
+/* Sin, Death and Judgment never stand alone, and neither does Accountable to God: each names a verse of hope beside it */
+var HOPE = { sin: [45, 6, 23], death: [46, 15, 57], judgment: [43, 5, 24], answer: [62, 2, 1] };
 var MORE = {
   sin: "43.8.7 43.16.9 45.2.12 45.7.7 45.7.9 45.7.14 45.4.15 49.2.1 48.3.19 59.2.11 58.12.4 58.11.25 20.20.9 19.130.3 19.66.18 20.21.4 20.24.9 19.19.13 24.2.22 24.5.25 24.17.1 45.5.19 24.17.9 23.59.2 21.7.29 62.1.10", death: "19.90.10 19.103.15 60.1.24 21.12.7 46.15.26", repentance: "40.3.6 41.1.5 59.5.20 44.3.26 55.2.19 42.15.7 42.15.10 42.13.3 41.1.15 20.28.13 26.18.30 47.7.10", redemption: "45.6.7 45.6.11 62.3.8 45.8.2 45.6.18 45.6.22 43.8.36 19.107.14 2.6.6 41.10.45 40.20.28", atonement: "58.1.3 58.10.12 58.10.3 58.5.1 58.9.28 45.8.3 45.11.27 2.12.7 2.12.23 60.3.18 60.2.24 58.9.22 43.1.29", judgment: "60.4.18 40.13.41 61.2.4 58.2.2 45.2.16 45.14.10 45.14.12 40.12.36 65.1.14 66.20.13 66.20.15 66.20.14",
   trinity: "41.1.10 42.3.22 43.15.26 45.15.30 48.4.6 49.2.18 60.1.2",
@@ -277,7 +290,7 @@ function read(s) {
    so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
 function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
+var SIGN = { spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */

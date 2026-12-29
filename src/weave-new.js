@@ -129,6 +129,45 @@ V.cost=()=>f('crust','mar','E')+d(N.sheaf('gold'),31,1.080)+n(NYIRU(),33,.96)+O(
 V.perfume=()=>f('mar','rose','Q')+n(FLASK(),25,.98)+d(NARD(),30,.98)+hoop(circ(23),'rose',4.400,'white')+O(0,0,18.500,'white')+even(8,a=>at(P(pet(17,5.500),a%90?'greenL':'rose',W(.9)),0,0,a))+O(0,0,4,'gold',W(.8));
 /* Romans 12:1, a living sacrifice; Romans 6:13, yield yourselves unto God, as those that are alive from the dead */
 V.yourself=()=>f('mint','mar','Q')+n(LIVING(),26,1.060)+d(at(hibF(.78),0,-42)+at(leaf(20,6.500),0,-6)+MX(at(leaf(16,5,'greenL'),0,-6,46)),30)+hoop(circ(25),'gold',4.600,'yelL')+O(0,0,20,'white')+P('M-4 -18.500H4V-4H18.500V4H4V18.500H-4V4H-18.500V-4H-4Z','gold',W(1.400))+O(0,0,3.800,'red',W(.8));
+/* ==== freedom and blessing in Christ ==== no person bound, nothing cruel, and no gold, coin or treasure for riches */
+/* a yoke in two halves, fallen apart, and a young branch in flower growing up through the gap */
+const HALFYOKE=()=>S('M13 -16V-7A6.500 6.500 0 0 0 26 -7V-16','#F3E6CC',6)+S('M13 -16V-7A6.500 6.500 0 0 0 26 -7V-16','crust',3.400)+P('M3.500 -25L8 -22L5 -19.500L9.500 -14.500C16 -12.500 24 -12.500 33 -15C36 -18 36 -23 33 -26C24 -28 14 -28 3.500 -25Z','earth',W(1.500))+S('M12 -22.500C19 -24 26 -24 31 -22.500','honey',1.600)+O(13,-18,1.900,'gold',W(.7))+O(26,-18,1.900,'gold',W(.7));
+const YOKE=()=>MX(at(HALFYOKE(),-6,-20,8));
+const FREED=()=>S('M0 0V-46','greenL',3.400)+MX(at(leaf(21,7),0,-27,46)+at(leaf(16,5.500,'greenL'),0,-6,40))+at(hibF(.8),0,-52);
+/* an iron band burst open at the top, and morning light in the gap */
+const BAND=()=>{const p='M-23 -5C-33 -22 -27 -40 -13 -46M23 -5C33 -22 27 -40 13 -46M-23 -5C-15 4 15 4 23 -5';return S(p,'#F3E6CC',11)+S(p,'iron',8)+S(p,'silver',2)+MX(P('M9 -51L20 -47L14 -39L11 -43L7 -41Z','iron',W(1)))+at(sunUp(),0,-13)};
+const sunUp=()=>[-72,-48,-24,0,24,48,72].map((a,i)=>at(P(pet(i%2?19:25,3),i%2?'gold':'yel',W(.8)),0,-4,a)).join('')+P('M-10 0A10 10 0 0 1 10 0Z','yelL',W(1.100));
+/* young rice, with the dew of the morning on every blade */
+const DEW=()=>MX([[62,24,.5],[38,33,.62],[17,40,.7]].map(([a,L,k],i)=>at(leaf(L,5.200,i%2?'green':'greenL')+at(N.drop(22,'sky'),0,-L-1,0,k),0,0,a)).join(''))+at(leaf(45,5.600)+at(N.drop(22,'sky'),0,-46,0,.84),0,0)+P('M-8 1C-8 -7 8 -7 8 1Z','honey',W(1));
+/* a plain wooden bowl, emptied and laid down */
+const EMPTIED=()=>P('M-27 -27C-27 -8 -16 0 0 0C16 0 27 -8 27 -27Z','earth',W(1.500))+P('M-27 -27A27 7.500 0 0 1 27 -27A27 7.500 0 0 1 -27 -27Z','mar',W(1.300))+P('M-20 -26A20 4.500 0 0 1 20 -26A20 4.500 0 0 1 -20 -26Z','marD','')+S('M-20 -13C-10 -7 10 -7 20 -13','honey',1.500);
+/* a pot of rice, full above the brim, with a pandan knot */
+const RICEPOT=()=>P('M-22 -30C-20 -46 -10 -52 0 -52C10 -52 20 -46 22 -30Z','cream',W(1))+[[-12,-36],[-4,-36],[4,-36],[12,-36],[-8,-42],[0,-42],[8,-42],[-3.500,-47.500],[3.500,-47.500]].map(([x,y])=>at(P(pet(7,2.200),'white',''),x,y+3,x*2)).join('')+P('M-26 -30H26C31 -12 20 0 0 0C-20 0 -31 -12 -26 -30Z','teal',W(1.500))+R(-29,-33,58,5.500,'gold',W(1))+S('M-26.500 -17C-14 -11 14 -11 26.500 -17','cel',2.200)+at(P(FB(9,4.800,5),'cream',W(.8))+O(0,0,2.200,'red'),0,-14)+MX(at(leaf(15,4.500,'greenL'),1,-52,42));
+/* Galatians 5:1: the yoke of bondage is broken, and what was bent down stands and flowers */
+V.free=()=>f('yel','green','A')+n(FREED(),25,1.020)+d(YOKE(),34,1.060)+hoop(circ(24),'greenL',4.400,'white')+O(0,0,19,'white')+even(8,a=>at(P(pet(17.500,5.500),a%90?'yel':'green',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* Psalm 107:14: he brought them out of darkness, and brake their bands in sunder */
+V.bonds=()=>f('iron','yel','A')+n(BAND(),29,1.050)+d(at(N.blossom('white','rose',1),0,-46)+at(leaf(24,7),0,-9)+MX(at(leaf(17,5,'greenL'),0,-9,44)),30)+hoop(circ(23),'gold',4.600,'yelL')+O(0,0,18.500,'white')+even(8,a=>at(P(pet(17,5.500),a%90?'yel':'mar',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* Ephesians 1:3: all spiritual blessings in heavenly places; Hosea 14:5, I will be as the dew */
+V.spiritual=()=>f('peri','gold','Q')+n(DEW(),27,1.020)+d(at(N.blossom('white','gold',1.150),0,-30)+at(N.star(8,'yel'),0,-52),30)+hoop(circ(25),'sky',4.600,'white')+O(0,0,20,'white')+even(8,a=>at(P(pet(18,5.500),a%90?'sky':'gold',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* 2 Corinthians 8:9: he became poor, that ye through his poverty might be rich */
+V.rich=()=>f('red','greenL','E')+n(EMPTIED(),34,1.050)+d(at(mangOpen(),0,-50,0,1)+at(leaf(24,8),0,-14)+MX(at(leaf(22,7,'greenL'),0,-22,58)),30)+hoop(circ(31),'greenL',4.600,'white')+O(0,0,26,'white')+P('M-4.500 -22H4.500V-4.500H22V4.500H4.500V22H-4.500V4.500H-22V-4.500H-4.500Z','gold',W(1.400))+R4(at(leaf(16,5,'green'),0,0,45,.9))+O(0,0,4.200,'red',W(.8));
+/* Philippians 4:19: my God shall supply all your need; 1 Timothy 6:8, food and raiment */
+V.supplied=()=>f('cel','teal','A')+n(RICEPOT(),29,1)+d(at(N.towel?N.towel():'',0,-20,0,.8),40)+hoop(circ(25),'teal',4.600,'cel')+O(0,0,20,'white')+even(8,a=>at(P(pet(18,5.500),a%90?'greenL':'teal',W(.9)),0,0,a))+O(0,0,4,'yel',W(.8));
+/* ==== growing as a disciple ==== nothing that is a weapon, and no one placed over another */
+/* a Nyonya earring (kerabu) with its drop: Proverbs 25:12, as an earring of gold, so is a wise reprover upon an obedient ear */
+const KERABU=()=>S('M0 -13V-3','#F3E6CC',6)+S('M0 -13V-3','gold',3.200)+even(8,a=>at(O(0,-11.500,4,a%90?'yel':'pink',W(.9)),0,-24,a))+O(0,-24,8.600,'gold',W(1.300))+O(0,-24,4.600,'red',W(.9))+S('M0 -37V-41','gold',3)+P('M0 -40C12 -44 19 -52 17 -61C15 -69 7 -72 0 -72C-7 -72 -15 -69 -17 -61C-19 -52 -12 -44 0 -40Z','gold',W(1.400))+P('M0 -45C8 -48 12 -54 11 -60C10 -65 5 -67 0 -67C-5 -67 -10 -65 -11 -60C-12 -54 -8 -48 0 -45Z','yelL','')+at(P(FB(9,4.600,5),'red',W(.8))+O(0,0,2.400,'yel'),0,-58)+MX(O(18,-49,2.600,'white',W(.8)));
+/* two hoes (cangkul) set edge to edge, and a shoot coming up between them: Proverbs 27:17 */
+const HOES=()=>MX(S('M22 1V-55','#F3E6CC',7.400)+S('M22 1V-55','earth',4.800)+P('M22 -56L4 -53.500C2.500 -48 2.500 -41 4 -35.500L22 -39Z','iron',W(1.500))+S('M5 -52C4 -47 4 -42 5 -37','silver',2.400)+R(18.500,-58.500,7,21,'honey',W(1)))+at(N.star(8,'yel'),0,-44.500)+at(N.sprout(),0,4,0,.8);
+/* a scroll laid open, with its lines: the account that each one gives */
+const ACCOUNT=()=>P('M-17 -44H17V-6H-17Z','cream',W(1.400))+[-36,-30,-24,-18,-12].map((y,i)=>S(`M${-12} ${y}H${i===4?3:12}`,i%2?'crust':'mar',1.700)).join('')+[-47,-3].map(y=>R(-21,y-3.500,42,7,'honey',W(1.200))+MX(O(23,y,3.600,'gold',W(1)))).join('');
+/* an ear of rice bowed low with its grain */
+const BOWED=()=>S('M0 0C-1 -20 2 -36 14 -42C23 -46 31 -40 31 -28','green',2.800)+[[11,-41,52],[17,-44,76],[23,-43.500,104],[28,-39,130],[31,-33,156],[31.500,-26,180]].map(([x,y,a])=>at(N.grain(.62,'gold'),x,y,a-8)+at(N.grain(.52,'yel'),x-2.500,y+3,a+24)).join('')+at(leaf(24,5.500),0,-3,-26)+at(leaf(17,4.500,'greenL'),0,-8,30);
+/* Proverbs 9:9: give instruction to a wise man, and he will be yet wiser */
+V.teach=()=>f('greenL','red','Q')+n(KERABU(),22,.88)+d(at(heart(.98,'white')+at(heart(.72,'red'),0,-2.500),0,-20)+MX(at(leaf(16,5,'greenL'),0,-8,66)),26)+hoop(circ(24),'gold',4.600,'yelL')+O(0,0,19,'white')+even(8,a=>at(P(pet(17.500,5.500),a%90?'red':'gold',W(.9)),0,0,a))+O(0,0,4,'green',W(.8));
+/* Proverbs 27:17, iron sharpeneth iron; James 5:16, pray one for another */
+V.account=()=>f('honey','iron','A')+n(HOES(),27,.97)+d(N.wheat(),30,.98)+hoop(circ(22),'iron',4.400,'silver')+O(0,0,17.500,'white')+even(8,a=>at(P(pet(16,5),a%90?'greenL':'gold',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* Romans 14:11 and 12: every knee shall bow, and every one of us shall give account of himself to God */
+V.answer=()=>f('navy','gold','E')+n(ACCOUNT(),31,.98)+d(MX(at(BOWED(),1,0,2,.92)),33)+hoop(circ(26),'gold',4.600,'yelL')+O(0,0,21,'navy',W(1))+even(16,a=>at(P(pet(a%45?14:19.500,3.200),a%45?'gold':'yel',W(.7)),0,0,a))+O(0,0,6,'yelL',W(.9));
 /* ==== end church life ==== */
 Object.keys(V).forEach(k=>T['v-'+k]=V[k]);
 /* ---- praise and worship: word tiles, on jade like the other word tiles ---- */

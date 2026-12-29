@@ -90,6 +90,8 @@ section.page{display:flex;flex-direction:column;gap:12px}
 .books button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px;align-items:start}
+.fold{border-top:1.5px solid var(--line)}.fold>button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;border:0;background:none;text-align:left;font-weight:500;line-height:1.3}.fold>button img{width:52px;height:52px;flex:none;border-radius:4px}.fold>button span{flex:1;min-width:0}.fold>button b{display:block;font-weight:700}.fold>button .nm{display:inline-block;flex:none}
+.fold>button i{width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}.fold>button[aria-expanded=true] i{transform:rotate(225deg);margin-top:6px}.fold>button[aria-expanded=true] b{color:var(--maroon)}.fold>p{margin:0 0 10px}.fold>.vals{padding-bottom:14px}
 .vals button{border:2px solid transparent;border-radius:10px;background:none;padding:4px 0;min-width:0;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:break-word;hyphens:manual}
 .vals button img{margin-bottom:5px}#order{margin-top:8px}#order b{display:block}
 .alts{display:flex;flex-wrap:wrap;gap:8px}
@@ -624,7 +626,7 @@ en: {
   keyTitle: "The key", s1: "A number tile has beads and bars along every edge. Its colour says what it counts: gold is the book, red is the chapter, blue is the verse.", s2: "Count the petals. That is the number. The empty ring is 0.", s3: "The two gold tiles give the book number. The tile between them is the book’s own sign.",
   morseTitle: "It is also real Morse code", morseText: "The beads and bars along each side spell the same number in Morse. Read the top side from left to right. All four sides are the same, so a tile laid any way up still reads correctly. The book tiles carry no Morse.",
   numbers: "The ten flowers", values: "33 values, the way of salvation and 5 great days", valuesHint: "A value tile sits beside the chapter number. In Psalms 100 to 150 it sits beside the verse number. It gives the heart of the verse and is not part of the number.", clothes: "The five clothing tiles", clothesHint: "They come from traditional Peranakan dress and fill the places the code leaves free. They have no beads and bars along their edges, so they are not part of the number. Each verse always gets the same piece.", plains: "A plain green tile is a rest. It appears only in the Wall layout.", books: "The 66 book tiles", series: "Books that come in a series share a sign. Count the red stones on the gold bar: one is the first book, two the second, three the third.", saveKey: "Save the key as a picture",
-  whyTitle: "Why nine tiles", whyText: "Spelling every letter of John 3:16 would take 113 tiles, and the longest verse, Esther 8:9, would take 426. Coding the reference takes nine tiles for every verse in the Bible, and 306 tile designs in all: 66 books, 30 numbers, 33 values, the Trinity, 6 tiles on the way of salvation, 5 great days, 31 tiles for the moments of life, 30 promises, 98 words, 5 pieces of clothing and 1 plain tile.",
+  whyTitle: "Why nine tiles", whyText: "Spelling every letter of John 3:16 would take 113 tiles, and the longest verse, Esther 8:9, would take 426. Coding the reference takes nine tiles for every verse in the Bible, and 314 tile designs in all: 66 books, 30 numbers, 33 values, the Trinity, 6 tiles on the way of salvation, 5 great days, 39 tiles for the moments of life, 30 promises, 98 words, 5 pieces of clothing and 1 plain tile.",
   localTitle: "What is Peranakan in the tiles", localText: "The bunga raya and the rose come from Nyonya blouses, and the jasmine from Nyonya hairpins. Cempaka, bunga telang, bunga kantan, semalu, rice and mangosteen all grow in Malaysia. The feast is a tok panjang, the cup, bowl, basin and jar are Nyonya porcelain, the water vessel is a kendi, the house is a Malacca town house, and its half doors are the pintu pagar. Grace before food stands on Nyonya plates, and the pearls beside the broken-hearted are what Nyonyas wore in mourning. The verses for a family in mourning turn blue, white and silver, because red and gold were put away in mourning. The edges of the book tiles follow carved wood, porcelain blossoms, beadwork, the scalloped edge of a sarong and kebaya lace. A quarter flower sits in the corners of nearly every tile, so four tiles laid together make a whole jasmine.", localStay: "What Scripture itself names stays as it is: the cross, the crown of thorns, the ark of the covenant, the two tables of stone, the vine, the olive, the lamp and the lilies.", designTitle: "About the design", designText: "The tiles are inspired by the Peranakan art deco installation in the church. Each is a pattern and not a picture: one small piece is drawn, mirrored and turned, until the tile is even on all four sides. A few keep one centre, because their sign should not be turned or repeated: the cross, the crown of thorns, the Trinity, the dove, the great white throne, and Alpha and Omega. The tile for Sin is broken on purpose. Pieces of Peranakan dress stand in between. The colour of a book tile’s frame shows its part of the Bible. All 298 are new drawings, so nobody’s artwork is copied. The signs and their meanings are this app’s own choice, not the church’s.",
   srcTitle: "Bible text", srcText: "English: King James Version. Chinese: Chinese Union Version, 1919. Both are out of copyright. Malay: the verses marked AVB are from the Alkitab Versi Borneo. Verses it does not yet have here are shown in English on the Malay screens. Verse numbers follow the King James Version.",
   shareTitle: "Share this app", shareHint: "Scan this code with a phone camera to open the app.", moreApps: "More apps:", wa: "Share on WhatsApp", copy: "Copy link", more: "More…", copied: "Link copied.", copyFail: "Press and hold the address to copy it.", shareMsg: "Verse Tiles: turn any Bible verse into nine Peranakan-style tiles. Free, and works offline.", preview: "Private preview. The app itself is at this address.",
@@ -662,7 +664,7 @@ zh: {
   keyTitle: "对照表", s1: "数字砖的四边有圆点和长条。看它的颜色：金色是书卷，红色是章，蓝色是节。", s2: "数花瓣。有几片花瓣就是几。空圆圈是0。", s3: "两块金色花砖是书卷的号码，中间那块是这卷书自己的记号。",
   morseTitle: "它也是真的摩斯密码", morseText: "四边的圆点和长条，用摩斯密码写出同一个数字。请从左到右读最上面的一边。四边都一样，所以花砖怎么转，读出来都对。书卷花砖没有摩斯密码。",
   numbers: "十朵花", values: "33块主题砖、救恩之路和五个大日子", valuesHint: "主题砖放在章的数字旁边；诗篇100到150篇，就放在节的数字旁边。它表达经文的重点，不算在数字里。", clothes: "五块服饰花砖", clothesHint: "图案取自传统的娘惹服饰，用来补密码留下的空位。它们的四边没有圆点和长条，所以不算在数字里。同一节经文，每次都是同一款。", plains: "纯绿的花砖是停顿，只出现在“整面墙”的排法里。", books: "66卷书的花砖", series: "同一系列的书卷用同一个记号。数一数金牌上的红宝石：一颗是第一本，两颗是第二本，三颗是第三本。", saveKey: "把对照表存成图片",
-  whyTitle: "为什么是九块", whyText: "如果用英文把约翰福音3:16一个字母一个字母拼出来，要113块花砖；最长的以斯帖记8:9要426块。只写出处的话，圣经里每一节都是九块，总共306款花砖：66款书卷、30款数字、33款主题、1款三位一体、6款救恩之路、5款大日子、31款生活时刻、30款应许、98款字砖、5款服饰、1款纯色砖。",
+  whyTitle: "为什么是九块", whyText: "如果用英文把约翰福音3:16一个字母一个字母拼出来，要113块花砖；最长的以斯帖记8:9要426块。只写出处的话，圣经里每一节都是九块，总共314款花砖：66款书卷、30款数字、33款主题、1款三位一体、6款救恩之路、5款大日子、39款生活时刻、30款应许、98款字砖、5款服饰、1款纯色砖。",
   localTitle: "花砖里的娘惹风味", localText: "大红花和玫瑰来自娘惹的可巴雅，茉莉来自娘惹的发簪。黄兰、蝶豆花、火炬姜花、含羞草、稻子和山竹，都在马来西亚生长。筵席画成娘惹长桌宴；杯、碗、盆、罐是娘惹瓷，水壶是军持；房屋是马六甲的老排屋，门是老屋的半截门。谢饭画在娘惹盘子上；伤心的人旁边的珍珠，是娘惹守丧时戴的。给守丧家庭的经文用蓝、白、银色，因为守丧时不用红色和金色。书卷花砖的边取自木雕、瓷器小花、珠绣、纱笼的波浪边和可巴雅花边。几乎每块花砖四角都有四分之一朵花，四块拼在一起，就成了一朵完整的茉莉花。", localStay: "圣经自己指明的，就保持原样：十字架、荆棘冠冕、约柜、两块石版、葡萄树、橄榄、灯和百合花。", designTitle: "关于设计", designText: "花砖的灵感来自教会里的娘惹装饰艺术（Art Deco）装置：每一块都是花纹，不是一幅画：先画一小块，对着翻过去，再转四次，直到四面都匀称。有几块只留一个中心，因为那记号不该转来转去，也不该重复：十字架、荆棘冠冕、三位一体、鸽子、白色的大宝座，还有阿拉法和俄梅戛。“罪”那一块是有意破开的。中间穿插娘惹服饰的图案。书卷花砖边框的颜色表示它属于圣经的哪一部分。298款都是重新画的，没有照抄别人的作品。记号和它们的意思是本软件自己选的，不代表教会的说法。",
   srcTitle: "圣经译本", srcText: "英文：英王钦定本（King James Version）。中文：1919年和合本。两个译本都已过版权期。马来文：标明 AVB 的经文取自 Alkitab Versi Borneo，还没有收入的经文在马来文画面上显示英文。节数按照英王钦定本。",
   shareTitle: "分享这个软件", shareHint: "用手机相机扫这个码，就能打开软件。", moreApps: "更多软件：", wa: "用 WhatsApp 分享", copy: "复制链接", more: "更多……", copied: "链接已复制。", copyFail: "请长按网址复制。", shareMsg: "经文花砖：把任何一节圣经变成九块娘惹风格花砖。免费，离线也能用。", preview: "私人预览。正式的软件在这个网址。",
@@ -700,7 +702,7 @@ ms: {
   keyTitle: "Kunci", s1: "Jubin nombor ada manik dan bar di setiap tepi. Lihat warnanya: emas ialah kitab, merah ialah bab, biru ialah ayat.", s2: "Kira kelopak bunga. Itulah nombornya. Gelang kosong ialah 0.", s3: "Dua jubin emas memberi nombor kitab. Jubin di antaranya ialah lambang kitab itu.",
   morseTitle: "Ia juga kod Morse sebenar", morseText: "Manik dan bar di setiap sisi mengeja nombor yang sama dalam kod Morse. Baca sisi atas dari kiri ke kanan. Keempat-empat sisi sama, jadi jubin yang dipusing tetap dibaca dengan betul. Jubin kitab tiada kod Morse.",
   numbers: "Sepuluh bunga", values: "33 nilai, jalan keselamatan dan 5 hari besar", valuesHint: "Jubin nilai terletak di sebelah nombor bab. Dalam Mazmur 100 hingga 150, ia terletak di sebelah nombor ayat. Ia menunjukkan inti ayat dan bukan sebahagian daripada nombor.", clothes: "Lima jubin pakaian", clothesHint: "Coraknya daripada pakaian tradisional Peranakan dan mengisi tempat yang dibiarkan kosong oleh kod. Ia tiada manik dan bar di tepinya, jadi ia bukan sebahagian daripada nombor. Setiap ayat sentiasa mendapat jubin yang sama.", plains: "Jubin hijau kosong ialah tanda berhenti. Ia hanya muncul dalam susunan Dinding.", books: "Jubin 66 kitab", series: "Kitab yang bersiri berkongsi satu lambang. Kira batu permata merah pada palang emas: satu ialah kitab pertama, dua kitab kedua, tiga kitab ketiga.", saveKey: "Simpan kunci sebagai gambar",
-  whyTitle: "Mengapa sembilan jubin", whyText: "Mengeja setiap huruf Yohanes 3:16 dalam bahasa Inggeris memerlukan 113 jubin, dan ayat terpanjang, Ester 8:9, memerlukan 426. Dengan kod rujukan, setiap ayat Alkitab hanya memerlukan sembilan jubin, dengan 306 reka bentuk semuanya: 66 kitab, 30 nombor, 33 nilai, Tritunggal, 6 jubin jalan keselamatan, 5 hari besar, 31 jubin untuk detik kehidupan, 30 janji, 98 perkataan, 5 pakaian dan 1 jubin kosong.",
+  whyTitle: "Mengapa sembilan jubin", whyText: "Mengeja setiap huruf Yohanes 3:16 dalam bahasa Inggeris memerlukan 113 jubin, dan ayat terpanjang, Ester 8:9, memerlukan 426. Dengan kod rujukan, setiap ayat Alkitab hanya memerlukan sembilan jubin, dengan 314 reka bentuk semuanya: 66 kitab, 30 nombor, 33 nilai, Tritunggal, 6 jubin jalan keselamatan, 5 hari besar, 39 jubin untuk detik kehidupan, 30 janji, 98 perkataan, 5 pakaian dan 1 jubin kosong.",
   localTitle: "Unsur Peranakan pada jubin", localText: "Bunga raya dan ros datang daripada kebaya Nyonya, dan melur daripada cucuk sanggul Nyonya. Cempaka, bunga telang, bunga kantan, semalu, padi dan manggis tumbuh di Malaysia. Jamuan dilukis sebagai tok panjang; cawan, mangkuk, besen dan bekas ialah porselin Nyonya; bekas airnya ialah kendi; rumah ialah rumah kedai Melaka dengan pintu pagarnya. Doa syukur makan dilukis pada pinggan Nyonya, dan mutiara di sisi yang patah hati ialah mutiara yang dipakai Nyonya semasa berkabung. Ayat untuk keluarga yang berkabung bertukar menjadi biru, putih dan perak, kerana merah dan emas tidak dipakai semasa berkabung. Tepi jubin kitab mengikut ukiran kayu, bunga porselin, sulaman manik, tepi sarung yang beralun dan renda kebaya. Suku bunga terletak di penjuru hampir setiap jubin, jadi empat jubin yang dirapatkan menjadi sekuntum melur yang penuh.", localStay: "Apa yang disebut oleh Alkitab sendiri dikekalkan: salib, mahkota duri, tabut perjanjian, dua loh batu, pokok anggur, zaitun, pelita dan bunga lili.", designTitle: "Tentang reka bentuk", designText: "Jubin ini diilhamkan oleh instalasi art deco Peranakan di gereja: setiap jubin ialah corak, bukan gambar. Satu bahagian kecil dilukis, dicerminkan dan diputar sehingga jubin itu seimbang di keempat-empat sisi. Beberapa jubin mengekalkan satu pusat, kerana lambangnya tidak patut diputar atau diulang: salib, mahkota duri, Tritunggal, merpati, takhta putih yang besar, serta Alfa dan Omega. Jubin Dosa sengaja dilukis pecah. Corak pakaian Peranakan ada di antaranya. Warna bingkai jubin kitab menunjukkan bahagian Alkitab. Kesemua 298 ialah lukisan baharu, jadi karya orang lain tidak ditiru. Lambang dan maknanya ialah pilihan aplikasi ini sendiri, bukan pilihan gereja.",
   srcTitle: "Teks Alkitab", srcText: "Bahasa Inggeris: King James Version. Bahasa Cina: Chinese Union Version, 1919. Tempoh hak cipta kedua-duanya sudah tamat. Bahasa Melayu: ayat yang bertanda AVB dipetik daripada Alkitab Versi Borneo. Ayat yang belum ada di sini ditunjukkan dalam bahasa Inggeris. Nombor ayat mengikut King James Version.",
   shareTitle: "Kongsi aplikasi ini", shareHint: "Imbas kod ini dengan kamera telefon untuk membuka aplikasi.", moreApps: "Lagi aplikasi:", wa: "Kongsi di WhatsApp", copy: "Salin pautan", more: "Lagi…", copied: "Pautan disalin.", copyFail: "Tekan lama pada alamat untuk menyalinnya.", shareMsg: "Jubin Ayat: tukar mana-mana ayat Alkitab kepada sembilan jubin gaya Peranakan. Percuma, dan boleh digunakan tanpa internet.", preview: "Pratonton peribadi. Aplikasi sebenar ada di alamat ini.",
@@ -905,38 +907,50 @@ ms: {
 };
 if (typeof module !== "undefined" && module.exports) module.exports = LIFEWORDS; else LIFEWORDS(T);
 
-/* Words of the groups that came after: giving and offering. Added to T like i18n-life.js: g the heading in the Key, v the name of a tile,
+/* Words of the groups that came after: giving and offering, freedom and blessing in Christ, growing as a disciple. Added to T like i18n-life.js: g the heading in the Key, v the name of a tile,
    vd what one sees in it and what that stands for, a line for each part, mg the group in "A verse for this moment", mm a name and one line there.
    Nothing here says that a gift brings a return, and nothing presses anyone to give; Malachi 3:10 and Proverbs 19:17 stand as they are written. */
 var GROUPWORDS = function (T) {
 var ADD = { en: {
-  g: ["Giving and offering"],
-  v: { cheer: "A cheerful giver", tithe: "The tithe", mites: "The widow’s two mites", secret: "Giving in secret", pity: "Kindness to the poor", cost: "Sacrificial giving", perfume: "Mary’s perfume", yourself: "Giving yourself" },
+  g: ["Giving and offering", "Freedom and blessing in Christ", "Growing as a disciple"],
+  v: { cheer: "A cheerful giver", tithe: "The tithe", mites: "The widow’s two mites", secret: "Giving in secret", pity: "Kindness to the poor", cost: "Sacrificial giving", perfume: "Mary’s perfume", yourself: "Giving yourself",
+    free: "Free in Christ", bonds: "Bonds broken", spiritual: "Spiritual blessings", rich: "Rich in Christ", supplied: "Every need supplied", teach: "A teachable heart", account: "Accountable to one another", answer: "Accountable to God" },
   vd: { cheer: "Gift baskets: drawn like the ones that Nyonya families carry to a celebration\nFlowers over the brim: a glad heart", tithe: "Nine grains, and a tenth lifted above them: all the tithe of the land is the LORD’s", mites: "Two small copper coins: all that she had\nEmpty space round them: so little to look at\nHearts in the middle: she gave more than they all",
     secret: "Bud between two leaves: the gift that no one is told of\nLight above it: your Father sees in secret", pity: "Open door with bread: deal thy bread to the hungry\nWheat in the corners: the corners of the field, left for the poor", cost: "Winnowing trays and sheaves: the threshing floor of Araunah, which David bought at its price",
-    perfume: "Flask of alabaster: opened for Jesus\nPink flowers: spikenard, very costly\nCurling lines: its scent filled the house", yourself: "Heart with a growing shoot: a living sacrifice\nCross in the middle: by the mercies of God" },
-  mg: { give: "Giving and offering" },
+    perfume: "Flask of alabaster: opened for Jesus\nPink flowers: spikenard, very costly\nCurling lines: its scent filled the house", yourself: "Heart with a growing shoot: a living sacrifice\nCross in the middle: by the mercies of God",
+    free: "Yokes broken in two: the yoke of bondage\nBranches in flower: stand fast in the liberty of Christ", bonds: "Iron bands burst open: he brake their bands in sunder\nMorning light: out of darkness", spiritual: "Dew on young rice: blessings that come down from above\nWhite flowers and stars: in heavenly places in Christ", rich: "Empty wooden bowls: for your sakes he became poor\nRipe mangosteens: that ye might be rich\nCross in the middle: the grace of our Lord Jesus Christ", supplied: "Pots of rice: food for today\nFolded cloth: clothes to wear", teach: "Nyonya earrings: a wise word to an ear that listens\nHearts: ready to learn", account: "Hoes set edge to edge: iron sharpeneth iron\nYoung shoots: friends who help each other grow", answer: "Open scrolls: every one of us shall give account of himself to God\nRice bowed low: every knee shall bow\nLight in the middle: all things are open before him" },
+  momPick: "Tap a group, then a tile.",
+  mg: { give: "Giving and offering", free: "Freedom and blessing in Christ", disciple: "Growing as a disciple" },
   mm: { cheer: ["A cheerful giver", "As each one purposes in the heart, and not because he must."], tithe: ["The tithe", "Israel brought the tenth part into the house of God."], mites: ["The widow’s two mites", "It was very small, and Jesus said she gave more than all."], secret: ["Giving in secret", "It is enough that the Father sees."],
-    pity: ["Kindness to the poor", "Open your hand wide to your brother in need."], cost: ["Sacrificial giving", "David would not offer to God what cost him nothing."], perfume: ["Mary’s perfume", "Very costly, and she gave it to Jesus."], yourself: ["Giving yourself", "They first gave their own selves to the Lord."] } },
+    pity: ["Kindness to the poor", "Open your hand wide to your brother in need."], cost: ["Sacrificial giving", "David would not offer to God what cost him nothing."], perfume: ["Mary’s perfume", "Very costly, and she gave it to Jesus."], yourself: ["Giving yourself", "They first gave their own selves to the Lord."],
+    free: ["Free in Christ", "Christ has set us free, to serve one another in love."], bonds: ["Bonds broken", "They cried to the Lord, and he brought them out."], spiritual: ["Spiritual blessings", "Already given to us in Christ."], rich: ["Rich in Christ", "He became poor for us. These riches are his grace, not money."], supplied: ["Every need supplied", "What we need, as the Father knows it."], teach: ["A teachable heart", "A wise person still wants to learn."], account: ["Accountable to one another", "Be honest with one another, and pray for one another."], answer: ["Accountable to God", "Each one answers to God, so we do not judge one another."], obey: ["Obedience", "Because we love him, we keep his word."] } },
 zh: {
-  g: ["捐献与奉献"],
-  v: { cheer: "甘心乐意", tithe: "十分之一", mites: "寡妇的两个小钱", secret: "暗中施舍", pity: "怜悯贫穷", cost: "牺牲的奉献", perfume: "马利亚的香膏", yourself: "献上自己" },
+  g: ["捐献与奉献", "在基督里的自由与福气", "作主门徒"],
+  v: { cheer: "甘心乐意", tithe: "十分之一", mites: "寡妇的两个小钱", secret: "暗中施舍", pity: "怜悯贫穷", cost: "牺牲的奉献", perfume: "马利亚的香膏", yourself: "献上自己",
+    free: "在基督里得自由", bonds: "折断绑索", spiritual: "属灵的福气", rich: "在基督里富足", supplied: "所需充足", teach: "受教的心", account: "彼此负责", answer: "向神交账" },
   vd: { cheer: "礼篮：娘惹人家办喜事时提的礼篮\n满出来的花：欢喜的心", tithe: "九粒谷子，第十粒举在上面：地上所有的，十分之一是耶和华的", mites: "两个小铜钱：她一切养生的\n四周的空白：看起来很少\n中间的心：她所投的，比众人还多",
     secret: "两片叶子里的花蕾：不叫人知道的施舍\n上面的光：你父在暗中察看", pity: "敞开的门和饼：把你的饼分给饥饿的人\n四角的麦穗：田角的庄稼，留给穷人", cost: "簸箕和禾捆：亚劳拿的禾场，大卫按着价值买下来",
-    perfume: "玉瓶：为耶稣打开\n粉红的花：哪哒，极贵的香膏\n卷起的线：屋里满了膏的香气", yourself: "长出新芽的心：活祭\n中间的十字架：神的慈悲" },
-  mg: { give: "捐献与奉献" },
+    perfume: "玉瓶：为耶稣打开\n粉红的花：哪哒，极贵的香膏\n卷起的线：屋里满了膏的香气", yourself: "长出新芽的心：活祭\n中间的十字架：神的慈悲",
+    free: "断成两半的轭：奴仆的轭\n开花的枝子：基督释放了我们，要站立得稳", bonds: "崩开的铁箍：他折断他们的绑索\n晨光：从黑暗中领他们出来", spiritual: "嫩稻上的露水：从上头降下的福气\n白花和星：天上各样属灵的福气", rich: "空的木碗：他为你们成了贫穷\n成熟的山竹：叫你们可以成为富足\n中间的十字架：我们主耶稣基督的恩典", supplied: "满锅的米饭：今天的食物\n叠好的布：身上的衣服", teach: "娘惹耳环：智慧人的劝戒，在顺从的人耳中\n心：愿意受教", account: "两把锄头：铁磨铁，朋友相感也是如此\n新苗：朋友一同长进", answer: "展开的书卷：我们各人必要将自己的事在神面前说明\n低垂的稻穗：万膝必向主跪拜\n中间的光：万物在他眼前都是敞开的" },
+  momPick: "先点一组，再点一块花砖。",
+  mg: { give: "捐献与奉献", free: "在基督里的自由与福气", disciple: "作主门徒" },
   mm: { cheer: ["甘心乐意", "各人随本心所酌定的，不要勉强。"], tithe: ["十分之一", "以色列人把十分之一送进神的殿。"], mites: ["寡妇的两个小钱", "钱很小，耶稣却说她投的比众人还多。"], secret: ["暗中施舍", "有天父看见，就够了。"],
-    pity: ["怜悯贫穷", "向有需要的弟兄松开手。"], cost: ["牺牲的奉献", "大卫不肯用白得之物献给神。"], perfume: ["马利亚的香膏", "极贵的香膏，她献给了耶稣。"], yourself: ["献上自己", "他们先把自己献给主。"] } },
+    pity: ["怜悯贫穷", "向有需要的弟兄松开手。"], cost: ["牺牲的奉献", "大卫不肯用白得之物献给神。"], perfume: ["马利亚的香膏", "极贵的香膏，她献给了耶稣。"], yourself: ["献上自己", "他们先把自己献给主。"],
+    free: ["在基督里得自由", "基督释放了我们，叫我们用爱心互相服事。"], bonds: ["折断绑索", "他们哀求耶和华，他就领他们出来。"], spiritual: ["属灵的福气", "在基督里已经赐给我们的。"], rich: ["在基督里富足", "他为我们成了贫穷。这富足是他的恩典，不是钱财。"], supplied: ["所需充足", "我们需用的，天父都知道。"], teach: ["受教的心", "智慧人仍然愿意学。"], account: ["彼此负责", "彼此说实话，也互相代求。"], answer: ["向神交账", "各人向神交账，所以我们不彼此论断。"], obey: ["顺服", "因为爱他，就遵守他的道。"] } },
 ms: {
-  g: ["Pemberian dan persembahan"],
-  v: { cheer: "Memberi dengan gembira", tithe: "Persembahan sepersepuluh", mites: "Dua keping wang balu miskin", secret: "Memberi secara tersembunyi", pity: "Mengasihani orang miskin", cost: "Memberi dengan pengorbanan", perfume: "Minyak wangi Maria", yourself: "Menyerahkan diri" },
+  g: ["Pemberian dan persembahan", "Kebebasan dan berkat dalam Kristus", "Bertumbuh sebagai murid Kristus"],
+  v: { cheer: "Memberi dengan gembira", tithe: "Persembahan sepersepuluh", mites: "Dua keping wang balu miskin", secret: "Memberi secara tersembunyi", pity: "Mengasihani orang miskin", cost: "Memberi dengan pengorbanan", perfume: "Minyak wangi Maria", yourself: "Menyerahkan diri",
+    free: "Bebas dalam Kristus", bonds: "Belenggu diputuskan", spiritual: "Berkat rohani", rich: "Kaya dalam Kristus", supplied: "Segala keperluan dibekalkan", teach: "Hati yang mahu diajar", account: "Saling menegur dan mendoakan", answer: "Menjawab kepada Tuhan" },
   vd: { cheer: "Bakul hadiah: seperti bakul siah yang dibawa keluarga Nyonya ke majlis\nBunga yang melimpah: hati yang gembira", tithe: "Sembilan butir, dan yang kesepuluh diangkat di atasnya: sepersepuluh daripada hasil tanah ialah milik TUHAN", mites: "Dua keping wang tembaga: semua yang ada padanya\nRuang kosong di sekelilingnya: nampak sedikit sahaja\nHati di tengah: dia memberi lebih daripada semua orang",
     secret: "Kuntum di antara dua daun: pemberian yang tidak diberitahukan\nCahaya di atasnya: Bapamu melihat yang tersembunyi", pity: "Pintu terbuka dan roti: berilah rotimu kepada orang yang lapar\nGandum di empat penjuru: tepi ladang yang ditinggalkan untuk orang miskin", cost: "Nyiru dan berkas gandum: tempat pembantingan bijirin Arauna, yang dibeli Daud dengan harga yang layak",
-    perfume: "Botol pualam: dibuka untuk Yesus\nBunga merah jambu: narwastu, sangat mahal\nGaris berliku: keharumannya memenuhi rumah", yourself: "Hati yang bertunas: korban yang hidup\nSalib di tengah: demi belas kasihan Tuhan" },
-  mg: { give: "Pemberian dan persembahan" },
+    perfume: "Botol pualam: dibuka untuk Yesus\nBunga merah jambu: narwastu, sangat mahal\nGaris berliku: keharumannya memenuhi rumah", yourself: "Hati yang bertunas: korban yang hidup\nSalib di tengah: demi belas kasihan Tuhan",
+    free: "Kuk yang patah dua: kuk perhambaan\nDahan yang berbunga: berdiri teguh dalam kebebasan Kristus", bonds: "Gelang besi yang pecah: rantai pengikat dihancurkan\nCahaya pagi: keluar daripada kegelapan", spiritual: "Embun pada padi muda: berkat yang turun dari atas\nBunga putih dan bintang: di syurga dalam Kristus", rich: "Mangkuk kayu yang kosong: Dia menjadi miskin kerana kamu\nManggis yang ranum: supaya kamu menjadi kaya\nSalib di tengah: kasih kurnia Tuhan kita Yesus Kristus", supplied: "Periuk nasi: makanan hari ini\nKain berlipat: pakaian", teach: "Anting-anting Nyonya: teguran orang bijaksana pada telinga yang mendengar\nHati: sedia belajar", account: "Dua cangkul: besi menajamkan besi\nTunas muda: sahabat yang bertumbuh bersama", answer: "Gulungan terbuka: setiap orang memberi jawapan tentang dirinya kepada Tuhan\nPadi yang tunduk: setiap lutut akan bertelut\nCahaya di tengah: segala-galanya terbuka di hadapan-Nya" },
+  momPick: "Ketik satu kumpulan, kemudian satu jubin.",
+  mg: { give: "Pemberian dan persembahan", free: "Kebebasan dan berkat dalam Kristus", disciple: "Bertumbuh sebagai murid Kristus" },
   mm: { cheer: ["Memberi dengan gembira", "Setiap orang mengikut kerelaan hatinya, bukan kerana terpaksa."], tithe: ["Persembahan sepersepuluh", "Umat Israel membawa sepersepuluh ke rumah Tuhan."], mites: ["Dua keping wang balu miskin", "Nilainya sangat kecil, tetapi Yesus berkata dia memberi lebih daripada semua."], secret: ["Memberi secara tersembunyi", "Cukuplah Bapa yang melihatnya."],
-    pity: ["Mengasihani orang miskin", "Bukalah tanganmu lebar-lebar bagi saudara yang memerlukan."], cost: ["Memberi dengan pengorbanan", "Daud tidak mahu memberi kepada Tuhan sesuatu yang percuma."], perfume: ["Minyak wangi Maria", "Sangat mahal, dan dia memberikannya kepada Yesus."], yourself: ["Menyerahkan diri", "Mereka mempersembahkan diri pertama-tama kepada Tuhan."] } } };
-["en", "zh", "ms"].forEach(function (l) { var a = ADD[l], o = T[l]; Object.keys(a).forEach(function (k) { if (Array.isArray(a[k])) o[k] = o[k].concat(a[k]); else Object.keys(a[k]).forEach(function (x) { o[k][x] = a[k][x]; }); }); });
+    pity: ["Mengasihani orang miskin", "Bukalah tanganmu lebar-lebar bagi saudara yang memerlukan."], cost: ["Memberi dengan pengorbanan", "Daud tidak mahu memberi kepada Tuhan sesuatu yang percuma."], perfume: ["Minyak wangi Maria", "Sangat mahal, dan dia memberikannya kepada Yesus."], yourself: ["Menyerahkan diri", "Mereka mempersembahkan diri pertama-tama kepada Tuhan."],
+    free: ["Bebas dalam Kristus", "Kristus membebaskan kita supaya kita saling melayani dengan kasih."], bonds: ["Belenggu diputuskan", "Mereka berseru kepada Tuhan, dan Dia membawa mereka keluar."], spiritual: ["Berkat rohani", "Sudah dikurniakan kepada kita dalam Kristus."], rich: ["Kaya dalam Kristus", "Dia menjadi miskin demi kita. Kekayaan ini ialah kasih kurnia-Nya, bukan wang."], supplied: ["Segala keperluan dibekalkan", "Apa yang kita perlukan, Bapa tahu."], teach: ["Hati yang mahu diajar", "Orang bijaksana masih mahu belajar."], account: ["Saling menegur dan mendoakan", "Besi menajamkan besi. Begitu juga seorang sahabat."], answer: ["Menjawab kepada Tuhan", "Setiap orang bertanggungjawab kepada Tuhan, maka kita tidak saling menghakimi."], obey: ["Ketaatan", "Kerana kita mengasihi Dia, kita menurut firman-Nya."] } } };
+["en", "zh", "ms"].forEach(function (l) { var a = ADD[l], o = T[l]; Object.keys(a).forEach(function (k) { if (typeof a[k] === "string") o[k] = a[k]; else if (Array.isArray(a[k])) o[k] = o[k].concat(a[k]); else Object.keys(a[k]).forEach(function (x) { o[k][x] = a[k][x]; }); }); });
 };
 if (typeof module !== "undefined" && module.exports) module.exports = GROUPWORDS; else GROUPWORDS(T);
 
@@ -990,7 +1004,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = WHOLE;
 var LINES = (function () {
   var cutter = null, HAN = /[㐀-鿿]/, STOP = /[，。；：！？、”’」』）》…]/, STOPS = /[，。；：！？、”’」』）》…]/g, OPEN = /[“‘「『（《]$/, TAIL = /^[的了着过们地得吗呢吧里上下中]$/, done = typeof WeakSet === "undefined" ? null : new WeakSet();
   /* words that the phone's own list cuts wrongly, or does not know */
-  var KNOWN = /撒玛利亚人?|甘心乐意|十分之一|两个小钱|怜悯贫穷|牛膝草|逾越节|亚劳拿|撒母耳|寡妇|香膏|玉瓶|哪哒|铜钱|小钱|花蕾|禾场|麦穗|摩尔斯电码|哥林多前书|三位一体|身边的人|另一个人|马六甲|老排屋|可巴雅|大红花|主的话|神的话|以色列|耶和华|主祷文|和合本|空圆圈|主耶稣|基督徒|两个人|有问题|一个人|个人的|彩叶芋|十字架|排屋|娘惹|峇峇|珠绣|珠鞋|花砖|花瓣|短条|珠子|磐石|经文|主的|神的|耶稣|基督|圣灵|圣经|信经|读完|整段|看见|说说|罪人|救主|天平|泉源|开花|数字|[A-Za-z][A-Za-z’'-]*(?: [A-Za-z][A-Za-z’'-]*)*/g;
+  var KNOWN = /属灵的福气|成了贫穷|所需充足|受教的心|彼此负责|成为富足|娘惹耳环|智慧人|铁磨铁|绑索|木碗|山竹|劝戒|交账|撒玛利亚人?|甘心乐意|十分之一|两个小钱|怜悯贫穷|牛膝草|逾越节|亚劳拿|撒母耳|寡妇|香膏|玉瓶|哪哒|铜钱|小钱|花蕾|禾场|麦穗|摩尔斯电码|哥林多前书|三位一体|身边的人|另一个人|马六甲|老排屋|可巴雅|大红花|主的话|神的话|以色列|耶和华|主祷文|和合本|空圆圈|主耶稣|基督徒|两个人|有问题|一个人|个人的|彩叶芋|十字架|排屋|娘惹|峇峇|珠绣|珠鞋|花砖|花瓣|短条|珠子|磐石|经文|主的|神的|耶稣|基督|圣灵|圣经|信经|读完|整段|看见|说说|罪人|救主|天平|泉源|开花|数字|[A-Za-z][A-Za-z’'-]*(?: [A-Za-z][A-Za-z’'-]*)*/g;
   try { cutter = new Intl.Segmenter("zh", { granularity: "word" }); } catch (e) { }
   function words(s) {
     var out = [], small = false, list = [], at = 0;     /* small: the last piece is one single sign, and may take one more */
@@ -1096,12 +1110,14 @@ var AVB = {
   "19-1-2": "Tetapi dia bersukacita dengan hukum TUHAN, dan merenung hukum-Nya siang dan malam.",
   "19-23-1": "TUHAN ialah gembalaku, aku tidak akan kekurangan apa-apa pun.",
   "19-23-4": "Ya, meski aku melangkah di lembah bayangan maut, aku tidak akan takut kepada kejahatan, kerana Engkau ada bersamaku; gada dan tongkat-Mu menetapkan hatiku.",
+  "19-25-4": "Tunjukkanlah aku jalan-Mu, ya TUHAN, ajarkanlah aku mengikut jalan-Mu;",
   "19-27-14": "Nantikanlah TUHAN; tabahkan dirimu, teguhkan hatimu. Ya, nantikanlah TUHAN!",
   "19-30-11": "Engkau telah mengubah kesedihanku menjadi tarian riang; Engkau telah melucutkan kedukaanku dan meliputiku dengan keriaan,",
   "19-33-2": "Pujilah TUHAN dengan bermain kecapi; mainkan lagu untuk-Nya dengan alat bertali sepuluh.",
   "19-33-22": "Limpahi kami dengan kasih setia-Mu, ya TUHAN, sebagaimana kami berharap kepada-Mu.",
   "19-34-3": "Pujilah kebesaran TUHAN bersamaku; marilah kita memuliakan nama-Nya bersama-sama.",
   "19-34-8": "Rasakan dan lihatlah kebaikan TUHAN; diberkatilah orang yang berlindung kepada-Nya.",
+  "19-34-10": "Anak-anak singa menjadi lemah dan lapar, tetapi mereka yang berpaling kepada TUHAN tidak akan kekurangan sesuatu yang baik.",
   "19-34-18": "TUHAN merapati orang yang patah hati dan menyelamatkan orang yang menyesal.",
   "19-41-3": "TUHAN akan memberinya kekuatan ketika dia terbaring sakit; Engkau akan memelihara dan memulihkannya.",
   "19-51-10": "Ciptakan hati yang bersih dalam diriku, ya Allah, dan pulihkan semangat waja dalam jiwaku.",
@@ -1116,6 +1132,8 @@ var AVB = {
   "19-100-5": "Kerana TUHAN baik, kasih-Nya untuk selama-lamanya; dan kesetiaan-Nya kekal turun-temurun, zaman-berzaman.",
   "19-103-8": "TUHAN penuh belas kasihan dan kasih kurnia, panjang sabar serta melimpah kasih-Nya.",
   "19-103-12": "sebagaimana jauhnya timur dari barat, begitulah jauhnya Dia telah membuang keingkaran kita daripada diri kita.",
+  "19-107-14": "Dia membawa mereka keluar daripada kegelapan dan bayangan maut dan menghancurkan rantai pengikat mereka.",
+  "19-116-16": "Ya TUHAN, sesungguhnya aku hamba-Mu; aku hamba-Mu seperti ibuku dahulu; Engkau telah membukakan ikatanku.",
   "19-118-24": "Ini hari yang dijadikan oleh TUHAN; kita akan bergembira dan bersukacita kerananya.",
   "19-119-18": "Bukakanlah mataku supaya aku dapat melihat hal-hal yang menakjubkan daripada hukum-Mu.",
   "19-119-105": "Firman-Mu lampu bagi kakiku dan cahaya bagi jalanku.",
@@ -1139,11 +1157,15 @@ var AVB = {
   "19-150-6": "Setiap yang bernafas, pujilah TUHAN. Pujilah TUHAN!",
   "20-3-5": "Percayalah kepada TUHAN dengan sepenuh hatimu dan janganlah bersandar kepada pengertianmu sendiri.",
   "20-3-6": "Ingatlah Dia dalam segala jalanmu, maka Dia akan meluruskan jalanmu.",
+  "20-9-9": "Nasihatilah orang bijaksana, maka dia akan bertambah arif, dan ajarlah orang benar, maka pengetahuannya akan bertambah.",
   "20-11-13": "Orang yang membawa mulut ke sana ke mari membuka rahsia, tetapi orang yang amanah menjaga rahsia.",
   "20-16-32": "Orang yang panjang sabar lebih baik daripada seorang kesateria, dan orang yang menguasai dirinya lebih baik daripada dia yang merebut kota.",
   "20-19-17": "Sesiapa mengasihani orang miskin memberikan pinjaman kepada TUHAN, dan Dia akan membalas jasa baiknya itu.",
+  "20-25-12": "Seperti anting-anting emas dan perhiasan emas, demikianlah teguran yang bijaksana bagi telinga yang mendengarnya.",
+  "20-27-17": "Besi menajamkan besi, demikian juga orang menajamkan sesamanya.",
   "20-28-1": "Orang durjana lari padahal tidak ada yang mengejarnya, tetapi orang benar berani seperti singa muda.",
   "20-31-20": "Dia membuka tangannya bagi orang miskin, dan menghulurkan tangannya bagi orang melarat.",
+  "21-4-10": "Seandainya ada antara mereka yang jatuh, yang seorang lagi akan mengangkat temannya, tetapi malangnya orang yang jatuh dan tiada sesiapa untuk mengangkatnya!",
   "21-4-12": "Dan orang yang bersendirian dapat ditewaskan, dua orang dapat bertahan. Tiga utas tali yang dipintal memang tidak mudah diputuskan.",
   "23-1-17": "belajarlah berbuat baik. Tuntutlah keadilan, tegurlah orang yang zalim. Belalah hak anak-anak yatim, perjuangkanlah hak-hak balu.",
   "23-1-18": "Marilah kita berperkara,” demikianlah firman TUHAN. “Sekalipun dosa-dosamu seperti kain merah tua, semuanya akan menjadi putih seperti salji; sekalipun merah seperti kesumba, semuanya akan menjadi seperti bulu domba.",
@@ -1192,6 +1214,7 @@ var AVB = {
   "40-6-13": "Janganlah biarkan kami tergoda, tetapi selamatkanlah kami daripada yang jahat. Engkaulah yang empunya kerajaan, kekuasaan dan kemuliaan selama-lamanya. Amin.’",
   "40-6-17": "Ketika berpuasa, minyakilah kepalamu dan basuhlah muka",
   "40-6-18": "supaya orang tidak tahu kamu berpuasa. Biarlah puasamu hanya diketahui oleh Bapamu yang tidak dapat dilihat dengan mata. Bapamu melihat perbuatanmu yang tersembunyi itu dan memberikan ganjaran kepadamu.”",
+  "40-6-32": "Bangsa-bangsa yang tidak mengenal Allah mencari hal-hal ini. Akan tetapi, bapamu yang di syurga tahu bahawa kamu memerlukan semua itu.",
   "40-6-33": "Utamakanlah kerajaan Allah serta perbenaran-Nya; dan semuanya itu akan diberikan kepadamu.",
   "40-7-7": "“Mintalah, dan kamu akan menerimanya; carilah, dan kamu akan mendapatnya; ketuklah pintu, dan pintu akan dibuka untukmu.",
   "40-11-28": "Marilah ke sisi-Ku, wahai semua yang jerih lelah dan memikul beban berat; Aku akan memberimu kelegaan.",
@@ -1231,6 +1254,7 @@ var AVB = {
   "42-24-51": "Ketika Dia memberkati mereka, Dia diangkat ke syurga lalu meninggalkan mereka.",
   "43-1-1": "Pada permulaan sudah wujud Firman, dan Firman itu bersama Allah dan Firman itu ialah Allah.",
   "43-1-12": "Namun demikian, Dia memberikan hak menjadi anak Allah kepada mereka yang menerima-Nya dan percaya dalam nama-Nya.",
+  "43-1-16": "Daripada limpah kesempurnaan-Nya kita semua telah menerima kasih kurnia demi kasih kurnia;",
   "43-2-2": "Yesus dan murid-murid-Nya juga dijemput ke majlis itu.",
   "43-2-11": "Itulah mukjizat Yesus yang pertama dilakukan-Nya di Kana, Galilea. Dia menyatakan kemuliaan-Nya, maka murid-murid-Nya percaya kepada-Nya.",
   "43-3-3": "Yesus menjawab, “Sesungguhnya, Aku berkata kepadamu, kecuali seseorang dilahirkan semula, dia tidak dapat melihat kerajaan Allah.”",
@@ -1273,6 +1297,7 @@ var AVB = {
   "44-11-29": "Para murid Yesus membuat keputusan hendak menghantar bantuan, menurut kemampuan masing-masing, kepada saudara-saudara di Yudea.",
   "44-12-5": "Sementara itu Petrus dikawal rapi di dalam penjara; tetapi jemaah berdoa dengan sungguh-sungguh kepada Allah untuknya.",
   "44-13-3": "Setelah berpuasa dan berdoa, mereka meletakkan tangan ke atas Barnabas dan Saul lalu melepaskan mereka pergi.",
+  "44-16-26": "Tiba-tiba berlaku gempa bumi yang besar, sehingga bergoncang asas penjara itu. Serta-merta semua pintu penjara terbuka dan belenggu semua orang yang terpenjara itu terlucut.",
   "44-17-11": "Orang Yahudi di situ lebih mulia rohaninya daripada yang di Tesalonika kerana mereka menerima firman Allah dengan amat sukacita dan menyelidik Kitab Suci untuk memastikan setiap kebenaran yang dikatakan Paulus.",
   "45-3-20": "Oleh itu, tiada siapa pun akan diperbenar di mata Allah kerana mengamalkan hukum Taurat. Sebaliknya hukum Taurat hanya menyedarkan manusia bahawa mereka berdosa.",
   "45-3-23": "Kerana semua manusia telah berdosa dan tidak dapat mencapai kemuliaan Allah.",
@@ -1290,6 +1315,7 @@ var AVB = {
   "45-12-12": "Bergembiralah dalam harapan, tabah menghadapi kesusahan, dan terus-menerus berdoa.",
   "45-12-14": "Pohonlah berkat bagi orang yang menganiaya kamu, dan jangan kutuk mereka.",
   "45-14-8": "Jika kita hidup, kita hidup bagi Tuhan; dan jika kita mati, kita mati bagi Tuhan. Oleh itu, baik kita hidup mahupun mati, kita ialah milik Tuhan.",
+  "45-14-12": "Nyatalah bahawa setiap orang daripada kita akan dipertanggungjawabkan memberi pernyataan tentang dirinya kepada Allah.",
   "45-15-7": "Terimalah satu sama lain, sebagaimana Kristus telah menerima kita, demi kemuliaan Allah.",
   "45-15-13": "Semoga Allah, sumber harapan, memenuhi hatimu dengan kegembiraan dan kesejahteraan dalam iman, supaya kamu dilimpahi harapan dengan kuasa Roh Kudus.",
   "45-15-26": "Orang Makedonia dan Akhaya telah membuat keputusan turut membantu orang salih yang miskin di Yerusalem.",
@@ -1309,16 +1335,19 @@ var AVB = {
   "47-1-3": "Segala puji bagi Allah, Bapa Tuhan kita Yesus Kristus, Bapa Yang Maha Pemurah dan Allah sumber segala penghiburan.",
   "47-1-4": "Dia menghibur kami dalam pelbagai kesusahan, supaya kami pula dapat menghibur orang yang mengalami kesusahan dengan penghiburan yang kami terima sendiri daripada Allah.",
   "47-1-11": "Kamu juga harus menolong kami dengan doa, sehingga ramai orang bersyukur kepada Allah atas kurnia yang diberikan kepada kami kerana doa ramai orang.",
+  "47-3-17": "Tuhan ialah Roh; dan di mana ada Roh Tuhan, di situlah ada kebebasan.",
   "47-4-5": "Kami tidak menyebarkan berita tentang diri kami, tetapi tentang Yesus Kristus sebagai Tuhan. Diri kami mengabdi kepadamu sebagai hamba kerana Yesus.",
   "47-4-7": "Tetapi kami memiliki harta yang ada dalam bejana tanah liat supaya jelaslah bahawa kuasa yang melebihi segala-galanya berasal daripada Allah, bukan daripada diri sendiri.",
   "47-4-8": "Dalam segala hal kami dihimpit, tetapi tidak hancur. Kami bingung, tetapi tidak putus asa.",
   "47-4-9": "Kami dianiaya, tetapi tidak ditinggalkan. Kami dijatuhkan, tetapi tidak dimusnahkan.",
   "47-5-7": "Sebabnya kami hidup dengan iman, bukan dengan penglihatan.",
   "47-5-17": "Sesiapa yang ada dalam Kristus adalah ciptaan baru. Hal-hal lama telah lenyap dan segala-galanya baru.",
+  "47-6-10": "Kami disedihkan, tetapi sentiasa gembira. Kami miskin, namun ramai yang kami perkaya. Kami tidak memiliki apa-apa, tetapi kami mempunyai segala-galanya.",
   "47-8-2": "Sungguhpun mereka banyak diuji dengan kesusahan, namun kegembiraan mereka melimpah. Walaupun mereka sangat miskin, mereka kaya dalam kemurahan hati.",
   "47-8-3": "Aku dapat memberikan kesaksian bahawa dengan rela hati mereka telah memberi setakat termampu, malah lebih daripada itu.",
   "47-8-4": "Mereka telah meminta bersungguh-sungguh kepada kami agar mereka diberi anugerah untuk menyumbang kepada keperluan orang salih.",
   "47-8-5": "Hal ini benar-benar di luar jangkaan kami. Mereka mempersembahkan diri pertama-tama kepada Tuhan, kemudian kepada kami juga dengan kehendak Allah.",
+  "47-8-9": "Kamu tahu tentang kasih kurnia Tuhan kita Yesus Kristus. Dia kaya, tetapi kerana kamu Dia telah menjadikan diri-Nya miskin supaya melalui kemiskinan-Nya kamu menjadi kaya.",
   "47-8-12": "Jika seseorang sanggup memberi, Allah reda menerima pemberiannya menurut apa yang dia ada, bukan apa yang dia tidak ada.",
   "47-8-21": "Kami berusaha melakukan apa yang benar bukan sahaja di mata Tuhan tetapi juga di mata manusia.",
   "47-9-7": "Masing-masing hendaklah memberi setulus hati, jangan dengan rasa enggan atau terpaksa, kerana Allah mengasihi orang yang memberi dengan gembira.",
@@ -1328,12 +1357,15 @@ var AVB = {
   "48-2-20": "Aku telah disalib bersama Kristus, bukanlah aku lagi yang hidup, tetapi Kristus yang hidup dalam aku. Dalam hidup jasadku sekarang aku hidup dengan iman kepada Anak Allah, yang mengasihiku dan menyerahkan diri-Nya untukku.",
   "48-3-27": "Dan semua antara kamu yang telah dibaptiskan dalam Kristus telah meliputi dirimu dengan Kristus.",
   "48-5-1": "Demi kemerdekaan Kristus telah memerdekakan kita. Oleh itu, berpegang teguhlah kepada kemerdekaan yang telah diberikan oleh Kristus kepada kita, dan jangan biarkan diri dibelenggu oleh kuk perhambaan semula.",
+  "48-5-13": "Kerana kamu, saudara-saudara, telah dipanggil untuk mendapat kebebasan. Cuma, janganlah gunakan kebebasan sebagai kesempatan memuaskan hawa nafsu; tetapi berkhidmatlah untuk satu sama lain dengan kasih.",
   "48-5-22": "Sebaliknya, buah Roh ialah kasih, sukacita, damai sejahtera, kesabaran, kemurahan, kebaikan, kesetiaan,",
   "48-6-9": "Janganlah kita jemu berbuat baik, kerana pada musimnya nanti kita akan menuai jika kita tidak berputus asa.",
   "48-6-10": "Oleh itu, apabila ada peluang, kita haruslah berbuat baik kepada semua orang, lebih-lebih lagi saudara-saudara kita yang seiman.",
+  "49-1-3": "Segala puji bagi Allah, Bapa Tuhan kita Yesus Kristus, yang telah memberkati kita dengan segala berkat rohani di syurga dalam Kristus.",
   "49-1-7": "Dalam-Nya kita mendapat penebusan melalui darah-Nya, pengampunan dosa, menurut limpah kasih kurnia-Nya",
   "49-2-8": "Kamu telah diselamatkan dengan kasih kurnia-Nya melalui iman — ini bukan daripada kamu sendiri tetapi adalah kurnia Allah —",
   "49-2-19": "Oleh itu, sekarang, kamu bukan lagi orang asing dan pendatang, tetapi sesama warga negeri dengan orang yang salih dan ahli-ahli keluarga Allah,",
+  "49-3-8": "Kepadaku, yang lebih rendah daripada orang salih yang paling rendah, kasih kurnia ini telah diberikan supaya aku pergi menyampaikan perkhabaran kepada bangsa-bangsa asing tentang kekayaan Kristus yang tidak mungkin dapat dicari itu,",
   "49-3-18": "akan mengerti bersama semua orang salih betapa lebarnya, panjangnya, tingginya dan dalamnya kasih Kristus,",
   "49-3-19": "dan mengetahui kasih Kristus ini yang tidak terjangkau oleh pengetahuan manusia supaya kamu dipenuhi dalam seluruh kepenuhan Allah.",
   "49-4-5": "satu Tuhan, satu iman, satu baptisan;",
@@ -1367,6 +1399,7 @@ var AVB = {
   "55-3-16": "Seluruh Kitab Suci diilhamkan oleh Allah, dan berguna untuk mengajar, menegur, membetulkan dan mendidik ke arah kebenaran.",
   "55-4-1": "Di hadirat Allah dan Kristus Yesus yang akan menghakimi mereka yang hidup dan yang mati, dan demi kedatangan-Nya serta kerajaan-Nya, aku menyerumu:",
   "58-4-9": "Oleh itu, masih ada peristirahatan Sabat untuk umat Allah.",
+  "58-4-13": "Tidak ada makhluk yang terlindung daripada penglihatan-Nya. Segala-galanya terdedah dan terbuka kepada mata Allah; kepada-Nya nanti kita dipertanggungkan tentang segala perlakuan kita.",
   "58-6-19": "Kita mempunyai harapan ini sebagai sauh kepada jiwa kita, tetap dan teguh, dan masuk sampai ke balik tirai.",
   "58-10-12": "Tetapi Imam ini, setelah Dia mempersembahkan satu korban untuk menebus dosa selama-lamanya, duduk di sebelah kanan Allah.",
   "58-10-24": "Marilah kita saling perhatikan satu sama lain untuk menimbulkan kasih dan perbuatan yang baik.",
@@ -1391,8 +1424,10 @@ var AVB = {
   "60-4-16": "Tetapi jika sesiapa menderita sebagai seorang Kristian, janganlah berasa malu, malah muliakanlah Allah kerananya.",
   "60-5-7": "Serahkan segala kerunsinganmu kepada Allah, kerana Dia mengambil berat tentangmu.",
   "60-5-10": "Tetapi setelah kamu menderita beberapa waktu, Allah, sumber segala kasih kurnia, yang telah memanggil kamu dalam Kristus untuk turut menikmati kemuliaan-Nya yang kekal, akan menyempurnakan, menegakkan, mengukuhkan dan menenteramkan kamu.",
+  "61-1-3": "Dengan kuasa ilahi-Nya Allah telah mengurniai kita segala yang diperlukan untuk hidup dan kesalihan, melalui apa yang kita ketahui tentang Dia yang memanggil kita dengan kemuliaan dan kebaikan-Nya.",
   "61-3-13": "Tetapi kita berpegang kepada apa yang telah dijanjikan-Nya, iaitu langit baru dan bumi baru yang dipenuhi dengan segala yang benar.",
   "62-1-9": "Tetapi jika kita mengakui dosa kita kepada Allah, Dia akan menepati janji-Nya dan berlaku adil. Dia akan mengampunkan dosa kita dan menyucikan kita daripada segala kesalahan.",
+  "62-2-1": "Anak-anakku, aku menuliskan hal-hal ini kepadamu supaya kamu tidak berbuat dosa. Akan tetapi, jika sesiapa berbuat dosa, kita mempunyai seorang Pembela ke hadirat Bapa, iaitu Yesus Kristus Yang Benar itu.",
   "62-3-1": "Ketahuilah betapa kasihnya Bapa kepada kita sehingga kita disebut anak-anak Allah! Dan sememanglah begitu! Sebabnya dunia ini tidak mengenal kita ialah kerana dunia ini tidak mengenal Allah.",
   "62-4-8": "Sesiapa yang tidak mengasihi sesama manusia tidak mengenal Allah kerana Allah itu kasih.",
   "62-4-19": "Kita mengasihi sesama manusia kerana Tuhan terlebih dahulu mengasihi kita.",
@@ -2876,6 +2911,45 @@ V.cost=()=>f('crust','mar','E')+d(N.sheaf('gold'),31,1.080)+n(NYIRU(),33,.96)+O(
 V.perfume=()=>f('mar','rose','Q')+n(FLASK(),25,.98)+d(NARD(),30,.98)+hoop(circ(23),'rose',4.400,'white')+O(0,0,18.500,'white')+even(8,a=>at(P(pet(17,5.500),a%90?'greenL':'rose',W(.9)),0,0,a))+O(0,0,4,'gold',W(.8));
 /* Romans 12:1, a living sacrifice; Romans 6:13, yield yourselves unto God, as those that are alive from the dead */
 V.yourself=()=>f('mint','mar','Q')+n(LIVING(),26,1.060)+d(at(hibF(.78),0,-42)+at(leaf(20,6.500),0,-6)+MX(at(leaf(16,5,'greenL'),0,-6,46)),30)+hoop(circ(25),'gold',4.600,'yelL')+O(0,0,20,'white')+P('M-4 -18.500H4V-4H18.500V4H4V18.500H-4V4H-18.500V-4H-4Z','gold',W(1.400))+O(0,0,3.800,'red',W(.8));
+/* ==== freedom and blessing in Christ ==== no person bound, nothing cruel, and no gold, coin or treasure for riches */
+/* a yoke in two halves, fallen apart, and a young branch in flower growing up through the gap */
+const HALFYOKE=()=>S('M13 -16V-7A6.500 6.500 0 0 0 26 -7V-16','#F3E6CC',6)+S('M13 -16V-7A6.500 6.500 0 0 0 26 -7V-16','crust',3.400)+P('M3.500 -25L8 -22L5 -19.500L9.500 -14.500C16 -12.500 24 -12.500 33 -15C36 -18 36 -23 33 -26C24 -28 14 -28 3.500 -25Z','earth',W(1.500))+S('M12 -22.500C19 -24 26 -24 31 -22.500','honey',1.600)+O(13,-18,1.900,'gold',W(.7))+O(26,-18,1.900,'gold',W(.7));
+const YOKE=()=>MX(at(HALFYOKE(),-6,-20,8));
+const FREED=()=>S('M0 0V-46','greenL',3.400)+MX(at(leaf(21,7),0,-27,46)+at(leaf(16,5.500,'greenL'),0,-6,40))+at(hibF(.8),0,-52);
+/* an iron band burst open at the top, and morning light in the gap */
+const BAND=()=>{const p='M-23 -5C-33 -22 -27 -40 -13 -46M23 -5C33 -22 27 -40 13 -46M-23 -5C-15 4 15 4 23 -5';return S(p,'#F3E6CC',11)+S(p,'iron',8)+S(p,'silver',2)+MX(P('M9 -51L20 -47L14 -39L11 -43L7 -41Z','iron',W(1)))+at(sunUp(),0,-13)};
+const sunUp=()=>[-72,-48,-24,0,24,48,72].map((a,i)=>at(P(pet(i%2?19:25,3),i%2?'gold':'yel',W(.8)),0,-4,a)).join('')+P('M-10 0A10 10 0 0 1 10 0Z','yelL',W(1.100));
+/* young rice, with the dew of the morning on every blade */
+const DEW=()=>MX([[62,24,.5],[38,33,.62],[17,40,.7]].map(([a,L,k],i)=>at(leaf(L,5.200,i%2?'green':'greenL')+at(N.drop(22,'sky'),0,-L-1,0,k),0,0,a)).join(''))+at(leaf(45,5.600)+at(N.drop(22,'sky'),0,-46,0,.84),0,0)+P('M-8 1C-8 -7 8 -7 8 1Z','honey',W(1));
+/* a plain wooden bowl, emptied and laid down */
+const EMPTIED=()=>P('M-27 -27C-27 -8 -16 0 0 0C16 0 27 -8 27 -27Z','earth',W(1.500))+P('M-27 -27A27 7.500 0 0 1 27 -27A27 7.500 0 0 1 -27 -27Z','mar',W(1.300))+P('M-20 -26A20 4.500 0 0 1 20 -26A20 4.500 0 0 1 -20 -26Z','marD','')+S('M-20 -13C-10 -7 10 -7 20 -13','honey',1.500);
+/* a pot of rice, full above the brim, with a pandan knot */
+const RICEPOT=()=>P('M-22 -30C-20 -46 -10 -52 0 -52C10 -52 20 -46 22 -30Z','cream',W(1))+[[-12,-36],[-4,-36],[4,-36],[12,-36],[-8,-42],[0,-42],[8,-42],[-3.500,-47.500],[3.500,-47.500]].map(([x,y])=>at(P(pet(7,2.200),'white',''),x,y+3,x*2)).join('')+P('M-26 -30H26C31 -12 20 0 0 0C-20 0 -31 -12 -26 -30Z','teal',W(1.500))+R(-29,-33,58,5.500,'gold',W(1))+S('M-26.500 -17C-14 -11 14 -11 26.500 -17','cel',2.200)+at(P(FB(9,4.800,5),'cream',W(.8))+O(0,0,2.200,'red'),0,-14)+MX(at(leaf(15,4.500,'greenL'),1,-52,42));
+/* Galatians 5:1: the yoke of bondage is broken, and what was bent down stands and flowers */
+V.free=()=>f('yel','green','A')+n(FREED(),25,1.020)+d(YOKE(),34,1.060)+hoop(circ(24),'greenL',4.400,'white')+O(0,0,19,'white')+even(8,a=>at(P(pet(17.500,5.500),a%90?'yel':'green',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* Psalm 107:14: he brought them out of darkness, and brake their bands in sunder */
+V.bonds=()=>f('iron','yel','A')+n(BAND(),29,1.050)+d(at(N.blossom('white','rose',1),0,-46)+at(leaf(24,7),0,-9)+MX(at(leaf(17,5,'greenL'),0,-9,44)),30)+hoop(circ(23),'gold',4.600,'yelL')+O(0,0,18.500,'white')+even(8,a=>at(P(pet(17,5.500),a%90?'yel':'mar',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* Ephesians 1:3: all spiritual blessings in heavenly places; Hosea 14:5, I will be as the dew */
+V.spiritual=()=>f('peri','gold','Q')+n(DEW(),27,1.020)+d(at(N.blossom('white','gold',1.150),0,-30)+at(N.star(8,'yel'),0,-52),30)+hoop(circ(25),'sky',4.600,'white')+O(0,0,20,'white')+even(8,a=>at(P(pet(18,5.500),a%90?'sky':'gold',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* 2 Corinthians 8:9: he became poor, that ye through his poverty might be rich */
+V.rich=()=>f('red','greenL','E')+n(EMPTIED(),34,1.050)+d(at(mangOpen(),0,-50,0,1)+at(leaf(24,8),0,-14)+MX(at(leaf(22,7,'greenL'),0,-22,58)),30)+hoop(circ(31),'greenL',4.600,'white')+O(0,0,26,'white')+P('M-4.500 -22H4.500V-4.500H22V4.500H4.500V22H-4.500V4.500H-22V-4.500H-4.500Z','gold',W(1.400))+R4(at(leaf(16,5,'green'),0,0,45,.9))+O(0,0,4.200,'red',W(.8));
+/* Philippians 4:19: my God shall supply all your need; 1 Timothy 6:8, food and raiment */
+V.supplied=()=>f('cel','teal','A')+n(RICEPOT(),29,1)+d(at(N.towel?N.towel():'',0,-20,0,.8),40)+hoop(circ(25),'teal',4.600,'cel')+O(0,0,20,'white')+even(8,a=>at(P(pet(18,5.500),a%90?'greenL':'teal',W(.9)),0,0,a))+O(0,0,4,'yel',W(.8));
+/* ==== growing as a disciple ==== nothing that is a weapon, and no one placed over another */
+/* a Nyonya earring (kerabu) with its drop: Proverbs 25:12, as an earring of gold, so is a wise reprover upon an obedient ear */
+const KERABU=()=>S('M0 -13V-3','#F3E6CC',6)+S('M0 -13V-3','gold',3.200)+even(8,a=>at(O(0,-11.500,4,a%90?'yel':'pink',W(.9)),0,-24,a))+O(0,-24,8.600,'gold',W(1.300))+O(0,-24,4.600,'red',W(.9))+S('M0 -37V-41','gold',3)+P('M0 -40C12 -44 19 -52 17 -61C15 -69 7 -72 0 -72C-7 -72 -15 -69 -17 -61C-19 -52 -12 -44 0 -40Z','gold',W(1.400))+P('M0 -45C8 -48 12 -54 11 -60C10 -65 5 -67 0 -67C-5 -67 -10 -65 -11 -60C-12 -54 -8 -48 0 -45Z','yelL','')+at(P(FB(9,4.600,5),'red',W(.8))+O(0,0,2.400,'yel'),0,-58)+MX(O(18,-49,2.600,'white',W(.8)));
+/* two hoes (cangkul) set edge to edge, and a shoot coming up between them: Proverbs 27:17 */
+const HOES=()=>MX(S('M22 1V-55','#F3E6CC',7.400)+S('M22 1V-55','earth',4.800)+P('M22 -56L4 -53.500C2.500 -48 2.500 -41 4 -35.500L22 -39Z','iron',W(1.500))+S('M5 -52C4 -47 4 -42 5 -37','silver',2.400)+R(18.500,-58.500,7,21,'honey',W(1)))+at(N.star(8,'yel'),0,-44.500)+at(N.sprout(),0,4,0,.8);
+/* a scroll laid open, with its lines: the account that each one gives */
+const ACCOUNT=()=>P('M-17 -44H17V-6H-17Z','cream',W(1.400))+[-36,-30,-24,-18,-12].map((y,i)=>S(`M${-12} ${y}H${i===4?3:12}`,i%2?'crust':'mar',1.700)).join('')+[-47,-3].map(y=>R(-21,y-3.500,42,7,'honey',W(1.200))+MX(O(23,y,3.600,'gold',W(1)))).join('');
+/* an ear of rice bowed low with its grain */
+const BOWED=()=>S('M0 0C-1 -20 2 -36 14 -42C23 -46 31 -40 31 -28','green',2.800)+[[11,-41,52],[17,-44,76],[23,-43.500,104],[28,-39,130],[31,-33,156],[31.500,-26,180]].map(([x,y,a])=>at(N.grain(.62,'gold'),x,y,a-8)+at(N.grain(.52,'yel'),x-2.500,y+3,a+24)).join('')+at(leaf(24,5.500),0,-3,-26)+at(leaf(17,4.500,'greenL'),0,-8,30);
+/* Proverbs 9:9: give instruction to a wise man, and he will be yet wiser */
+V.teach=()=>f('greenL','red','Q')+n(KERABU(),22,.88)+d(at(heart(.98,'white')+at(heart(.72,'red'),0,-2.500),0,-20)+MX(at(leaf(16,5,'greenL'),0,-8,66)),26)+hoop(circ(24),'gold',4.600,'yelL')+O(0,0,19,'white')+even(8,a=>at(P(pet(17.500,5.500),a%90?'red':'gold',W(.9)),0,0,a))+O(0,0,4,'green',W(.8));
+/* Proverbs 27:17, iron sharpeneth iron; James 5:16, pray one for another */
+V.account=()=>f('honey','iron','A')+n(HOES(),27,.97)+d(N.wheat(),30,.98)+hoop(circ(22),'iron',4.400,'silver')+O(0,0,17.500,'white')+even(8,a=>at(P(pet(16,5),a%90?'greenL':'gold',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
+/* Romans 14:11 and 12: every knee shall bow, and every one of us shall give account of himself to God */
+V.answer=()=>f('navy','gold','E')+n(ACCOUNT(),31,.98)+d(MX(at(BOWED(),1,0,2,.92)),33)+hoop(circ(26),'gold',4.600,'yelL')+O(0,0,21,'navy',W(1))+even(16,a=>at(P(pet(a%45?14:19.500,3.200),a%45?'gold':'yel',W(.7)),0,0,a))+O(0,0,6,'yelL',W(.9));
 /* ==== end church life ==== */
 Object.keys(V).forEach(k=>T['v-'+k]=V[k]);
 /* ---- praise and worship: word tiles, on jade like the other word tiles ---- */
@@ -3431,7 +3505,9 @@ var GROUPS = [["trinity"],
   ["encourage", "bold", "journey", "meal", "fasting", "gospel", "born", "setfree", "pure", "near"],
   ["marriage", "dedicate", "baptism", "fellowship", "together"],
   ["remember", "intercede", "firm", "enemies", "relief", "gather"],     /* the life of a church; Christians who suffer for their faith */
-  ["cheer", "tithe", "mites", "secret", "pity", "cost", "perfume", "yourself"]];     /* giving and offering */
+  ["cheer", "tithe", "mites", "secret", "pity", "cost", "perfume", "yourself"],     /* giving and offering */
+  ["free", "bonds", "spiritual", "rich", "supplied"],     /* freedom and blessing in Christ */
+  ["teach", "account", "answer"]];     /* growing as a disciple, beside Obedience */
 var VALUES = [].concat.apply([], GROUPS);
 
 /* The promises of God (src/promises.js). A promise tile takes the place of the value tile in the verses that hold the promise. */
@@ -3898,6 +3974,8 @@ var ALSO = {
    promise of how a child will turn out; Baptism has only verses that name it or tell of it, and none is used to say how or at what age.
    Giving: the tithe leaves out the verses that accuse (Malachi 3:8, Amos 4:4), Secret leaves out Proverbs 21:14, a gift to turn away anger, and
    Mary's perfume keeps to Bethany (not Luke 7). No verse is here to promise a return; Malachi 3:10 and Proverbs 19:17 speak for themselves.
+   Freedom and blessing: no verse is here to say that faith makes anyone wealthy (1 Timothy 6:9 warns of it); Set free keeps the verses for addiction.
+   A disciple: nothing on one person ruling another (not Hebrews 13:17), and no verse that threatens (not Matthew 12:36, Luke 12:47-48).
    For Christians who suffer: no verse that lays blame on a people or asks for revenge, and none that promises a return for a gift (2 Corinthians 9:6 and
    9:8, Proverbs 19:17).
    In LIFE the tile comes first; in LATE another tile keeps the first place and this one can be chosen beside it. */
@@ -3911,7 +3989,7 @@ var LIFE = {
   fasting: "40.6.17 40.6.18 29.2.12 44.13.3 40.6.16 44.13.2 44.14.23 15.8.21 15.8.23 16.1.4 27.9.3 14.20.3 17.4.16 19.35.13 29.1.14 32.3.5 40.4.2 40.9.15 40.17.21 42.2.37",
   gospel: "47.4.7 47.4.5 41.5.19 42.8.39 43.1.45 43.4.29 43.4.39 44.4.20 44.5.42 44.8.35 46.1.17 46.2.2 46.9.23 52.2.4 52.2.8 57.1.6 40.10.32",
   born: "43.3.3 43.3.5 47.5.17 60.1.23 43.1.13 43.3.6 43.3.7 43.3.8 48.6.15 49.4.24 51.3.10 59.1.18 60.1.3 62.5.1",
-  setfree: "43.8.36 48.5.1 45.6.14 45.6.18 45.6.22 45.8.2 47.3.17 19.124.7 19.116.16 19.118.5 19.119.45 19.142.7 19.146.7 19.18.19",
+  setfree: "43.8.36 45.6.14 45.6.18 45.6.22 45.8.2 19.124.7 19.118.5 19.119.45 19.142.7 19.18.19",
   pure: "40.5.8 19.51.10 20.22.11 19.73.1 54.1.5 54.4.12 55.2.22 60.1.22 62.3.3",
   near: "19.34.18 43.11.35 43.11.33 42.7.13 19.56.8 25.3.32 44.8.2 45.12.15",
   marriage: "1.2.24 43.2.2 40.19.5 49.5.31 43.2.1 43.2.11 41.10.8 49.5.28 49.5.32 49.5.33 1.24.67 22.2.16 28.2.19 66.19.7 66.19.9",
@@ -3932,7 +4010,15 @@ var LIFE = {
   pity: "20.19.17 5.15.11 20.31.20 20.22.9 5.15.8 3.23.22 3.19.10 5.24.19 44.9.36 44.10.2 44.10.4 44.10.31 42.14.13 19.112.9 47.9.9",
   cost: "10.24.24 47.8.2 13.21.24 44.4.37",
   perfume: "43.12.3 41.14.8 41.14.9 41.14.3 43.12.7 43.11.2 41.14.6 40.26.7 40.26.10 40.26.12 40.26.13",
-  yourself: "45.12.1 47.8.5 45.14.8 45.6.13 14.17.16 14.30.8"
+  yourself: "45.12.1 47.8.5 45.14.8 45.6.13 14.17.16 14.30.8",
+  free: "48.5.1 47.3.17 48.5.13 48.4.7 48.4.31 45.8.21 60.2.16 45.8.15",
+  bonds: "19.107.14 19.116.16 44.16.26 19.107.16 19.146.7 24.30.8 34.1.13 26.34.27 3.26.13 44.12.7",
+  spiritual: "49.1.3 43.1.16 61.1.3 45.15.29 48.3.14 48.3.9",
+  rich: "47.8.9 49.3.8 47.6.10 59.2.5 46.1.5 45.10.12 51.2.3",
+  supplied: "50.4.19 40.6.32 19.34.10 42.12.30 40.6.8 42.22.35 11.17.16 2.16.18 5.2.7 16.9.21",
+  teach: "20.9.9 19.25.4 20.25.12 19.25.5 19.25.9 19.86.11 19.143.10 19.27.11 19.119.66 20.1.5 20.1.8 20.4.13 20.8.33 20.15.31 23.50.4 23.50.5 42.10.39 44.17.11 59.1.21",
+  account: "20.27.17 59.5.16 48.6.1 20.27.6 20.27.5 20.27.9 40.18.15 45.15.14 49.5.21",
+  answer: "45.14.12 58.4.13 19.139.23 19.139.24 45.14.11 24.17.10 20.24.12 46.4.5"
 };
 var LATE = {
   christ: "43.15.13 43.15.9 43.13.34 43.10.11 45.5.8 45.8.37 45.8.39 49.5.2 62.3.16 54.1.14 62.4.9 62.4.10",
@@ -3944,7 +4030,7 @@ var LATE = {
   fasting: "29.2.13 23.58.6 40.4.4",
   gospel: "41.16.15 40.28.19 44.1.8 45.1.16 45.10.14 45.10.15 46.9.16 60.3.15 62.1.3 20.11.30 23.52.7 19.96.2 19.107.2 44.20.24",
   born: "43.1.12 56.3.5 45.6.4 49.2.5 51.2.13 26.36.26",
-  setfree: "43.8.32 23.61.1 42.4.18 46.10.13 48.5.13 45.7.25 19.40.2 19.107.14",
+  setfree: "43.8.32 23.61.1 42.4.18 46.10.13 48.5.1 48.5.13 45.7.25 19.40.2 19.107.14 47.3.17 19.116.16 19.146.7",
   pure: "19.24.4 19.119.9 50.4.8 59.4.8 59.3.17 47.7.1 54.5.22 46.6.19 46.6.20 20.4.23 45.13.14 52.4.3 52.4.7",
   near: "19.147.3 40.5.4 43.16.20 43.16.22 23.53.4 19.31.9 19.73.26 52.4.13 47.1.3",
   marriage: "21.4.9 21.4.12 49.5.25 51.3.14 46.13.4 46.13.7 46.13.8 46.13.13 22.2.4 22.8.7 23.62.5 23.61.10 66.21.2 6.24.15",
@@ -3959,12 +4045,17 @@ var LATE = {
   relief: "48.6.10 62.3.17 62.3.18 47.8.2 47.9.7 58.13.16 40.25.35 40.25.40 50.4.18 44.20.35 20.3.27",
   gather: "2.35.5 13.29.9",
   cheer: "2.35.5 2.35.21 13.29.9 47.8.3", tithe: "20.3.9 5.26.10", secret: "45.12.8", pity: "42.12.33 20.14.21 20.14.31 23.58.7 59.1.27 42.19.8 62.3.17 48.2.10",
-  cost: "47.8.3 41.12.44 58.13.16 42.19.8", yourself: "46.6.20 46.6.19 23.6.8 14.29.31", giving: "47.9.7", sacrifice: "45.12.1"
+  cost: "47.8.3 41.12.44 58.13.16 42.19.8", yourself: "46.6.20 46.6.19 23.6.8 14.29.31", free: "45.8.2 45.6.18 45.6.22 43.8.36", spiritual: "45.8.32 49.2.6 61.1.4 19.103.2", rich: "51.1.27 49.1.18 49.2.7 66.2.9 54.6.18", supplied: "40.6.33",
+  teach: "40.11.29 19.32.8 20.19.20", account: "21.4.9 21.4.10 48.6.2 58.3.13 58.10.24 51.3.16 52.5.11", answer: "47.5.10 21.12.14", giving: "47.9.7", sacrifice: "45.12.1"
 };
 /* A verse for this moment: the groups of the card, each thing with its tile and its verses. A verse opens with that tile where the tile
    fits it, and with its own tile otherwise. The verses for a family in mourning open in the colours of mourning (src/quiet.js) */
 var MOMENTS = [
   ["lead", { christ: ["v-christ", "49.3.19 45.8.35 48.2.20"], eternity: ["v-eternity", "19.90.2 43.17.3 58.13.8"] }],
+  ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
+    fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
+  ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
+    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }],
   ["praise", { praise: ["v-worship", "19.150.1 19.150.6 19.95.6 43.4.24"], sabbath: ["d-sabbath", "2.20.8 41.2.27 58.4.9"], sing: ["d-harp", "19.33.2 51.3.16"], dance: ["d-dance", "19.149.3 19.30.11 10.6.14"],
     shofar: ["d-shofar", "19.150.3 3.25.9 19.98.6"], trumpet: ["d-trumpet", "46.15.52"], timbrel: ["d-timbrel", "19.150.4 19.81.2 2.15.20"], cymbal: ["d-cymbal", "19.150.5 13.16.5 15.3.10"], strings: ["d-strings", "19.150.4 19.33.2 23.38.20"] }],
   ["day", { pray: ["v-prayer", "50.4.6 40.7.7 52.5.17"], encourage: ["v-encourage", "52.5.11 58.12.12 58.10.24"], bold: ["v-bold", "44.4.31 20.28.1 49.6.19"], meal: ["v-meal", "54.4.4 46.10.31 19.145.15"],
@@ -3972,20 +4063,18 @@ var MOMENTS = [
     gospel: ["v-gospel", "47.4.7 47.4.5 41.5.19 41.16.15"], born: ["v-born", "43.3.3 43.3.5 47.5.17 60.1.23"], pure: ["v-pure", "40.5.8 19.51.10 50.4.8"] }],
   ["church", { marriage: ["v-marriage", "1.2.24 21.4.12 51.3.14 43.2.2"], dedicate: ["v-dedicate", "9.1.27 9.1.28 41.10.14"], baptism: ["v-baptism", "40.28.19 45.6.4 48.3.27 40.3.16"],
     fellowship: ["v-fellowship", "44.2.42 19.133.1 45.15.7"], together: ["v-together", "19.122.1 40.18.20 60.2.5"] }],
-  ["suffer", { remember: ["v-remember", "58.13.3 46.12.26 51.4.18"], intercede: ["v-intercede", "44.12.5 47.1.11 19.79.11"], firm: ["v-firm", "47.4.8 47.4.9 40.5.10 60.4.16"], enemies: ["v-enemies", "40.5.44 40.5.45 45.12.14"],
-    relief: ["v-relief", "44.11.29 47.8.4 48.6.10"], gather: ["v-gather", "46.16.1 46.16.2 47.8.21"], never: ["q-never", "45.8.38 45.8.39"] }],
+  ["disciple", { obey: ["v-obey", "43.14.15 59.1.22"], teach: ["v-teach", "20.9.9 19.25.4 20.25.12"], account: ["v-account", "20.27.17 59.5.16 21.4.10"], answer: ["v-answer", "45.14.12 58.4.13"] }],
+  ["free", { free: ["v-free", "48.5.1 47.3.17 48.5.13"], bonds: ["v-bonds", "19.107.14 19.116.16 44.16.26"], spiritual: ["v-spiritual", "49.1.3 43.1.16 61.1.3"], rich: ["v-rich", "47.8.9 49.3.8 47.6.10"], supplied: ["v-supplied", "50.4.19 40.6.32 19.34.10"] }],
   ["give", { cheer: ["v-cheer", "47.9.7 2.35.29 47.8.12"], tithe: ["v-tithe", "39.3.10 3.27.30 1.28.22"], mites: ["v-mites", "41.12.43 41.12.44"], secret: ["v-secret", "40.6.3 40.6.4"], pity: ["v-pity", "20.19.17 5.15.11 20.31.20"],
     cost: ["v-cost", "10.24.24 47.8.2 47.8.3"], perfume: ["v-perfume", "43.12.3 41.14.8 41.14.9"], yourself: ["v-yourself", "45.12.1 47.8.5 45.14.8"] }],
-  ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
-    fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
-  ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
-    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }]
+  ["suffer", { remember: ["v-remember", "58.13.3 46.12.26 51.4.18"], intercede: ["v-intercede", "44.12.5 47.1.11 19.79.11"], firm: ["v-firm", "47.4.8 47.4.9 40.5.10 60.4.16"], enemies: ["v-enemies", "40.5.44 40.5.45 45.12.14"],
+    relief: ["v-relief", "44.11.29 47.8.4 48.6.10"], gather: ["v-gather", "46.16.1 46.16.2 47.8.21"], never: ["q-never", "45.8.38 45.8.39"] }]
 ];
 /* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before */
 var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
   friday: ["v-sacrifice", "43.19.18 43.19.30 23.53.6"], easter: ["d-tomb", "40.28.6 42.24.6 46.15.20"], ascension: ["v-ascension", "44.1.9 42.24.51 41.16.19"], pentecost: ["v-pentecost", "44.2.3 44.2.4 29.2.28"], again: ["q-again", "44.1.11 43.14.3 66.22.20"] };
-/* Sin, Death and Judgment never stand alone: each names a verse of hope beside it */
-var HOPE = { sin: [45, 6, 23], death: [46, 15, 57], judgment: [43, 5, 24] };
+/* Sin, Death and Judgment never stand alone, and neither does Accountable to God: each names a verse of hope beside it */
+var HOPE = { sin: [45, 6, 23], death: [46, 15, 57], judgment: [43, 5, 24], answer: [62, 2, 1] };
 var MORE = {
   sin: "43.8.7 43.16.9 45.2.12 45.7.7 45.7.9 45.7.14 45.4.15 49.2.1 48.3.19 59.2.11 58.12.4 58.11.25 20.20.9 19.130.3 19.66.18 20.21.4 20.24.9 19.19.13 24.2.22 24.5.25 24.17.1 45.5.19 24.17.9 23.59.2 21.7.29 62.1.10", death: "19.90.10 19.103.15 60.1.24 21.12.7 46.15.26", repentance: "40.3.6 41.1.5 59.5.20 44.3.26 55.2.19 42.15.7 42.15.10 42.13.3 41.1.15 20.28.13 26.18.30 47.7.10", redemption: "45.6.7 45.6.11 62.3.8 45.8.2 45.6.18 45.6.22 43.8.36 19.107.14 2.6.6 41.10.45 40.20.28", atonement: "58.1.3 58.10.12 58.10.3 58.5.1 58.9.28 45.8.3 45.11.27 2.12.7 2.12.23 60.3.18 60.2.24 58.9.22 43.1.29", judgment: "60.4.18 40.13.41 61.2.4 58.2.2 45.2.16 45.14.10 45.14.12 40.12.36 65.1.14 66.20.13 66.20.15 66.20.14",
   trinity: "41.1.10 42.3.22 43.15.26 45.15.30 48.4.6 49.2.18 60.1.2",
@@ -4133,7 +4222,7 @@ function read(s) {
    so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
 function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
+var SIGN = { spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */
@@ -4729,7 +4818,7 @@ function fromHash(h) {
 }
 /* The tiles of this verse that other verses have too, straight under the verse: one tap opens the list. Four rows, the rest folded in.
    The Word only where the verse itself speaks of it, not where it stands because nothing else fits. NMANY: tools/count_values.js */
-var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"christ":20,"eternity":32,"encourage":27,"bold":26,"journey":24,"meal":22,"fasting":23,"gospel":31,"born":20,"setfree":22,"pure":22,"near":17,"marriage":29,"dedicate":28,"baptism":32,"fellowship":30,"together":41,"remember":13,"intercede":13,"firm":30,"enemies":13,"relief":22,"gather":14,"cheer":10,"tithe":13,"mites":6,"secret":5,"pity":23,"cost":8,"perfume":11,"yourself":10,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
+var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"christ":20,"eternity":32,"encourage":27,"bold":26,"journey":24,"meal":22,"fasting":23,"gospel":31,"born":20,"setfree":22,"pure":22,"near":17,"marriage":29,"dedicate":28,"baptism":32,"fellowship":30,"together":41,"remember":13,"intercede":13,"firm":30,"enemies":13,"relief":22,"gather":14,"cheer":10,"tithe":13,"mites":6,"secret":5,"pity":23,"cost":8,"perfume":11,"yourself":10,"free":12,"bonds":10,"spiritual":10,"rich":12,"supplied":11,"teach":22,"account":16,"answer":10,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
 function leads(v) {
   var own = autoValue(S.b, S.c, S.v), a = v === "word" && (!own.fits || own.list.indexOf("word") < 0) ? [] : [VT.heart(v)];
   return TEXT.kjv ? a.concat(wordsNow().map(function (k) { return "d-" + k; })) : [];
@@ -4940,17 +5029,21 @@ $("#seekList").onclick = function (e) {
 };
 /* a verse for this moment (MATCH.MOMENTS): praise, a Christian's day, church life, those who suffer, hard times, a family in mourning. mom is the thing being looked at,
    as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
-var mom = null;
+var mom = null, momG = null;     /* momG: the group that is open */
 function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
 function momShow() {
   var g = mom && momOf(mom), pics = function (group, id) { return inTone(group === "mourn", function () { return pic(id); }); };
   $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
-    "<p>" + esc(t.momPick) + "</p>" + MATCH.MOMENTS.map(function (q) { return '<div class="lab">' + esc(t.mg[q[0]]) + "</div>" + (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") + '<div class="vals">' + Object.keys(q[1]).map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>"; }).join("");
+    "<p>" + esc(t.momPick) + "</p><div>" + MATCH.MOMENTS.map(function (q) {
+      var ks = Object.keys(q[1]), on = momG === q[0], few = ks.slice(0, 3).map(function (k) { return '<span class="nm">' + esc(t.mm[k][0]); }).join(lang === "zh" ? "、</span>" : ",</span> ") + (ks.length > 3 ? "…" : "") + "</span>";
+      return '<div class="fold"><button type="button" data-group="' + q[0] + '" aria-expanded="' + on + '">' + pics(q[0], q[1][ks[0]].tile) + "<span><b>" + esc(t.mg[q[0]]) + "</b>" + (on ? "" : few) + '</span><i aria-hidden="true"></i></button>' + (on ? (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") +
+        '<div class="vals">' + ks.map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>" : "") + "</div>"; }).join("") + "</div>";
 }
 $("#lifeList").onclick = function (e) {
-  var x = e.target.closest("button"); if (!x) return;
+  var x = e.target.closest("button"), at; if (!x) return;
+  if (x.dataset.group) { at = x.getBoundingClientRect().top; momG = momG === x.dataset.group ? null : x.dataset.group; momShow(); x = $('#lifeList [data-group="' + x.dataset.group + '"]'); x.focus({ preventScroll: true }); window.scrollBy(0, x.getBoundingClientRect().top - at); return; }     /* the row that was tapped stays where it is */
   if (x.dataset.mom !== undefined) { var from = mom; mom = x.dataset.mom || null; momShow(); (from && !mom && $('#lifeList [data-mom="' + from + '"]') || $("#life")).scrollIntoView({ block: mom ? "start" : "center" }); return; }
-  var r = x.dataset.go.split("-").map(Number), g = momOf(mom), k = g.tile.slice(2); $("#life").open = false; mom = null; $("#lifeList").innerHTML = "";
+  var r = x.dataset.go.split("-").map(Number), g = momOf(mom), k = g.tile.slice(2); $("#life").open = false; mom = momG = null; $("#lifeList").innerHTML = "";
   go(r[0], r[1], r[2]); S.quiet = g.group === "mourn"; S.wish = t.wish[g.key] ? g.key : null;
   if (g.tile[0] === "d") laid(g.tile); else if (!TEXT.kjv || fitsValue(k, autoValue(r[0], r[1], r[2]))) S.value = k;
   drawMake(); up();

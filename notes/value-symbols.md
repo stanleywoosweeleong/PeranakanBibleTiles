@@ -100,7 +100,7 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Fasting | 禁食 | Berpuasa | Empty plate: the fast; Lamps: prayer; Water: a washed face, so that only the Father sees | Matthew 6:17 | Matthew 6:17 | Matthew 6:18, Joel 2:12, Acts 13:3 |
 | Sharing the gospel | 传福音 | Berkongsi Injil | Plain earthen jars, and the light going out from them: this treasure in earthen vessels | 2 Corinthians 4:7 | 2 Corinthians 4:7 | 2 Corinthians 4:5, Mark 5:19, Luke 8:39 |
 | Born again | 重生 | Dilahirkan semula | New shoot: a new life; Water and wind: born of water and of the Spirit | John 3:8 | John 3:3 | John 3:5, 2 Corinthians 5:17, 1 Peter 1:23 |
-| Set free | 得自由 | Dibebaskan | The snare is broken, and the birds are out of it | Psalm 124:7 | John 8:36 | Galatians 5:1, Romans 6:14, Romans 6:18 |
+| Set free | 得自由 | Dibebaskan | The snare is broken, and the birds are out of it | Psalm 124:7 | John 8:36 | Romans 6:14, Romans 6:18, Romans 6:22 |
 | Purity | 清心 | Hati yang suci | White hearts and clear water in a garland of jasmine | Matthew 5:8 | Matthew 5:8 | Psalm 51:10, Proverbs 22:11, Psalm 73:1 |
 | Close to the broken-hearted | 靠近伤心的人 | Dekat dengan yang patah hati | White flowers bowed low: those who grieve; Arches of light: the Lord comes close to each one; Pearls: tears, as Nyonyas wore pearls in mourning | Psalm 34:18 | Psalm 34:18 | John 11:35, John 11:33, Luke 7:13 |
 
@@ -138,6 +138,24 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Mary’s perfume | 马利亚的香膏 | Minyak wangi Maria | Flask of alabaster: opened for Jesus; Pink flowers: spikenard, very costly; Curling lines: its scent filled the house | John 12:3 | John 12:3 | Mark 14:8, Mark 14:9, Mark 14:3 |
 | Giving yourself | 献上自己 | Menyerahkan diri | Heart with a growing shoot: a living sacrifice; Cross in the middle: by the mercies of God | Romans 12:1 | Romans 12:1 | 2 Corinthians 8:5, Romans 14:8, Romans 6:13 |
 
+## Freedom and blessing in Christ
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| Free in Christ | 在基督里得自由 | Bebas dalam Kristus | Yokes broken in two: the yoke of bondage; Branches in flower: stand fast in the liberty of Christ | Galatians 5:1 | Galatians 5:1 | 2 Corinthians 3:17, Galatians 5:13, Galatians 4:7 |
+| Bonds broken | 折断绑索 | Belenggu diputuskan | Iron bands burst open: he brake their bands in sunder; Morning light: out of darkness | Psalm 107:14 | Psalm 107:14 | Psalm 116:16, Acts 16:26, Psalm 107:16 |
+| Spiritual blessings | 属灵的福气 | Berkat rohani | Dew on young rice: blessings that come down from above; White flowers and stars: in heavenly places in Christ | Hosea 14:5 | Ephesians 1:3 | John 1:16, 2 Peter 1:3, Romans 15:29 |
+| Rich in Christ | 在基督里富足 | Kaya dalam Kristus | Empty wooden bowls: for your sakes he became poor; Ripe mangosteens: that ye might be rich; Cross in the middle: the grace of our Lord Jesus Christ | 2 Corinthians 8:9 | 2 Corinthians 8:9 | Ephesians 3:8, 2 Corinthians 6:10, James 2:5 |
+| Every need supplied | 所需充足 | Segala keperluan dibekalkan | Pots of rice: food for today; Folded cloth: clothes to wear | 1 Timothy 6:8 | Philippians 4:19 | Matthew 6:32, Psalm 34:10, Luke 12:30 |
+
+## Growing as a disciple
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| A teachable heart | 受教的心 | Hati yang mahu diajar | Nyonya earrings: a wise word to an ear that listens; Hearts: ready to learn | Proverbs 25:12 | Proverbs 9:9 | Psalm 25:4, Proverbs 25:12, Psalm 25:5 |
+| Accountable to one another | 彼此负责 | Saling menegur dan mendoakan | Hoes set edge to edge: iron sharpeneth iron; Young shoots: friends who help each other grow | Proverbs 27:17 | Proverbs 27:17 | James 5:16, Galatians 6:1, Proverbs 27:6 |
+| Accountable to God | 向神交账 | Menjawab kepada Tuhan | Open scrolls: every one of us shall give account of himself to God; Rice bowed low: every knee shall bow; Light in the middle: all things are open before him | Romans 14:11 | Romans 14:12 | Hebrews 4:13, Psalm 139:23, Psalm 139:24 |
+
 ## A verse of hope beside a hard one
 
-Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24.
+Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24; Accountable to God, 1 John 2:1.

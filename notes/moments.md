@@ -56,6 +56,21 @@ Eight tiles, from Scripture only. No payment, link, organisation or amount stand
 - **Giving yourself (Romans 12:1, 2 Corinthians 8:5):** a heart with a growing shoot, for a living sacrifice. No altar and no burning.
 - Generosity keeps Luke 6:38, and Send relief and Gather gifts keep 2 Corinthians 8 and 9 where the collection for Judaea is meant.
 
+## Freedom and blessing in Christ
+
+- **Free in Christ (Galatians 5:1):** a yoke broken in two and branches in flower. Galatians 5:13 stands beside it: liberty is for serving one another. Set free (John 8:36) keeps the verses for addiction.
+- **Bonds broken (Psalm 107:14):** iron bands burst open round a morning light. No person is drawn, and nothing cruel.
+- **Spiritual blessings (Ephesians 1:3):** dew on young rice (Hosea 14:5).
+- **Rich in Christ (2 Corinthians 8:9):** empty wooden bowls, for he became poor, and ripe mangosteens. No gold, coin, treasure or peony. The line under the name says that these riches are his grace, not money; 1 Timothy 6:9 warns those who will be rich.
+- **Every need supplied (Philippians 4:19):** rice and folded cloth, the food and raiment of 1 Timothy 6:8. The promise tile Daily needs keeps Matthew 6:33.
+
+## Growing as a disciple
+
+- **Obedience** opens the group with the tile it has.
+- **A teachable heart (Proverbs 9:9):** the earring of Proverbs 25:12, drawn as a Nyonya earring. Left out: Proverbs 12:1 and 13:18, which shame the reader.
+- **Accountable to one another (Proverbs 27:17, James 5:16):** two farm hoes (cangkul) set edge to edge, iron and not a weapon, with a shoot between them. Left out: verses where one person rules another, Hebrews 13:17 among them.
+- **Accountable to God (Romans 14:12):** open scrolls and rice bowed low, for "every knee shall bow". The chapter says it so that nobody judges a brother or sister, and the line under the name says the same. Left out: Matthew 12:36 and Luke 12:47-48. Like Sin, Death and Judgment, this tile always names a verse of hope: 1 John 2:1.
+
 ## The colours of mourning
 
 The set turns blue, white and silver, with quiet greens. Red becomes dark blue and gold becomes silver. The three rows stay apart: silver is the book, dark blue the chapter, blue the verse.

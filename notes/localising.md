@@ -166,6 +166,14 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Sacrificial giving | Winnowing trays and sheaves: the threshing floor of Araunah, which David bought at its price | even on four sides |
 | Mary’s perfume | Flask of alabaster: opened for Jesus; Pink flowers: spikenard, very costly; Curling lines: its scent filled the house | even on four sides |
 | Giving yourself | Heart with a growing shoot: a living sacrifice; Cross in the middle: by the mercies of God | even on four sides |
+| Free in Christ | Yokes broken in two: the yoke of bondage; Branches in flower: stand fast in the liberty of Christ | even on four sides |
+| Bonds broken | Iron bands burst open: he brake their bands in sunder; Morning light: out of darkness | even on four sides |
+| Spiritual blessings | Dew on young rice: blessings that come down from above; White flowers and stars: in heavenly places in Christ | even on four sides |
+| Rich in Christ | Empty wooden bowls: for your sakes he became poor; Ripe mangosteens: that ye might be rich; Cross in the middle: the grace of our Lord Jesus Christ | even on four sides |
+| Every need supplied | Pots of rice: food for today; Folded cloth: clothes to wear | even on four sides |
+| A teachable heart | Nyonya earrings: a wise word to an ear that listens; Hearts: ready to learn | even on four sides |
+| Accountable to one another | Hoes set edge to edge: iron sharpeneth iron; Young shoots: friends who help each other grow | even on four sides |
+| Accountable to God | Open scrolls: every one of us shall give account of himself to God; Rice bowed low: every knee shall bow; Light in the middle: all things are open before him | even on four sides |
 
 ## The 98 words
 

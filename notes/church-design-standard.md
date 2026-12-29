@@ -48,7 +48,7 @@ How the real ones are built (Malacca-made tiles in Garland Magazine; Science Cen
 4. A corner carries a quarter flower that closes when four tiles are laid together.
 5. Petals lie evenly, every second one on top, so nothing seems to spin.
 6. A thing that Scripture makes one (the cross, the Trinity) keeps the centre, and the pattern grows round it.
-Drawn in `src/pattern.js`, `src/parts.js` and `src/weave-*.js`. All 306 tiles are drawn this way and the app shows them; `PATTERNS=0` shows the set before.
+Drawn in `src/pattern.js`, `src/parts.js` and `src/weave-*.js`. All 314 tiles are drawn this way and the app shows them; `PATTERNS=0` shows the set before.
 7. Four pictures turned round a centre are still pictures. Take a thing by its parts: the house by its fanlights, shutters and roof tile ends; the cups by one shared rim; the ship by sails on one keel with waves curling between.
 8. Few shapes, drawn large, with air round them. Look at the whole verse at phone size before calling a tile done.
 9. Every tile carries the same quarter jasmine in its corners, slim petals lying apart, seen from above. No cupped, layered petals in a corner: laid together they look like a lotus.
