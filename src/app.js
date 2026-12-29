@@ -119,8 +119,8 @@ function inTone(on, draw) { var was = toned; toned = !!on; try { return draw(); 
 function said2(k) { return S.quiet ? t[k + "2"] : t[k]; }
 function wearSays(k) { return S.quiet ? t.wd2[k] : t.wd[k]; }
 function pic(id) { return '<img class="bt" alt="" decoding="async" data-id="' + id + '" src="' + src(id) + '">'; }
-/* several tiles as one picture */
-function setPic(r, o, alt) { var q = sized(tone(VT.setSVG(r, o)), r[0].length * 208); return '<img alt="' + esc(alt || "") + '" data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="' + coded(q.svg) + '">'; }
+/* several tiles as one picture. room: its size stands in the page at once, so nothing below it moves when the picture itself comes a moment later */
+function setPic(r, o, alt, room) { var q = sized(tone(VT.setSVG(r, o)), r[0].length * 208); return '<img alt="' + esc(alt || "") + '"' + (room ? ' width="' + q.w + '" height="' + q.h + '"' : "") + ' data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="' + coded(q.svg) + '">'; }
 /* what a tile is called, for those who hear the screen */
 function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps" ? t.psName : /^[bce]\d$/.test(id) ? fill(said2("numT")[id[0]], { n: n }) : id[0] === "k" ? names[n - 1] : id[0] === "d" ? t.d[k] : id[0] === "w" ? t.w[k] : nm(k); }
 function bookPic(n) { return pic(VT.bookId(n)); }
@@ -162,7 +162,7 @@ function drawSet() {
   $("#vals").innerHTML = more.map(valButton).join("");
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
   drawSides();
-  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini(); fitRefs();
+  $("#setpic").innerHTML = setPic(r, null, name, true); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*" width="\d+" height="\d+"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini(); fitRefs();
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#again").hidden = x.state !== "failed"; $("#ref").textContent = held(S.b, S.c, S.v, x); $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
@@ -254,10 +254,27 @@ function beside(d) {
   else if (v > COUNTS[b - 1][c - 1]) { v = 1; c++; if (c > COUNTS[b - 1].length) { c = 1; b++; if (b > 66) return null; } }
   return [b, c, v];
 }
-/* the picture keeps its place on the screen, though what stands above it may grow or shrink */
-function step(d) {
+/* What the person moves with keeps its place on the screen, though a set may have more rows than the one before: the picture after
+   a swipe on it, the two buttons after a tap on one, so the thumb can stay where it is. The page is moved in the same turn as the
+   new set is drawn, so nothing is seen to jump. The browser's own way of doing this is off on this page (overflow-anchor), or
+   the two would add up. Near the top of the page there may be no room to hold the buttons for a shorter set: then the page ends at its
+   top, and from there on they stay. thumb: where they were last held, until something else moves them. Taps go on from that very place, so that
+   the half pixels that a phone rounds away never add up. */
+var thumb = null;
+function topOf(e) { return e.getBoundingClientRect().top; }
+function hold(e, y, draw) { draw(); var by = topOf(e) - y; if (Math.abs(by) >= .5) window.scrollBy(0, by); }
+function resting() { return thumb !== null && Math.abs(topOf($(".sides")) - thumb) < 1.5; }
+function step(d, tapped) {
   var r = beside(d); if (!r) return false;
-  var y = $("#setpic").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#setpic").getBoundingClientRect().top - y); return true;
+  var e = $(tapped ? ".sides" : "#setpic"), y = tapped && resting() ? thumb : topOf(e);
+  hold(e, y, function () { var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; });
+  thumb = !tapped ? null : Math.abs(topOf(e) - y) < 1.5 ? y : topOf(e); return true;
+}
+/* the text of a Bible comes a moment after the first tiles and can bring a row more: the buttons stay, where one taps on them
+   or the top of the picture is already out of sight */
+function drawKept() {
+  var e = $(".sides"), y = topOf(e), on = resting(); if (page !== "make" || y > window.innerHeight || !(on || topOf($("#setpic")) < $(".top").offsetHeight)) { drawMake(); return; }
+  hold(e, on ? thumb : y, drawMake);
 }
 function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = learnt(); }
 /* the line under the picture goes once both its ways have been used: a tap on a tile, and a swipe */
@@ -700,7 +717,7 @@ function lists() {
 ["#bookPick", "#kindPick", "#ready", "#proms", "#life", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
 $("#seek").addEventListener("toggle", function () { retry(); if (!SEEN) seekShow(); });
 function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawPages(); drawFind(); SEEN = null; seekShow(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
-function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawPages(); drawFind(); seekShow(); if (G) drawPlay(); }
+function drawTexts() { drawKept(); drawTitle(); drawRead(); drawCreed(); drawPages(); drawFind(); seekShow(); if (G) drawPlay(); }
 /* both files at once, and each is shown as it comes */
 function ensureText() { need().forEach(function (id) { if (!TEXT[id]) load(id).then(drawTexts); }); }
 window.addEventListener("online", retryNow);
@@ -708,7 +725,7 @@ document.addEventListener("visibilitychange", function () { if (document.visibil
 $("#again").onclick = retryNow;
 function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
 $$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); offerOnce(); }; });
-$("#prevV").onclick = function () { step(-1); }; $("#nextV").onclick = function () { step(1); };
+$("#prevV").onclick = function () { step(-1, true); }; $("#nextV").onclick = function () { step(1, true); };
 var swiped = 0;
 /* a sideways swipe on the picture. It never blocks scrolling, starts away from the screen's edge (the phone's own swipe back) and moves one verse at a time */
 (function () {
