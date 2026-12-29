@@ -90,7 +90,7 @@ section.page{display:flex;flex-direction:column;gap:12px}
 .books button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px;align-items:start}
-.fold{border-top:1.5px solid var(--line)}.fold>button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;border:0;background:none;text-align:left;font-weight:500;line-height:1.3}.fold>button img{width:52px;height:52px;flex:none;border-radius:4px}.fold>button span{flex:1;min-width:0}.fold>button b{display:block;font-weight:700}
+.fold{border-top:1.5px solid var(--line)}.fold>button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;border:0;background:none;text-align:left;font-weight:500;line-height:1.3}.fold>button img{width:52px;height:52px;flex:none;border-radius:4px}.fold>button span{flex:1;min-width:0}.fold>button b{display:block;font-weight:700}.fold>button .nm{display:inline-block;flex:none}
 .fold>button i{width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}.fold>button[aria-expanded=true] i{transform:rotate(225deg);margin-top:6px}.fold>button[aria-expanded=true] b{color:var(--maroon)}.fold>p{margin:0 0 10px}.fold>.vals{padding-bottom:14px}
 .vals button{border:2px solid transparent;border-radius:10px;background:none;padding:4px 0;min-width:0;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:break-word;hyphens:manual}
 .vals button img{margin-bottom:5px}#order{margin-top:8px}#order b{display:block}
@@ -5035,8 +5035,8 @@ function momShow() {
   var g = mom && momOf(mom), pics = function (group, id) { return inTone(group === "mourn", function () { return pic(id); }); };
   $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
     "<p>" + esc(t.momPick) + "</p><div>" + MATCH.MOMENTS.map(function (q) {
-      var ks = Object.keys(q[1]), on = momG === q[0], few = ks.slice(0, 3).map(function (k) { return t.mm[k][0]; }).join(lang === "zh" ? "、" : ", ") + (ks.length > 3 ? "…" : "");
-      return '<div class="fold"><button type="button" data-group="' + q[0] + '" aria-expanded="' + on + '">' + pics(q[0], q[1][ks[0]].tile) + "<span><b>" + esc(t.mg[q[0]]) + "</b>" + (on ? "" : esc(few)) + '</span><i aria-hidden="true"></i></button>' + (on ? (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") +
+      var ks = Object.keys(q[1]), on = momG === q[0], few = ks.slice(0, 3).map(function (k) { return '<span class="nm">' + esc(t.mm[k][0]); }).join((lang === "zh" ? "、" : ",") + "</span> ") + (ks.length > 3 ? "…" : "") + "</span>";
+      return '<div class="fold"><button type="button" data-group="' + q[0] + '" aria-expanded="' + on + '">' + pics(q[0], q[1][ks[0]].tile) + "<span><b>" + esc(t.mg[q[0]]) + "</b>" + (on ? "" : few) + '</span><i aria-hidden="true"></i></button>' + (on ? (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") +
         '<div class="vals">' + ks.map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>" : "") + "</div>"; }).join("") + "</div>";
 }
 $("#lifeList").onclick = function (e) {
