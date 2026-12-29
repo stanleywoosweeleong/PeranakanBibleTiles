@@ -235,7 +235,7 @@ html[data-page=play] body{background:#123A2E}
 .vlist b{display:block}.vlist button.row{display:flow-root;width:100%;text-align:left;border:0;background:none;color:inherit;padding:0;font-weight:inherit;line-height:inherit;overflow-wrap:anywhere}.vlist .row>img{float:left;width:clamp(100px,34%,150px);height:auto;aspect-ratio:1;margin:0 12px 4px 0}
 /* every verse with one tile, book by book */
 #find details{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:4px 12px}#find h3{margin-top:6px}#find summary b{flex:1;min-width:0}#find details[open]{padding-bottom:12px}#find details[open]>summary{top:calc(var(--top) + 60px)}
-#seekIn{display:block;width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:8px;background:#fff;color:var(--ink);font:600 1.06rem/1.3 inherit;font-family:inherit;padding:8px 12px;-webkit-appearance:none;appearance:none}#seek label{font-weight:600}#seekList:empty{display:none}
+#seekIn{display:block;width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:1.1rem;font-weight:600;padding:8px 12px;-webkit-appearance:none;appearance:none}#seek label{font-weight:600}#seekList:empty{display:none}
 #find .in,#seekList{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px}#find .in button,#seekList button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}#find .in b,#seekList b{display:block;color:var(--maroon)}
 .nowval .sum{display:block;font-weight:700;margin-top:4px}
 mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weight:700}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
@@ -3308,7 +3308,9 @@ var SEEK = (function () {
       for (var j = 0; j < wide.length; j++) if (!wide[j].test(s)) return;
       hits.push([i, close.test(s) ? 0 : T.length > 1 && near.test(s) ? 1 : whole.every(function (r) { return r.test(s); }) ? 2 : 3]);
     });
-    if (hits.length) { var side = T.length > 1; return { list: order(hits, first), most: false, spots: function (s) { return near.test(s) && side ? join(everywhere(near, s)) : join([].concat.apply([], (whole.every(function (r) { return r.test(s); }) ? whole : wide).map(function (r) { return everywhere(r, s); }))); } }; }
+    /* where the words stand apart, the small ones (the, of, in) stay without a mark */
+    function marks(s) { var by = whole.every(function (r) { return r.test(s); }) ? whole : wide, some = U.some(function (x) { return x.big; }); return join([].concat.apply([], by.filter(function (r, i) { return !some || U[i].big; }).map(function (r) { return everywhere(r, s); }))); }
+    if (hits.length) { var side = T.length > 1; return { list: order(hits, first), most: false, spots: function (s) { return near.test(s) && side ? join(everywhere(near, s)) : marks(s); } }; }
     var big = U.filter(function (x) { return x.big; }); if (U.length < 3 || big.length < 2) return { list: [], most: false, spots: function () { return []; } };
     var bre = big.map(function (x) { return edge(x.wide); }), pairs = T.slice(1).map(function (x, i) { return edge(T[i].wide + "[^a-z]+" + x.wide); });
     hits = nearest(texts, bre, function (s) { var now = 0, top = 0; pairs.forEach(function (p) { now = p.test(s) ? now + 1 : 0; top = Math.max(top, now); }); return top / pairs.length; }, .5, first);
