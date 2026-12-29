@@ -36,6 +36,7 @@ section{display:grid;gap:16px}
 .shot{display:block;max-width:100%;max-height:36vh;margin:0 auto;border:6px solid #FFFCF5;box-shadow:0 0 0 2px var(--gold),0 4px 16px rgba(43,17,24,.3)}
 .verse{font:500 1.3rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
 .ref{font-weight:700;color:var(--maroon)}
+.line{white-space:pre-line}
 .hope{border-top:2px solid var(--gold);margin-top:18px;padding-top:16px}.hope h3{margin:0 0 8px;color:var(--green)}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .all{display:grid;gap:14px}.all div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
@@ -175,7 +176,7 @@ function spoken(e, r) {
   }
   if (!tone) return o;
   var say = each(function (l) { return T[l][tone === "quiet" ? "quiet" : "quietMaybe"]; }), line = o.line;
-  o.line = own || num || o.name !== e.name ? each(function (l) { return line[l] + gap(l) + say[l]; }) : say;
+  o.line = own || num || o.name !== e.name ? each(function (l) { return line[l] + (/\n/.test(line[l]) ? "\n" : gap(l)) + say[l]; }) : say;
   if (num) o.name = Q.number[tone === "quiet" || e.id[0] === "e" ? e.id[0] : "any"];
   o.bare = Q.still.indexOf(e.id) >= 0; o.hope = o.bless = null; o.id += "~"; o.verses = (own || []).concat(Q.verses).filter(function (v, i, l) { return l.findIndex(function (w) { return w.en === v.en; }) === i; });
   return o;
@@ -238,7 +239,7 @@ var VIEW = {
   answer: function () {
     var a = ans, n = a.known ? a.known.name[lang] : a.e.name[lang], unsure = !a.own && !a.known && a.r.name === "any", head = a.e.bare ? t("ownBare") : a.own ? t("own", { x: n }) : a.known ? t("know", { x: n }) : a.how === "tap" ? t("chose", { x: n }) : unsure ? t("unsure") : a.e.how === "colour" ? t("plain", { x: n }) : t("see", { x: n });
     var line = unsure ? t("unsureLine") : (a.known || a.e).line[lang], v = a.verse, s = rep.saw, near = (ownTile(s) ? s.near.map(function (i) { return D.app[i].id; }).concat(a.how === "tap" ? ownTile(s).id : [], s.top) : []).concat([s.known ? s.name : s.top], s.next).filter(function (x, i, l) { return x !== "any" && l.indexOf(x) === i && !(/~$/.test(a.e.id) && D.quiet.still.indexOf(x) >= 0) && (a.own || a.known || x !== a.r.name); }).slice(0, 2);
-    return "<section>" + pic() + '<div class="frame"><h2>' + esc(head) + "</h2><p>" + esc(line) + '</p>' + words(v) + ["hope", "bless"].map(function (k) { return a.e[k] && !a.known ? '<div class="hope"><h3>' + t(k) + "</h3>" + words(a.e[k]) + "</div>" : ""; }).join("") + "</div>" + (a.list.length > 1 ? button("more", t("more"), 1) : "") + "<h3>" + t("wrong") + '</h3><div class="chips">' + near.map(chip).join("") + '<button type="button" class="b" id="other" aria-expanded="' + openAll + '">' + t("other") + "</button></div>" + (openAll ? all() : "") + button("take", t("again")) + report() + "</section>";
+    return "<section>" + pic() + '<div class="frame"><h2>' + esc(head) + '</h2><p class="line">' + esc(line) + '</p>' + words(v) + ["hope", "bless"].map(function (k) { return a.e[k] && !a.known ? '<div class="hope"><h3>' + t(k) + "</h3>" + words(a.e[k]) + "</div>" : ""; }).join("") + "</div>" + (a.list.length > 1 ? button("more", t("more"), 1) : "") + "<h3>" + t("wrong") + '</h3><div class="chips">' + near.map(chip).join("") + '<button type="button" class="b" id="other" aria-expanded="' + openAll + '">' + t("other") + "</button></div>" + (openAll ? all() : "") + button("take", t("again")) + report() + "</section>";
   },
   fail: function () { var k = T[lang][broke] ? broke : ""; return '<section><div class="warn"><h2>' + t("err") + "</h2><p>" + (k ? T[lang][k] : esc(broke)) + "</p>" + (D ? "<p>" + esc(phone()) + " · " + t(ver, { m: mb(ver) }) + "</p>" : "") + button("again", t("tryAgain")) + (!k && ver === "big" && D ? button("small", t("trySmall", { m: mb("small") }), 1) : "") + "</div></section>"; },
   crash: function () { var w = crashed.split(":"), s = w[0] === "small"; return '<section><div class="warn"><h2>' + t("crashH") + "</h2><p>" + t("crash", { w: t(w[1] === "look" ? "wLook" : "wStart") }) + "</p><p>" + esc(phone()) + " · " + t(w[0] === "small" ? "small" : "big", { m: mb(w[0] === "small" ? "small" : "big") }) + "</p>" + (s ? "<p>" + t("failSmall") + "</p>" : button("small", t("trySmall", { m: mb("small") }))) + button("home", t("tryAgain"), 1) + "</div></section>"; },

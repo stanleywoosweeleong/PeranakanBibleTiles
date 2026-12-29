@@ -38,7 +38,7 @@ function look(m) {
   var t = Date.now(), px = new Uint8Array(m.px), L = ScanCore.looks(px, m.w, m.h), E = [];
   return L.reduce(function (p, l) {
     return p.then(function () { return session.run({ x: new ort.Tensor("float32", l, [1, 3, 224, 224]) }); }).then(function (r) { E.push(r.e.data.slice()); });
-  }, Promise.resolve()).then(function () { postMessage({ type: "seen", ms: Date.now() - t, r: ScanCore.judge(ScanCore.mean(E), V, px, m.w, m.h) }); });
+  }, Promise.resolve()).then(function () { var r = ScanCore.judge(ScanCore.mean(E), V, px, m.w, m.h); postMessage({ type: "seen", ms: Date.now() - t, r: r }); });
 }
 var chain = Promise.resolve();
 onmessage = function (e) {
