@@ -107,7 +107,7 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Healing | The tree of life, with twelve fruits and healing leaves | even on four sides |
 | Light | A lamp on its stand, giving light to all in the house | even on four sides |
 | Truth | A pillar, because God’s church is the pillar and ground of the truth | even on four sides |
-| The Word | Faith, hope and love, 1 Corinthians 13:13: an open Bible for faith, gold buds for hope, and for love the heart-shaped leaves of the plant called Heart of Jesus | even on four sides |
+| The Word | Open Bible: faith; Gold buds: hope; Heart-shaped leaves: love; 1 Corinthians 13:13; The leaf is called Heart of Jesus | even on four sides |
 | Holiness | White lilies, a church sign of purity | even on four sides |
 | Justice | Scales over a mighty stream | even on four sides |
 | Humility | The semalu, the small plant that folds and bows when it is touched | even on four sides |
@@ -127,7 +127,7 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Sin | A perfect pattern with one part broken. The break is meant, for all have come short of the glory of God | one centre: broken on purpose |
 | Death | The flower that fades, for all flesh is as grass | even on four sides |
 | Judgment | The books, opened before the great white throne | one centre: one throne |
-| Atonement | A Peranakan door, its lintel and two posts marked with the blood of the lamb, and hyssop beside it | even on four sides |
+| Atonement | Lintel and two posts: the door of the Passover, drawn as a Peranakan door; Red marks: the blood of the lamb; Hyssop: the branch that struck it on the door | even on four sides |
 | Repentance | The road that turns round and comes home to the father’s house | even on four sides |
 | Redemption | The broken chain, for he brake their bands in sunder | even on four sides |
 | Christmas | Four mangers with the swaddling cloth, round the star of Bethlehem | even on four sides |
@@ -136,28 +136,36 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | The Ascension | The cloud opening over the Mount of Olives | even on four sides |
 | Pentecost | Twelve cloven tongues of fire, and the rushing wind | even on four sides |
 | The love of Christ | From the cross, ringed with thorns, hearts go out four ways: the breadth, and length, and depth, and height | even on four sides |
-| Eternity | Rings that close only in the next tiles, so there is no first and no last, and small mountains within them. God was before the mountains | even on four sides |
+| Eternity | Rings: they close only in the next tiles, with no first and no last; Small mountains: God was before the mountains | even on four sides |
 | Encouragement | The bunga telang climbs because a trellis holds it up. So we hold one another up | even on four sides |
-| Boldness | The word of God open, and flames about it: is not my word like as a fire? | even on four sides |
-| Journey mercies | The pillar of cloud by day and the pillar of fire by night, with the road between them | even on four sides |
+| Boldness | Open book: the word of God; Flames: is not my word like as a fire? | even on four sides |
+| Journey mercies | Pillar of cloud: God leads the way by day; Pillar of fire: God gives light by night; Road between them: our journey | even on four sides |
 | Grace before food | Loaves and fishes on Nyonya plates: Jesus gave thanks, and then gave them out | even on four sides |
-| Fasting | An empty plate, lamps of prayer, and water to wash the face, so that only the Father sees | even on four sides |
+| Fasting | Empty plate: the fast; Lamps: prayer; Water: a washed face, so that only the Father sees | even on four sides |
 | Sharing the gospel | Plain earthen jars, and the light going out from them: this treasure in earthen vessels | even on four sides |
-| Born again | A new shoot out of the water, and the wind about it: born of water and of the Spirit | even on four sides |
+| Born again | New shoot: a new life; Water and wind: born of water and of the Spirit | even on four sides |
 | Set free | The snare is broken, and the birds are out of it | even on four sides |
 | Purity | White hearts and clear water in a garland of jasmine | even on four sides |
-| Close to the broken-hearted | White flowers bowed low, each under an arch of light that comes close. Pearls stand round them for tears, as Nyonyas wore pearls in mourning | even on four sides |
-| Marriage | The water jars of Cana, drawn as Nyonya jars in red and gold, round a cord of three strands | even on four sides |
-| Child dedication | The little coat that Hannah made for Samuel, and the lamp that burned where he served | even on four sides |
+| Close to the broken-hearted | White flowers bowed low: those who grieve; Arches of light: the Lord comes close to each one; Pearls: tears, as Nyonyas wore pearls in mourning | even on four sides |
+| Marriage | Red and gold jars: the water jars of Cana, drawn as Nyonya jars; Cord of three strands: not quickly broken | even on four sides |
+| Child dedication | Little coat: the one that Hannah made for Samuel; Lamp: it burned where he served | even on four sides |
 | Baptism | The water of the Jordan, running on into the next tile, with the cross in the midst of it | even on four sides |
 | Fellowship | A tiffin carrier with flowered boxes, for the meal that goes from house to house | even on four sides |
 | Worshipping together | Many small tiles make one house, on one corner stone: ye also, as lively stones, are built up | even on four sides |
 | Remember them | One chain goes on from tile to tile, with a white flower in every link: them that are in bonds, as bound with them | even on four sides |
-| Pray for them | Light in a barred window, and lamps through the night: Peter was kept in prison, but prayer was made without ceasing | even on four sides |
+| Pray for them | Light in a barred window: Peter kept in prison; Lamps through the night: the church prayed without ceasing | even on four sides |
 | Not forsaken | The bush burned with fire, and the bush was not consumed | even on four sides |
 | Love your enemies | He maketh his sun to rise on the evil and on the good, and sendeth rain on the just and on the unjust | even on four sides |
 | Send relief | Baskets of bread and rice on the road, four ways: the disciples determined to send relief | even on four sides |
 | Gather gifts | Gifts from every side come into one chest, and the people rejoiced | even on four sides |
+| A cheerful giver | Gift baskets: drawn like the ones that Nyonya families carry to a celebration; Flowers over the brim: a glad heart | even on four sides |
+| The tithe | Nine grains, and a tenth lifted above them: all the tithe of the land is the LORD’s | even on four sides |
+| The widow’s two mites | Two small copper coins: all that she had; Empty space round them: so little to look at; Hearts in the middle: she gave more than they all | even on four sides |
+| Giving in secret | Bud between two leaves: the gift that no one is told of; Light above it: your Father sees in secret | even on four sides |
+| Kindness to the poor | Open door with bread: deal thy bread to the hungry; Wheat in the corners: the corners of the field, left for the poor | even on four sides |
+| Sacrificial giving | Winnowing trays and sheaves: the threshing floor of Araunah, which David bought at its price | even on four sides |
+| Mary’s perfume | Flask of alabaster: opened for Jesus; Pink flowers: spikenard, very costly; Curling lines: its scent filled the house | even on four sides |
+| Giving yourself | Heart with a growing shoot: a living sacrifice; Cross in the middle: by the mercies of God | even on four sides |
 
 ## The 98 words
 

@@ -213,7 +213,7 @@ function fromHash(h) {
 }
 /* The tiles of this verse that other verses have too, straight under the verse: one tap opens the list. Four rows, the rest folded in.
    The Word only where the verse itself speaks of it, not where it stands because nothing else fits. NMANY: tools/count_values.js */
-var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"christ":20,"eternity":32,"encourage":27,"bold":26,"journey":24,"meal":22,"fasting":23,"gospel":31,"born":20,"setfree":22,"pure":22,"near":17,"marriage":29,"dedicate":28,"baptism":32,"fellowship":30,"together":41,"remember":13,"intercede":13,"firm":30,"enemies":13,"relief":22,"gather":14,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
+var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"christ":20,"eternity":32,"encourage":27,"bold":26,"journey":24,"meal":22,"fasting":23,"gospel":31,"born":20,"setfree":22,"pure":22,"near":17,"marriage":29,"dedicate":28,"baptism":32,"fellowship":30,"together":41,"remember":13,"intercede":13,"firm":30,"enemies":13,"relief":22,"gather":14,"cheer":10,"tithe":13,"mites":6,"secret":5,"pity":23,"cost":8,"perfume":11,"yourself":10,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
 function leads(v) {
   var own = autoValue(S.b, S.c, S.v), a = v === "word" && (!own.fits || own.list.indexOf("word") < 0) ? [] : [VT.heart(v)];
   return TEXT.kjv ? a.concat(wordsNow().map(function (k) { return "d-" + k; })) : [];
@@ -322,7 +322,12 @@ document.addEventListener("click", function (e) { var x = e.target.closest("butt
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
-  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + esc(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + hopeBox(k);
+  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + seen(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + hopeBox(k);
+}
+/* what one sees in a tile: a line for each part, starting with the part itself */
+function seen(s) {
+  var a = s.split("\n"); if (a.length < 2) return esc(s);
+  return '<span class="seen">' + a.map(function (x) { var m = /^([^:：]*[^\d:：])([:：] ?)(.+)$/.exec(x); return "<span>" + (m ? "<strong>" + esc(m[1] + m[2]) + "</strong>" + esc(m[3]) : esc(x)) + "</span>"; }).join("") + "</span>";
 }
 /* a row of the Key that opens the verses of its tile */
 function rowTo(id, h) { return '<button type="button" class="row" data-find="' + id + '">' + pic(id) + "<span>" + h + "</span></button>"; }
@@ -330,7 +335,7 @@ function much(n) { return String(n).replace(/(\d)(?=\d{3}$)/, "$1,"); }
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
 function readyShow() {
-  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2 wide2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: OWNS })) + "</button>" :
+  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + seen(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2 wide2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: OWNS })) + "</button>" :
     grouped(function (k) { return '<button type="button" data-fam="' + k + '">' + pic("v-" + k) + esc(soft(t.v[k])) + "</button>"; });
 }
 /* a promise first, then its verses; prom is the promise being looked at */
@@ -601,7 +606,7 @@ function drawFind() {
       return s ? "<h3>" + esc(g[0]) + "</h3>" + s : "";
     }).join("") + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
   }
-  $("#findTile").innerHTML = '<div class="nowval">' + pic(id) + "<p><b>" + esc(soft(tileName(id))) + "</b>" + esc(mean) + (sum ? '<span class="sum" role="status">' + esc(sum) + "</span>" : "") + "</p></div><p>" + esc(why) + '</p><button type="button" class="go alt" id="findPrint">' + esc(t.findPrint) + "</button>";
+  $("#findTile").innerHTML = '<div class="nowval">' + pic(id) + "<p><b>" + esc(soft(tileName(id))) + "</b>" + seen(mean) + (sum ? '<span class="sum" role="status">' + esc(sum) + "</span>" : "") + "</p></div><p>" + esc(why) + '</p><button type="button" class="go alt" id="findPrint">' + esc(t.findPrint) + "</button>";
   if (h !== findNow) $("#find").innerHTML = findNow = h;     /* unchanged: the page keeps its place */
 }
 /* a book is written only when it is opened, so the page comes at once however many verses there are */
@@ -699,7 +704,7 @@ function tileSays(id) {
   if (id === "ps") return "<p>" + esc(t.plains) + "</p>";
   if (id[0] === "w") return "<p>" + esc(wearSays(k)) + "</p><p>" + esc(t.wearNote) + "</p>";
   if (id[0] === "d") { x = verseText(S.b, S.c, S.v); return (t.ds[k] ? "<p>" + esc(t.ds[k]) + "</p>" : "") + '<p>' + esc(t.oneWord) + '</p><blockquote class="vtext" lang="' + vLang(x) + '">' + (x.state === "ok" ? marked(id, x, S.b, S.c, S.v) : esc(x.state === "failed" ? t.textFail : t.loading)) + '</blockquote><p class="at">' + esc(held(S.b, S.c, S.v, x)) + "</p>"; }
-  cur = current(); return "<p><b>" + esc(cur.why) + "</b></p><p>" + esc(id === "q-spirit" ? t.spiritD : t.vd[k] || fill(t.promWho, { w: t.qw[k] })) + "</p>" + hopeBox(k);
+  cur = current(); return "<p><b>" + esc(cur.why) + "</b></p><p>" + seen(id === "q-spirit" ? t.spiritD : t.vd[k] || fill(t.promWho, { w: t.qw[k] })) + "</p>" + hopeBox(k);
 }
 function drawTile() { if (!one) return; $("#oneName").textContent = tileName(one); $("#oneBig").innerHTML = inTone(S.quiet, function () { return pic(one); }); $("#oneSays").innerHTML = tileSays(one); $("#oneFind").hidden = !canFind(one); $("#oneFind").dataset.find = one; }
 function knowTile(id, from) { one = id; retry(); drawTile(); openD($("#tileDlg"), from); $("#tileDlg .sheet-card").scrollTop = 0; }
@@ -876,7 +881,7 @@ function drawPlay() {
     var v = G.v, prom = promiseHere(v, r[0], r[1], r[2]), inSet = G.ids.indexOf(VT.heart(v)) >= 0;
     h = '<div class="won">' + head(t.pWon) + "<p>" + esc(fill(t.pTally, { n: SCORE.all })) + "</p></div>" + art(wall(false, all)) +
       '<div class="end" role="status"><div class="at"><h3>' + esc(held(r[0], r[1], r[2], x)) + "</h3>" + (x.state === "ok" ? "<p>" + esc(vSrc(x)) + "</p>" : "") + '</div><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p></div>" +
-      (inSet ? '<div class="about">' + pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + (lang === "zh" ? "：</b>" : ":</b> ") + esc(prom ? t.qw[v] : (t.vd[v] || t.spiritD) + (lang === "zh" ? "。" : ".")) + "</p></div>" : "") + hopeBox(v) +
+      (inSet ? '<div class="about">' + pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + (lang === "zh" ? "：</b>" : ":</b> ") + (prom ? esc(t.qw[v]) : /\n/.test(t.vd[v]) ? seen(t.vd[v]) : esc((t.vd[v] || t.spiritD) + (lang === "zh" ? "。" : "."))) + "</p></div>" : "") + hopeBox(v) +
       '<div class="act2">' + go("next", t.pMore) + (G.lv < 2 ? go("hard", t.pHard, 1) : "") + (G.lv ? go("easy", t.pEasy, 1) : "") + "</div>";
   }
   $("#p-play").innerHTML = h; $("#p-play").className = "page play m-" + m + (G.lv === 2 ? " big" : "");

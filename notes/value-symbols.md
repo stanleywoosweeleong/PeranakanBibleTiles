@@ -33,7 +33,7 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Healing | 医治 | Penyembuhan | The tree of life, with twelve fruits and healing leaves | Revelation 22:2 | Revelation 22:2 | Psalm 147:3, Isaiah 53:5, Hosea 14:5 |
 | Light | 光 | Terang | A lamp on its stand, giving light to all in the house | Matthew 5:15 | John 8:12 | Proverbs 6:23, Matthew 5:14, John 1:5 |
 | Truth | 真理 | Kebenaran | A pillar, because God’s church is the pillar and ground of the truth | 1 Timothy 3:15 | John 8:32 | 1 Timothy 3:15, Ephesians 4:25, 3 John 1:4 |
-| The Word | 神的话 | Firman | Faith, hope and love, 1 Corinthians 13:13: an open Bible for faith, gold buds for hope, and for love the heart-shaped leaves of the plant called Heart of Jesus | 2 Timothy 3:16 | 2 Timothy 3:16 | John 1:1, Joshua 1:8, Isaiah 40:8 |
+| The Word | 神的话 | Firman | Open Bible: faith; Gold buds: hope; Heart-shaped leaves: love; 1 Corinthians 13:13; The leaf is called Heart of Jesus | 2 Timothy 3:16 | 2 Timothy 3:16 | John 1:1, Joshua 1:8, Isaiah 40:8 |
 
 ## Becoming like Christ
 
@@ -43,7 +43,7 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Justice | 公义 | Keadilan | Scales over a mighty stream | Amos 5:24 | Amos 5:24 | Micah 6:8, Isaiah 1:17, Matthew 5:6 |
 | Humility | 谦卑 | Kerendahan hati | The semalu, the small plant that folds and bows when it is touched | this app’s own | Philippians 2:3 | Philippians 2:8, Matthew 18:4, James 4:10 |
 | Service | 服事 | Pelayanan | A basin of Nyonya porcelain inside the border of a towel, for washing one another’s feet | John 13:4 | John 13:14 | Mark 10:45, Galatians 5:13, Joshua 24:15 |
-| Sacrifice | 舍己 | Pengorbanan | The crown of thorns on the cross | John 19:2 | Ephesians 5:2 | John 19:2, John 15:13, Romans 12:1 |
+| Sacrifice | 舍己 | Pengorbanan | The crown of thorns on the cross | John 19:2 | Ephesians 5:2 | John 19:2, John 15:13, Luke 9:23 |
 | Obedience | 顺服 | Ketaatan | A Malacca town house built on the rock, by one who hears the words of Jesus and does them | Matthew 7:24 | John 14:15 | Psalm 119:35, 1 Samuel 15:22, Matthew 7:24 |
 | Courage | 勇敢 | Keberanian | A shield, because the Lord is my strength and my shield | Psalm 28:7 | Joshua 1:9 | Psalm 28:7, Isaiah 41:10, 2 Timothy 1:7 |
 | Wisdom | 智慧 | Hikmat | A ruby set like a Nyonya brooch, because wisdom is worth more | Proverbs 3:15 | James 1:5 | Proverbs 3:15, Proverbs 9:10, Proverbs 2:6 |
@@ -57,7 +57,7 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Worship | 敬拜 | Penyembahan | Crowns cast down before the throne of God, among palm branches | Revelation 4:10 | Psalm 95:6 | Revelation 7:9, John 4:24, Psalm 150:6 |
 | Thankfulness | 感恩 | Kesyukuran | The basket of firstfruits, rice and mangosteens, given back to God | Deuteronomy 26:2 | 1 Thessalonians 5:18 | Deuteronomy 26:10, Psalm 100:4, Psalm 107:1 |
 | Caring | 关怀 | Prihatin | Wings over a flower, because under his wings we may trust | Psalm 91:4 | 1 Peter 5:7 | Psalm 91:4, Galatians 6:2, Luke 10:34 |
-| Generosity | 慷慨 | Kemurahan hati | Rice in a Nyonya bowl: good measure, pressed down, shaken together and running over | Luke 6:38 | 2 Corinthians 9:7 | 2 Corinthians 9:6, Luke 6:38, Acts 20:35 |
+| Generosity | 慷慨 | Kemurahan hati | Rice in a Nyonya bowl: good measure, pressed down, shaken together and running over | Luke 6:38 | Luke 6:38 | 2 Corinthians 9:6, Acts 20:35, Proverbs 11:25 |
 | Unity | 合一 | Kesatuan | Strips woven into one, like a mat | Colossians 2:2 | Psalm 133:1 | Colossians 2:2, Ephesians 4:3, John 17:21 |
 | Mission | 宣教 | Misi | The light of the cross, going out over all the seas | Acts 1:8 | Acts 1:8 | Matthew 4:19, Isaiah 52:7, Isaiah 6:8 |
 
@@ -68,7 +68,7 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Sin | 罪 | Dosa | A perfect pattern with one part broken. The break is meant, for all have come short of the glory of God | Romans 3:23 | Romans 3:23 | 1 John 1:8, Psalm 51:3, Ecclesiastes 7:20 |
 | Death | 死 | Kematian | The flower that fades, for all flesh is as grass | Isaiah 40:7 | Romans 5:12 | Isaiah 40:7, Hebrews 9:27, Genesis 3:19 |
 | Judgment | 审判 | Penghakiman | The books, opened before the great white throne | Revelation 20:12 | Revelation 20:12 | 2 Corinthians 5:10, Acts 17:31, Ecclesiastes 12:14 |
-| Atonement | 赎罪 | Pendamaian | A Peranakan door, its lintel and two posts marked with the blood of the lamb, and hyssop beside it | Exodus 12:13 | 1 John 2:2 | Leviticus 17:11, Exodus 12:13, Romans 5:11 |
+| Atonement | 赎罪 | Pendamaian | Lintel and two posts: the door of the Passover, drawn as a Peranakan door; Red marks: the blood of the lamb; Hyssop: the branch that struck it on the door | Exodus 12:13 | 1 John 2:2 | Leviticus 17:11, Exodus 12:13, Romans 5:11 |
 | Repentance | 悔改 | Pertaubatan | The road that turns round and comes home to the father’s house | Luke 15:20 | Acts 3:19 | Luke 15:18, Matthew 4:17, Joel 2:13 |
 | Redemption | 救赎 | Penebusan | The broken chain, for he brake their bands in sunder | Psalm 107:14 | 1 Peter 1:18 | Psalm 107:2, Galatians 3:13, Ephesians 1:7 |
 
@@ -87,29 +87,29 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
 |---|---|---|---|---|---|---|
 | The love of Christ | 基督的爱 | Kasih Kristus | From the cross, ringed with thorns, hearts go out four ways: the breadth, and length, and depth, and height | Ephesians 3:18 | Ephesians 3:19 | Romans 8:35, Galatians 2:20, 2 Corinthians 5:14 |
-| Eternity | 永恒 | Keabadian | Rings that close only in the next tiles, so there is no first and no last, and small mountains within them. God was before the mountains | Psalm 90:2 | Psalm 90:2 | John 17:3, Revelation 22:13, Revelation 1:8 |
+| Eternity | 永恒 | Keabadian | Rings: they close only in the next tiles, with no first and no last; Small mountains: God was before the mountains | Psalm 90:2 | Psalm 90:2 | John 17:3, Revelation 22:13, Revelation 1:8 |
 
 ## A Christian’s day and hard times
 
 | Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
 |---|---|---|---|---|---|---|
 | Encouragement | 鼓励 | Galakan | The bunga telang climbs because a trellis holds it up. So we hold one another up | 1 Thessalonians 5:11 | 1 Thessalonians 5:11 | Hebrews 12:12, Hebrews 3:13, Hebrews 10:25 |
-| Boldness | 放胆 | Berani bersaksi | The word of God open, and flames about it: is not my word like as a fire? | Jeremiah 23:29 | Acts 4:31 | Proverbs 28:1, Ephesians 6:19, Ephesians 6:20 |
-| Journey mercies | 出行平安 | Selamat dalam perjalanan | The pillar of cloud by day and the pillar of fire by night, with the road between them | Exodus 13:21 | Exodus 33:14 | Exodus 13:21, Psalm 139:9, Psalm 139:10 |
+| Boldness | 放胆 | Berani bersaksi | Open book: the word of God; Flames: is not my word like as a fire? | Jeremiah 23:29 | Acts 4:31 | Proverbs 28:1, Ephesians 6:19, Ephesians 6:20 |
+| Journey mercies | 出行平安 | Selamat dalam perjalanan | Pillar of cloud: God leads the way by day; Pillar of fire: God gives light by night; Road between them: our journey | Exodus 13:21 | Exodus 33:14 | Exodus 13:21, Psalm 139:9, Psalm 139:10 |
 | Grace before food | 谢饭 | Doa syukur makan | Loaves and fishes on Nyonya plates: Jesus gave thanks, and then gave them out | John 6:11 | 1 Timothy 4:4 | 1 Corinthians 10:31, Psalm 145:15, John 6:11 |
-| Fasting | 禁食 | Berpuasa | An empty plate, lamps of prayer, and water to wash the face, so that only the Father sees | Matthew 6:17 | Matthew 6:17 | Matthew 6:18, Joel 2:12, Acts 13:3 |
+| Fasting | 禁食 | Berpuasa | Empty plate: the fast; Lamps: prayer; Water: a washed face, so that only the Father sees | Matthew 6:17 | Matthew 6:17 | Matthew 6:18, Joel 2:12, Acts 13:3 |
 | Sharing the gospel | 传福音 | Berkongsi Injil | Plain earthen jars, and the light going out from them: this treasure in earthen vessels | 2 Corinthians 4:7 | 2 Corinthians 4:7 | 2 Corinthians 4:5, Mark 5:19, Luke 8:39 |
-| Born again | 重生 | Dilahirkan semula | A new shoot out of the water, and the wind about it: born of water and of the Spirit | John 3:8 | John 3:3 | John 3:5, 2 Corinthians 5:17, 1 Peter 1:23 |
+| Born again | 重生 | Dilahirkan semula | New shoot: a new life; Water and wind: born of water and of the Spirit | John 3:8 | John 3:3 | John 3:5, 2 Corinthians 5:17, 1 Peter 1:23 |
 | Set free | 得自由 | Dibebaskan | The snare is broken, and the birds are out of it | Psalm 124:7 | John 8:36 | Galatians 5:1, Romans 6:14, Romans 6:18 |
 | Purity | 清心 | Hati yang suci | White hearts and clear water in a garland of jasmine | Matthew 5:8 | Matthew 5:8 | Psalm 51:10, Proverbs 22:11, Psalm 73:1 |
-| Close to the broken-hearted | 靠近伤心的人 | Dekat dengan yang patah hati | White flowers bowed low, each under an arch of light that comes close. Pearls stand round them for tears, as Nyonyas wore pearls in mourning | Psalm 34:18 | Psalm 34:18 | John 11:35, John 11:33, Luke 7:13 |
+| Close to the broken-hearted | 靠近伤心的人 | Dekat dengan yang patah hati | White flowers bowed low: those who grieve; Arches of light: the Lord comes close to each one; Pearls: tears, as Nyonyas wore pearls in mourning | Psalm 34:18 | Psalm 34:18 | John 11:35, John 11:33, Luke 7:13 |
 
 ## Church life
 
 | Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
 |---|---|---|---|---|---|---|
-| Marriage | 婚姻 | Perkahwinan | The water jars of Cana, drawn as Nyonya jars in red and gold, round a cord of three strands | John 2:11 | Genesis 2:24 | John 2:2, Matthew 19:5, Ephesians 5:31 |
-| Child dedication | 奉献孩子 | Penyerahan anak | The little coat that Hannah made for Samuel, and the lamp that burned where he served | 1 Samuel 2:19 | 1 Samuel 1:27 | 1 Samuel 1:28, Mark 10:14, Luke 18:16 |
+| Marriage | 婚姻 | Perkahwinan | Red and gold jars: the water jars of Cana, drawn as Nyonya jars; Cord of three strands: not quickly broken | John 2:11 | Genesis 2:24 | John 2:2, Matthew 19:5, Ephesians 5:31 |
+| Child dedication | 奉献孩子 | Penyerahan anak | Little coat: the one that Hannah made for Samuel; Lamp: it burned where he served | 1 Samuel 2:19 | 1 Samuel 1:27 | 1 Samuel 1:28, Mark 10:14, Luke 18:16 |
 | Baptism | 洗礼 | Pembaptisan | The water of the Jordan, running on into the next tile, with the cross in the midst of it | Romans 6:4 | Romans 6:4 | Matthew 3:13, Galatians 3:27, Ephesians 4:5 |
 | Fellowship | 团契 | Persekutuan | A tiffin carrier with flowered boxes, for the meal that goes from house to house | Acts 2:46 | Acts 2:42 | Acts 2:46, Romans 15:7, 1 Corinthians 1:9 |
 | Worshipping together | 同心敬拜 | Beribadat bersama | Many small tiles make one house, on one corner stone: ye also, as lively stones, are built up | 1 Peter 2:5 | Psalm 122:1 | Matthew 18:20, 1 Peter 2:5, Psalm 122:4 |
@@ -119,11 +119,24 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
 |---|---|---|---|---|---|---|
 | Remember them | 记念他们 | Ingatlah mereka | One chain goes on from tile to tile, with a white flower in every link: them that are in bonds, as bound with them | Hebrews 13:3 | Hebrews 13:3 | Colossians 4:18, 2 Timothy 1:8, Hebrews 10:34 |
-| Pray for them | 为他们祷告 | Doakan mereka | Light in a barred window, and lamps through the night: Peter was kept in prison, but prayer was made without ceasing | Acts 12:5 | Acts 12:5 | 2 Corinthians 1:11, Psalm 79:11, Philippians 1:19 |
+| Pray for them | 为他们祷告 | Doakan mereka | Light in a barred window: Peter kept in prison; Lamps through the night: the church prayed without ceasing | Acts 12:5 | Acts 12:5 | 2 Corinthians 1:11, Psalm 79:11, Philippians 1:19 |
 | Not forsaken | 不被丢弃 | Tidak ditinggalkan | The bush burned with fire, and the bush was not consumed | Exodus 3:2 | 2 Corinthians 4:9 | Matthew 5:10, 1 Peter 4:16, 1 Peter 5:10 |
 | Love your enemies | 爱仇敌 | Kasihilah musuhmu | He maketh his sun to rise on the evil and on the good, and sendeth rain on the just and on the unjust | Matthew 5:45 | Matthew 5:44 | Matthew 5:45, Romans 12:14, Luke 6:28 |
 | Send relief | 送去供给 | Hantar bantuan | Baskets of bread and rice on the road, four ways: the disciples determined to send relief | Acts 11:29 | Acts 11:29 | Romans 15:26, 2 Corinthians 8:4, 2 Corinthians 9:12 |
 | Gather gifts | 一同捐献 | Kumpul bantuan | Gifts from every side come into one chest, and the people rejoiced | 2 Chronicles 24:10 | 1 Corinthians 16:1 | 1 Corinthians 16:2, 2 Corinthians 8:21, 2 Chronicles 24:10 |
+
+## Giving and offering
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| A cheerful giver | 甘心乐意 | Memberi dengan gembira | Gift baskets: drawn like the ones that Nyonya families carry to a celebration; Flowers over the brim: a glad heart | 2 Corinthians 9:7 | 2 Corinthians 9:7 | Exodus 35:29, 2 Corinthians 8:12, 1 Chronicles 29:17 |
+| The tithe | 十分之一 | Persembahan sepersepuluh | Nine grains, and a tenth lifted above them: all the tithe of the land is the LORD’s | Leviticus 27:30 | Malachi 3:10 | Leviticus 27:30, Genesis 28:22, Deuteronomy 14:22 |
+| The widow’s two mites | 寡妇的两个小钱 | Dua keping wang balu miskin | Two small copper coins: all that she had; Empty space round them: so little to look at; Hearts in the middle: she gave more than they all | Mark 12:43 | Mark 12:43 | Mark 12:44, Mark 12:42, Luke 21:3 |
+| Giving in secret | 暗中施舍 | Memberi secara tersembunyi | Bud between two leaves: the gift that no one is told of; Light above it: your Father sees in secret | Matthew 6:4 | Matthew 6:3 | Matthew 6:4, Matthew 6:1, Matthew 6:2 |
+| Kindness to the poor | 怜悯贫穷 | Mengasihani orang miskin | Open door with bread: deal thy bread to the hungry; Wheat in the corners: the corners of the field, left for the poor | Leviticus 19:9 | Proverbs 19:17 | Deuteronomy 15:11, Proverbs 31:20, Proverbs 22:9 |
+| Sacrificial giving | 牺牲的奉献 | Memberi dengan pengorbanan | Winnowing trays and sheaves: the threshing floor of Araunah, which David bought at its price | 2 Samuel 24:24 | 2 Samuel 24:24 | 2 Corinthians 8:2, 1 Chronicles 21:24, Acts 4:37 |
+| Mary’s perfume | 马利亚的香膏 | Minyak wangi Maria | Flask of alabaster: opened for Jesus; Pink flowers: spikenard, very costly; Curling lines: its scent filled the house | John 12:3 | John 12:3 | Mark 14:8, Mark 14:9, Mark 14:3 |
+| Giving yourself | 献上自己 | Menyerahkan diri | Heart with a growing shoot: a living sacrifice; Cross in the middle: by the mercies of God | Romans 12:1 | Romans 12:1 | 2 Corinthians 8:5, Romans 14:8, Romans 6:13 |
 
 ## A verse of hope beside a hard one
 

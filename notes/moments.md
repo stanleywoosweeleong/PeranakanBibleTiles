@@ -42,6 +42,20 @@ Six tiles to pray, to give and to raise gifts, each from a passage read in its s
 - **No promise of a return for a gift.** Left out: 2 Corinthians 9:6 and 9:8, Proverbs 19:17, Luke 6:38. James 2:15-16 is left out because it reproaches.
 - Never separated (Romans 8:38-39) closes the group with the tile it already has.
 
+## Giving and offering
+
+Eight tiles, from Scripture only. No payment, link, organisation or amount stands beside them, nothing promises that a gift brings a return, and nothing presses anyone who has little.
+
+- **A cheerful giver (2 Corinthians 9:7):** gift baskets like the bakul siah that carry gifts to a Peranakan celebration, with flowers over the brim. Left out: 2 Corinthians 9:6 and 9:8.
+- **The tithe (Leviticus 27:30, Malachi 3:10):** nine grains and a tenth lifted above them. Churches differ on the tithe today, so the app says only what Israel brought. Malachi 3:10 stands as it is written, and the app adds nothing to it. Left out: Malachi 3:8, Amos 4:4, Luke 11:42 and 18:12, which accuse.
+- **The widow's two mites (Mark 12:42-44, Luke 21:2-4):** two small copper coins on a nearly empty field. They are the only coins in the group.
+- **Giving in secret (Matthew 6:1-4):** a bud between two leaves, under a light. Left out: Proverbs 21:14, a gift to turn away anger.
+- **Kindness to the poor (Proverbs 19:17):** an open door with bread (Isaiah 58:7), and wheat in the corners of the field (Leviticus 19:9-10). The English name is not "Charity", which in the King James Bible is the word for love.
+- **Sacrificial giving (2 Samuel 24:24, 2 Corinthians 8:2):** the threshing floor that David bought, with winnowing trays (nyiru) and sheaves. No altar and no fire in the drawing.
+- **Mary's perfume (John 12:3, Mark 14:3-9, Matthew 26:7-13):** a flask of alabaster and spikenard. Only the supper at Bethany; Luke 7 is another house.
+- **Giving yourself (Romans 12:1, 2 Corinthians 8:5):** a heart with a growing shoot, for a living sacrifice. No altar and no burning.
+- Generosity keeps Luke 6:38, and Send relief and Gather gifts keep 2 Corinthians 8 and 9 where the collection for Judaea is meant.
+
 ## The colours of mourning
 
 The set turns blue, white and silver, with quiet greens. Red becomes dark blue and gold becomes silver. The three rows stay apart: silver is the book, dark blue the chapter, blue the verse.
