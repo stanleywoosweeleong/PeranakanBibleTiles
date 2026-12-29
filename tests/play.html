@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles: nothing in the game lies on another part</title>
+<!-- Open this page in a browser. It plays every level of the game at phone sizes, in three languages and three text sizes, and on every screen of
+     it looks whether two parts overlap, whether the tile is as large as its place, and whether the last button can be reached above the bar.
+     A simulated page (jsdom) has no heights, so this check needs a real browser. The third size is a phone whose browser keeps its bars.
+     play.html?next      tests/next.html, a copy of the app to look at before it goes live
+     play.html?440x863   only these sizes      play.html?ms   only this language -->
+<style>body{margin:12px;font:16px/1.5 system-ui,sans-serif}iframe{border:1px solid #999;background:#fff}pre{white-space:pre-wrap;margin:0}#f{display:flex;flex-wrap:wrap;gap:4px;zoom:.3}</style>
+<h1 id="sum">Checking…</h1><pre id="out"></pre><div id="f"></div>
+<script>
+(async function () {
+  var q = location.search, SIZES = q.match(/\d+x\d+/g) || ["440x863", "440x763", "375x553", "375x667", "352x695", "320x568"], L = /\b(en|zh|ms)\b/.test(q) ? [/\b(en|zh|ms)\b/.exec(q)[1]] : ["en", "zh", "ms"];
+  var out = document.getElementById("out"), sum = document.getElementById("sum"), n = 0, bad = 0, KEYS = ["lang", "size", "last", "game", "swiped"].map(function (k) { return "versetiles." + k; }), old = KEYS.map(function (k) { return localStorage.getItem(k); });
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function name(e) { return e.tagName.toLowerCase() + (e.className ? "." + e.className.trim().split(/\s+/).join(".") : ""); }
+  function check(w, at) {
+    var d = w.document, P = d.querySelector("#p-play"), faults = [], parts = [], end = P.classList.contains("m-end");
+    /* the parts of the screen: each line, card, button and tile picture; the buttons at the foot of a found verse stay in sight, so the verse passes under them */
+    w.scrollTo(0, end ? 1e5 : 0);
+    Array.from(P.children).forEach(function (e) { if (e.matches(".prog,.q,.three,.opts,.won,.end")) parts.push.apply(parts, Array.from(e.children)); else if (e.matches(".art")) parts.push(e.firstElementChild); else parts.push(e); });
+    var R = parts.map(function (e) { return e.getBoundingClientRect(); });
+    for (var i = 0; i < R.length; i++) for (var j = 0; j < i; j++) { var a = R[i], b = R[j], x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (x > 1 && y > 1) faults.push(name(parts[i]) + " lies " + Math.round(y) + " on " + name(parts[j])); }
+    parts.forEach(function (e) { if (e.scrollHeight > e.clientHeight + 3 && !e.matches("img,.hang,.tagged") && w.getComputedStyle(e).display !== "inline") faults.push(name(e) + " holds " + (e.scrollHeight - e.clientHeight) + " too much"); });
+    var A = P.querySelector(".art"), t = A && A.querySelector("img,.hang"), ar = A && A.getBoundingClientRect(), tr = t && t.getBoundingClientRect();
+    if (t && !end) { if (tr.top < ar.top - 1 || tr.bottom > ar.bottom + 1) faults.push("the picture is " + Math.round(tr.height) + " high in a place of " + Math.round(ar.height));
+      if (t.matches("img") && Math.max(tr.width, tr.height) < Math.min(ar.width, ar.height) - 9) faults.push("the tile is " + Math.round(tr.width) + " wide with room for " + Math.round(Math.min(ar.width, ar.height))); }
+    if (/m-(count|yes|book)/.test(P.className) && w.L0 !== "ms" && w.innerWidth >= 352) { var h = P.querySelector("h2"); if (h.offsetHeight > parseFloat(w.getComputedStyle(h).fontSize) * 1.9) faults.push("the title takes two rows"); }
+    w.scrollTo(0, 1e5); var last = P.lastElementChild.getBoundingClientRect(), nav = d.querySelector(".nav").getBoundingClientRect(); if (last.bottom > nav.top + 1) faults.push("the foot is " + Math.round(last.bottom - nav.top) + " under the bar"); w.scrollTo(0, 0);
+    n++; if (faults.length) { bad++; if (bad < 40) out.textContent += at + ": " + faults.slice(0, 3).join("; ") + "\n"; }
+  }
+  async function play(w, at) {
+    var d = w.document, $ = function (s) { return d.querySelector(s); }, tap = function (s) { var x = $(s); if (x) x.click(); return !!x; }, beat = function () { return wait(60); }, real = w.setTimeout;
+    w.setTimeout = function (f, ms) { return real.call(w, f, ms > 1000 ? 150 : ms); };
+    w.History.prototype.go = w.History.prototype.back = function () { };
+    tap('.nav [data-page="play"]'); await beat(); check(w, at + "start"); tap("[data-do=start]"); await beat();
+    for (var i = 0; i < 30 && !$(".m-end"); i++) {
+      if ($(".m-book")) { check(w, at + "the book found"); tap("[data-do=on]"); await beat(); continue; }
+      var id = $(".m-count .one img"); if (!id) { await beat(); continue; } var no = id.dataset.count || id.dataset.id[1]; check(w, at + "tile " + (i + 1)); var other = Array.from(d.querySelectorAll(".three button")).filter(function (b) { return b.dataset.d !== no; })[0]; other.click(); await beat(); check(w, at + "a wrong number, tile " + (i + 1));
+      tap('.three [data-d="' + no + '"]'); await wait(40); check(w, at + "a right number, tile " + (i + 1)); await wait(190);
+    }
+    await beat(); check(w, at + "found");
+    for (var lv = 1; lv < 3; lv++) { tap("[data-do=hard]"); await beat(); check(w, at + "level " + (lv + 1)); for (var k of [0, d.querySelectorAll("[data-i]").length - 1]) { tap('[data-i="' + k + '"]'); await beat(); check(w, at + "level " + (lv + 1) + ", a tile large"); tap("[data-back]"); await beat(); }
+      for (var o = 0; o < 3 && !$(".m-end"); o++) { tap(".opts button:not(:disabled)"); await beat(); check(w, at + "level " + (lv + 1) + (($(".m-end")) ? ", found" : ", a wrong verse")); } }
+  }
+  try {
+    for (var a of L) for (var z = 0; z < 3; z++) { sum.textContent = "Checking " + a + " size " + (z + 1) + "…"; var F = [];
+      for (var s of SIZES) { var wh = s.split("x"); localStorage.setItem(KEYS[0], a); localStorage.setItem(KEYS[1], z); localStorage.setItem(KEYS[3], "0.0.0.0.0"); var f = document.createElement("iframe"); f.width = wh[0]; f.height = wh[1]; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + "#v-19-119-105-auto-square"; document.getElementById("f").appendChild(f); await new Promise(function (r) { f.onload = r; }); f.width = +wh[0] + f.contentWindow.innerWidth - f.contentDocument.documentElement.clientWidth; f.contentWindow.L0 = a; F.push([f, a + " " + s + " size " + (z + 1) + ", "]); }
+      await wait(400); await Promise.all(F.map(function (x) { return play(x[0].contentWindow, x[1]); })); F.forEach(function (x) { x[0].remove(); }); }
+    sum.textContent = bad ? bad + " of " + n + " screens of the game have a fault" : "PASS: " + n + " screens of the game, nothing lies on another part";
+  } catch (e) { sum.textContent = "Stopped: " + e.message; }
+  KEYS.forEach(function (k, i) { if (old[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, old[i]); });
+})();
+</script>
+</html>
