@@ -288,9 +288,9 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 /* the number stands at the start of the first line, so that words and verses have the whole width of the card */
 .doing li>:first-child::before{content:counter(n);display:inline-block;min-width:1.5em;margin-right:.5em;border-radius:6px;background:var(--maroon);color:#fff;text-align:center;font-family:var(--title);font-weight:700}
 .doing b{display:block;color:var(--maroon);font:700 1.25rem/1.4 var(--title)}.doing p{font-size:1.2rem;line-height:1.5}.doing b+p{margin-top:4px}
-.aloud{margin:10px 0 4px;padding:12px 14px;border-radius:8px;border-left:4px solid var(--gold);background:var(--bg)}.doing .aloud p{font-size:1.4rem;line-height:1.5;font-weight:500}.aloud p+p{margin-top:8px}
+.aloud{margin:10px 0 4px;padding:12px 10px 12px 12px;border-radius:8px;border-left:4px solid var(--gold);background:var(--bg)}.doing .aloud p{font-size:1.4rem;line-height:1.5;font-weight:500}.aloud p+p{margin-top:8px}
 /* 44 high for a thumb; the line stays close under the words */
-.pass{display:flex;flex-wrap:wrap;gap:0 22px}.pass button{border:0;background:none;color:var(--ink);font-weight:700;padding:0;min-height:44px;text-align:left;text-decoration:underline 2px var(--gold);text-underline-offset:6px}.doing .b{margin:4px 0 8px;color:var(--maroon);border-color:var(--maroon);width:100%}
+.pass{display:flex;flex-wrap:wrap;gap:0 22px}.pass button{border:0;background:none;color:var(--ink);font-weight:700;padding:0;min-height:44px;text-align:left}.pass button>*{border-bottom:2px solid var(--gold);line-height:1.35}.doing .b{margin:4px 0 8px;color:var(--maroon);border-color:var(--maroon);width:100%}
 .words2>div+div{border-top:1.5px solid var(--line);padding-top:10px}.creed>li>.pass{margin:0;padding:4px 4px 0}
 #gatherCard{padding-top:4px;padding-bottom:4px}#gatherCard button{padding:9px 0}#gatherCard button:first-child{border-top:0}#gatherPrint{grid-column:1/-1}#gatherCard span{display:block}#gatherCard b{display:block;color:var(--maroon);font-size:1.08rem}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
@@ -954,7 +954,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = WHOLE;
 var LINES = (function () {
   var cutter = null, HAN = /[㐀-鿿]/, STOP = /[，。；：！？、”’」』）》…]/, STOPS = /[，。；：！？、”’」』）》…]/g, OPEN = /[“‘「『（《]$/, TAIL = /^[的了着过们地得吗呢吧里上下中]$/, done = typeof WeakSet === "undefined" ? null : new WeakSet();
   /* words that the phone's own list cuts wrongly, or does not know */
-  var KNOWN = /摩尔斯电码|马六甲|老排屋|排屋|娘惹|峇峇|珠绣|珠鞋|可巴雅|大红花|花砖|花瓣|短条|珠子|磐石|经文|主的话|神的话|主的|神的|以色列|耶和华|耶稣|基督|圣灵|圣经|信经|主祷文|和合本|三位一体|空圆圈|撒玛利亚人?|哥林多前书|彩叶芋|十字架|天平|泉源|开花|数字|[A-Za-z][A-Za-z’'-]*(?: [A-Za-z][A-Za-z’'-]*)*/g;
+  var KNOWN = /撒玛利亚人?|摩尔斯电码|哥林多前书|三位一体|身边的人|另一个人|马六甲|老排屋|可巴雅|大红花|主的话|神的话|以色列|耶和华|主祷文|和合本|空圆圈|主耶稣|基督徒|两个人|一个人|个人的|彩叶芋|十字架|排屋|娘惹|峇峇|珠绣|珠鞋|花砖|花瓣|短条|珠子|磐石|经文|主的|神的|耶稣|基督|圣灵|圣经|信经|读完|整段|看见|说说|罪人|救主|天平|泉源|开花|数字|[A-Za-z][A-Za-z’'-]*(?: [A-Za-z][A-Za-z’'-]*)*/g;
   try { cutter = new Intl.Segmenter("zh", { granularity: "word" }); } catch (e) { }
   function words(s) {
     var out = [], small = false, list = [], at = 0;     /* small: the last piece is one single sign, and may take one more */
@@ -973,8 +973,8 @@ var LINES = (function () {
     });
     return out;
   }
-  /* the last line holds more than one or two signs: the last pieces are joined until they are five signs long */
-  function tail(a) { while (a.length > 2 && a[a.length - 1].replace(STOPS, "").length < 5 && (a[a.length - 2] + a[a.length - 1]).length < 10) a.splice(-2, 2, a[a.length - 2] + a[a.length - 1]); return a; }
+  /* the last line holds more than one or two signs: the last pieces are joined until they are three signs long */
+  function tail(a) { while (a.length > 2 && a[a.length - 1].replace(STOPS, "").length < 3 && (a[a.length - 2] + a[a.length - 1]).length < 10) a.splice(-2, 2, a[a.length - 2] + a[a.length - 1]); return a; }
   function pieces(box, s) { tail(words(s)).forEach(function (w, i) { if (i) box.append(document.createElement("wbr")); var n = document.createTextNode(w); done.add(n); box.append(n); }); }
   function set(n) {
     var s = n.nodeValue, p = n.parentElement, box, parts, end, mid; if (done.has(n) || !p || s.length < 4 || p.closest("one-line,one-part,script,style,svg,button,a")) return;
