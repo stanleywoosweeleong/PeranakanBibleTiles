@@ -84,9 +84,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:10px;padding:5px;border:1.5px solid var(--line)}
 #setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2}.sides i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;margin-top:-4px}
-#says{margin:0;line-height:1.35}#setpic{margin:0 auto;width:100%}
-/* the height of the screen with the bars of the browser open: it stays the same while one scrolls */
-#tall{position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden}
+#says{margin:0;line-height:1.35}
 .setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
 .verse{display:grid;gap:4px}
@@ -299,7 +297,6 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <button type="button" id="shareBtn" aria-haspopup="dialog" data-label="share"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
 </header>
 
-<div id="tall" aria-hidden="true"></div>
 <main>
   <section class="page" id="p-make">
     <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span id="backTo"></span></button>

@@ -133,15 +133,7 @@ function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v
 function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documentElement.style.setProperty("--mini", h - 8 + "px"); }
 /* only when the width changes: the bars of a browser fold while one scrolls, and nothing may be measured again then */
 var wide = window.innerWidth;
-window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitSet(); fitEnd(); });
-/* the whole set on the first screen: four rows of tiles between the line above them and the bar. The picture gives up a quarter of its
-   width at most; where even that is too little it keeps all of it. As wide for three rows as for four, so nothing jumps from verse to verse */
-function fitSet() {
-  var f = $("#setpic"), all = Math.min(f.parentNode.clientWidth, 573), edge = 13, list = $("#picker").offsetHeight, w; if (!all) return; f.style.width = "";
-  if (S.layout !== "square") return;
-  w = ($("#tall").offsetHeight - ($(".nav").offsetHeight - 4) - f.getBoundingClientRect().top - window.scrollY + (list && list + 12) - 6 - edge) * 648 / 856 + edge;
-  if (w < all && w >= all * .75) f.style.width = Math.floor(w) + "px";
-}
+window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitEnd(); });
 /* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
    too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
 function fitRefs() {
@@ -167,7 +159,7 @@ function drawSet() {
   $("#vals").innerHTML = more.map(valButton).join("");
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
   drawSides();
-  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini(); fitRefs(); fitSet();
+  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini(); fitRefs();
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#again").hidden = x.state !== "failed"; $("#ref").textContent = held(S.b, S.c, S.v, x); $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
@@ -869,7 +861,7 @@ $("#p-play").onclick = function (e) {
 
 /* ---------- pages, text size, dialogs ---------- */
 /* the Creed and the other pages in SIDE are none of the four screens of the bar, so none is marked there: every one of them leads out */
-function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawPages(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); if (p === "make") fitSet(); try { scrollTo(0, 0); } catch (e) { } }
+function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawPages(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
 document.addEventListener("click", function (e) { var x = e.target.closest("button[data-page]"); if (x && (!SIDE[x.dataset.page] || !twice())) turn(x.dataset.page); });
 /* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
    do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it.
@@ -913,7 +905,7 @@ function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
   if (o.s) { S = o.s; S.quiet = S.quiet === true; openPick(null); drawMake(); wayBack(o.line === undefined ? null : o.line); }
   if (o.f) { FIND = o.f; findNow = ""; } if (o.form) FORM = o.form;
-  show(o.p); fitMini(); fitRefs(); fitSet();
+  show(o.p); fitMini(); fitRefs();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
 }
@@ -933,7 +925,7 @@ window.addEventListener("popstate", function (e) {
 });
 /* closing a long list from far down: stay at its heading */
 $$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
-function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitRefs(); fitSet(); fitEnd(); }
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitRefs(); fitEnd(); }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */

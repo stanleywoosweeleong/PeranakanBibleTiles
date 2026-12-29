@@ -33,7 +33,7 @@ var ADD = { en: {
     remember: ["Remember them", "As bound with them, for we are one body."], intercede: ["Pray for them", "The church prayed without ceasing for Peter in prison."], firm: ["Not forsaken", "Persecuted, but not forsaken; cast down, but not destroyed."],
     enemies: ["Love your enemies", "Jesus tells us to pray for those who persecute."], relief: ["Send relief", "Each one gave as he was able, for the brethren in need."], gather: ["Gather gifts", "Each one lays something aside, and it is carried with honesty."] },
   tone: "Colours", toneOn: "For mourning", toneOff: "Usual", toneSay: "Blue, white and silver, for a family in mourning.",
-  says2: "In tiles: silver book, navy chapter, blue verse.", rBook2: "Silver tiles: {d} is book {n}, {name}", rCh2: "Dark blue tiles: chapter {n}", oneC2: "Dark blue tiles: {d} is chapter {n}",
+  says2: "Silver book, navy chapter, blue verse.", rBook2: "Silver tiles: {d} is book {n}, {name}", rCh2: "Dark blue tiles: chapter {n}", oneC2: "Dark blue tiles: {d} is chapter {n}",
   wd2: { kerosang: "The brooch that closes the kebaya. In mourning it was worn in silver, with pearls", sarong: "The sarong, here in the blue and white of mourning", pending: "The silver belt", kebaya: "The kebaya, here in the blue and white of mourning", manek: "Beadwork for slippers, here in the blue and white of mourning" },
   sorry: "Thinking of you and your family at this time." },
 zh: {
@@ -63,7 +63,7 @@ zh: {
     remember: ["记念他们", "好像与他们同受捆绑，因为我们是一个身体。"], intercede: ["为他们祷告", "彼得在监里，教会为他切切地祷告神。"], firm: ["不被丢弃", "遭逼迫，却不被丢弃；打倒了，却不至死亡。"], enemies: ["爱仇敌", "耶稣叫我们为逼迫我们的人祷告。"],
     relief: ["送去供给", "各人照自己的力量，供给有需要的弟兄。"], gather: ["一同捐献", "各人抽出一些留着；经手的人，在主和人面前都行得光明。"] },
   tone: "颜色", toneOn: "守丧", toneOff: "平常", toneSay: "蓝、白、银色，给守丧的家庭。",
-  says2: "花砖：银是书卷，深蓝是章，蓝是节。", rBook2: "银色花砖：{d}，第{n}卷，{name}", rCh2: "深蓝色花砖：第{n}章", oneC2: "深蓝色花砖：{d}，第{n}章",
+  says2: "银是书卷，深蓝是章，蓝是节。", rBook2: "银色花砖：{d}，第{n}卷，{name}", rCh2: "深蓝色花砖：第{n}章", oneC2: "深蓝色花砖：{d}，第{n}章",
   wd2: { kerosang: "扣住可巴雅的胸针。守丧时戴银的，镶珍珠", sarong: "纱笼，这里用守丧的蓝白两色", pending: "银腰带", kebaya: "可巴雅，这里用守丧的蓝白两色", manek: "珠绣拖鞋的花样，这里用守丧的蓝白两色" },
   sorry: "谨向您和家人致以慰问。" },
 ms: {
@@ -93,7 +93,7 @@ ms: {
     remember: ["Ingatlah mereka", "Seolah-olah terantai bersama mereka, kerana kita satu tubuh."], intercede: ["Doakan mereka", "Jemaah berdoa dengan sungguh-sungguh untuk Petrus di dalam penjara."], firm: ["Tidak ditinggalkan", "Dianiaya, tetapi tidak ditinggalkan; dijatuhkan, tetapi tidak dimusnahkan."],
     enemies: ["Kasihilah musuhmu", "Yesus menyuruh kita mendoakan orang yang menganiaya."], relief: ["Hantar bantuan", "Setiap orang memberi menurut kemampuannya, untuk saudara yang memerlukan."], gather: ["Kumpul bantuan", "Setiap orang mengasingkan sedikit, dan ia diuruskan dengan jujur."] },
   tone: "Warna", toneOn: "Perkabungan", toneOff: "Biasa", toneSay: "Biru, putih dan perak, untuk keluarga yang berkabung.",
-  says2: "Jubin: perak kitab, biru gelap bab, biru ayat.", rBook2: "Jubin perak: {d} ialah kitab {n}, {name}", rCh2: "Jubin biru gelap: bab {n}", oneC2: "Jubin biru gelap: {d} ialah bab {n}",
+  says2: "Perak kitab, biru gelap bab, biru ayat.", rBook2: "Jubin perak: {d} ialah kitab {n}, {name}", rCh2: "Jubin biru gelap: bab {n}", oneC2: "Jubin biru gelap: {d} ialah bab {n}",
   wd2: { kerosang: "Kerosang yang mengancing kebaya. Semasa berkabung, ia daripada perak dan mutiara", sarong: "Sarung, di sini dalam biru dan putih perkabungan", pending: "Tali pinggang perak", kebaya: "Kebaya, di sini dalam biru dan putih perkabungan", manek: "Corak manik kasut, di sini dalam biru dan putih perkabungan" },
   sorry: "Salam takziah kepada anda sekeluarga." } };
 ["en", "zh", "ms"].forEach(function (l) { var a = ADD[l], o = T[l]; Object.keys(a).forEach(function (k) { if (Array.isArray(a[k]) && Array.isArray(o[k])) o[k] = o[k].concat(a[k]); else if (o[k] && typeof o[k] === "object") Object.keys(a[k]).forEach(function (x) { o[k][x] = a[k][x]; }); else o[k] = a[k]; }); });
