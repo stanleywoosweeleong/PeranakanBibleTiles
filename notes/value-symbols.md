@@ -114,6 +114,17 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Fellowship | 团契 | Persekutuan | A tiffin carrier with flowered boxes, for the meal that goes from house to house | Acts 2:46 | Acts 2:42 | Acts 2:46, Romans 15:7, 1 Corinthians 1:9 |
 | Worshipping together | 同心敬拜 | Beribadat bersama | Many small tiles make one house, on one corner stone: ye also, as lively stones, are built up | 1 Peter 2:5 | Psalm 122:1 | Matthew 18:20, 1 Peter 2:5, Psalm 122:4 |
 
+## Christians who suffer for their faith
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| Remember them | 记念他们 | Ingatlah mereka | One chain goes on from tile to tile, with a white flower in every link: them that are in bonds, as bound with them | Hebrews 13:3 | Hebrews 13:3 | Colossians 4:18, 2 Timothy 1:8, Hebrews 10:34 |
+| Pray for them | 为他们祷告 | Doakan mereka | Light in a barred window, and lamps through the night: Peter was kept in prison, but prayer was made without ceasing | Acts 12:5 | Acts 12:5 | 2 Corinthians 1:11, Psalm 79:11, Philippians 1:19 |
+| Not forsaken | 不被丢弃 | Tidak ditinggalkan | The bush burned with fire, and the bush was not consumed | Exodus 3:2 | 2 Corinthians 4:9 | Matthew 5:10, 1 Peter 4:16, 1 Peter 5:10 |
+| Love your enemies | 爱仇敌 | Kasihilah musuhmu | He maketh his sun to rise on the evil and on the good, and sendeth rain on the just and on the unjust | Matthew 5:45 | Matthew 5:44 | Matthew 5:45, Romans 12:14, Luke 6:28 |
+| Send relief | 送去供给 | Hantar bantuan | Baskets of bread and rice on the road, four ways: the disciples determined to send relief | Acts 11:29 | Acts 11:29 | Romans 15:26, 2 Corinthians 8:4, 2 Corinthians 9:12 |
+| Gather gifts | 一同捐献 | Kumpul bantuan | Gifts from every side come into one chest, and the people rejoiced | 2 Chronicles 24:10 | 1 Corinthians 16:1 | 1 Corinthians 16:2, 2 Corinthians 8:21, 2 Chronicles 24:10 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24.

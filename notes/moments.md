@@ -21,6 +21,19 @@ Chosen for this app, not by the church. The tiles, their signs and key verses ar
 - **Worshipping together:** 1 Peter 2:5, one house of many small tiles.
 - On WhatsApp the verses of Marriage and Child dedication begin with a line of blessing, a prayer and not a promise. The sender can change it. It comes only when the verse is opened from this card.
 
+## For Christians who suffer for their faith
+
+Six tiles to pray, to give and to raise gifts, each from a passage read in its setting. The app names no country, no group and no person, tells no story of cruelty, and points to no organisation and no payment.
+
+- **Remember them (Hebrews 13:3):** a chain that runs on from tile to tile with a flower in every link, for "as bound with them". 1 Corinthians 12:26 gives the reason: one body.
+- **Pray for them (Acts 12:5):** light in a barred window and lamps in the night, for the church that prayed while Peter was in prison. What God then did for Peter is told in the chapter; the app does not promise it to others, since James was killed in the same chapter (Acts 12:2).
+- **Not forsaken (2 Corinthians 4:9):** the bush of Exodus 3:2 that burned and was not consumed. Left out: Revelation 2:9 and verses that lay blame on a people, and those that call for revenge.
+- **Love your enemies (Matthew 5:44-45):** sun and rain on every side alike. Left out: Romans 12:20, for its coals of fire.
+- **Send relief (Acts 11:29):** baskets on the road, four ways, every one as they were able.
+- **Gather gifts (1 Corinthians 16:1-2):** the chest of 2 Chronicles 24:8-10. 2 Corinthians 8:19-21 stands beside it: chosen people carry the gift, and all is honest before God and before people.
+- **No promise of a return for a gift.** Left out: 2 Corinthians 9:6 and 9:8, Proverbs 19:17, Luke 6:38. James 2:15-16 is left out because it reproaches.
+- Never separated (Romans 8:38-39) closes the group with the tile it already has.
+
 ## The colours of mourning
 
 The set turns blue, white and silver, with quiet greens. Red becomes dark blue and gold becomes silver. The three rows stay apart: silver is the book, dark blue the chapter, blue the verse.

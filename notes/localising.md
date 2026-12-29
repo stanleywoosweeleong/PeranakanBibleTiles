@@ -152,6 +152,12 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Baptism | The water of the Jordan, running on into the next tile, with the cross in the midst of it | even on four sides |
 | Fellowship | A tiffin carrier with flowered boxes, for the meal that goes from house to house | even on four sides |
 | Worshipping together | Many small tiles make one house, on one corner stone: ye also, as lively stones, are built up | even on four sides |
+| Remember them | One chain goes on from tile to tile, with a white flower in every link: them that are in bonds, as bound with them | even on four sides |
+| Pray for them | Light in a barred window, and lamps through the night: Peter was kept in prison, but prayer was made without ceasing | even on four sides |
+| Not forsaken | The bush burned with fire, and the bush was not consumed | even on four sides |
+| Love your enemies | He maketh his sun to rise on the evil and on the good, and sendeth rain on the just and on the unjust | even on four sides |
+| Send relief | Baskets of bread and rice on the road, four ways: the disciples determined to send relief | even on four sides |
+| Gather gifts | Gifts from every side come into one chest, and the people rejoiced | even on four sides |
 
 ## The 98 words
 
