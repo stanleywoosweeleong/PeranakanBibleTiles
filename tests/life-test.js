@@ -16,7 +16,7 @@ const text=(b,c,v)=>K[C.slice(0,b-1).flat().concat(C[b-1].slice(0,c-1)).reduce((
  for(const l of process.env.ONLY?[process.env.ONLY]:['en','zh','ms']){
   const p=await boot(l),X=TT[l],d=p.w.document;await wait(900);const open=()=>{p.q('#life').open=true;p.q('#life').dispatchEvent(new p.w.Event('toggle'))};
   ok(p.q('#life summary').textContent===X.momT&&!p.q('#lifeList').firstChild,l+' closed at first');open();await wait(20);
-  ok([...d.querySelectorAll('#lifeList .lab')].map(x=>x.textContent).join()===['lead','day','church','suffer','hard','mourn','praise'].map(k=>X.mg[k]).join(),l+' seven groups');
+  ok([...d.querySelectorAll('#lifeList .lab')].map(x=>x.textContent).join()===['lead','praise','day','church','suffer','hard','mourn'].map(k=>X.mg[k]).join(),l+' seven groups');
   for(const [g,o] of M.MOMENTS)for(const k in o)for(const r of o[k].at){
    open();await wait(1);const at=l+' '+g+'/'+k+' '+r.join('-');p.tap(`#lifeList [data-mom="${g}/${k}"]`);ok(p.q('#lifeList .nowval b').textContent===X.mm[k][0]&&p.q('#lifeList .nowval').textContent.includes(X.mm[k][1]),at+' name and line');
    p.tap(`#lifeList [data-go="${r.join('-')}"]`);const S=p.w.__vt.state(),tiles=p.q('#setpic img').dataset.tiles.split(','),k2=o[k].tile.slice(2);

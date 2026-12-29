@@ -11,6 +11,14 @@ Chosen for this app, not by the church. The tiles, their signs and key verses ar
 - Hard things are never drawn. The tile shows what God gives there.
 - A family in mourning: no reason is given for the death, nothing is said about where the person is, nobody is told to be strong, and Sin, Death and Judgment never stand there. The words can be sent to a family of another faith.
 
+## Praise and worship
+
+- **Shofar:** only from the 63 verses where the Hebrew has *shophar* (Strong's H7782, listed at blueletterbible.org), without those that call to revolt or tell of ruin. The silver trumpets of Numbers 10 are another instrument and keep the Trumpet tile. The horns of beasts and of the altar, and "the horn of my salvation", have neither.
+- **Dance:** Miriam, David and the Psalms. Not the dance round the calf, nor the one before Herod.
+- **Timbrel:** a hand drum. The Malay Bible itself says *rebana* in Exodus 15:20. UNESCO's page on dondang sayang names violins, gongs and tambourines and the Baba Nyonya among the communities that sing it.
+- **Strings and pipes:** drawn as a gambus and bamboo pipes. Not on the music before the image of Daniel 3, nor where God turns the music away (Amos 5:23).
+- **Sabbath:** the gift of rest, read with Mark 2:27-28 and Hebrews 4:9-10. The app does not say which day to keep.
+
 ## Church life
 
 - **Marriage:** the water jars of John 2, drawn as covered Nyonya jars (kamcheng) in red and gold. No dragon, phoenix, peony or double happiness sign, and no writing. Left out: divorce, the faults of a wife or a husband, "It is not good that the man should be alone" (Genesis 2:18), and Psalms 127 and 128 on children, because people who are single, widowed, divorced or childless read these screens too. For the same reason Matthew 19:6 and Mark 10:9 are not used.
@@ -43,11 +51,3 @@ The set turns blue, white and silver, with quiet greens. Red becomes dark blue a
 - National Heritage Board of Singapore, roots.gov.sg: blue in place of black, dark dress for up to three years.
 
 Families differ, so the choice "Usual" stands beside it.
-
-## Praise and worship
-
-- **Shofar:** only from the 63 verses where the Hebrew has *shophar* (Strong's H7782, listed at blueletterbible.org), without those that call to revolt or tell of ruin. The silver trumpets of Numbers 10 are another instrument and keep the Trumpet tile. The horns of beasts and of the altar, and "the horn of my salvation", have neither.
-- **Dance:** Miriam, David and the Psalms. Not the dance round the calf, nor the one before Herod.
-- **Timbrel:** a hand drum. The Malay Bible itself says *rebana* in Exodus 15:20. UNESCO's page on dondang sayang names violins, gongs and tambourines and the Baba Nyonya among the communities that sing it.
-- **Strings and pipes:** drawn as a gambus and bamboo pipes. Not on the music before the image of Daniel 3, nor where God turns the music away (Amos 5:23).
-- **Sabbath:** the gift of rest, read with Mark 2:27-28 and Hebrews 4:9-10. The app does not say which day to keep.

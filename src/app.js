@@ -131,7 +131,17 @@ function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v
 
 /* how far below the header an open list may start: under the small picture, of which 8px are behind the header */
 function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documentElement.style.setProperty("--mini", h - 8 + "px"); }
-window.addEventListener("resize", function () { fitMini(); fitRefs(); });
+/* only when the width changes: the bars of a browser fold while one scrolls, and nothing may be measured again then */
+var wide = window.innerWidth;
+window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitSet(); fitEnd(); });
+/* the whole set on the first screen: four rows of tiles between the line above them and the bar. The picture gives up a quarter of its
+   width at most; where even that is too little it keeps all of it. As wide for three rows as for four, so nothing jumps from verse to verse */
+function fitSet() {
+  var f = $("#setpic"), all = Math.min(f.parentNode.clientWidth, 573), edge = 13, list = $("#picker").offsetHeight, w; if (!all) return; f.style.width = "";
+  if (S.layout !== "square") return;
+  w = ($("#tall").offsetHeight - ($(".nav").offsetHeight - 4) - f.getBoundingClientRect().top - window.scrollY + (list && list + 12) - 6 - edge) * 648 / 856 + edge;
+  if (w < all && w >= all * .75) f.style.width = Math.floor(w) + "px";
+}
 /* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
    too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
 function fitRefs() {
@@ -157,7 +167,7 @@ function drawSet() {
   $("#vals").innerHTML = more.map(valButton).join("");
   $$("#lays button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.l === S.layout); });
   drawSides();
-  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini(); fitRefs();
+  $("#setpic").innerHTML = setPic(r, null, name); $("#mini").innerHTML = $("#setpic").innerHTML.replace(/alt="[^"]*"/, 'alt=""'); $("#miniBar").classList.toggle("wide", S.layout === "row"); fitMini(); fitRefs(); fitSet();
   var x = verseText(S.b, S.c, S.v);
   $("#vtext").textContent = x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading;
   $("#again").hidden = x.state !== "failed"; $("#ref").textContent = held(S.b, S.c, S.v, x); $("#vtext").lang = vLang(x); $("#vsrc").textContent = vSrc(x);
@@ -297,7 +307,7 @@ function buildStatic() {
   $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
   $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
   fam = prom = day = mom = null; $("#readyList").innerHTML = $("#lifeList").innerHTML = $("#greatList").innerHTML = $("#promList").innerHTML = "";
-  $("#creedPic").src = src("d-cross"); $("#prayerPic").src = src("v-prayer"); buildPages(); $("#logo").innerHTML = pic("v-love"); $("#titleBtn").setAttribute("aria-label", t.app + (lang === "zh" ? "：" : ": ") + t.logoT); drawTitle(); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
+  $("#creedPic").src = src("d-cross"); buildPages(); $("#logo").innerHTML = pic("v-love"); $("#titleBtn").setAttribute("aria-label", t.app + (lang === "zh" ? "：" : ": ") + t.logoT); drawTitle(); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
   $("#ks3").innerHTML = setPic([["b4", "k43", "b3"]], { pad: 0 }); $("#k43").textContent = "43 = " + names[42];
   $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + pic("f" + d) + d + morse(d) + "</div>"; }).join("");
   $("#blist").innerHTML = ""; $("#bookGrid").innerHTML = ""; lists();
@@ -372,7 +382,7 @@ $("#seekIn").addEventListener("keydown", function (e) { if (e.key === "Enter" &&
 $("#seekMore").onclick = function () { var a = SEEN.n; SEEN.n += 20; $("#seekList").insertAdjacentHTML("beforeend", SEEN.list.slice(a, SEEN.n).map(seekRow).join("")); this.hidden = SEEN.list.length <= SEEN.n; };
 /* the words and the verses found stay in the closed row, for the next look */
 $("#seekList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; } var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up(); };
-/* a verse for this moment (MATCH.MOMENTS): a Christian's day, hard times, a family in mourning, praise. mom is the thing being looked at,
+/* a verse for this moment (MATCH.MOMENTS): praise, a Christian's day, church life, those who suffer, hard times, a family in mourning. mom is the thing being looked at,
    as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
 var mom = null;
 function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
@@ -437,10 +447,10 @@ function words(k) { return (k === "news" ? GOOD : PAGES[k.toUpperCase()])[lang |
 function passages(list) { return list && list.length ? '<div class="pass">' + list.map(function (r) { return '<button type="button" data-rest="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div>" : ""; }
 function buildPages() {
   var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i aria-hidden="true">›</i></button>'; };
-  $("#prayerName").textContent = $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
+  $("#prayerGo").textContent = $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
   $("#gatherT").textContent = g.title; $("#gatherGoal").textContent = g.goal; $("#gatherPrint").textContent = g.print; $("#gatherSend").textContent = g.send;
-  $("#gatherCard").innerHTML = row("gather", "v-unity", g) + (GOOD ? row("news", "d-news", words("news")) : "");
-  if (GOOD) { $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send; }
+  $("#gatherCard").innerHTML = row("gather", "v-unity", g); $("#newsGo").hidden = !GOOD;
+  if (GOOD) { $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send; }
 }
 /* a line with its tile, its words, one line on it and its verse */
 function lineRow(i, q, head, own, say) {
@@ -841,12 +851,11 @@ function drawPlay() {
    the line about the main tile slip below, then takes some of the tiles' width, never more than two fifths; after that the page scrolls under the buttons. */
 function fitEnd() {
   var P = $("#p-play"), A = P.querySelector(".art"), full = A && A.clientWidth; if (!G || G.mode !== "end" || !full) return;
-  var nav = document.querySelector(".nav").offsetHeight, high = function (q) { var e = P.querySelector(q); return e ? e.offsetHeight + 10 : 0; };
+  var nav = document.querySelector(".nav").offsetHeight - 4, high = function (q) { var e = P.querySelector(q); return e ? e.offsetHeight + 10 : 0; };
   P.style.setProperty("--nav", nav + "px");
   var room = window.innerHeight - nav - (A.getBoundingClientRect().top + window.scrollY) - high(".end") - high(".act2") - 10, all = room - high(".about") - high(".hope");
   A.style.setProperty("--set", Math.floor(all >= full * .66 ? Math.min(full, all) : Math.max(full * (G.lv === 2 ? .7 : .6), Math.min(full, room))) + "px");
 }
-window.addEventListener("resize", fitEnd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEnd);
 $("#p-play").onclick = function (e) {
   var x = e.target.closest("button"); if (!x) return; var d = x.dataset;
@@ -860,7 +869,7 @@ $("#p-play").onclick = function (e) {
 
 /* ---------- pages, text size, dialogs ---------- */
 /* the Creed and the other pages in SIDE are none of the four screens of the bar, so none is marked there: every one of them leads out */
-function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawPages(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); try { scrollTo(0, 0); } catch (e) { } }
+function show(p) { if (p !== page) turned = Date.now(); page = p; retry(); document.documentElement.dataset.page = p; if (p === "play") { if (G) drawPlay(); else round(true); } drawCreed(); drawPages(); drawFind(); lists(); $$(".page").forEach(function (x) { x.hidden = x.id !== "p-" + p; }); $$("[data-page]").forEach(function (x) { if (x.dataset.page === p) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); if (p === "make") fitSet(); try { scrollTo(0, 0); } catch (e) { } }
 document.addEventListener("click", function (e) { var x = e.target.closest("button[data-page]"); if (x && (!SIDE[x.dataset.page] || !twice())) turn(x.dataset.page); });
 /* Every screen the person opens is one step in the phone's own history, so the phone's back swipe and the app's Back button
    do the same. STEPS keeps, for each step, the screen, how far down it was, and the verse that stood on it.
@@ -904,7 +913,7 @@ function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
   if (o.s) { S = o.s; S.quiet = S.quiet === true; openPick(null); drawMake(); wayBack(o.line === undefined ? null : o.line); }
   if (o.f) { FIND = o.f; findNow = ""; } if (o.form) FORM = o.form;
-  show(o.p); fitMini(); fitRefs();
+  show(o.p); fitMini(); fitRefs(); fitSet();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
   to(); requestAnimationFrame(to);
 }
@@ -924,7 +933,7 @@ window.addEventListener("popstate", function (e) {
 });
 /* closing a long list from far down: stay at its heading */
 $$("details").forEach(function (x) { x.addEventListener("toggle", function () { if (!x.open && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: "start" }); }); });
-function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitRefs(); fitEnd(); }
+function setSize() { document.documentElement.style.setProperty("--k", [1, 1.15, 1.32][size]); document.documentElement.dataset.z = size; fitMini(); fitRefs(); fitSet(); fitEnd(); }
 $("#sizeBtn").onclick = function () { size = (size + 1) % 3; store.set("size", size); setSize(); };
 var back = null;
 /* while a window is open the page behind it stays still, on every phone: no scrolling there, and no finger in the window moves it */
@@ -938,6 +947,9 @@ function closeAll() { if (top === 1) top = 2; $$(".sheet").forEach(function (x) 
 $$("[data-close]").forEach(function (x) { x.onclick = closeAll; });
 $$(".sheet").forEach(function (x) { x.addEventListener("click", function (e) { if (e.target === x) closeAll(); }); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+/* an iPhone counts the focus that openD gives as one from a keyboard, and drew a ring round the cross: so the ring waits for a real Tab or arrow key */
+document.addEventListener("keydown", function (e) { if (e.key === "Tab" || /^Arrow/.test(e.key) && e.target.tagName !== "INPUT") document.documentElement.classList.add("keys"); }, true);
+["pointerdown", "touchstart", "mousedown"].forEach(function (n) { document.addEventListener(n, function () { document.documentElement.classList.remove("keys"); }, { capture: true, passive: true }); });
 $("#langBtn").onclick = function () { openD($("#langDlg"), this); };
 /* the tile in the title: what it means, with its verse in full */
 function drawTitle() {
