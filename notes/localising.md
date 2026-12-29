@@ -147,6 +147,11 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Set free | The snare is broken, and the birds are out of it | even on four sides |
 | Purity | White hearts and clear water in a garland of jasmine | even on four sides |
 | Close to the broken-hearted | White flowers bowed low, each under an arch of light that comes close. Pearls stand round them for tears, as Nyonyas wore pearls in mourning | even on four sides |
+| Marriage | The water jars of Cana, drawn as Nyonya jars in red and gold, round a cord of three strands | even on four sides |
+| Child dedication | The little coat that Hannah made for Samuel, and the lamp that burned where he served | even on four sides |
+| Baptism | The water of the Jordan, running on into the next tile, with the cross in the midst of it | even on four sides |
+| Fellowship | A tiffin carrier with flowered boxes, for the meal that goes from house to house | even on four sides |
+| Worshipping together | Many small tiles make one house, on one corner stone: ye also, as lively stones, are built up | even on four sides |
 
 ## The 98 words
 

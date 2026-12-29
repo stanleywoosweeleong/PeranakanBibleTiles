@@ -38,5 +38,5 @@ if(PA.ids.length!==30||PA.GROUPS.flat().sort().join()!==PA.ids.slice().sort().jo
 if([...VT.WORDS,...VT.PROMISES].some(k=>VT.VALUES.includes(k)&&VT.PROMISES.includes(k)))die('a promise named like a value');
 const names=new Set();
 for(const id of all){const x=VT.art(id),ids=[...x.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);if(/NaN|undefined/.test(x))die('drawing '+id);if(new Set(ids).size!==ids.length)die('a name twice in '+id);for(const m of x.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g))if(!ids.includes(m[1]||m[2]))die(id+' borrows '+(m[1]||m[2]));ids.forEach(q=>{if(names.has(q))die(q+' is used by two tiles');names.add(q)})}
-if(all.length!==287||new Set(all.map(VT.art)).size!==287||new Set(all.map(VT.fileName)).size!==287)die('designs '+all.length);
+if(all.length!==292||new Set(all.map(VT.art)).size!==292||new Set(all.map(VT.fileName)).size!==292)die('designs '+all.length);
 console.log(`words: ${Object.values(laid).reduce((a,b)=>a+b)} laid, ${hard} hard verses left without`);console.log(`PASS ${n} verses, 3 layouts each, all read back; ${sets.size} different sets; ${min} to ${max} numeral tiles each; ${used.size} of ${all.length} designs used; ${hidden} verses (Psalm 119:100 to 176) show their value tile only in the wall layout; clothing ${JSON.stringify(worn)}`);

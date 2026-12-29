@@ -104,6 +104,16 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Purity | 清心 | Hati yang suci | White hearts and clear water in a garland of jasmine | Matthew 5:8 | Matthew 5:8 | Psalm 51:10, Proverbs 22:11, Psalm 73:1 |
 | Close to the broken-hearted | 靠近伤心的人 | Dekat dengan yang patah hati | White flowers bowed low, each under an arch of light that comes close. Pearls stand round them for tears, as Nyonyas wore pearls in mourning | Psalm 34:18 | Psalm 34:18 | John 11:35, John 11:33, Luke 7:13 |
 
+## Church life
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| Marriage | 婚姻 | Perkahwinan | The water jars of Cana, drawn as Nyonya jars in red and gold, round a cord of three strands | John 2:11 | Genesis 2:24 | John 2:2, Matthew 19:5, Ephesians 5:31 |
+| Child dedication | 奉献孩子 | Penyerahan anak | The little coat that Hannah made for Samuel, and the lamp that burned where he served | 1 Samuel 2:19 | 1 Samuel 1:27 | 1 Samuel 1:28, Mark 10:14, Luke 18:16 |
+| Baptism | 洗礼 | Pembaptisan | The water of the Jordan, running on into the next tile, with the cross in the midst of it | Romans 6:4 | Romans 6:4 | Matthew 3:13, Galatians 3:27, Ephesians 4:5 |
+| Fellowship | 团契 | Persekutuan | A tiffin carrier with flowered boxes, for the meal that goes from house to house | Acts 2:46 | Acts 2:42 | Acts 2:46, Romans 15:7, 1 Corinthians 1:9 |
+| Worshipping together | 同心敬拜 | Beribadat bersama | Many small tiles make one house, on one corner stone: ye also, as lively stones, are built up | 1 Peter 2:5 | Psalm 122:1 | Matthew 18:20, 1 Peter 2:5, Psalm 122:4 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24.

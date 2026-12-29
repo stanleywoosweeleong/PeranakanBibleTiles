@@ -22,6 +22,6 @@ let n=0,bad=0;const yes=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}},FIVE=VT
    ['40-3-16','trinity'],['42-2-10','joy'],['42-2-14','peace'],['40-1-21','grace'],['40-2-11','worship'],['23-9-6','peace'],['44-1-8','mission'],['44-1-11','again'],['58-1-3','atonement'],['46-10-17','unity'],['43-1-14','grace'],['23-53-5','healing']])yes(auto(...r.split('-').map(Number))[0]===k,l+' '+r+' is '+k+': '+auto(...r.split('-').map(Number)));
   for(const [r,k] of [['42-2-10','christmas'],['42-2-14','christmas'],['44-1-11','ascension'],['46-10-17','supper'],['44-1-8','pentecost'],['40-21-5','palms']])yes(auto(...r.split('-').map(Number)).includes(k),l+' '+r+' can take '+k);
   /* the Key names them */
-  p.q('[data-page=key]').click();await wait(50);yes(all('#vlist h4').length===8&&all('#vlist h4')[5].textContent===X.g[6]&&FIVE.every(k=>p.q('#vlist img[data-id="v-'+k+'"]')&&X.v[k]&&X.vd[k]),l+' in the Key');
+  p.q('[data-page=key]').click();await wait(50);yes(all('#vlist h4').length===9&&all('#vlist h4')[5].textContent===X.g[6]&&FIVE.every(k=>p.q('#vlist img[data-id="v-'+k+'"]')&&X.v[k]&&X.vd[k]),l+' in the Key');
  }
  console.log(bad?`${bad} of ${n} failed`:`PASS all ${n} checks`);process.exit(bad?1:0)})();

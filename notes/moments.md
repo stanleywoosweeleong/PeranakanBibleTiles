@@ -11,6 +11,16 @@ Chosen for this app, not by the church. The tiles, their signs and key verses ar
 - Hard things are never drawn. The tile shows what God gives there.
 - A family in mourning: no reason is given for the death, nothing is said about where the person is, nobody is told to be strong, and Sin, Death and Judgment never stand there. The words can be sent to a family of another faith.
 
+## Church life
+
+- **Marriage:** the water jars of John 2, drawn as covered Nyonya jars (kamcheng) in red and gold. No dragon, phoenix, peony or double happiness sign, and no writing. Left out: divorce, the faults of a wife or a husband, "It is not good that the man should be alone" (Genesis 2:18), and Psalms 127 and 128 on children, because people who are single, widowed, divorced or childless read these screens too. For the same reason Matthew 19:6 and Mark 10:9 are not used.
+- **Ecclesiastes 4:12** keeps the Unity tile first, since the chapter speaks of any two who walk together. Marriage can be chosen beside it, and leads when the verse is opened from the card.
+- **Child dedication:** 1 Samuel 1 and 2, Jesus and the children, and Mary and Joseph in the temple. Left out: Proverbs 22:6 and other verses often read as a promise of how a child will turn out, and Hannah's vow. Nothing is said on whether a child should be baptised.
+- **Baptism:** only verses that name it or tell of it. Among them are people who believed and were baptised (Acts 8:12, 18:8) and households (Acts 16:15, 16:33). The app says nothing on how, or at what age. Left out: Mark 16:16, for its second half, and 1 Peter 3:21 and 1 Corinthians 15:29, which churches read in different ways. Trinity keeps the first place on Matthew 28:19. Washing keeps the other verses on washing, and Born again keeps its own.
+- **Fellowship:** a tiffin carrier (mangkuk tingkat), for the bread broken from house to house in Acts 2:46. Unity keeps Psalm 133:1, with Fellowship beside it.
+- **Worshipping together:** 1 Peter 2:5, one house of many small tiles.
+- On WhatsApp the verses of Marriage and Child dedication begin with a line of blessing, a prayer and not a promise. The sender can change it. It comes only when the verse is opened from this card.
+
 ## The colours of mourning
 
 The set turns blue, white and silver, with quiet greens. Red becomes dark blue and gold becomes silver. The three rows stay apart: silver is the book, dark blue the chapter, blue the verse.
