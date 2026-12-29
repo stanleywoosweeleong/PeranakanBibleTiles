@@ -236,7 +236,7 @@ html[data-page=play] body{background:#123A2E}
 .m-end .act2{position:sticky;bottom:var(--nav,76px);padding:8px 0 10px;background:#123A2E;box-shadow:0 -10px 10px -4px #123A2E}
 .act2{display:flex;gap:8px}.act2 .go{flex:1;padding:8px 4px;font-size:min(1.15rem,24px,5.7vw)}
 @media(prefers-reduced-motion:no-preference){
-.prog .in:last-of-type,.three .ok{animation:pop .35s}
+.prog .in:last-of-type{animation:pop .35s}.three .ok{animation:swell .35s}@keyframes swell{50%{transform:scale(1.05)}}
 .pop>*{animation:seen .7s calc(var(--i)*50ms) backwards}
 .m-end .end,.m-end .about,.m-end .act2{animation:seen .7s .35s backwards}
 }
