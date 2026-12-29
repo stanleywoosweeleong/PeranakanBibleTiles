@@ -424,21 +424,17 @@ $("#seekList").onclick = function (e) {
 };
 /* a verse for this moment (MATCH.MOMENTS): praise, a Christian's day, church life, those who suffer, hard times, a family in mourning. mom is the thing being looked at,
    as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
-var mom = null, momG = null;     /* momG: the group that is open */
+var mom = null;
 function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
 function momShow() {
   var g = mom && momOf(mom), pics = function (group, id) { return inTone(group === "mourn", function () { return pic(id); }); };
   $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
-    "<p>" + esc(t.momPick) + "</p><div>" + MATCH.MOMENTS.map(function (q) {
-      var ks = Object.keys(q[1]), on = momG === q[0], few = ks.slice(0, 3).map(function (k) { return '<span class="nm">' + esc(t.mm[k][0]); }).join(lang === "zh" ? "、</span>" : ",</span> ") + (ks.length > 3 ? "…" : "") + "</span>";
-      return '<div class="fold"><button type="button" data-group="' + q[0] + '" aria-expanded="' + on + '">' + pics(q[0], q[1][ks[0]].tile) + "<span><b>" + esc(t.mg[q[0]]) + "</b>" + (on ? "" : few) + '</span><i aria-hidden="true"></i></button>' + (on ? (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") +
-        '<div class="vals">' + ks.map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>" : "") + "</div>"; }).join("") + "</div>";
+    "<p>" + esc(t.momPick) + "</p>" + MATCH.MOMENTS.map(function (q) { return '<div class="lab">' + esc(t.mg[q[0]]) + "</div>" + (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") + '<div class="vals">' + Object.keys(q[1]).map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#lifeList").onclick = function (e) {
-  var x = e.target.closest("button"), at; if (!x) return;
-  if (x.dataset.group) { at = x.getBoundingClientRect().top; momG = momG === x.dataset.group ? null : x.dataset.group; momShow(); x = $('#lifeList [data-group="' + x.dataset.group + '"]'); x.focus({ preventScroll: true }); window.scrollBy(0, x.getBoundingClientRect().top - at); return; }     /* the row that was tapped stays where it is */
+  var x = e.target.closest("button"); if (!x) return;
   if (x.dataset.mom !== undefined) { var from = mom; mom = x.dataset.mom || null; momShow(); (from && !mom && $('#lifeList [data-mom="' + from + '"]') || $("#life")).scrollIntoView({ block: mom ? "start" : "center" }); return; }
-  var r = x.dataset.go.split("-").map(Number), g = momOf(mom), k = g.tile.slice(2); $("#life").open = false; mom = momG = null; $("#lifeList").innerHTML = "";
+  var r = x.dataset.go.split("-").map(Number), g = momOf(mom), k = g.tile.slice(2); $("#life").open = false; mom = null; $("#lifeList").innerHTML = "";
   go(r[0], r[1], r[2]); S.quiet = g.group === "mourn"; S.wish = t.wish[g.key] ? g.key : null;
   if (g.tile[0] === "d") laid(g.tile); else if (!TEXT.kjv || fitsValue(k, autoValue(r[0], r[1], r[2]))) S.value = k;
   drawMake(); up();
