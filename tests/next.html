@@ -5073,8 +5073,9 @@ function hopeBox(k) {
 document.addEventListener("click", function (e) { var x = e.target.closest("button.hope"); if (!x) return; var r = x.dataset.go.split("-"); closeAll(); if (page !== "make") visit("make"); go(+r[0], +r[1], +r[2]); up(); });
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
+  var L = VT.GROUPS.filter(function (x) { return x.indexOf(k) >= 0; })[0], more = L.slice(L.indexOf(k) + 1).some(function (x) { return MATCH.HOPE[k] && MATCH.HOPE[x] && MATCH.HOPE[x].join() === MATCH.HOPE[k].join(); });     /* more: a later tile of the group has the same verse of hope, so it is written once */
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
-  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + seen(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + hopeBox(k);
+  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + seen(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + (more ? "" : hopeBox(k));
 }
 /* what one sees in a tile: a line for each part, starting with the part itself */
 function seen(s) {
