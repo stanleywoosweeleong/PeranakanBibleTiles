@@ -77,8 +77,11 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
 |---|---|---|---|---|---|---|
 | Christmas | 圣诞节 | Krismas | Four mangers with the swaddling cloth, round the star of Bethlehem | Matthew 2:9 | Luke 2:7 | Luke 2:11, Matthew 1:23, Isaiah 7:14 |
+| The temptation in the wilderness | 旷野受试探 | Dicubai di gurun | The written word, open above the stones of the wilderness, with forty beads for the forty days | Matthew 4:4 | Matthew 4:4 | Matthew 4:10, Hebrews 4:15, Mark 1:13 |
+| The Transfiguration | 登山变像 | Yesus berubah rupa | A high mountain, with light white and gold shining round it | Matthew 17:2 | Matthew 17:2 | Matthew 17:5, 2 Peter 1:17, Luke 9:29 |
 | Palm Sunday | 棕枝主日 | Minggu Palma | The road laid with garments and palm branches | Matthew 21:8 | John 12:13 | Matthew 21:9, Luke 19:38, Zechariah 9:9 |
 | The Lord’s Supper | 圣餐 | Perjamuan Kudus | One bread, broken, and the cup, on an embroidered Nyonya table cloth | Luke 22:19 | Luke 22:19 | Matthew 26:26, 1 Corinthians 11:26, 1 Corinthians 10:16 |
+| Gethsemane | 客西马尼 | Getsemani | The cup, among the old olive trees of the garden, by night | Matthew 26:39 | Matthew 26:39 | Luke 22:42, Hebrews 5:7, Mark 14:36 |
 | The Ascension | 耶稣升天 | Kenaikan Yesus | The cloud opening over the Mount of Olives | Acts 1:12 | Acts 1:9 | Luke 24:51, Mark 16:19, 1 Peter 3:22 |
 | Pentecost | 五旬节 | Pentakosta | Twelve cloven tongues of fire, and the rushing wind | Acts 2:2 | Acts 2:3 | Acts 2:4, Acts 2:17, Joel 2:28 |
 
@@ -170,6 +173,32 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Thou shalt not steal | 不可偷盗 | Jangan mencuri | Two tables of stone: eight of the ten lines in gold, the eighth commandment; Locks forced open, behind a bar: thou shalt not steal | Exodus 20:15 | Exodus 20:15 | Ephesians 4:28, Leviticus 19:11, Proverbs 11:1 |
 | Thou shalt not bear false witness | 不可作假见证 | Jangan memberi kesaksian palsu | Two tables of stone: nine of the ten lines in gold, the ninth commandment; Papers torn through, behind a bar: a false witness; Arrows: such words wound | Proverbs 25:18 | Exodus 20:16 | Ephesians 4:25, Proverbs 25:18, Colossians 3:9 |
 | Thou shalt not covet | 不可贪恋 | Jangan ingini milik sesamamu | Two tables of stone: ten of the ten lines in gold, the tenth commandment; Houses behind a bar: thy neighbour’s house is his own | Exodus 20:17 | Exodus 20:17 | Luke 12:15, Romans 7:7, Hebrews 13:5 |
+
+## Miracles
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| The sea divided | 红海分开 | Laut terbelah | What happened: God opened a dry way for his people through the sea; Road from side to side: the dry ground in the midst of the sea; Waves on both sides: the waters were a wall | Exodus 14:22 | Exodus 14:21 | Exodus 14:22, Exodus 14:29, Exodus 14:16 |
+| Manna from heaven | 天降吗哪 | Manna dari syurga | What happened: Each morning God gave bread from heaven to his people; White rounds under the clouds: bread rained from heaven; Leaves with dew: when the dew was gone, there it lay; Full bowl: as much as each one could eat | Exodus 16:14 | Exodus 16:15 | Exodus 16:4, Exodus 16:14, Exodus 16:31 |
+| The widow’s meal and oil | 寡妇的面与油 | Tepung dan minyak balu | What happened: A widow gave of her last meal, and it did not run out; Barrels of meal and cruses of oil: neither of them failed | 1 Kings 17:16 | 1 Kings 17:16 | 1 Kings 17:14, 1 Kings 17:15, 1 Kings 17:13 |
+| Water made wine | 水变为酒 | Air menjadi air anggur | What happened: At a wedding in Cana Jesus gave the first of his signs; Clay jars, like the old tempayan of a Nyonya home: the waterpots, filled to the brim; Grapes: the water that was made wine | John 2:7 | John 2:9 | John 2:11, John 2:7, John 2:10 |
+| Loaves and fishes | 五饼二鱼 | Lima roti dan dua ikan | What happened: Jesus blessed five loaves and two fishes, and all were filled; Five loaves in the middle, and fishes: all the food they had; Twelve baskets: what was left over | Matthew 14:20 | Matthew 14:19 | Matthew 14:20, Luke 9:17, John 6:9 |
+| The storm stilled | 平静风浪 | Ribut diredakan | What happened: The wind and the sea obeyed his word; Dark waves all round: the great storm; Boats on still water: Peace, be still | Mark 4:39 | Mark 4:39 | Matthew 8:26, Luke 8:24, Matthew 8:27 |
+| The blind man sees | 瞎子看见 | Orang buta melihat | What happened: A man born blind washed, and came back seeing; Steps going down to water: the pool of Siloam; Light breaking into the dark: he came seeing | John 9:7 | John 9:7 | John 9:25, John 9:11, John 9:15 |
+| Lazarus raised | 拉撒路复活 | Lazarus dibangkitkan | What happened: Jesus called, and a man four days dead came out; Light in the open cave: the stone taken away; Linen unwound: Loose him, and let him go | John 11:44 | John 11:43 | John 11:44, John 11:41, John 11:40 |
+
+## Parables of Jesus
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| The sower | 撒种的比喻 | Penyemai | What Jesus taught: The word of God bears fruit in a heart that takes it in; Brown rows: the good ground; Grain and full ears: a hundredfold, sixty, thirty | Matthew 13:23 | Matthew 13:23 | Mark 4:20, Luke 8:15, Matthew 13:8 |
+| The good Samaritan | 好撒玛利亚人 | Orang Samaria yang baik hati | What Jesus taught: Show mercy to whoever is in need; Inn with its door open: he brought him there, and took care of him; Rolls of linen: he bound up his wounds; Hearts: he had compassion on him | Luke 10:34 | Luke 10:33 | Luke 10:34, Luke 10:37, Luke 10:36 |
+| The lost sheep | 迷失的羊 | Domba yang hilang | What Jesus taught: God looks for the one who is lost, and is glad to find him; Ninety-nine white beads: the sheep that were safe; Light in the middle: the one that was lost, and is found; Shepherd’s crooks: he goes after it, until he finds it | Luke 15:4 | Luke 15:4 | Luke 15:5, Luke 15:6, Luke 15:7 |
+| The prodigal son | 浪子回家 | Anak lelaki yang hilang | What Jesus taught: The father runs to meet the son who comes home; House with its door wide open: his father’s house; Road to the door: his father ran to meet him; Rings: a ring for his hand | Luke 15:22 | Luke 15:20 | Luke 15:24, Luke 15:22, Luke 15:32 |
+| The mustard seed | 芥菜种 | Biji sesawi | What Jesus taught: The kingdom of heaven begins small and grows great; Small seed in the middle: the least of all seeds; Branches in flower: it becomes a tree; Birds: they lodge in the branches | Matthew 13:32 | Matthew 13:31 | Matthew 13:32, Mark 4:31, Mark 4:32 |
+| The pearl of great price | 重价的珠子 | Mutiara yang paling bernilai | What Jesus taught: The kingdom is worth more than all we have; White pearl in the middle: one pearl of great price; Shells and small beads: he sold all that he had, and bought it | Matthew 13:46 | Matthew 13:45 | Matthew 13:46 |
+| The ten virgins’ lamps | 十个童女的灯 | Lampu sepuluh anak dara | What Jesus taught: Be ready, for we know neither the day nor the hour; Lamps alight: five were wise; Jars of oil: they took oil with their lamps | Matthew 25:4 | Matthew 25:1 | Matthew 25:4, Matthew 25:13, Matthew 25:10 |
+| The talents | 按才干受托 | Talenta | What Jesus taught: Be faithful with what the Lord puts in your care; Bundles tied in cloth: the master’s goods, given to his servants to keep; Keys: faithful over a few things, ruler over many | Matthew 25:14 | Matthew 25:21 | Matthew 25:23, Matthew 25:14, Matthew 25:15 |
 
 ## A verse of hope beside a hard one
 

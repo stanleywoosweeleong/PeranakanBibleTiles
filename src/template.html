@@ -9,7 +9,7 @@
 html{overflow-x:hidden}body{overflow:clip;position:relative}
 html{font-size:calc(17px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--top) + 8px)}
 /* a link to one of these pages opens at its top, title and goal in sight: their address is also the name of the list on them, and the browser would go down to it */
-#creed,#prayer,#news,#ten{scroll-margin-top:100vh}
+#creed,#prayer,#news,#ten,#miracles{scroll-margin-top:100vh}
 /* the ten figures of the titles. An iPhone's Georgia has old figures only, in which 0 is a small o and 1 a small I; these are as tall as
    its capitals (from Gelasio, a face of the same widths: src/figures-OFL.txt). Chinese titles take the figures of their own face */
 @font-face{font-family:Figures;font-weight:700;src:url(data:font/woff2;base64,@@FIGURES@@) format("woff2");unicode-range:U+30-39}
@@ -364,6 +364,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
       <button type="button" class="line" id="prayerGo" data-page="prayer"></button>
       <button type="button" class="line" id="tenGo" data-page="ten"></button>
+      <button type="button" class="line" id="miraclesGo" data-page="miracles"></button>
       <button type="button" class="line" id="newsGo" data-page="news"></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
@@ -421,6 +422,12 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="tenT"></h2></div>
     <p class="lead" id="tenGoal"></p>
     <div class="stack" id="ten"></div>
+  </section>
+
+  <section class="page" id="p-miracles" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="miraclesT"></h2></div>
+    <p class="lead" id="miraclesGoal"></p>
+    <div class="stack" id="miracles"></div>
   </section>
 
   <!-- the verse that is open, to read together: its tiles, its words, then the steps -->
