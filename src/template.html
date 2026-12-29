@@ -9,7 +9,7 @@
 html{overflow-x:hidden}body{overflow:clip;position:relative}
 html{font-size:calc(17px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--top) + 8px)}
 /* a link to one of these pages opens at its top, title and goal in sight: their address is also the name of the list on them, and the browser would go down to it */
-#creed,#prayer,#news,#ten,#miracles,#feasts{scroll-margin-top:100vh}
+#creed,#prayer,#news,#ten,#miracles,#feasts,#advent{scroll-margin-top:100vh}
 /* the ten figures of the titles. An iPhone's Georgia has old figures only, in which 0 is a small o and 1 a small I; these are as tall as
    its capitals (from Gelasio, a face of the same widths: src/figures-OFL.txt). Chinese titles take the figures of their own face */
 @font-face{font-family:Figures;font-weight:700;src:url(data:font/woff2;base64,@@FIGURES@@) format("woff2");unicode-range:U+30-39}
@@ -70,7 +70,8 @@ img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .alts button{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:5px 12px 5px 5px;font-weight:600;line-height:1.2;text-align:left}
 .alts img{width:52px!important;flex:none;border-radius:4px}
 .nowval b{display:block;font-size:1.25rem;line-height:1.25;color:var(--maroon)}
-.vals button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
+.vals button[aria-pressed=true],.dayset .today{border-color:var(--maroon);background:#FBE9D3}
+.dayset b{color:var(--maroon);font:700 1.2rem/1.25 var(--title)}.dayset b span{display:inline-block}
 #words button[aria-pressed=false] img{opacity:.38}
 .words button small,#dlist small{display:block;font-size:.88rem;font-weight:600}
 #dlist .vals>button{text-align:center;font-weight:600;font-size:min(.96rem,19px);line-height:1.2}#dlist .vals img{margin-bottom:5px}
@@ -257,7 +258,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .bar .b{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 12px 4px 8px;font-size:clamp(17px,4.6vw,1rem);color:var(--maroon);border-color:var(--maroon)}.bar i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}.bar h2{flex:1;min-width:0;font-size:clamp(17px,5.4vw,1.35rem)}/* the Malay titles are longer */:where(html[lang^=zh]) h2{font-size:clamp(17px,6.1vw,1.5rem)}:where(html[lang=ms]) h2{font-size:clamp(17px,5.8vw,1.5rem)}:where(html[lang=ms]) .bar h2{font-size:clamp(17px,4.7vw,1.35rem)}
 .creed img{float:left;width:clamp(104px,38%,190px);height:auto;aspect-ratio:1;border-radius:4px;margin:0 12px 6px 0}
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 var(--title)}
-.creed span span{display:block;margin-top:5px}.creed .by{display:flow-root}.creed .under{display:block;clear:left}.creed .at{font-weight:700}
+.creed span span{display:block;margin-top:5px}.creed .by{display:flow-root}#advent .by b:lang(zh){word-break:keep-all}.creed .under{display:block;clear:left}.creed .at{font-weight:700}
 .creed p{padding:6px 4px 0}.creed .hope{margin-top:8px}
 /* the steps of a page to read together, and the passages they rest on */
 .doing{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0;margin:0;list-style:none;counter-reset:n}.doing li{counter-increment:n;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px 6px;overflow-wrap:anywhere}
@@ -366,6 +367,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <button type="button" class="line" id="tenGo" data-page="ten"></button>
       <button type="button" class="line" id="miraclesGo" data-page="miracles"></button>
       <button type="button" class="line" id="feastsGo" data-page="feasts"></button>
+      <button type="button" class="line" id="adventGo" data-page="advent"></button>
       <button type="button" class="line" id="newsGo" data-page="news"></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
@@ -435,6 +437,12 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="feastsT"></h2></div>
     <p class="lead" id="feastsGoal"></p>
     <div class="stack" id="feasts"></div>
+  </section>
+
+  <section class="page" id="p-advent" hidden>
+    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="adventT"></h2></div>
+    <p class="lead" id="adventGoal"></p>
+    <div class="stack" id="advent"></div>
   </section>
 
   <!-- the verse that is open, to read together: its tiles, its words, then the steps -->

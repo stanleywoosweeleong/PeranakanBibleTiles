@@ -26,7 +26,8 @@ var GROUPS = [["trinity"],
   ["nogods", "noidol", "holyname", "keepday", "parents", "nokill", "noadult", "nosteal", "nolie", "nocovet"],     /* the ten commandments, in their order */
   ["seadry", "manna", "oilstay", "cana", "loaves", "calm", "sight", "lazarus"], ["sower", "samaritan", "lostsheep", "prodigal", "mustard", "onepearl", "lamps", "talents"],     /* miracles, and parables */
   ["commission", "sendme", "reapers", "setapart", "comeover", "goodfeet", "helpers", "everynation"],     /* christian mission: the call, and the work */
-  ["passover", "unleavened", "firstfruits", "weeks", "trumpets", "atoneday", "booths"]];     /* the feasts of the LORD, Leviticus 23 */
+  ["passover", "unleavened", "firstfruits", "weeks", "trumpets", "atoneday", "booths"],     /* the feasts of the LORD, Leviticus 23 */
+  ["hopeweek", "peaceweek", "joyweek", "loveweek", "marysyes", "immanuel", "shepherds", "magi"]];     /* advent: its four weeks, then the story of the birth */
 var VALUES = [].concat.apply([], GROUPS);
 
 /* The promises of God (src/promises.js). A promise tile takes the place of the value tile in the verses that hold the promise. */

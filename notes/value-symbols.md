@@ -225,6 +225,19 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | The Day of Atonement | 赎罪日 | Hari Pendamaian | Cross in the middle: the body is of Christ; Perfect square: the most holy place; Censers with a cloud of incense: how the high priest went in, once a year | Leviticus 16:12 | Leviticus 23:27 | Leviticus 23:28, Leviticus 16:34, Leviticus 16:30 |
 | Tabernacles | 住棚节 | Pondok Daun | Cross in the middle: the body is of Christ; Booths roofed with leaves: seven days in shelters of branches; Falling water: If any man thirst, let him come unto me, and drink | John 7:37 | Leviticus 23:34 | Leviticus 23:40, Leviticus 23:42, Leviticus 23:43 |
 
+## Advent and Christmas
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| Advent week 1: hope | 将临期​第一周：盼望 | Adven minggu 1: harapan | One lamp burning on every side: the first week of Advent; A light over the night: the people that walked in darkness have seen a great light | Isaiah 9:2 | Isaiah 9:2 | Romans 15:12, Romans 15:13, Psalm 130:5 |
+| Advent week 2: peace | 将临期​第二周：平安 | Adven minggu 2: damai | Two lamps burning on every side: the second week of Advent; Olive branches and a crown: The Prince of Peace | Isaiah 9:6 | Isaiah 9:6 | Luke 1:79, Luke 2:14, Isaiah 9:7 |
+| Advent week 3: joy | 将临期​第三周：喜乐 | Adven minggu 3: sukacita | Three lamps burning on every side: the third week of Advent; Blossoms on every side: great joy, which shall be to all people | Luke 2:10 | Luke 2:10 | Luke 1:14, Isaiah 35:10, Philippians 4:4 |
+| Advent week 4: love | 将临期​第四周：爱 | Adven minggu 4: kasih | Four lamps burning on every side: the fourth week of Advent; Rays coming down, with hearts and a cross: God sent his only begotten Son into the world | 1 John 4:9 | 1 John 4:9 | 1 John 4:10, John 3:17, Romans 5:8 |
+| Mary says yes | 马利亚的顺服 | Ketaatan Maria | Clouds: the power of the Highest over her; An open book and opening flowers: be it unto me according to thy word | Luke 1:38 | Luke 1:38 | Luke 1:45, Luke 1:30, Luke 1:35 |
+| God with us | 神与我们同在 | Tuhan menyertai kita | Rays from above: heaven comes down to us; Homes with light in the doorway: the Word was made flesh, and dwelt among us | John 1:14 | Matthew 1:23 | Isaiah 7:14, Isaiah 8:10, John 1:14 |
+| The shepherds | 牧羊人 | Para gembala | Flocks and crooks: shepherds keeping watch by night; Lights all round: a multitude of the heavenly host | Luke 2:13 | Luke 2:8 | Luke 2:13, Luke 2:15, Luke 2:20 |
+| The wise men and the star | 博士与星 | Orang dari Timur dan bintang | A great star, and roads from every side: wise men from the east; Gold and jars: gold, and frankincense, and myrrh | Matthew 2:11 | Matthew 2:2 | Matthew 2:10, Matthew 2:1, Matthew 2:9 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24; Accountable to God, 1 John 2:1; No other gods before me, 1 John 1:9; No graven image, 1 John 1:9; Take not his name in vain, 1 John 1:9; Thou shalt not kill, 1 John 1:9; Thou shalt not commit adultery, 1 John 1:9; Thou shalt not steal, 1 John 1:9; Thou shalt not bear false witness, 1 John 1:9; Thou shalt not covet, 1 John 1:9.

@@ -18,10 +18,10 @@ var SEEK = (function () {
     return s.toLowerCase().replace(/[‘'`]/g, "’").replace(/\b(can)’t\b/g, "cannot").replace(/\bwon’t\b/g, "will not").replace(/n’t\b/g, " not").replace(/\bforever\b/g, "for ever").replace(/\beveryone\b/g, "every one").replace(/\beverything\b/g, "all things").replace(/\banything\b/g, "any thing").replace(/\bwhoever\b/g, "whosoever")
       .replace(/[^a-z0-9’]+/g, " ").trim().split(" ").filter(Boolean).slice(0, 60);
   }
-  /* one word as a pattern: whole is the word itself, wide also words that begin with it (Malay: that hold it, as kasih in mengasihi) */
+  /* one word as a pattern: whole is the word itself (Malay: also with -ku, -mu, -nya, -lah, -kah, gembala in gembalaku), wide also words that begin with it (Malay: that hold it, as kasih in mengasihi) */
   function term(w, lang, last) {
     var e = w.replace(/’/g, "’?"), whole = e, wide;
-    if (lang === "ms") wide = w.length > 3 ? "[a-z]*" + e + "[a-z]*" : last && w.length > 2 ? e + "[a-z]*" : e;
+    if (lang === "ms") whole = w.length > 3 ? e + "(?:ku|mu|nya|lah|kah)?" : e, wide = w.length > 3 ? "[a-z]*" + e + "[a-z]*" : last && w.length > 2 ? e + "[a-z]*" : e;
     else if (SAME[w]) whole = wide = SAME[w];
     else {
       if (/[^aeiou]ors?$/.test(w)) whole = e.replace(/or(s?)$/, "ou?r$1");
