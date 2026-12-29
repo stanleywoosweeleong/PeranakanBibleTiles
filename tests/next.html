@@ -4286,13 +4286,13 @@ function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documen
 /* only when the width changes: the bars of a browser fold while one scrolls, and nothing may be measured again then */
 var wide = window.innerWidth;
 window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitSet(); fitEnd(); });
-/* the whole set on the first screen: four rows of tiles between the line above them and the bar. The picture gives up little more than a fifth of its
+/* the whole set on the first screen: four rows of tiles between the line above them and the bar. The picture gives up a quarter of its
    width at most; where even that is too little it keeps all of it. As wide for three rows as for four, so nothing jumps from verse to verse */
 function fitSet() {
   var f = $("#setpic"), all = Math.min(f.parentNode.clientWidth, 573), edge = 13, list = $("#picker").offsetHeight, w; if (!all) return; f.style.width = "";
   if (S.layout !== "square") return;
   w = ($("#tall").offsetHeight - ($(".nav").offsetHeight - 4) - f.getBoundingClientRect().top - window.scrollY + (list && list + 12) - 6 - edge) * 648 / 856 + edge;
-  if (w < all && w >= all * .78) f.style.width = Math.floor(w) + "px";
+  if (w < all && w >= all * .75) f.style.width = Math.floor(w) + "px";
 }
 /* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
    too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
