@@ -181,7 +181,7 @@ html[data-page=play] body{padding-bottom:calc(76px + env(safe-area-inset-bottom,
 html[data-page=play] main{padding:10px 12px 0}
 .play{gap:10px;max-width:520px;margin:0 auto;min-height:calc(100vh - 148px)}
 @supports(height:100dvh){.play{min-height:calc(100dvh - 148px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
-.play h2{font-size:min(1.35rem,28px);text-align:center;text-wrap:balance}.play .won h2{text-align:left}
+.play h2{font-size:min(1.35rem,28px,5.85vw);text-align:center;text-wrap:balance}.play .won h2{text-align:left}
 /* the game has a room of its own, so it never looks like the look-up screen */
 html[data-page=play] body{background:#123A2E}
 .play h2,.play .q b,.play .say,.play .end,.play .end h3,.play .won p{color:#FFF6E2}
@@ -196,9 +196,10 @@ html[data-page=play] body{background:#123A2E}
 .prog i{display:inline-block;width:28px;height:28px;margin:0 2px;border:2px dashed #A08C6E;border-radius:6px;font-style:normal;line-height:24px;font-size:19px}
 .prog .in{border:0;line-height:28px;background:var(--ink);color:#fff}
 .play .s-b{border-color:var(--gold)}.play .s-c{border-color:var(--maroon)}.play .s-e{border-color:var(--navy)}
-.art{flex:1 1 110px;min-height:110px;max-height:430px;display:flex;align-items:center;justify-content:center;container-type:size}
+/* the tile is as large as the room between the lines above and below it; on a short phone it keeps half the width, and the page scrolls */
+.art{flex:1 1 110px;min-height:min(50vw,230px);max-height:430px;display:flex;align-items:center;justify-content:center;container-type:size}
 .art>*{width:min(100%,37vh);width:min(100cqw,100cqh)}
-.m-pick .art{min-height:150px}.big .art{min-height:230px}
+.big .art{min-height:230px}
 .one{display:block;border:0;padding:0;background:none}
 .one [data-count]{background:var(--card);border:7px solid;border-radius:8px}
 .f-b [data-count]{border-color:var(--gold)}.f-c [data-count]{border-color:var(--maroon)}.f-e [data-count]{border-color:var(--navy)}
@@ -301,13 +302,13 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
 #bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
-.logobig{width:min(56vw,230px)}#setpic img,#gatherPic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .ln{display:block;margin-top:3px}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
+.logobig{width:min(56vw,230px)}#setpic img,#gatherPic img{cursor:pointer}.know{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.know b{color:var(--maroon)}.know .ln{display:block;margin-top:3px}.know .hope{text-align:left}.know blockquote{margin:0;font-size:1.06rem;line-height:1.45}.know svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
 .hope{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}.hope b{color:var(--maroon)}.hope span span{display:block;margin-top:3px}.hope .at{font-weight:700}
 
 /* bottom bar */
 /* 4px reach below the screen: its height is not always a whole number of px, and the page showed through under the bar */
 .nav{position:fixed;left:0;right:0;bottom:-4px;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px calc(9px + env(safe-area-inset-bottom,0px)*.6);box-shadow:0 40px 0 var(--card);font-size:16px}
-.nav button{border:0;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav button{border:0;padding:0;white-space:nowrap;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .nav svg{width:27px;height:27px;display:block}
 .nav button[aria-current=page]{background:var(--maroon);color:#fff}
 
@@ -527,7 +528,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <button type="button" class="sheet-x" data-close data-label="close">×</button>
   <h2 id="oneName"></h2>
   <div class="logobig" id="oneBig" aria-hidden="true"></div>
-  <div class="one" id="oneSays"></div>
+  <div class="know" id="oneSays"></div>
   <button type="button" class="go" id="oneFind" data-t="findAll"></button>
   <button type="button" class="go alt" id="onePrint" data-t="findPrint"></button>
 </div></div>

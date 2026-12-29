@@ -21,4 +21,6 @@ let n=0,bad=0;const yes=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}};
   await open('#v-40-11-28-rest-square','q-rest');yes(says().includes(X.qw.rest),l+' promise '+says());shut();
   await go('#v-1-1-2-auto-square');hit(120,120,330);p.w.document.dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'Escape'}));yes(p.q('#tileDlg').hidden,l+' Escape closes it');
   yes(!p.o||!p.log.errs.length,l+' '+p.log.errs)}
+ /* the names of the parts of the game belong to the game alone: a rule for the window of a tile once shared the name "one" and made the game's tile too large for its place */
+ {const css=file('src/template.html'),from=css.indexOf('/* the game: one question to a screen'),to=css.indexOf('/* key */'),rest=css.slice(0,from)+css.slice(to);yes(from>0&&to>from,'the rules of the game');for(const c of ['art','one','hang','prog','three','opts','tagged','tags'])yes(!new RegExp('\\.'+c+'(?![\\w-])').test(rest)&&!new RegExp('class="'+c+'["\\s]').test(rest),'only the game has the class '+c)}
  console.log(bad?`${bad} of ${n} failed`:`PASS all ${n} checks`);process.exit(bad?1:0)})();
