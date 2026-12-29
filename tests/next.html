@@ -28,9 +28,11 @@
 :root{--top:calc(62px + env(safe-area-inset-top,0px));--bg:#F6F0E3;--card:#FFFCF5;--ink:#2B1118;--line:#D9C9AE;--maroon:#6B1220;--gold:#DDB320;--navy:#1D3468;--green:#123A2E;--sage:#8FA38B;--k:1;color-scheme:light}
 /* Nothing may move sideways, on any screen. A finger may only scroll up and down (touch-action, on every part, windows too);
    the page and its body cut off what would be too wide (clip, not hidden, so that headings can stay in sight); and the page cannot
-   be zoomed, because a page zoomed by even a little slides under the finger. The Aa button makes the words larger */
+   be zoomed, because a page zoomed by even a little slides under the finger. The Aa button makes the words larger.
+   Never overflow-x:clip on anything that holds a sticky heading: a clip on one side only is endless on the other, an iPhone reckons with
+   that length too coarsely, and the headings tremble while the page scrolls (WebKit bug 247130). A clip on both sides is exact */
 *{box-sizing:border-box;min-width:0;touch-action:pan-y}
-html{overflow-x:hidden;overflow-x:clip}body{overflow-x:clip;position:relative}
+html{overflow-x:hidden}body{overflow:clip;position:relative}
 html{font-size:calc(17px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--top) + 8px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html{overscroll-behavior-x:none}html.still{overflow:hidden}
@@ -53,7 +55,7 @@ h2{font-size:clamp(17px,6.9vw,1.5rem)}h3{font-size:1.15rem}p{margin:0}
 .top .name{flex:1;min-width:0;padding:0;border:0;gap:6px;justify-content:flex-start;text-align:left}
 .top button svg{width:23px;height:23px;display:block}
 
-main{max-width:760px;margin:0 auto;padding:10px 12px 20px;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:10px 12px 20px}
 section.page{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
 .stack{display:flex;flex-direction:column;gap:10px}
@@ -288,7 +290,8 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .hope{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}.hope b{color:var(--maroon)}.hope span span{display:block;margin-top:3px}.hope .at{font-weight:700}
 
 /* bottom bar */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px)*.6);box-shadow:0 40px 0 var(--card);font-size:16px}
+/* 4px reach below the screen: its height is not always a whole number of px, and the page showed through under the bar */
+.nav{position:fixed;left:0;right:0;bottom:-4px;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px calc(9px + env(safe-area-inset-bottom,0px)*.6);box-shadow:0 40px 0 var(--card);font-size:16px}
 .nav button{border:0;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .nav svg{width:27px;height:27px;display:block}
 .nav button[aria-current=page]{background:var(--maroon);color:#fff}
@@ -4281,14 +4284,16 @@ function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v
 
 /* how far below the header an open list may start: under the small picture, of which 8px are behind the header */
 function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documentElement.style.setProperty("--mini", h - 8 + "px"); }
-window.addEventListener("resize", function () { fitMini(); fitRefs(); fitSet(); });
-/* the whole set on the first screen: four rows of tiles between the line above them and the bar. The picture gives up a fifth of its
+/* only when the width changes: the bars of a browser fold while one scrolls, and nothing may be measured again then */
+var wide = window.innerWidth;
+window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitSet(); fitEnd(); });
+/* the whole set on the first screen: four rows of tiles between the line above them and the bar. The picture gives up little more than a fifth of its
    width at most; where even that is too little it keeps all of it. As wide for three rows as for four, so nothing jumps from verse to verse */
 function fitSet() {
   var f = $("#setpic"), all = Math.min(f.parentNode.clientWidth, 573), edge = 13, list = $("#picker").offsetHeight, w; if (!all) return; f.style.width = "";
   if (S.layout !== "square") return;
-  w = ($("#tall").offsetHeight - $(".nav").offsetHeight - f.getBoundingClientRect().top - window.scrollY + (list && list + 12) - 6 - edge) * 648 / 856 + edge;
-  if (w < all && w >= all * .8) f.style.width = Math.floor(w) + "px";
+  w = ($("#tall").offsetHeight - ($(".nav").offsetHeight - 4) - f.getBoundingClientRect().top - window.scrollY + (list && list + 12) - 6 - edge) * 648 / 856 + edge;
+  if (w < all && w >= all * .78) f.style.width = Math.floor(w) + "px";
 }
 /* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
    too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
@@ -4999,12 +5004,11 @@ function drawPlay() {
    the line about the main tile slip below, then takes some of the tiles' width, never more than two fifths; after that the page scrolls under the buttons. */
 function fitEnd() {
   var P = $("#p-play"), A = P.querySelector(".art"), full = A && A.clientWidth; if (!G || G.mode !== "end" || !full) return;
-  var nav = document.querySelector(".nav").offsetHeight, high = function (q) { var e = P.querySelector(q); return e ? e.offsetHeight + 10 : 0; };
+  var nav = document.querySelector(".nav").offsetHeight - 4, high = function (q) { var e = P.querySelector(q); return e ? e.offsetHeight + 10 : 0; };
   P.style.setProperty("--nav", nav + "px");
   var room = window.innerHeight - nav - (A.getBoundingClientRect().top + window.scrollY) - high(".end") - high(".act2") - 10, all = room - high(".about") - high(".hope");
   A.style.setProperty("--set", Math.floor(all >= full * .66 ? Math.min(full, all) : Math.max(full * (G.lv === 2 ? .7 : .6), Math.min(full, room))) + "px");
 }
-window.addEventListener("resize", fitEnd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEnd);
 $("#p-play").onclick = function (e) {
   var x = e.target.closest("button"); if (!x) return; var d = x.dataset;

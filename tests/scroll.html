@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles: nothing trembles while the page scrolls</title>
+<!-- Scrolls every page down and up in small steps and measures at each step: the header, the line with Back, the open heading and the bar stand
+     still, the page moves by just the step, and its length stays the same. A browser on a computer shows faults of layout only; what an iPhone
+     does between two steps can only be seen on an iPhone.     scroll.html?352x690&en&z=1&next -->
+<style>body{margin:8px;font:16px/1.5 system-ui}iframe{border:1px solid #999}pre{white-space:pre-wrap}</style><pre id="out"></pre>
+<script>
+(async function () {
+  var q = location.search, m = /(\d+)x(\d+)/.exec(q) || [0, 352, 690], l = (/\b(en|zh|ms)\b/.exec(q) || [0, "en"])[1], z = (/z=(\d)/.exec(q) || [0, "1"])[1], out = document.getElementById("out"), bad = 0, n = 0;
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, set = { lang: l, size: z, last: "v-43-3-16-auto-square" }, old = {};
+  for (var k in set) { old[k] = localStorage.getItem("versetiles." + k); localStorage.setItem("versetiles." + k, set[k]); }
+  var f = document.createElement("iframe"); f.width = m[1]; f.height = m[2]; document.body.appendChild(f);
+  var PAGES = [["make", ""], ["life open", "", "#life"], ["days open", "", "#great"], ["creed", "#creed"], ["prayer", "#prayer"], ["gather", "#home-v-43-3-16-auto-square"], ["group", "#group-v-19-23-1-auto-square"], ["tile list", "#tile-v-love"], ["key", "key"], ["look up", "read", "#bookPick"]];
+  for (var p of PAGES) {
+    f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + (p[1][0] === "#" ? p[1] : ""); await new Promise(function (r) { f.onload = r; }); await wait(1500);
+    var w = f.contentWindow, d = w.document, $ = function (s) { return d.querySelector(s); }; if (/^[a-z]/.test(p[1])) $('.nav [data-page="' + p[1] + '"]').click(); if (p[2]) $(p[2]).open = true; await wait(700);
+    var page = $(".page:not([hidden])"), top = function (e) { return e.getBoundingClientRect().top; }, bar = page.querySelector(".bar"), sum = p[2] && $(p[2] + " summary"), mini = p[0] === "make" && $("#miniBar"), long = d.documentElement.scrollHeight, faults = {}, head = $(".top").getBoundingClientRect(), nav = top($(".nav"));
+    var say = function (s, v) { n++; if (Math.abs(v) > .3) { bad++; if (!faults[s] || Math.abs(v) > Math.abs(faults[s])) faults[s] = v; } }, seen = page.children[1], from = top(seen) + w.scrollY, end = long - m[2], steps = 0;
+    for (var way of [1, -1]) for (var y = way > 0 ? 0 : end; way > 0 ? y <= end : y >= 0; y += way * 37) {
+      w.scrollTo(0, y); await new Promise(function (r) { w.requestAnimationFrame(r); }); steps++;
+      say("header", top($(".top"))); say("header's height", $(".top").getBoundingClientRect().height - head.height); say("bar", top($(".nav")) - nav); if (bar) say("Back", top(bar) - head.height);
+      for (var s of [sum, mini]) if (s) { var box = s.parentNode.getBoundingClientRect(), want = head.height - (s === mini ? 8 : 0); if (box.top < want - 20 && box.bottom > want + s.offsetHeight + 30) say(s === mini ? "Change the tiles" : "open heading", top(s) - want); }
+      if (!bar || seen !== bar) say("the page", top(seen) + w.scrollY - from); say("its length", d.documentElement.scrollHeight - long);
+    }
+    out.textContent += p[0] + ": " + steps + " steps" + (Object.keys(faults).length ? ", moved: " + JSON.stringify(faults) : ", still") + "\n";
+  }
+  for (k in old) if (old[k] === null) localStorage.removeItem("versetiles." + k); else localStorage.setItem("versetiles." + k, old[k]);
+  out.textContent += bad ? bad + " of " + n + " FAILED" : "PASS " + n + " measurements"; document.title = "done";
+})();
+</script>
+</html>
