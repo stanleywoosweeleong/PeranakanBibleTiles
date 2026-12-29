@@ -864,11 +864,9 @@ function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), 
 var picks = null;
 function save(list, from, at, title) {
   picks = list; $("#savePick").hidden = list.length < 2;
-  $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
+  $("#savePick").className = list.length > 2 ? "grid3" : "grid2"; $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
   $("#saveTitle").textContent = title || (from && from.id === "savePrint" ? t.savePrint : t.saveTitle);     /* the window says what the button said */
   openD($("#saveDlg"), from);
-  /* the line under the picture keeps the room of the longest one, so the window stands still while one chooses */
-  var h = $("#saveHint"), high = 0; h.style.minHeight = ""; list.forEach(function (o) { h.textContent = o.say(isApple(), { mm: 150 }); high = Math.max(high, h.offsetHeight); }); h.style.minHeight = high ? high + "px" : "";
   showPick(at || 0);
 }
 /* what the window is doing: on the button while it works, in a line of its own only when something has to be said */
@@ -876,7 +874,10 @@ function saveSay(s, busy) { $("#saveStatus").textContent = s; $("#saveStatus").c
 function showPick(i) {
   var o = picks[i], im = $("#saveImg"), mine = job = {}, apple = isApple();
   $$("#savePick button").forEach(function (x, k) { x.setAttribute("aria-pressed", k === i); });
-  $("#saveHint").textContent = o.say(false); saveSay(o.wait && o.wait() ? t.loading : t.making, true); im.alt = o.alt; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
+  /* the line under the picture keeps the room it needs once the file is there, so the window stands still while it is made */
+  var h = $("#saveHint"); h.style.minHeight = ""; h.textContent = o.say(apple, { mm: 150 }); h.style.minHeight = h.offsetHeight ? h.offsetHeight + "px" : "";
+  h.textContent = o.say(false); saveSay(o.wait && o.wait() ? t.loading : t.making, true); im.alt = o.alt; $("#saveGo").disabled = true; $("#saveGo").hidden = false; $("#saveShare").hidden = true;
+  $("#saveSize").hidden = !o.sizes; if (o.sizes) $("#saveSize").innerHTML = PDF.MAKER.sizes.map(function (n) { return '<button type="button" class="b" data-mm="' + n + '" aria-pressed="' + (n === mmNow()) + '">' + n + " mm</button>"; }).join("");
   if (o.look) im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.look); im.hidden = !o.look;
   var box = /viewBox="\S+ \S+ (\S+) (\S+)"/.exec(o.look || ""); im.style.minHeight = box && box[1] > 2 * box[2] ? "0" : "";     /* one long row: no empty frame above and below it */
   o.make().then(function (r) {
@@ -889,6 +890,9 @@ function showPick(i) {
   }).catch(function (e) { console.warn(e); if (job === mine) saveSay(t.saveFail); });
 }
 $("#savePick").onclick = function (e) { var x = e.target.closest("[data-pick]"); if (x && picks) { showPick(+x.dataset.pick); if (picks[0].pick === "pickDoor") store.set("pic", x.dataset.pick); } };
+/* the size of a tile in the tile maker's file; the choice stays */
+function mmNow() { var n = +store.get("mm"); return PDF.MAKER.sizes.indexOf(n) < 0 ? PDF.MAKER.size : n; }
+$("#saveSize").onclick = function (e) { var x = e.target.closest("[data-mm]"); if (x && picks) { store.set("mm", x.dataset.mm); showPick(+$('#savePick [aria-pressed="true"]').dataset.pick); } };
 var host = null;                                  /* the private preview page saves through its host */
 if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { host = d; }, function () { });
 $("#saveGo").onclick = function () {
@@ -967,11 +971,19 @@ function picture(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg)
 /* a program for drawings goes by the size written in the file: 150 mm a tile, the joints in step */
 var MM = 150;
 function drawing(svg) { var s = svg.replace(/viewBox="(\S+) (\S+) (\S+) (\S+)"/, function (m, x, y, w, h) { return m + ' width="' + w * MM / 200 + 'mm" height="' + h * MM / 200 + 'mm"'; }); return function () { return Promise.resolve({ blob: new Blob([s], { type: "image/svg+xml" }) }); }; }
-/* a page to print, and the line drawing for a tile printer. Both show the tiles themselves, as large as the window allows (keep: not
+/* a page to print, the file for a tile maker, and the line drawing. All show the tiles themselves, as large as the window allows (keep: not
    the page with its white margins); the line under the picture says the paper and the size */
-function prints(svg, across, down, name, title, alt) {
+/* the file for a tile maker (PDF.maker in src/pdf.js): every design of the set once, in the order of the wall, and how many of each */
+function forMaker(svg, ids, across, down, title) {
+  var many = {}, list = [], mm = mmNow(), cut = PDF.MAKER.cut, all = mm + 2 * cut; ids.forEach(function (id) { if (!many[id]) list.push(id); many[id] = (many[id] || 0) + 1; });
+  return PDF.maker({ wall: svg, across: across, down: down, mm: mm, title: title, page: function (n) { return fill(t.mkPage, { n: n }); },
+    tiles: list.map(function (id) { return { name: tileName(id), many: many[id], svg: function () { return finest(function () { return VT.tileSVG(id); }); } }; }),
+    lines: [t.mkFor, fill(t.mkSum, { n: ids.length, d: list.length }), fill(t.mkTile, { mm: mm }), fill(t.mkCut, { all: all, cut: cut })].concat(ids.length > 1 ? fill(t.mkWall, { w: much(across * mm), h: much(down * mm) }) : [], t.mkTest) });
+}
+function prints(svg, across, down, name, title, alt, ids) {
   return [{ pick: "pickPdf", alt: alt, name: name, ext: ".pdf", look: svg, keep: true, print: true, say: function (apple, r) { return r ? fill(t.pdfHint, { mm: r.mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : "") : t.pdfWait; },
       make: function () { return PDF.sheet({ svg: svg, across: across, down: down, name: title, note: function (mm) { return [title, fill(t.pdfNote, { mm: mm })]; } }); } },
+    { pick: "pickMaker", alt: alt, name: name + "-tile-maker", ext: ".pdf", look: svg, keep: true, sizes: true, say: function (apple, r) { return fill(t.mkHint, { mm: mmNow(), cut: PDF.MAKER.cut }) + (apple && r ? (lang === "zh" ? "" : " ") + t.mkIos : ""); }, make: function () { return forMaker(svg, ids, across, down, title); } },
     { pick: "pickSvg", alt: alt, name: name, ext: ".svg", look: svg, say: function (apple) { return fill(t[apple ? "svgIos" : "printHint"], { mm: MM }); }, make: drawing(svg) }];
 }
 $("#savePic").onclick = function () {
@@ -979,10 +991,10 @@ $("#savePic").onclick = function () {
   save([{ pick: "pickDoor", alt: fill(t.inTiles, { r: held(S.b, S.c, S.v, verseText(S.b, S.c, S.v)) }), wait: late, name: name, ext: ".jpg", say: said("saveHint", "picIos"), make: function () { return (late() ? Promise.all(need().map(load)) : Promise.resolve()).then(sendPicture).then(function (x) { return { blob: x.file, warn: x.bare }; }); } },
     { pick: "pickTiles", alt: alt, name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, store.get("pic") === "1" ? 1 : 0);
 };
-$("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) })), this); };
+$("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) }), [].concat.apply([], r)), this); };
 $("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) knowTile(x.dataset.tile, x); };
 /* one tile: to print and to save */
-function oneTile(id, from) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id)), from, 0, tileName(id)); }
+function oneTile(id, from) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id), [id]), from, 0, tileName(id)); }
 $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pick: "", alt: t.keyTitle, name: "verse-tiles-key-" + (lang || "en"), ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, 1800) }], this); };
 
 /* the address of a tile's verses, such as #tile-d-water */

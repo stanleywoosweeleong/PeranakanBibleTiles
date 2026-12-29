@@ -20,21 +20,26 @@ function plan(across, down, max) {
 }
 function bytes(s) { var a = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; }
 function hex(s) { var o = "FEFF", i; for (i = 0; i < s.length; i++) o += ("000" + s.charCodeAt(i).toString(16)).slice(-4); return "<" + o.toUpperCase() + ">"; }
-function wrap(jpeg, w, h, wide, title) {
-  var pt = function (mm) { return (mm * 72 / 25.4).toFixed(2); }, PW = pt(wide ? LONG : SHORT), PH = pt(wide ? SHORT : LONG), parts = [], at = [], n = 0;
+/* a PDF of pictures: one page for each, at its own real size. pages: { jpeg (bytes), w, h (dots), wide, tall (mm), cut (mm to cut
+   off on every side; the page then names its finished size as TrimBox, which programs of printers read) } */
+function book(pages, title) {
+  var pt = function (mm) { return (mm * 72 / 25.4).toFixed(2); }, parts = [], at = [], n = 0, info = 3 + pages.length * 3;
   function put(x) { x = typeof x === "string" ? bytes(x) : x; parts.push(x); n += x.length; }
   function obj(s) { at.push(n); put(at.length + " 0 obj\n" + s + "\nendobj\n"); }
-  var draw = "q " + PW + " 0 0 " + PH + " 0 0 cm /P Do Q";
   put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
   obj("<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None /DisplayDocTitle true >> >>");
-  obj("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-  obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /XObject << /P 5 0 R >> >> /Contents 4 0 R >>");
-  obj("<< /Length " + draw.length + " >>\nstream\n" + draw + "\nendstream");
-  at.push(n); put("5 0 obj\n<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n"); put(jpeg); put("\nendstream\nendobj\n");
+  obj("<< /Type /Pages /Kids [" + pages.map(function (p, i) { return 3 + i * 3 + " 0 R"; }).join(" ") + "] /Count " + pages.length + " >>");
+  pages.forEach(function (p, i) {
+    var PW = pt(p.wide), PH = pt(p.tall), k = 3 + i * 3, draw = "q " + PW + " 0 0 " + PH + " 0 0 cm /P Do Q", c = p.cut;
+    obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "]" + (c ? " /BleedBox [0 0 " + PW + " " + PH + "] /TrimBox [" + [c, c, p.wide - c, p.tall - c].map(pt).join(" ") + "]" : "") + " /Resources << /XObject << /P " + (k + 2) + " 0 R >> >> /Contents " + (k + 1) + " 0 R >>");
+    obj("<< /Length " + draw.length + " >>\nstream\n" + draw + "\nendstream");
+    at.push(n); put(k + 2 + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + p.w + " /Height " + p.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + p.jpeg.length + " >>\nstream\n"); put(p.jpeg); put("\nendstream\nendobj\n");
+  });
   obj("<< /Title " + hex(title) + " /Creator (Verse Tiles) >>");
-  var x = n; put("xref\n0 " + (at.length + 1) + "\n0000000000 65535 f \n" + at.map(function (a) { return ("000000000" + a).slice(-10) + " 00000 n \n"; }).join("") + "trailer\n<< /Size " + (at.length + 1) + " /Root 1 0 R /Info 6 0 R >>\nstartxref\n" + x + "\n%%EOF\n");
+  var x = n; put("xref\n0 " + (at.length + 1) + "\n0000000000 65535 f \n" + at.map(function (a) { return ("000000000" + a).slice(-10) + " 00000 n \n"; }).join("") + "trailer\n<< /Size " + (at.length + 1) + " /Root 1 0 R /Info " + info + " 0 R >>\nstartxref\n" + x + "\n%%EOF\n");
   return parts;
 }
+function wrap(jpeg, w, h, wide, title) { return book([{ jpeg: jpeg, w: w, h: h, wide: wide ? LONG : SHORT, tall: wide ? SHORT : LONG }], title); }
 function read(blob) { return new Promise(function (ok, no) { var f = new FileReader(); f.onload = function () { ok(new Uint8Array(f.result)); }; f.onerror = no; f.readAsArrayBuffer(blob); }); }
 function sheet(o) {
   var p = plan(o.across, o.down, o.max), px = function (mm) { return Math.round(mm * DPI / 25.4); }, W = px(p.pw), H = px(p.ph), w = px(p.w), h = px(p.h);
@@ -53,6 +58,46 @@ function sheet(o) {
     im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(o.svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '));
   }).then(function (jpeg) { return read(jpeg).then(function (b) { return { blob: new Blob(wrap(b, W, H, p.wide, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; }); });
 }
-var PDF = { plan: plan, wrap: wrap, sheet: sheet };
+/* ---------- the file for a tile maker ----------
+   One PDF: a first page (A4) with the wall, the sizes and how many of each tile, then every design once, on a page of its own at real
+   size. The four numbers below are all there is to change: the sizes to choose from and the one chosen at first, in mm; the edge that
+   is cut off on every side; the dots an inch. The edge is the tile's own rim, mirrored outwards, so a cut a little off shows no white.
+   No tile maker has been asked yet: 150 mm, 3 mm and 300 are the usual ones for printed work, not a maker's own. */
+var MAKER = { sizes: [100, 150, 200], size: 150, cut: 3, dpi: 300 };
+function px(mm) { return Math.round(mm * MAKER.dpi / 25.4); }
+function painted(svg, w, h) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error("svg")); }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" ')); }); }
+/* o: { tiles: [{ svg, name, many }], wall (svg), across, down, mm, title, lines (words under the wall), page(n) }. One canvas serves
+   every page, and only the finished JPEG of a page is kept, so an old iPhone never holds two pages at once */
+var turn = 0;     /* another size chosen meanwhile: the file that was being made stops at its next page */
+function maker(o) {
+  var mine = ++turn, c = document.createElement("canvas"), g = c.getContext("2d"), pages = [], cut = MAKER.cut, serif = 'Georgia,"Songti SC","Noto Serif SC",serif', sans = "system-ui,-apple-system,sans-serif";
+  function size(w, h) { c.width = w; c.height = h; g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, w, h); }
+  function keep(wide, tall, edge) { return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .95); }).then(read).then(function (b) { pages.push({ jpeg: b, w: c.width, h: c.height, wide: wide, tall: tall, cut: edge }); }); }
+  function one(x) {
+    var T = px(o.mm), e = px(cut), W = T + 2 * e;
+    return painted(x.svg(), T, T).then(function (im) {
+      size(W, W); g.drawImage(im, e, e, T, T);
+      /* the rim, mirrored: left and right first, then above and below over the whole width */
+      [[0, 1], [W, -1]].forEach(function (q) { g.save(); if (q[0]) { g.translate(2 * W - 2 * e, 0); g.scale(-1, 1); g.drawImage(c, W - 2 * e, 0, e, W, W - 2 * e, 0, e, W); } else { g.translate(2 * e, 0); g.scale(-1, 1); g.drawImage(c, e, 0, e, W, e, 0, e, W); } g.restore(); });
+      [0, 1].forEach(function (q) { g.save(); if (q) { g.translate(0, 2 * W - 2 * e); g.scale(1, -1); g.drawImage(c, 0, W - 2 * e, W, e, 0, W - 2 * e, W, e); } else { g.translate(0, 2 * e); g.scale(1, -1); g.drawImage(c, 0, e, W, e, 0, e, W, e); } g.restore(); });
+      return keep(o.mm + 2 * cut, o.mm + 2 * cut, cut);
+    });
+  }
+  function text(s, x, y, mm, bold, face, room) { g.font = (bold ? "700 " : "500 ") + px(mm) + "px " + (face || sans); g.fillText(s, px(x), px(y), room ? px(room) : undefined); }
+  function first() {
+    var M = 14, W = SHORT - 2 * M, box = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(o.wall), k = Math.min(W / box[3], 104 / box[4]), w = box[3] * k, h = box[4] * k, y = 34 + h + 9;
+    size(px(SHORT), px(LONG));
+    return painted(o.wall, px(w), px(h)).then(function (im) {
+      g.drawImage(im, px((SHORT - w) / 2), px(34), px(w), px(h)); g.fillStyle = "#2B1118"; g.textBaseline = "alphabetic"; g.textAlign = "left";
+      text(o.title, M, 20, 7, true, serif, W); text(o.lines[0], M, 28, 4, false, null, W);
+      o.lines.slice(1).forEach(function (s, i) { text(s, M, y + i * 6.4, 4, !i, null, W); }); y += (o.lines.length - 1) * 6.4 + 1;
+      var col = W / 3; return o.tiles.reduce(function (job, x, i) { return job.then(function () { return painted(x.svg(), px(14), px(14)); }).then(function (im) {
+        var X = M + i % 3 * col, Y = y + Math.floor(i / 3) * 17.5; g.drawImage(im, px(X), px(Y), px(14), px(14)); text(x.many + " × " + x.name, X + 16.5, Y + 6, 3.8, true, null, col - 18); text(o.page(i + 2), X + 16.5, Y + 11.5, 3.6, false, null, col - 18);
+      }); }, Promise.resolve());
+    }).then(function () { return keep(SHORT, LONG, 0); });
+  }
+  return o.tiles.reduce(function (job, x) { return job.then(function () { if (mine !== turn) { c.width = c.height = 1; throw new Error("another file is wanted"); } return one(x); }); }, first()).then(function () { c.width = c.height = 1; return { blob: new Blob(book(pages, o.title), { type: "application/pdf" }), mm: o.mm, pages: pages.length }; });
+}
+var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, maker: maker, MAKER: MAKER };
 if (typeof module !== "undefined" && module.exports) module.exports = PDF; else root.PDF = PDF;
 })(typeof self !== "undefined" ? self : this);
