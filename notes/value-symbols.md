@@ -82,6 +82,28 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | The Ascension | 耶稣升天 | Kenaikan Yesus | The cloud opening over the Mount of Olives | Acts 1:12 | Acts 1:9 | Luke 24:51, Mark 16:19, 1 Peter 3:22 |
 | Pentecost | 五旬节 | Pentakosta | Twelve cloven tongues of fire, and the rushing wind | Acts 2:2 | Acts 2:3 | Acts 2:4, Acts 2:17, Joel 2:28 |
 
+## Christ and eternity
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| The love of Christ | 基督的爱 | Kasih Kristus | From the cross, ringed with thorns, hearts go out four ways: the breadth, and length, and depth, and height | Ephesians 3:18 | Ephesians 3:19 | Romans 8:35, Galatians 2:20, 2 Corinthians 5:14 |
+| Eternity | 永恒 | Keabadian | Rings that close only in the next tiles, so there is no first and no last, and small mountains within them. God was before the mountains | Psalm 90:2 | Psalm 90:2 | John 17:3, Revelation 22:13, Revelation 1:8 |
+
+## A Christian’s day and hard times
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| Encouragement | 鼓励 | Galakan | The bunga telang climbs because a trellis holds it up. So we hold one another up | 1 Thessalonians 5:11 | 1 Thessalonians 5:11 | Hebrews 12:12, Hebrews 3:13, Hebrews 10:25 |
+| Boldness | 放胆 | Berani bersaksi | The word of God open, and flames about it: is not my word like as a fire? | Jeremiah 23:29 | Acts 4:31 | Proverbs 28:1, Ephesians 6:19, Ephesians 6:20 |
+| Journey mercies | 出行平安 | Selamat dalam perjalanan | The pillar of cloud by day and the pillar of fire by night, with the road between them | Exodus 13:21 | Exodus 33:14 | Exodus 13:21, Psalm 139:9, Psalm 139:10 |
+| Grace before food | 谢饭 | Doa syukur makan | Loaves and fishes on Nyonya plates: Jesus gave thanks, and then gave them out | John 6:11 | 1 Timothy 4:4 | 1 Corinthians 10:31, Psalm 145:15, John 6:11 |
+| Fasting | 禁食 | Berpuasa | An empty plate, lamps of prayer, and water to wash the face, so that only the Father sees | Matthew 6:17 | Matthew 6:17 | Matthew 6:18, Joel 2:12, Acts 13:3 |
+| Sharing the gospel | 传福音 | Berkongsi Injil | Plain earthen jars, and the light going out from them: this treasure in earthen vessels | 2 Corinthians 4:7 | 2 Corinthians 4:7 | 2 Corinthians 4:5, Mark 5:19, Luke 8:39 |
+| Born again | 重生 | Dilahirkan semula | A new shoot out of the water, and the wind about it: born of water and of the Spirit | John 3:8 | John 3:3 | John 3:5, 2 Corinthians 5:17, 1 Peter 1:23 |
+| Set free | 得自由 | Dibebaskan | The snare is broken, and the birds are out of it | Psalm 124:7 | John 8:36 | Galatians 5:1, Romans 6:14, Romans 6:18 |
+| Purity | 清心 | Hati yang suci | White hearts and clear water in a garland of jasmine | Matthew 5:8 | Matthew 5:8 | Psalm 51:10, Proverbs 22:11, Psalm 73:1 |
+| Close to the broken-hearted | 靠近伤心的人 | Dekat dengan yang patah hati | White flowers bowed low, each under an arch of light that comes close. Pearls stand round them for tears, as Nyonyas wore pearls in mourning | Psalm 34:18 | Psalm 34:18 | John 11:35, John 11:33, Luke 7:13 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24.

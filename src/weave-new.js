@@ -1,0 +1,75 @@
+/* The two tiles that lead the others, and the tiles for a Christian's day, for hard times and for praise.
+   Woven like the rest: one small piece, mirrored, then turned four times. */
+(function (root) {
+"use strict";
+root.WEAVENEW=(h,T)=>{const {P,S,O,at,R4,MX,dg,pet,round,leaf,C,F,r1,stroke,W,R,X8,even,rose,mel,curl,field,quarter,eye,hibF,bunch,hoop,circ,wavy,n,d,sq,dia,oct,pool,N,LOC,palm,heart,lyre,tree,bible,crook,c4,mangOpen,box,dot,FA,FB,passion,anchor,olive,laurel:LAUREL,WING,CROSS,bigTree}=h;
+const two=(as,f)=>as.map(a=>f(a)+(a?f(-a):'')).join(''),o8=(s,y,k=1)=>R4(at(at(s,0,-y,0,k),0,0,22.5)+at(at(s,0,-y,0,k),0,0,67.5));
+const star=(a='red',b='gold',k=1)=>even(8,q=>at(P(pet(20*k,5.4*k),q%90?b:a,W(1)),0,0,q))+O(0,0,4.6*k,'yel',W(1));
+const f=(g,l,k,fill)=>field(g,l,k,fill||'white')+quarter(g==='green'||g==='greenL'?'greenL':'green',k==='Q'||k==='R'?1.15:1),white=`stroke="${C.sage}" stroke-width="1.2"`,TEL=()=>LOC.plants.tel[0]();
+const V={
+/* Ephesians 3:18, the breadth, and length, and depth, and height: from the cross the hearts go out four ways, larger as they go,
+   and run on into the next tile, for that love has no edge. Round the cross the thorns have broken into flower, John 15:13. */
+christ:()=>field('mar','gold','Q')+quarter('greenL',1.15)
+ +R4(R(-21,-100,42,74,'red',W(1.6))+S('M-17 -100V-28M17 -100V-28','gold',2)+at(heart(.9,'white'),0,-38)+at(heart(.52,'rose'),0,-43.500)+at(heart(1.42,'white'),0,-60)+at(heart(.94,'rose'),0,-68))
+ +dg(S('M0 -36V-52','green',3)+MX(at(leaf(24,8),0,-36,42)+at(leaf(18,6,'greenL'),0,-40,74))+at(hibF(1.02),0,-66))
+ +hoop(circ(35),'earth',5,'crust')+even(16,a=>a%90?at(at(P('M-3 0L0 -10L3 0Z','earth',W(.7)),0,-36),0,0,a):'')
+ +O(0,0,32,'white')+even(8,a=>a%90?at(P(pet(29,6.500),'yelL',W(.8)),0,0,a):'')
+ +P('M-7 -29H7V-7H29V7H7V29H-7V7H-29V-7H-7Z','gold',W(1.7))+P('M-3.200 -25H3.200V-3.200H25V3.200H3.200V25H-3.200V3.200H-25V-3.200H-3.200Z','yel','')+O(0,0,5.6,'red',W(1)),
+/* Psalm 90:2, before the mountains were brought forth, from everlasting to everlasting: the gold rings close only in the next tiles,
+   so the pattern has no first tile and no last; the mountains stand inside, small, and the light is before them all */
+eternity:()=>box(100,'#A9DCE8')+R4(at(O(0,0,97,'navy'),-100,-100))
+ +R4(at(S(circ(97),'#3a1c1a',11,'opacity=".25"')+S(circ(97),'#F3E6CC',9.600)+S(circ(97),'gold',6.600)+S(circ(97),'yelL',1.800),-100,-100))
+ +R4(at(S(circ(76),'peri',2)+S(circ(47),'peri',2)+[...Array(6)].map((_,i)=>`<g transform="rotate(${97.5+i*15}) translate(0 -61.500)">${N.star(8,'yel')}</g>`).join('')+[...Array(4)].map((_,i)=>`<g transform="rotate(${90+11.25+i*22.5}) translate(0 -36)">${P(pet(16,5),'greenL',W(.9))}</g>`).join(''),-100,-100))
+ +quarter('greenL',1.05)
+ +n(at(N.peak('teal'),0,0,0,.72),29)
+ +even(16,a=>a%45?at(P(pet(38,3.600,.7),'yel',W(.8)),0,0,a):'')+dg(P(pet(37,5.600,.7),'yel',W(1)))+O(0,0,25,'gold',W(1.5))+O(0,0,21,'white')+even(8,a=>at(P(pet(19.5,5.2),a%90?'yel':'gold',W(1)),0,0,a))+O(0,0,5,'yelL',W(1)),
+/* 1 Thessalonians 5:11, edify one another: the bunga telang climbs because the trellis holds it up */
+encourage:()=>f('peri','navy','A')+[-46,-23,23,46].map(x=>S(`M${x} -80V80M-80 ${x}H80`,'#F3E6CC',6.4)+S(`M${x} -80V80M-80 ${x}H80`,'honey',4.200)).join('')+R4([-46,-23,23,46].map(x=>[-46,-23].map(y=>R(x-3.600,y-1.500,7.200,3,'earth','')).join('')).join(''))
+ +R4(MX(P(stroke([[2,-26,3.200],[11,-40,3.600],[6,-54,3.400],[14,-68,2.200]]),'greenL',W(.9))+at(leaf(17,5.600),10,-38,58)+at(leaf(15,5,'greenL'),12,-64,64)))+n(at(TEL(),0,0,0,.98),34)+d(at(TEL(),0,0,0,1.16),33)+d(MX(at(leaf(20,6.400),0,0,46)),34)+eye('navy','gold',1.300),
+/* Acts 4:31, Jeremiah 23:29: the word of God open, and spoken like fire */
+bold:()=>f('mar','gold','E')+even(16,a=>a%45?at(P(pet(82,3.600,.6),'yel',W(.8)),0,0,a):'')+d(N.flame(1.260),30)+d(leaf(16,5,'greenL'),84).slice(0,0)+n(at(N.flame(.8),0,-35)+at(bible(),0,30,0,.78),29)+hoop(circ(27),'red',5.400,'gold')+star('red','gold',1.060),
+/* Exodus 13:21: the pillar of cloud by day and the pillar of fire by night, and the way between them */
+journey:()=>f('sky','navy','A')+n(at(N.cloud('white','sky'),0,0,0,.62)+at(N.cloud('white','sky'),0,-13,0,.84)+at(N.cloud('white','sky'),0,-29,0,1.060),36)+d(P('M-8 0C-11 -14 -7 -20 -9 -30H9C7 -20 11 -14 8 0Z','red',W(1.200))+P('M-3.600 -2C-5 -14 -2 -20 -4 -28H4C2 -20 5 -14 3.600 -2Z','gold','')+at(N.flame(.92),0,-25),32)
+ +hoop(circ(31),'honey',12,'')+[...Array(16)].map((_,i)=>at(R(-2.200,-33.500,4.400,5,'cream',''),0,0,i*22.5)).join('')+O(0,0,22,'navy',W(1.200))+N.star(19,'yel')+O(0,0,4,'red'),
+/* John 6:11, he gave thanks: the bread and the fishes, on the plates of a Nyonya table */
+meal:()=>f('pink','mar','A')+dg(at(leaf(40,15,'greenL','cel'),0,-44,0)+MX(at(leaf(25,8),0,-44,54)))+n(O(0,0,26,'mint',W(1.500))+O(0,0,22,'white','')+[...Array(12)].map((_,i)=>at(O(0,-18.600,1.800,i%2?'greenL':'red'),0,0,i*30)).join('')+at(N.fish(),0,18.500,0,.64),58)+d(at(N.loaf(),0,0,0,1.120),42)
+ +O(0,0,31,'mint',W(1.500))+O(0,0,27,'white','')+[...Array(16)].map((_,i)=>at(O(0,-23.500,1.900,i%2?'greenL':'red'),0,0,i*22.5)).join('')+even(8,a=>at(P(pet(18,5),a%90?'gold':'crust',W(.9)),0,0,a))+O(0,0,4.400,'yel',W(.8)),
+/* Matthew 6:17: the plate stands empty, the face is washed, and the lamp of prayer burns */
+fasting:()=>f('sage2','navy','B')+n(at(N.lamp(),0,0,0,.94),44)+d(at(N.drop(30),0,-20)+leaf(18,6,'greenL')+MX(at(leaf(17,5.400),0,0,48)),40)+O(0,0,38,'white',`stroke="${C.sage}" stroke-width="2"`)+[...Array(24)].map((_,i)=>at(O(0,-33,1.500,'navy'),0,0,i*15)).join('')+S(circ(28),'peri',1.600)+O(0,0,25,'cream',`stroke="${C.sage}" stroke-width="1"`)+S(circ(13),'sage',.9),
+/* 2 Corinthians 4:7: this treasure in earthen vessels, and the light goes out from them */
+gospel:()=>f('honey','mar','B')+n(two([54,36,18,0],a=>at(P(pet(44,4.400,.75),a%36?'gold':'yel',W(.8)),0,-26,a))+N.pot(),29,.92)+d(at(leaf(24,8),0,0)+MX(at(leaf(22,7,'greenL'),0,0,46))+at(hibF(.92),0,-34),32)+hoop(circ(27),'mar',5,'gold')+star('red','gold',1.060),
+/* John 3:5 and 3:8: born of water and of the Spirit: the wind bloweth, and out of the water the new shoot stands */
+born:()=>f('cel','greenL','A')+R4(MX(P(stroke([[3,-30,2],[12,-56,4.600],[26,-72,5.400],[36,-64,4],[31,-56,1.600]]),'sky',W(1))))+n(P(pet(34,5),'greenL',W(1))+MX(P('M0 -22C5 -40 20 -46 34 -42C30 -28 15 -19 0 -22Z','green',W(1.200))+S('M4 -24C12 -32 19 -36 27 -38','cel',1.300)),34)+d(at(N.drop(26),0,-26)+at(leaf(28,8,'greenL'),0,0)+MX(at(leaf(20,6),0,-2,42)),32)+hoop(wavy(37,33),'sky',6,'white')+hoop(circ(26.500),'teal',4.400,'cel')+O(0,0,22,'#DDF3F5')+star('greenL','yel',1)
+,
+/* Psalm 124:7: the snare is broken, and we are escaped. The cord lies open, and the birds are out of it */
+setfree:()=>f('sky','navy','E','#DDF3F5')+R4(['#F3E6CC','earth','crust'].map((q,i)=>MX(S('M0 -46C8 -46 15 -44.500 21 -41C27 -37 33 -40 31 -46C30 -50 25 -50 24 -46',q,[9,5.600,1.600][i]))).join(''))+dg(at(N.dove(),0,-33,0,1.140))+n(at(N.star(9,'yel'),0,-72)+at(leaf(15,5,'greenL'),0,-51),0)+hoop(circ(25),'gold',5,'yelL')+even(16,a=>at(P(pet(22,3.400),a%45?'yelL':'yel',W(.8)),0,0,a))+O(0,0,5,'red',W(1)),
+/* Matthew 5:8, Psalm 51:10: a clean heart, clear water, and a garland of white jasmine */
+pure:()=>f('mint','greenL','R')+S(circ(66),'greenL',3)+[...Array(16)].map((_,i)=>at(at(mel(.74),0,-66),0,0,i*22.5+11.25)).join('')+n(heart(1.500,'white')+at(heart(.86,'cel'),0,-8),18)+d(at(N.drop(24),0,0)+MX(at(leaf(15,5,'greenL'),0,3,46)),30)+hoop(circ(18),'sky',4,'white')+O(0,0,14,'white')+even(8,a=>at(P(pet(13,3.600),a%90?'greenL':'sky',W(.8)),0,0,a))+O(0,0,3,'yel'),
+/* Psalm 34:18: the LORD is nigh. The white flowers are bowed, and over each of them an arch of light comes close;
+   pearls, which the Nyonyas wore in mourning, stand round them for tears */
+near:()=>f('peri','white','B')+n(P('M-25 0V-24A25 25 0 0 1 25 -24V0Z','navy',W(1.500))+two([60,40,20,0],a=>at(P(pet(21,3,.7),'yelL',''),0,-24,a))+P('M-19 0V-23A19 19 0 0 1 19 -23V0Z','sky',W(1))+S('M0 0C0 -10 0 -18 0 -24','greenL',2.600)+MX(P(stroke([[0,-14,2.600],[4,-28,2.600],[10,-31,2.600],[12,-24,2]]),'greenL','')+at(two([34,0],a=>at(P(pet(13,3.600),'white',white),0,0,a))+P('M-3 0A3 3 0 0 1 3 0Z','greenL',''),12,-24,180)+at(leaf(12,3.600,'greenL'),1,-6,42)),32,1.060)
+ +d(at(leaf(24,7,'sage','white'),0,0)+MX(at(leaf(20,6,'greenL'),0,0,42))+at(mel(.92),0,-36),32)+S(circ(30),'silver',6)+[...Array(24)].map((_,i)=>at(O(0,-30,3.500,'white',white)+O(-1,-31,1,'white'),0,0,i*15)).join('')+O(0,0,24,'white')+even(8,a=>at(P(round(22,6.600),a%90?'peri':'sky',W(1)),0,0,a))+O(0,0,5,'yelL',W(1))
+};
+Object.keys(V).forEach(k=>T['v-'+k]=V[k]);
+/* ---- praise and worship: word tiles, on jade like the other word tiles ---- */
+const j=(k='A',fill,l='green')=>field('jade',l,k,fill||'white')+quarter();
+const DRUM=r=>O(0,0,r,'mar',W(1.500))+[...Array(8)].map((_,i)=>at(P(`M${r1(-r*.17)} ${r1(-r*.98)}H${r1(r*.17)}V${r1(-r*.8)}H${r1(-r*.17)}Z`,'gold',W(.7)),0,0,i*45+22.5)).join('')+O(0,0,r*.76,'cream',W(1.100))+S(circ(r1(r*.6)),'crust',1.300);
+const PLATE=r=>O(0,0,r,'gold',W(1.500))+S(circ(r1(r*.82)),'yelL',1.600)+S(circ(r1(r*.64)),'yelD',1.400)+even(16,a=>at(P(pet(r*.42,r*.05),'yelL',''),0,-r*.4,0),0,0).slice(0,0)+O(0,0,r*.4,'yel',W(1.100))+O(0,0,r*.14,'red',W(.8));
+const D={
+/* Exodus 34:21, in harvest thou shalt rest: the evening sun over still water, and the sheaves left standing */
+sabbath:()=>j('B','#F9EBD2','mar')+n(at(N.sun(19),0,-9,0,1)+[[0,30,'teal'],[-6,24,'sky'],[5,18,'sky']].map(([y,w,q])=>S(`M${-w} ${y}H${w}`,'#F3E6CC',7)+S(`M${-w} ${y}H${w}`,q,4.400)).join(''),44)+d(N.sheaf(),38,.84)+O(0,0,30,'gold',W(1.400))+pool(26),
+/* Psalm 30:11, thou hast turned for me my mourning into dancing: dance scarves sweep out and back, with small bells on their ends */
+dance:()=>j('A')+R4(MX(P(stroke([[2,-24,4],[9,-42,11],[24,-56,14],[41,-55,12],[47,-40,9],[38,-31,4]]),'red',W(1.300))+S('M6 -34C13 -50 26 -57 38 -55C45 -52 46 -44 42 -37','gold',2,'stroke-dasharray="1 5"')))+n(P(pet(44,8,.6),'yel',W(1.100))+at(rose(.5,'rose','red'),0,-46),26)+d(at(O(0,0,5,'gold',W(1))+S('M-3 1H3','mar',1.200),0,-36)+at(leaf(22,7),0,-42)+MX(at(leaf(16,5,'greenL'),0,-42,44)),16)+eye('red','gold',1.300),
+/* Leviticus 25:9: the ram's horn, sounded through all the land */
+shofar:()=>j('E')+R4(MX(P(stroke([[3,-27,3.600],[7,-42,6],[16,-56,9],[31,-62,12.500],[45,-56,16]]),'earth',W(1.400))+P(stroke([[4,-28,1],[8,-42,2],[17,-55,3],[31,-61,4],[42,-57,4.600]]),'crust','')+S('M5 -36L10.500 -35M10 -46L16.500 -43M19 -57L22 -50','cream',1.800)+at(P('M-9 0A9 4.600 0 0 1 9 0A9 4.600 0 0 1 -9 0Z','mar',W(1)),46.500,-55.500,118)))+n(two([26,0],a=>at(P(pet(24,3),a?'gold':'yel',W(.7)),0,-6,a))+O(0,-2,3.400,'red',W(.8)),58)+d(at(two([34,17,0],a=>at(P(pet(22,2.800),a%34?'gold':'yel',W(.7)),0,0,a)),0,-8),62).slice(0,0)+d(leaf(24,7,'greenL')+MX(at(leaf(17,5),0,0,40)),26)+hoop(circ(25),'red',5,'gold')+star('mar','gold',.980),
+/* Exodus 15:20: the timbrel, a hand drum with brass jingles in its rim */
+timbrel:()=>j('A')+d(at(leaf(20,6.500,'greenL'),0,-46)+MX(at(leaf(17,5.600),0,-45,46)),0)+n(MX(at(leaf(15,5,'greenL'),17,-78,40)),0)+n(at(DRUM(25),0,-59),0)+d(at(DRUM(17),0,-79),0)+DRUM(34)+even(8,a=>at(P(pet(20,5),a%90?'red':'gold',W(.9)),0,0,a))+O(0,0,4,'yel'),
+/* Psalm 150:5: the cymbals, struck in pairs, with the cords that hold them */
+cymbal:()=>j('B')+n(MX(S('M19 -56C28 -56 31 -66 24 -72C19 -76 13 -76 9 -83','red',2.800)+at(P('M0 -22C7 -14 7 -8 12.500 -5V5C7 8 7 14 0 22Z','gold',W(1.400))+S('M2.600 -15C6 -10 6 -7 9 -4','yelL',1.500)+O(14.500,0,3,'red',W(.8)),4,-56))+at(leaf(13,4.400,'greenL'),0,-34),0)+d(at(PLATE(23),0,-62),0)+PLATE(31),
+/* Psalm 150:4: stringed instruments, the lute with its round back, and pipes of bamboo between them */
+strings:()=>j('A')+n(R(-3.600,-62,7.200,34,'earth',W(1.100))+P('M-7 -62L-5 -76H5L7 -62Z','mar',W(1.100))+MX(O(8.500,-65,2.200,'gold',W(.6))+O(7.500,-71,2.200,'gold',W(.6)))+P('M0 0C-15 0 -20 -9 -19 -19C-18 -29 -8 -31 -4 -39H4C8 -31 18 -29 19 -19C20 -9 15 0 0 0Z','crust',W(1.500))+O(0,-19,6.400,'mar',W(.9))+S('M-2.400 -5V-70M0 -5V-72M2.400 -5V-70','cream',.9)+R(-8,-7,16,3,'earth',''),23,.86)+d([[-10.500,34],[-3.500,42],[3.500,42],[10.500,34]].map(([x,l])=>R(x-3,-l,6,l,'greenL',W(1))+S(`M${x-3} ${-l*.36}H${x+3}M${x-3} ${-l*.7}H${x+3}`,'cel',1.400)+O(x,-l+4,1.300,'mar')).join('')+R(-15,-15,30,4.600,'red',W(.9)),38,1.160)+hoop(circ(20),'gold',4.600,'yelL')+O(0,0,16,'white')+even(8,a=>at(P(pet(15,4),a%90?'red':'greenL',W(.8)),0,0,a))+O(0,0,3,'yel')
+};
+Object.keys(D).forEach(k=>T['d-'+k]=D[k]);
+return T};
+if(typeof module!=="undefined"&&module.exports)module.exports=root.WEAVENEW;
+})(typeof self!=="undefined"?self:this);

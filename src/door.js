@@ -8,6 +8,7 @@
      rows     the set as VT.lay gives it: "square" or "wall". One long line ("row") is laid again three to a line.
      ref      "John 3:16"      text   the verse      version  the Bible's name or its credit line, a string or a list of lines
      hope     { label, ref, text, version }: a verse of hope under it, or nothing
+     tone     a function that changes the colours of the finished drawing (src/quiet.js), or nothing
      lang     "zh", "en" or "ms"      px  width of the finished picture (1440)      quality  of the JPEG (.9)
    Works offline: the phone's own fonts, no other file. The words are measured with the same fonts before they are laid. */
 (function (root) {
@@ -177,7 +178,7 @@ function svg(o){
 function picture(o){
  return new Promise((ok,no)=>{const q=svg(o),im=new Image();
   im.onload=()=>{try{const c=document.createElement('canvas');c.width=q.w;c.height=q.h;const g=c.getContext('2d');g.fillStyle='#33272A';g.fillRect(0,0,q.w,q.h);g.drawImage(im,0,0,q.w,q.h);im.onload=im.onerror=null;c.toBlob(b=>{c.width=c.height=1;b?ok({blob:b,w:q.w,h:q.h,type:b.type}):no(new Error('no picture'))},'image/jpeg',o.quality||.9)}catch(e){no(e)}};
-  im.onerror=()=>no(new Error('svg'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(q.svg)});
+  im.onerror=()=>no(new Error('svg'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(o.tone?o.tone(q.svg):q.svg)});
 }
 const API={svg,picture,FONT};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else root.DOOR=API;

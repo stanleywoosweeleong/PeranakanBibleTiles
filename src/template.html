@@ -93,7 +93,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .how p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
 .how img{float:left;width:84px;height:84px;margin:0 12px 4px 0}
 .how i{width:20px;height:20px;border-radius:4px;margin-top:.2em}
-.bg-b{background:var(--gold)}.bg-c{background:var(--maroon)}.bg-e{background:var(--navy)}
+.bg-b{background:var(--gold)}.bg-c{background:var(--maroon)}.bg-e{background:var(--navy)}.quiet .bg-b{background:#A9B1BD}.quiet .bg-c{background:#1F2C55}.quiet .bg-e{background:#3E63B0}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .go{min-height:50px;border-radius:10px;border:2px solid var(--maroon);background:var(--maroon);color:#fff;font-weight:700;padding:8px 10px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;line-height:1.25}
 .go.alt{background:#fff;color:var(--maroon)}
@@ -315,6 +315,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
         <input id="seekIn" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <p id="seekSays" role="status"></p><div id="seekList"></div>
         <button type="button" class="go alt" id="seekMore" data-t="seekMore" hidden></button></div></details>
+      <details id="life"><summary data-t="momT"></summary><div class="stack" id="lifeList"></div></details>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
@@ -332,6 +333,8 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <div class="vals words" id="words" role="group" aria-labelledby="lWords"></div>
       <div class="lab line" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
+      <div class="stack" id="toneBox" hidden><div class="lab line" id="lTone" data-t="tone"></div><p data-t="toneSay"></p>
+        <div class="grid2" id="tones" role="group" aria-labelledby="lTone"><button type="button" class="b" data-tone="0" data-t="toneOff"></button><button type="button" class="b" data-tone="1" data-t="toneOn"></button></div></div>
     </div>
     <div class="card stack"><h3 data-t="reads"></h3><div class="how" id="how"></div>
       <details><summary id="orderSum"></summary><p data-t="orderHint"></p><div class="vals" id="order"></div></details>

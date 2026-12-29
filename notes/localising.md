@@ -86,7 +86,7 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Jude | Wandering stars and wild waves | even on four sides |
 | Revelation | Alpha and Omega | one centre: one Alpha and Omega |
 
-## The values, the Trinity, the way of salvation and the great days
+## The values, the Trinity, the way of salvation, the great days and the moments of life
 
 | Tile | What it is | How it is built |
 |---|---|---|
@@ -135,8 +135,20 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | The Lord’s Supper | One bread, broken, and the cup, on an embroidered Nyonya table cloth | even on four sides |
 | The Ascension | The cloud opening over the Mount of Olives | even on four sides |
 | Pentecost | Twelve cloven tongues of fire, and the rushing wind | even on four sides |
+| The love of Christ | From the cross, ringed with thorns, hearts go out four ways: the breadth, and length, and depth, and height | even on four sides |
+| Eternity | Rings that close only in the next tiles, so there is no first and no last, and small mountains within them. God was before the mountains | even on four sides |
+| Encouragement | The bunga telang climbs because a trellis holds it up. So we hold one another up | even on four sides |
+| Boldness | The word of God open, and flames about it: is not my word like as a fire? | even on four sides |
+| Journey mercies | The pillar of cloud by day and the pillar of fire by night, with the road between them | even on four sides |
+| Grace before food | Loaves and fishes on Nyonya plates: Jesus gave thanks, and then gave them out | even on four sides |
+| Fasting | An empty plate, lamps of prayer, and water to wash the face, so that only the Father sees | even on four sides |
+| Sharing the gospel | Plain earthen jars, and the light going out from them: this treasure in earthen vessels | even on four sides |
+| Born again | A new shoot out of the water, and the wind about it: born of water and of the Spirit | even on four sides |
+| Set free | The snare is broken, and the birds are out of it | even on four sides |
+| Purity | White hearts and clear water in a garland of jasmine | even on four sides |
+| Close to the broken-hearted | White flowers bowed low, each under an arch of light that comes close. Pearls stand round them for tears, as Nyonyas wore pearls in mourning | even on four sides |
 
-## The 92 words
+## The 98 words
 
 | Tile | What it is | How it is built |
 |---|---|---|
@@ -232,6 +244,12 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | Soul | The swallow that found a nest at God’s altars, Psalm 84:3 | even on four sides |
 | Mouth and tongue | The pen of a ready writer, Psalm 45:1 | even on four sides |
 | Family | Young plants and corner stones, Psalm 144:12, here with bamboo | even on four sides |
+| Sabbath | The evening sun over still water, and sheaves left standing, Exodus 34:21 | even on four sides |
+| Dance | Dance scarves with small bells, Psalm 30:11 | even on four sides |
+| Shofar | The ram’s horn, Leviticus 25:9. It is laid only where the Hebrew names the shofar | even on four sides |
+| Timbrel | The hand drum of Miriam, Exodus 15:20, called rebana in Malay | even on four sides |
+| Cymbals | Loud cymbals, Psalm 150:5 | even on four sides |
+| Strings and pipes | A gambus and bamboo pipes, Psalm 150:4 | even on four sides |
 
 ## The 30 promises
 

@@ -15,7 +15,9 @@ var GROUPS = [["trinity"],
   ["holy", "justice", "humble", "service", "sacrifice", "obey", "courage", "wisdom"],
   ["faith", "prayer", "worship", "thanks", "caring", "giving", "unity", "mission"],
   ["sin", "death", "judgment", "atonement", "repentance", "redemption"],     /* the way of salvation, in its order */
-  ["christmas", "palms", "supper", "ascension", "pentecost"]];     /* the great days, in the order of the Gospel */
+  ["christmas", "palms", "supper", "ascension", "pentecost"],     /* the great days, in the order of the Gospel */
+  ["christ", "eternity"],     /* these two lead the verses for each moment */
+  ["encourage", "bold", "journey", "meal", "fasting", "gospel", "born", "setfree", "pure", "near"]];     /* a Christian's day, and hard times */
 var VALUES = [].concat.apply([], GROUPS);
 
 /* The promises of God (src/promises.js). A promise tile takes the place of the value tile in the verses that hold the promise. */

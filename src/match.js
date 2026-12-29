@@ -37,6 +37,50 @@ var ALSO = {
   christmas: "42.2.10 42.2.14 40.1.21 40.2.11 43.1.14 50.2.7 23.9.6", palms: "40.21.5", supper: "46.10.17 44.2.42",
   ascension: "44.1.11 58.10.12 58.1.3", pentecost: "44.1.8 44.2.38"
 };
+/* The love of Christ, eternity, and the tiles for a Christian's day and for hard times. By hand only, never by a word, each verse read in its
+   chapter. In LIFE the tile comes first; in LATE another tile keeps the first place and this one can be chosen beside it. */
+var LIFE = {
+  christ: "49.3.19 45.8.35 48.2.20 47.5.14 49.3.18 49.3.17 66.1.5 43.13.1",
+  eternity: "19.90.2 43.17.3 66.22.13 66.1.8 58.13.8 19.90.4 21.3.11 21.3.14 19.102.12 19.102.27 19.93.2 23.57.15 54.1.17 61.3.8 19.103.17 23.40.28 19.145.13 25.5.19 43.8.58 43.6.68 62.2.17",
+  encourage: "52.5.11 58.12.12 58.3.13 58.10.25 23.35.3 9.23.16 44.14.22 44.15.32 44.11.23 45.1.12 45.15.2 49.4.29 23.50.4 18.4.4 20.12.25 14.32.8",
+  bold: "44.4.31 20.28.1 49.6.19 49.6.20 44.4.29 44.4.13 58.10.19 49.3.12 50.1.20 50.1.14 44.9.27 44.13.46 44.14.3 44.18.26 44.19.8 44.28.31 52.2.2 24.23.29",
+  journey: "2.33.14 2.13.21 19.139.9 19.139.10 1.28.15 1.28.20 1.24.56 1.46.4 2.23.20 4.10.33 5.1.31 5.1.33 5.2.7 15.8.31 19.107.7 19.107.30 23.52.12 45.15.24 64.1.6",
+  meal: "54.4.4 46.10.31 19.145.15 43.6.11 54.4.5 40.14.19 40.15.36 41.6.41 41.8.6 42.9.16 42.24.30 44.27.35 45.14.6 5.8.10 19.104.14 19.104.15 19.104.28 19.136.25",
+  fasting: "40.6.17 40.6.18 29.2.12 44.13.3 40.6.16 44.13.2 44.14.23 15.8.21 15.8.23 16.1.4 27.9.3 14.20.3 17.4.16 19.35.13 29.1.14 32.3.5 40.4.2 40.9.15 40.17.21 42.2.37",
+  gospel: "47.4.7 47.4.5 41.5.19 42.8.39 43.1.45 43.4.29 43.4.39 44.4.20 44.5.42 44.8.35 46.1.17 46.2.2 46.9.23 52.2.4 52.2.8 57.1.6 40.10.32",
+  born: "43.3.3 43.3.5 47.5.17 60.1.23 43.1.13 43.3.6 43.3.7 43.3.8 48.6.15 49.4.24 51.3.10 59.1.18 60.1.3 62.5.1",
+  setfree: "43.8.36 48.5.1 45.6.14 45.6.18 45.6.22 45.8.2 47.3.17 19.124.7 19.116.16 19.118.5 19.119.45 19.142.7 19.146.7 19.18.19",
+  pure: "40.5.8 19.51.10 20.22.11 19.73.1 54.1.5 54.4.12 55.2.22 60.1.22 62.3.3",
+  near: "19.34.18 43.11.35 43.11.33 42.7.13 19.56.8 25.3.32 44.8.2 45.12.15"
+};
+var LATE = {
+  christ: "43.15.13 43.15.9 43.13.34 43.10.11 45.5.8 45.8.37 45.8.39 49.5.2 62.3.16 54.1.14 62.4.9 62.4.10",
+  eternity: "43.10.28 47.4.18 5.33.27 23.9.6 23.26.4 33.5.2 2.3.14 42.1.33 61.1.11 19.41.13 19.48.14",
+  encourage: "58.10.24 52.5.14 45.14.19 45.15.4 45.15.5 47.1.4 53.2.17 20.27.17 21.4.10 9.30.6 48.6.9",
+  bold: "58.4.16 55.1.7 45.1.16 58.13.6 19.138.3 47.3.12 54.3.13 62.4.17",
+  journey: "19.121.8 19.121.3 5.31.8 6.1.9 1.24.27",
+  meal: "40.6.11 44.2.46 29.2.26 46.10.30",
+  fasting: "29.2.13 23.58.6 40.4.4",
+  gospel: "41.16.15 40.28.19 44.1.8 45.1.16 45.10.14 45.10.15 46.9.16 60.3.15 62.1.3 20.11.30 23.52.7 19.96.2 19.107.2 44.20.24",
+  born: "43.1.12 56.3.5 45.6.4 49.2.5 51.2.13 26.36.26",
+  setfree: "43.8.32 23.61.1 42.4.18 46.10.13 48.5.13 45.7.25 19.40.2 19.107.14",
+  pure: "19.24.4 19.119.9 50.4.8 59.4.8 59.3.17 47.7.1 54.5.22 46.6.19 46.6.20 20.4.23 45.13.14 52.4.3 52.4.7",
+  near: "19.147.3 40.5.4 43.16.20 43.16.22 23.53.4 19.31.9 19.73.26 52.4.13 47.1.3"
+};
+/* A verse for this moment: the groups of the card, each thing with its tile and its verses. A verse opens with that tile where the tile
+   fits it, and with its own tile otherwise. The verses for a family in mourning open in the colours of mourning (src/quiet.js) */
+var MOMENTS = [
+  ["lead", { christ: ["v-christ", "49.3.19 45.8.35 48.2.20"], eternity: ["v-eternity", "19.90.2 43.17.3 58.13.8"] }],
+  ["day", { pray: ["v-prayer", "50.4.6 40.7.7 52.5.17"], encourage: ["v-encourage", "52.5.11 58.12.12 58.10.24"], bold: ["v-bold", "44.4.31 20.28.1 49.6.19"], meal: ["v-meal", "54.4.4 46.10.31 19.145.15"],
+    supper: ["v-supper", "42.22.19 40.26.26 46.11.26"], fasting: ["v-fasting", "40.6.17 40.6.18 29.2.12 44.13.3"], keep: ["q-keep", "19.121.7 19.121.8 19.91.4"], journey: ["v-journey", "2.33.14 2.13.21 19.139.9 19.139.10"],
+    gospel: ["v-gospel", "47.4.7 47.4.5 41.5.19 41.16.15"], born: ["v-born", "43.3.3 43.3.5 47.5.17 60.1.23"], pure: ["v-pure", "40.5.8 19.51.10 50.4.8"] }],
+  ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
+    fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
+  ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
+    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }],
+  ["praise", { praise: ["v-worship", "19.150.1 19.150.6 19.95.6 43.4.24"], sabbath: ["d-sabbath", "2.20.8 41.2.27 58.4.9"], sing: ["d-harp", "19.33.2 51.3.16"], dance: ["d-dance", "19.149.3 19.30.11 10.6.14"],
+    shofar: ["d-shofar", "19.150.3 3.25.9 19.98.6"], trumpet: ["d-trumpet", "46.15.52"], timbrel: ["d-timbrel", "19.150.4 19.81.2 2.15.20"], cymbal: ["d-cymbal", "19.150.5 13.16.5 15.3.10"], strings: ["d-strings", "19.150.4 19.33.2 23.38.20"] }]
+];
 /* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before */
 var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
   friday: ["v-sacrifice", "43.19.18 43.19.30 23.53.6"], easter: ["d-tomb", "40.28.6 42.24.6 46.15.20"], ascension: ["v-ascension", "44.1.9 42.24.51 41.16.19"], pentecost: ["v-pentecost", "44.2.3 44.2.4 29.2.28"], again: ["q-again", "44.1.11 43.14.3 66.22.20"] };
@@ -108,7 +152,7 @@ function way(s) {
   return out;
 }
 var HAND = {};     /* verse -> values, best first */
-[READY, DAYS, MORE, ALSO].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
+[READY, DAYS, LIFE, MORE, ALSO, LATE].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
 
 /* words that look like a value but are not one here */
 var SKIP = [
@@ -189,13 +233,16 @@ function read(s) {
    so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
 function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
+var SIGN = { christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */
 var SPIRIT = /\bHoly Ghost\b|\bSpirit\b|\bholy spirit\b|\bspirit of (?:God|the LORD|the Lord)\b/, NOTSPIRIT = /God is a Spirit|departed from|blasphem|to lie to|to tempt the Spirit|resist the|done despite|vexed his|bear record in heaven|having not the Spirit|offered them money|[Ww]hich way went/;
 function spirit(s) { return SPIRIT.test(s) && !NOTSPIRIT.test(s); }
+var QUIET = {};     /* the verses for a family in mourning */
+MOMENTS = MOMENTS.map(function (g) { var o = {}; Object.keys(g[1]).forEach(function (k) { o[k] = { tile: g[1][k][0], at: refs({ x: g[1][k][1] }).x }; if (g[0] === "mourn") o[k].at.forEach(function (q) { QUIET[q.join("-")] = 1; }); }); return [g[0], o]; });
+Object.keys(LIFE).forEach(function (k) { READY[k] = LIFE[k].split(" ").slice(0, 4).join(" "); });
 Object.keys(GREAT).forEach(function (k) { GREAT[k] = { tile: GREAT[k][0], at: refs({ x: GREAT[k][1] }).x }; });
-return { HOPE: HOPE, GREAT: GREAT, spirit: spirit, READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read, may: may };
+return { HOPE: HOPE, GREAT: GREAT, MOMENTS: MOMENTS, QUIET: QUIET, spirit: spirit, READY: refs(READY), SIGN: refs(SIGN), HAND: HAND, read: read, may: may };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = MATCH;

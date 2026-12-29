@@ -98,5 +98,11 @@ Made by `tools/make_notes.js` from `src/wordlist.js`. The app lays at most three
 | Soul | 灵魂 | Jiwa | The swallow that found a nest at God’s altars, Psalm 84:3 |
 | Mouth and tongue | 口和舌 | Mulut dan lidah | The pen of a ready writer, Psalm 45:1 |
 | Family | 家庭 | Keluarga | Young plants and corner stones, Psalm 144:12, here with bamboo |
+| Sabbath | 安息日 | Sabat | The evening sun over still water, and sheaves left standing, Exodus 34:21 |
+| Dance | 跳舞 | Tarian | Dance scarves with small bells, Psalm 30:11 |
+| Shofar | 羊角号 | Shofar | The ram’s horn, Leviticus 25:9. It is laid only where the Hebrew names the shofar |
+| Timbrel | 手鼓 | Rebana | The hand drum of Miriam, Exodus 15:20, called rebana in Malay |
+| Cymbals | 钹 | Simbal | Loud cymbals, Psalm 150:5 |
+| Strings and pipes | 丝弦和箫 | Alat bertali dan seruling | A gambus and bamboo pipes, Psalm 150:4 |
 
 "Hand" has no tile: in the King James text it is mostly part of a saying ("at hand", "into the hand of"), and a hand sign is used by other faiths. "Day" shares the tile Sun and morning.

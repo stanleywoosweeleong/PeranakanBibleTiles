@@ -7,7 +7,7 @@ var store = { get: function (k) { try { return localStorage.getItem("versetiles.
 
 /* ---------- state ---------- */
 var LAYS = ["square", "row", "wall"];
-var S = { b: 43, c: 3, v: 16, value: null, layout: "square", words: null };    /* value or words null = the app chooses */
+var S = { b: 43, c: 3, v: 16, value: null, layout: "square", words: null, quiet: false };    /* value or words null = the app chooses; quiet: in the colours of mourning */
 var lang = store.get("lang"), size = [0, 1, 2].indexOf(+store.get("size")) < 0 ? 0 : +store.get("size"), page = "make", t = T.en, names = BOOKS.en;
 var READ = { b: "", c: "", e: "" }, part = "b", PAST = [], warn = "";
 
@@ -108,16 +108,23 @@ var PICS = {};
 /* only the characters that a picture address may not hold are changed: a third shorter than changing them all */
 function coded(svg) { return "data:image/svg+xml;charset=utf-8," + svg.replace(/[%#<>"'&{}|\\^`]|[^\x20-\x7e]/g, encodeURIComponent).replace(/'/g, "%27"); }
 function dataURI(svg, w, h) { return coded(svg.replace("<svg ", '<svg width="' + w + '" height="' + (h || w) + '" ')); }
-function src(id) { return PICS[id] || (PICS[id] = dataURI(id[0] === "f" ? VT.flowerSVG(+id[1]) : VT.tileSVG(id), 240)); }
+function src(id) { var k = (toned ? "~" : "") + id; return PICS[k] || (PICS[k] = dataURI(tone(id[0] === "f" ? VT.flowerSVG(+id[1]) : VT.tileSVG(id)), 240)); }
+/* the colours of mourning (src/quiet.js): what is drawn inside inTone comes out in blue, white and silver, in the app as in every file */
+var toned = false;
+function tone(svg) { return toned ? QUIET(svg) : svg; }
+function inTone(on, draw) { var was = toned; toned = !!on; try { return draw(); } finally { toned = was; } }
+/* a line that names the colours of the tiles, or a clothing tile's own words, in the colours that are shown */
+function said2(k) { return S.quiet ? t[k + "2"] : t[k]; }
+function wearSays(k) { return S.quiet ? t.wd2[k] : t.wd[k]; }
 function pic(id) { return '<img class="bt" alt="" decoding="async" data-id="' + id + '" src="' + src(id) + '">'; }
 /* several tiles as one picture */
-function setPic(r, o, alt) { var q = sized(VT.setSVG(r, o), r[0].length * 208); return '<img alt="' + esc(alt || "") + '" data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="' + coded(q.svg) + '">'; }
+function setPic(r, o, alt) { var q = sized(tone(VT.setSVG(r, o)), r[0].length * 208); return '<img alt="' + esc(alt || "") + '" data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="' + coded(q.svg) + '">'; }
 /* what a tile is called, for those who hear the screen */
 function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps" ? t.psName : /^[bce]\d$/.test(id) ? { b: t.book, c: t.chapter, e: t.verse }[id[0]] + " " + n : id[0] === "k" ? names[n - 1] : id[0] === "d" ? t.d[k] : id[0] === "w" ? t.w[k] : nm(k); }
 function bookPic(n) { return pic(VT.bookId(n)); }
 function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
 /* where a long name may break under its picture */
-function soft(s) { return s.replace(/Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)/, "$&\u00ad"); }
+function soft(s) { return s.replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)/, "$&\u00ad"); }
 function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; for (var n = from; n <= to; n++) if (!only || only(n)) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
@@ -134,8 +141,11 @@ function fitRefs() {
   s.style.fontSize = Math.floor(k * 98) + "%";
 }
 $("#mini").onclick = up;
-function drawMake() {
+function drawMake() { inTone(S.quiet, drawSet); }
+function drawSet() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
+  $("#p-make").classList.toggle("quiet", S.quiet); $("#says").textContent = said2("says"); $("#toneBox").hidden = !mourns();
+  $$("#tones button").forEach(function (x) { x.setAttribute("aria-pressed", (x.dataset.tone === "1") === S.quiet); });
   $("#valB").innerHTML = "<span>" + esc(names[S.b - 1]) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   $("#hope").innerHTML = hopeBox(v); $("#hope").hidden = !MATCH.HOPE[v];
@@ -155,7 +165,7 @@ function drawMake() {
   var bl = blessFor(); $("#bless").hidden = !bl;
   $("#bless").innerHTML = bl ? '<div class="from">' + pic("v-word") + '<div><h3 id="blessT">' + esc(bl.label) + "</h3><p>" + esc(t.blessTile) + '</p></div></div><blockquote class="vtext" lang="' + bl.lang + '">' + esc(bl.text) + '</blockquote><p class="at">' + esc(bl.ref) + "</p>" + (bl.version ? "<p>" + esc(bl.version) + "</p>" : "") : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
-  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(t.rBook, { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(t.rCh, { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
+  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(said2("rBook"), { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(said2("rCh"), { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
   var worn = Object.keys(count).filter(function (id) { return id[0] === "w"; });
   if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
@@ -166,13 +176,13 @@ function drawMake() {
   if (!$("#tileDlg").hidden) drawTile();     /* the words of the verse came while the window was open */
   store.set("last", hash());
 }
-/* the words under the picture in WhatsApp: the reference, the verse, its Bible, a verse of hope where one belongs, and the link that opens the same tiles */
+/* the words under the picture in WhatsApp: for a family in mourning first a line of sympathy, which the sender can change there; the reference, the verse, its Bible, a verse of hope where one belongs, and the link that opens the same tiles */
 function credit(x) { return x.avb ? t.srcAvb : t.srcShort; }
 /* in brackets, with none inside */
 function within(s) { return "(" + s.replace(" (", ", ").replace(")", "") + ")"; }
 function caption() {
   var x = verseText(S.b, S.c, S.v), h = hopeFor() || blessFor();
-  return held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n" + within(credit(x)) : "") +
+  return (S.quiet ? t.sorry + "\n\n" : "") + held(S.b, S.c, S.v, x) + (x.state === "ok" ? "\n" + x.text + "\n" + within(credit(x)) : "") +
     (h ? "\n\n" + h.label + (lang === "zh" ? "：" : ": ") + h.ref + (h.text ? "\n" + h.text + (h.version ? "\n" + within(h.version) : "") : "") : "") + "\n\n" + APP_URL + "#" + hash(current().value);
 }
 /* Sin, Death and Judgment never go out alone. version: only where it is another Bible than the verse above it */
@@ -188,15 +198,16 @@ function besideIt(label, r) {
   return { label: label, lang: vLang(y), ref: held(r[0], r[1], r[2], y), text: y.state === "ok" ? y.text : "", version: y.state === "ok" && (x.state !== "ok" || credit(x) !== credit(y)) ? credit(y) : "" };
 }
 /* a link that is sent names its value, so it shows the same tiles even if the app later suggests another */
-function hash(v) { return "v-" + [S.b, S.c, S.v, v || S.value || "auto", S.layout].join("-") + (S.words ? "-" + (S.words.join(".") || "none") : ""); }
+function mourns() { return MATCH.QUIET[[S.b, S.c, S.v].join("-")] === 1; }     /* only these verses can stand in the colours of mourning */
+function hash(v) { return (S.quiet ? "m-" : "v-") + [S.b, S.c, S.v, v || S.value || "auto", S.layout].join("-") + (S.words ? "-" + (S.words.join(".") || "none") : ""); }
 function promiseHere(k, b, c, v) { return VT.PROMISES.indexOf(k) >= 0 && PROMISEART.AT[k].some(function (r) { return r.join() === [b, c, v].join(); }); }
 function fromHash(h) {
-  var m = /^#?v-(\d+)-(\d+)-(\d+)-([a-z]+)-([a-z]+)(?:-([a-z.]+))?$/.exec(h || ""); if (!m || !valid(+m[1], +m[2], +m[3])) return false;
-  S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 && m[4] !== "spirit" && !promiseHere(m[4], +m[1], +m[2], +m[3]) ? null : m[4], words: m[6] ? m[6].split(".").filter(function (k, i, a) { return VT.WORDS.indexOf(k) >= 0 && a.indexOf(k) === i; }).slice(0, 6) : null, layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5] }; return true;
+  var m = /^#?([vm])-(\d+)-(\d+)-(\d+)-([a-z]+)-([a-z]+)(?:-([a-z.]+))?$/.exec(h || ""), dress = m && m.splice(1, 1)[0]; if (!m || !valid(+m[1], +m[2], +m[3])) return false;
+  S = { b: +m[1], c: +m[2], v: +m[3], value: VT.VALUES.indexOf(m[4]) < 0 && m[4] !== "spirit" && !promiseHere(m[4], +m[1], +m[2], +m[3]) ? null : m[4], words: m[6] ? m[6].split(".").filter(function (k, i, a) { return VT.WORDS.indexOf(k) >= 0 && a.indexOf(k) === i; }).slice(0, 6) : null, layout: LAYS.indexOf(m[5]) < 0 ? "square" : m[5], quiet: false }; S.quiet = dress === "m" && mourns(); return true;
 }
 /* The tiles of this verse that other verses have too, straight under the verse: one tap opens the list. Four rows, the rest folded in.
    The Word only where the verse itself speaks of it, not where it stands because nothing else fits. NMANY: tools/count_values.js */
-var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
+var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"christ":20,"eternity":32,"encourage":27,"bold":26,"journey":24,"meal":22,"fasting":23,"gospel":31,"born":20,"setfree":22,"pure":22,"near":17,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
 function leads(v) {
   var own = autoValue(S.b, S.c, S.v), a = v === "word" && (!own.fits || own.list.indexOf("word") < 0) ? [] : [VT.heart(v)];
   return TEXT.kjv ? a.concat(wordsNow().map(function (k) { return "d-" + k; })) : [];
@@ -213,7 +224,8 @@ function drawMore(v) {
 function valButton(k) { return '<button type="button" data-v="' + k + '">' + pic(VT.heart(k)) + esc(soft(nm(k))) + "</button>"; }
 /* the words of this verse as buttons: pressed ones are in the set */
 function wordButton(k, on) { return '<button type="button" data-w="' + k + '" aria-pressed="' + on + '">' + pic("d-" + k) + esc(t.d[k]) + "</button>"; }
-function drawWords(note) {
+function drawWords(note) { inTone(S.quiet, function () { drawWordList(note); }); }
+function drawWordList(note) {
   var on = wordsNow(), s = sense(S.b, S.c, S.v), all = wordsHere();
   on.forEach(function (k) { if (all.indexOf(k) < 0) all.push(k); });
   $("#words").innerHTML = all.map(function (k) { return wordButton(k, on.indexOf(k) >= 0); }).join("");
@@ -244,7 +256,7 @@ function step(d) {
 function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = learnt(); }
 /* the line under the picture goes once both its ways have been used: a tap on a tile, and a swipe */
 function learnt() { return store.get("swiped") === "1" && store.get("tapped") === "1"; }
-function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; waiting = false; retry(); openPick(null); drawMake(); }
+function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; S.quiet = false; waiting = false; retry(); openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */
 var open = null, tab = null;
@@ -267,7 +279,7 @@ $("#picker").onclick = function (e) {
   var x = e.target.closest("button"); if (!x) return; var d = x.dataset;
   if (d.shut) { openPick(null); $(".refs").scrollIntoView({ block: "start" }); return; }
   if (d.tab) { tab = +d.tab; openPick("b"); return; }
-  S.value = null; S.words = null;
+  S.value = null; S.words = null; S.quiet = false;
   if (d.b) { S.b = +d.b; S.c = 1; S.v = 1; openPick(COUNTS[S.b - 1].length > 1 ? "c" : "v"); }
   else if (d.c) { S.c = +d.c; S.v = 1; openPick("v"); }
   else if (d.v) { S.v = +d.v; openPick(null); up(); }
@@ -283,7 +295,7 @@ function buildStatic() {
   $("#langBtn").textContent = t.code;
   $$("[data-lang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.lang === lang); });
   $("#lays").innerHTML = LAYS.map(function (k) { return '<button type="button" class="b" data-l="' + k + '">' + esc(t[k]) + "</button>"; }).join("");
-  fam = prom = day = null; $("#readyList").innerHTML = $("#greatList").innerHTML = $("#promList").innerHTML = "";
+  fam = prom = day = mom = null; $("#readyList").innerHTML = $("#lifeList").innerHTML = $("#greatList").innerHTML = $("#promList").innerHTML = "";
   $("#creedPic").src = src("d-cross"); $("#logo").innerHTML = pic("v-love"); $("#titleBtn").setAttribute("aria-label", t.app + (lang === "zh" ? "：" : ": ") + t.logoT); drawTitle(); $("#ks1").innerHTML = setPic([["b1", "c1", "e1"]], { pad: 0 }); $("#ks2").innerHTML = pic("c5"); $("#plain").innerHTML = pic("ps");
   $("#ks3").innerHTML = setPic([["b4", "k43", "b3"]], { pad: 0 }); $("#k43").textContent = "43 = " + names[42];
   $("#flow").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return "<div>" + pic("f" + d) + d + morse(d) + "</div>"; }).join("");
@@ -359,6 +371,23 @@ $("#seekIn").addEventListener("keydown", function (e) { if (e.key === "Enter" &&
 $("#seekMore").onclick = function () { var a = SEEN.n; SEEN.n += 20; $("#seekList").insertAdjacentHTML("beforeend", SEEN.list.slice(a, SEEN.n).map(seekRow).join("")); this.hidden = SEEN.list.length <= SEEN.n; };
 /* the words and the verses found stay in the closed row, for the next look */
 $("#seekList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; } var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up(); };
+/* a verse for this moment (MATCH.MOMENTS): a Christian's day, hard times, a family in mourning, praise. mom is the thing being looked at,
+   as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
+var mom = null;
+function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
+function momShow() {
+  var g = mom && momOf(mom), pics = function (group, id) { return inTone(group === "mourn", function () { return pic(id); }); };
+  $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") + '<div class="grid2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
+    "<p>" + esc(t.momPick) + "</p>" + MATCH.MOMENTS.map(function (q) { return '<div class="lab">' + esc(t.mg[q[0]]) + "</div>" + (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") + '<div class="vals">' + Object.keys(q[1]).map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>"; }).join("");
+}
+$("#lifeList").onclick = function (e) {
+  var x = e.target.closest("button"); if (!x) return;
+  if (x.dataset.mom !== undefined) { var from = mom; mom = x.dataset.mom || null; momShow(); (from && !mom && $('#lifeList [data-mom="' + from + '"]') || $("#life")).scrollIntoView({ block: mom ? "start" : "center" }); return; }
+  var r = x.dataset.go.split("-").map(Number), g = momOf(mom), k = g.tile.slice(2); $("#life").open = false; mom = null; $("#lifeList").innerHTML = "";
+  go(r[0], r[1], r[2]); S.quiet = g.group === "mourn";
+  if (g.tile[0] === "d") laid(g.tile); else if (!TEXT.kjv || fitsValue(k, autoValue(r[0], r[1], r[2]))) S.value = k;
+  drawMake(); up();
+};
 /* the great days in the order of the Gospel; day is the one being looked at. A verse opens with the tile of its day in the set */
 var day = null;
 function greatShow() {
@@ -431,9 +460,9 @@ function bookVerses(id, b) {
 var findNow = "";
 function drawFind() {
   if (page !== "find") return;
-  var id = FIND.id, k = id.slice(2), day = VT.GROUPS[6].indexOf(k) >= 0 || k === "trinity";
+  var id = FIND.id, k = id.slice(2), byHand = VT.GROUPS.slice(6).some(function (g) { return g.indexOf(k) >= 0; }) || k === "trinity";
   var mean = id[0] === "d" ? t.ds[k] || "" : id[0] === "q" ? fill(t.promWho, { w: t.qw[k] }) : t.vd[k];
-  var why = id[0] === "d" ? t.findD : day ? t.findH : id[0] === "q" && k !== "spirit" ? t.findQ : t.findV, sum = "", h = "";
+  var why = id[0] === "d" ? (UNFIT.ONLY[k] ? t.findO : t.findD) : byHand ? t.findH : id[0] === "q" && k !== "spirit" ? t.findQ : t.findV, sum = "", h = "";
   if (!TEXT.kjv) h = '<div class="card stack"><p role="status">' + esc(failed.kjv ? t.findNo : t.loading) + "</p>" + (failed.kjv ? '<button type="button" class="go" data-again="1">' + esc(t.again) + "</button>" : "") + "</div>";
   else {
     var all = versesOf(id), n = 0, books = 0; all.forEach(function (a) { n += a.length; if (a.length) books++; });
@@ -463,7 +492,7 @@ $("#find").addEventListener("click", function (e) {
    laid already, the tile takes the place of the most common one */
 function laid(id) {
   var k = id.slice(2), w = wordsNow(); if (id[0] !== "d") { layTile(id); return; }
-  if (w.indexOf(k) >= 0 || !may(S.b, S.c, S.v)) return;
+  if (w.indexOf(k) >= 0 || !may(S.b, S.c, S.v) || TEXT.kjv && wordsHere().indexOf(k) < 0) return;
   if (w.length === 6) toggleWord(w.slice().sort(function (a, b) { return WORDLIST.MANY[b] - WORDLIST.MANY[a]; })[0]);
   toggleWord(k);
 }
@@ -482,6 +511,7 @@ document.addEventListener("click", function (e) { var x = e.target.closest("[dat
 $("#findTile").onclick = function (e) { var x = e.target.closest("#findPrint"); if (x) oneTile(FIND.id, x); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
+  if ($("#life").open && !$("#lifeList").firstChild) momShow();
   if ($("#great").open && !$("#greatList").firstChild) greatShow();
   if (page === "key" && !$("#qlist").firstChild) {
     $("#qlist").innerHTML = PROMISEART.GROUPS.map(function (g, i) { return "<h4>" + esc(t.qg[i]) + "</h4>" + g.map(function (k) { var r = PROMISEART.AT[k][0]; return "<div>" + rowTo("q-" + k, "<b>" + esc(t.q[k]) + "</b>" + esc(t.qw[k]) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(r[0], r[1], r[2]) })) + "</span>") + "</div>"; }).join(""); }).join("");
@@ -495,7 +525,7 @@ function lists() {
     return "<div><h4>" + esc(t.kinds[x[0]][0]) + "</h4><p>" + esc(t.kinds[x[0]][1]) + '</p><div class="kinds">' + x[1].map(pic).join("") + "</div></div>"; }).join("");
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
-["#bookPick", "#kindPick", "#ready", "#proms", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
+["#bookPick", "#kindPick", "#ready", "#proms", "#life", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
 $("#seek").addEventListener("toggle", function () { retry(); if (!SEEN) seekShow(); });
 function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawFind(); SEEN = null; seekShow(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
 function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawFind(); seekShow(); if (G) drawPlay(); }
@@ -536,23 +566,24 @@ function number(id, digits, line) { var n = +id[1]; return "<p><b>" + esc(fill(t
 function tileSays(id) {
   var k = id.slice(2), join = lang === "zh" ? "、" : ", ", cur, x, d;
   if (/^[bce]\d$/.test(id)) { d = id[0] === "b" ? (S.b < 10 ? "0" : "") + S.b : String(id[0] === "c" ? S.c : S.v);
-    return number(id, d, id[0] === "b" ? fill(t.rBook, { d: d.split("").join(join), n: S.b, name: names[S.b - 1] }) : fill(d.length < 2 ? t[id[0] === "c" ? "rCh" : "rVs"] : t[id[0] === "c" ? "oneC" : "oneE"], { d: d.split("").join(join), n: +d })); }
+    return number(id, d, id[0] === "b" ? fill(said2("rBook"), { d: d.split("").join(join), n: S.b, name: names[S.b - 1] }) : fill(id[0] === "c" ? said2(d.length < 2 ? "rCh" : "oneC") : t[d.length < 2 ? "rVs" : "oneE"], { d: d.split("").join(join), n: +d })); }
   if (id[0] === "k") return "<p>" + esc(fill(t.oneBook, { m: meaning(+id.slice(1)) })) + "</p>";
   if (id === "ps") return "<p>" + esc(t.plains) + "</p>";
-  if (id[0] === "w") return "<p>" + esc(t.wd[k]) + "</p><p>" + esc(t.wearNote) + "</p>";
+  if (id[0] === "w") return "<p>" + esc(wearSays(k)) + "</p><p>" + esc(t.wearNote) + "</p>";
   if (id[0] === "d") { x = verseText(S.b, S.c, S.v); return (t.ds[k] ? "<p>" + esc(t.ds[k]) + "</p>" : "") + '<p>' + esc(t.oneWord) + '</p><blockquote class="vtext" lang="' + vLang(x) + '">' + (x.state === "ok" ? marked(id, x, S.b, S.c, S.v) : esc(x.state === "failed" ? t.textFail : t.loading)) + '</blockquote><p class="at">' + esc(held(S.b, S.c, S.v, x)) + "</p>"; }
   cur = current(); return "<p><b>" + esc(cur.why) + "</b></p><p>" + esc(id === "q-spirit" ? t.spiritD : t.vd[k] || fill(t.promWho, { w: t.qw[k] })) + "</p>" + hopeBox(k);
 }
-function drawTile() { if (!one) return; $("#oneName").textContent = tileName(one); $("#oneBig").innerHTML = pic(one); $("#oneSays").innerHTML = tileSays(one); $("#oneFind").hidden = !canFind(one); $("#oneFind").dataset.find = one; }
+function drawTile() { if (!one) return; $("#oneName").textContent = tileName(one); $("#oneBig").innerHTML = inTone(S.quiet, function () { return pic(one); }); $("#oneSays").innerHTML = tileSays(one); $("#oneFind").hidden = !canFind(one); $("#oneFind").dataset.find = one; }
 function knowTile(id, from) { one = id; retry(); drawTile(); openD($("#tileDlg"), from); $("#tileDlg .sheet-card").scrollTop = 0; }
 $("#setpic").addEventListener("click", function (e) {
   var i = e.target.closest("img"); if (!i || Date.now() - swiped < 400) return;     /* the finger that swiped is not a tap */
   store.set("tapped", "1"); $("#swipeNote").hidden = learnt(); knowTile(tileAt(i, e.clientX, e.clientY), null);
 });
-$("#onePrint").onclick = function () { var from = back; closeAll(); oneTile(one, from); };
+$("#onePrint").onclick = function () { var from = back; closeAll(); oneTile(one, from, S.quiet); };
 $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
 $("#words").onclick = function (e) { var x = e.target.closest("[data-w]"); if (x) toggleWord(x.dataset.w); };
 $("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
+$("#tones").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.quiet = x.dataset.tone === "1" && mourns(); drawMake(); } };
 $("#readyList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.fam !== undefined) { fam = x.dataset.fam || null; readyShow(); $("#ready").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"); $("#ready").open = false; fam = null; $("#readyList").innerHTML = ""; go(+r[0], +r[1], +r[2]); up(); } };
 
 /* ---------- reading tiles back ---------- */
@@ -754,7 +785,7 @@ $$("[data-page]").forEach(function (x) { x.onclick = function () { if (x.dataset
    back to that step. From one of the other screens it takes that screen's step; only from Make does it add one. So Make, the
    Creed, Make is one step again, not three, and going round the four buttons never makes a chain to walk back through. */
 var STEPS = [], at = 0, hist = true, turned = 0;
-function verseNow() { return { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice() }; }
+function verseNow() { return { b: S.b, c: S.c, v: S.v, value: S.value, layout: S.layout, words: S.words && S.words.slice(), quiet: S.quiet }; }
 function note() { STEPS[at] = { p: page, y: window.scrollY || 0, s: page === "make" ? verseNow() : null, line: $("#creedBack").hidden ? null : fromCreed, f: page === "find" ? { id: FIND.id, open: FIND.open && FIND.open.slice() } : null }; }
 /* The screen changes at once; the phone's history follows, one move after the other, since it goes back only after a moment.
    So a quick second tap can never be undone by a move that was still on its way. */
@@ -788,7 +819,7 @@ function turn(p) {
 }
 function land(n, p) {
   at = n; var o = STEPS[n]; if (!o) { show(p); return; }
-  if (o.s) { S = o.s; openPick(null); drawMake(); wayBack(o.line === undefined ? null : o.line); }
+  if (o.s) { S = o.s; S.quiet = S.quiet === true; openPick(null); drawMake(); wayBack(o.line === undefined ? null : o.line); }
   if (o.f) { FIND = o.f; findNow = ""; }
   show(o.p); fitMini(); fitRefs();
   var to = function () { if (at === n && page === o.p && Math.abs(window.scrollY - o.y) > 2) try { scrollTo(0, o.y); } catch (e) { } };
@@ -904,7 +935,7 @@ $("#saveShare").onclick = function () { if (job && job.file) navigator.share({ f
 function fileName() { return "verse-tiles-" + BOOKS.en[S.b - 1].toLowerCase().replace(/ /g, "-") + "-" + S.c + "-" + S.v; }
 /* saved and printed tiles get the full glaze, with softer edges; the screen gets a lighter one */
 function finest(draw) { GLAZE.fine(true); try { return draw(); } finally { GLAZE.fine(false); } }
-function finestSet() { return finest(function () { return VT.setSVG(rows()); }); }
+function finestSet() { return inTone(S.quiet, function () { return finest(function () { return tone(VT.setSVG(rows())); }); }); }
 /* ---------- Send on WhatsApp: the verse framed like a Peranakan door, with the verse as its caption ----------
    A phone lets a page hand over a picture only straight from the tap, so the picture is drawn beforehand, once the verse rests.
    1600 on the long side is what WhatsApp itself keeps. Some iPhones have dropped the words or the picture when both come
@@ -920,12 +951,12 @@ function picKey() { return lang + " " + verseText(S.b, S.c, S.v).state + " " + h
 function doorPicture() {
   return new Promise(function (ok, no) {
     var x = verseText(S.b, S.c, S.v); if (x.state !== "ok") { no(new Error("no text yet")); return; }
-    finest(function () { return DOOR.picture({ rows: rows(), ref: held(S.b, S.c, S.v, x), text: x.text, version: credit(x), hope: hopeFor(), lang: lang }); }).then(function (r) { ok(r.blob); }, no);
+    finest(function () { return DOOR.picture({ rows: rows(), ref: held(S.b, S.c, S.v, x), text: x.text, version: credit(x), hope: hopeFor(), lang: lang, tone: S.quiet && QUIET }); }).then(function (r) { ok(r.blob); }, no);
   });
 }
 /* the tiles alone: 1600 on the long side, which is what WhatsApp itself keeps */
 function flatNow() {
-  var r = rows(); return function () { var svg = finest(function () { return VT.setSVG(r); }), m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), k = 1600 / Math.max(+m[3], +m[4]), q = sized(svg, Math.round(m[3] * k));
+  var r = rows(), quiet = S.quiet; return function () { var svg = finest(function () { return VT.setSVG(r); }); if (quiet) svg = QUIET(svg); var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), k = 1600 / Math.max(+m[3], +m[4]), q = sized(svg, Math.round(m[3] * k));
   return toPicture(q.svg, q.w, q.h, Math.max(q.h, Math.round(q.w / 2)), "image/jpeg"); };
 }
 function sendPicture() {
@@ -974,16 +1005,16 @@ function drawing(svg) { var s = svg.replace(/viewBox="(\S+) (\S+) (\S+) (\S+)"/,
 /* a page to print, the file for a tile maker, and the line drawing. All show the tiles themselves, as large as the window allows (keep: not
    the page with its white margins); the line under the picture says the paper and the size */
 /* the file for a tile maker (PDF.maker in src/pdf.js): every design of the set once, in the order of the wall, and how many of each */
-function forMaker(svg, ids, across, down, title) {
+function forMaker(svg, ids, across, down, title, quiet) {
   var many = {}, list = [], mm = mmNow(), cut = PDF.MAKER.cut, all = mm + 2 * cut; ids.forEach(function (id) { if (!many[id]) list.push(id); many[id] = (many[id] || 0) + 1; });
   return PDF.maker({ wall: svg, across: across, down: down, mm: mm, title: title, page: function (n) { return fill(t.mkPage, { n: n }); },
-    tiles: list.map(function (id) { return { name: tileName(id), many: many[id], svg: function () { return finest(function () { return VT.tileSVG(id); }); } }; }),
+    tiles: list.map(function (id) { return { name: tileName(id), many: many[id], svg: function () { var one = finest(function () { return VT.tileSVG(id); }); return quiet ? QUIET(one) : one; } }; }),
     lines: [t.mkFor, fill(t.mkSum, { n: ids.length, d: list.length }), fill(t.mkTile, { mm: mm }), fill(t.mkCut, { all: all, cut: cut })].concat(ids.length > 1 ? fill(t.mkWall, { w: much(across * mm), h: much(down * mm) }) : [], t.mkTest) });
 }
-function prints(svg, across, down, name, title, alt, ids) {
+function prints(svg, across, down, name, title, alt, ids, quiet) {
   return [{ pick: "pickPdf", alt: alt, name: name, ext: ".pdf", look: svg, keep: true, print: true, say: function (apple, r) { return r ? fill(t.pdfHint, { mm: r.mm }) + (apple ? (lang === "zh" ? "" : " ") + t.pdfIos : "") : t.pdfWait; },
       make: function () { return PDF.sheet({ svg: svg, across: across, down: down, name: title, note: function (mm) { return [title, fill(t.pdfNote, { mm: mm })]; } }); } },
-    { pick: "pickMaker", alt: alt, name: name + "-tile-maker", ext: ".pdf", look: svg, keep: true, sizes: true, say: function (apple, r) { return fill(t.mkHint, { mm: mmNow(), cut: PDF.MAKER.cut }) + (apple && r ? (lang === "zh" ? "" : " ") + t.mkIos : ""); }, make: function () { return forMaker(svg, ids, across, down, title); } },
+    { pick: "pickMaker", alt: alt, name: name + "-tile-maker", ext: ".pdf", look: svg, keep: true, sizes: true, say: function (apple, r) { return fill(t.mkHint, { mm: mmNow(), cut: PDF.MAKER.cut }) + (apple && r ? (lang === "zh" ? "" : " ") + t.mkIos : ""); }, make: function () { return forMaker(svg, ids, across, down, title, quiet); } },
     { pick: "pickSvg", alt: alt, name: name, ext: ".svg", look: svg, say: function (apple) { return fill(t[apple ? "svgIos" : "printHint"], { mm: MM }); }, make: drawing(svg) }];
 }
 $("#savePic").onclick = function () {
@@ -991,10 +1022,10 @@ $("#savePic").onclick = function () {
   save([{ pick: "pickDoor", alt: fill(t.inTiles, { r: held(S.b, S.c, S.v, verseText(S.b, S.c, S.v)) }), wait: late, name: name, ext: ".jpg", say: said("saveHint", "picIos"), make: function () { return (late() ? Promise.all(need().map(load)) : Promise.resolve()).then(sendPicture).then(function (x) { return { blob: x.file, warn: x.bare }; }); } },
     { pick: "pickTiles", alt: alt, name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, store.get("pic") === "1" ? 1 : 0);
 };
-$("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) }), [].concat.apply([], r)), this); };
+$("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) }), [].concat.apply([], r), S.quiet), this); };
 $("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) knowTile(x.dataset.tile, x); };
 /* one tile: to print and to save */
-function oneTile(id, from) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id), [id]), from, 0, tileName(id)); }
+function oneTile(id, from, quiet) { save(prints(inTone(quiet, function () { return finest(function () { return tone(VT.tileSVG(id)); }); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id), [id], quiet), from, 0, tileName(id)); }
 $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pick: "", alt: t.keyTitle, name: "verse-tiles-key-" + (lang || "en"), ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, 1800) }], this); };
 
 /* the address of a tile's verses, such as #tile-d-water */

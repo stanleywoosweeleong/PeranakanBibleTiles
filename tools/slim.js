@@ -5,7 +5,7 @@
    again from the slim files and must come out the same, letter for letter. */
 "use strict";
 const inspector=require('inspector'),fs=require('fs'),path=require('path'),vm=require('vm'),src=path.join(__dirname,'..','src')+path.sep;
-const ART=['glaze','ornament','words','books','values','promises','local','parts','weave-words','weave-books','weave-values','pattern','church'].map(x=>x+'.js'),ALL=['i18n.js','i18n-more.js','meanings.js','glaze.js','ornament.js','words.js','wordlist.js','books.js','values.js','promises.js','local.js','parts.js','weave-words.js','weave-books.js','weave-values.js','pattern.js','church.js','creed.js','tiles.js','keypic.js'];
+const ART=['glaze','ornament','words','books','values','promises','local','parts','weave-words','weave-books','weave-values','weave-new','pattern','church'].map(x=>x+'.js'),ALL=['i18n.js','i18n-more.js','i18n-life.js','meanings.js','glaze.js','ornament.js','words.js','wordlist.js','books.js','values.js','promises.js','local.js','parts.js','weave-words.js','weave-books.js','weave-values.js','weave-new.js','pattern.js','church.js','creed.js','tiles.js','keypic.js'];
 const draw=(VT,G,KEY,T,NAMES)=>{const o=[];for(const fine of [false,true]){G.fine(fine);for(const i of VT.allIds().concat('ps'))o.push(VT.tileSVG(i));for(let d=0;d<10;d++)o.push(VT.flowerSVG(d));for(const l in NAMES)o.push(KEY(T[l],NAMES[l],VT))}G.fine(false);return o};
 const s=new inspector.Session();s.connect();const post=(m,p)=>new Promise((ok,no)=>s.post(m,p,(e,r)=>e?no(e):ok(r)));
 (async()=>{

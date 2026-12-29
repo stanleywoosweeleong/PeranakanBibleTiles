@@ -93,7 +93,7 @@ T['q-never']=()=>box(100,'white')+S('M-91 -91H91V91H-91Z','yelD',2)+R4(`<path d=
 T.parts=N;
 const X={...h,W,X8,R,even,rose,mel,curl,field,quarter,eye,hibF,bunch,hoop,circ,wavy,n,d,sq,dia,oct,pool,N,fan8,shut,bible,lyre,tree,crook,mangOpen};
 const WV=(k,f)=>{const g=root[k]||(typeof require==='function'?require(f):null);if(g)g(X,T)};
-WV('WEAVEWORDS','./weave-words.js');['LAUREL','bigTree','bell','kendi','hyssop','lilyF','CROSS','WING','PLAIT'].forEach(k=>X[k]=X[k]||h[k]);WV('WEAVEBOOKS','./weave-books.js');WV('WEAVEVALUES','./weave-values.js');
+WV('WEAVEWORDS','./weave-words.js');['LAUREL','bigTree','bell','kendi','hyssop','lilyF','CROSS','WING','PLAIT'].forEach(k=>X[k]=X[k]||h[k]);WV('WEAVEBOOKS','./weave-books.js');WV('WEAVEVALUES','./weave-values.js');WV('WEAVENEW','./weave-new.js');
 return T};
 if(typeof module!=="undefined"&&module.exports)module.exports=root.PATTERNART;
 })(typeof self!=="undefined"?self:this);

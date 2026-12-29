@@ -19,7 +19,7 @@ for(const [l,q,r,most] of [['en','for god so loved the world','43-3-16'],['en','
 (async()=>{for(const l of process.env.ONLY?[process.env.ONLY]:['en','zh','ms']){const X=T[l],p=await boot(l),d=p.w.document,rows=()=>[...d.querySelectorAll('#seekList [data-verse]')],says=()=>p.q('#seekSays').textContent;await wait(900);
   const type=async q=>{p.q('#seekIn').value=q;p.q('#seekIn').dispatchEvent(new p.w.Event('input',{bubbles:true}));await wait(320)};
   p.q('#seek').open=true;p.q('#seek').dispatchEvent(new p.w.Event('toggle'));await wait(30);
-  yes(says().includes(l==='ms'?'151':'31,102')&&!rows().length&&!p.q('#seekIn').placeholder,l+' says what is searched: '+says());
+  yes(says().includes(l==='ms'?String(Object.keys(require('../src/avb.js')).length):'31,102')&&!rows().length&&!p.q('#seekIn').placeholder,l+' says what is searched: '+says());
   yes(p.q('#seekIn').labels[0].textContent===X.seekL,l+' the box has its words');
   await type({en:'loved the world',zh:'神爱世人',ms:'mengasihi dunia'}[l]);yes(rows().length>=1&&rows().some(x=>x.dataset.verse==='43-3-16')&&!!p.q('#seekList mark'),l+' found '+rows().map(x=>x.dataset.verse)+says());yes(says().includes(rows().length===1?X.findOne:rows().length+' '.slice(l==='zh'?1:0)),l+' counts: '+says());
   if(l==='ms')yes(says().includes('AVB'),'ms still says that only AVB is searched');

@@ -30,7 +30,7 @@ for(const p of 'bce')for(let d=0;d<10;d++)edges(p+d,800).forEach((m,i)=>{if(m!==
 /* no other tile can be taken for a number: its edges spell nothing */
 const spells=new Set(Object.values(VT.MORSE));for(const id of all)if(!/^[bce]\d$/.test(id)&&edges(id,400).every(m=>spells.has(m)))die(id+' reads as a number');
 if(JSON.stringify(VT.decode(['k43','c3','e1','e6']))!=='{"b":43,"c":3,"v":16,"value":null}')die('book tile alone');
-for(const k of WL.ids)if(many[k]!==WL.MANY[k])die('count of '+k+' is '+many[k]+', not '+WL.MANY[k]);if(WL.ids.length!==92||WL.GROUPS.flat().length!==92)die('word list');
+for(const k of WL.ids)if(many[k]!==WL.MANY[k])die('count of '+k+' is '+many[k]+', not '+WL.MANY[k]);if(WL.ids.length!==98||WL.GROUPS.flat().length!==98)die('word list');
 /* Family: lines of descent count, a word that only looks like one does not */
 {const F=(b,c,v)=>WL.read(KJV[C.slice(0,b-1).flat().concat(C[b-1].slice(0,c-1)).reduce((x,y)=>x+y,0)+v-1]).some(r=>r.id==='family');for(const r of ['40,1,3','1,5,12','13,1,5','42,3,24','15,2,3','9,1,20','13,6,52','42,1,57'])if(!F(...r.split(',').map(Number)))die('no family tile for '+r);
 for(const r of ['42,4,22','43,3,16','19,2,7','62,5,1','5,32,18','15,10,21','24,27,7','4,26,9','1,19,37','9,2,12','2,1,7'])if(F(...r.split(',').map(Number)))die('family tile for '+r)}
@@ -38,5 +38,5 @@ if(PA.ids.length!==30||PA.GROUPS.flat().sort().join()!==PA.ids.slice().sort().jo
 if([...VT.WORDS,...VT.PROMISES].some(k=>VT.VALUES.includes(k)&&VT.PROMISES.includes(k)))die('a promise named like a value');
 const names=new Set();
 for(const id of all){const x=VT.art(id),ids=[...x.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);if(/NaN|undefined/.test(x))die('drawing '+id);if(new Set(ids).size!==ids.length)die('a name twice in '+id);for(const m of x.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g))if(!ids.includes(m[1]||m[2]))die(id+' borrows '+(m[1]||m[2]));ids.forEach(q=>{if(names.has(q))die(q+' is used by two tiles');names.add(q)})}
-if(all.length!==269||new Set(all.map(VT.art)).size!==269||new Set(all.map(VT.fileName)).size!==269)die('designs '+all.length);
+if(all.length!==287||new Set(all.map(VT.art)).size!==287||new Set(all.map(VT.fileName)).size!==287)die('designs '+all.length);
 console.log(`words: ${Object.values(laid).reduce((a,b)=>a+b)} laid, ${hard} hard verses left without`);console.log(`PASS ${n} verses, 3 layouts each, all read back; ${sets.size} different sets; ${min} to ${max} numeral tiles each; ${used.size} of ${all.length} designs used; ${hidden} verses (Psalm 119:100 to 176) show their value tile only in the wall layout; clothing ${JSON.stringify(worn)}`);

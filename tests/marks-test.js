@@ -2,7 +2,7 @@
 const {list,W,Q}=require('../tools/zh_marks.js');let n=0,bad=0;const yes=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}};
 const says=(k,s)=>Q.spots(s,k).map(p=>s.substr(p[0],p[1])).join('|');
 /* every tile has its words, every mark lies inside the verse and none covers another, and few verses stay without one */
-let all=0,with1=0;yes(Object.keys(Q.Z).sort().join()===W.ids.slice().sort().join(),'the same 92 tiles');
+let all=0,with1=0;yes(Object.keys(Q.Z).sort().join()===W.ids.slice().sort().join(),'the same 98 tiles');
 for(const k of W.ids){const l=list(k);let m=0;for(const x of l){let at=0;const s=Q.spots(x[1],k);if(s.length)m++;for(const p of s){if(p[0]<at||p[1]<1||p[0]+p[1]>x[1].length||/[，。；：、？！“”‘’（）\s]/.test(x[1].substr(p[0],p[1])))yes(false,k+' '+x[0]+' '+p);at=p[0]+p[1]}}all+=l.length;with1+=m;yes(m/l.length>.8,k+' '+m+' of '+l.length)}
 yes(with1/all>.94,'in all '+with1+' of '+all);
 /* the same sign in another word is not the word of the tile */
