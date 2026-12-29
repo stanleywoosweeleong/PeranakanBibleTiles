@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Verse Tiles: the tile maker's file, page by page</title>
+<style>body{margin:8px;font:15px system-ui;background:#777;color:#fff}#out{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}figure{margin:0}img{display:block;background:#fff}iframe{position:absolute;left:-2000px}</style>
+<h1 id="sum">Making…</h1><div id="out"></div>
+<script>
+/* Opens the app, makes the file for a tile maker, takes it apart again and shows every page as it stands in the PDF.
+   maker.html?ref=43-3-16&mm=150&zh&px=300&next      px: how wide a page is shown; zoom=1 shows the corner of the first tile page, dot for dot */
+(async function () {
+  var q = location.search, get = function (k, d) { var m = new RegExp("[?&]" + k + "=([^&]*)").exec(q); return m ? m[1] : d; }, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, sum = document.querySelector("#sum"), KEYS = ["versetiles.lang", "versetiles.mm", "versetiles.swiped"], was = KEYS.map(function (k) { return localStorage.getItem(k); });
+  try {
+    localStorage.setItem(KEYS[0], /[?&]zh/.test(q) ? "zh" : /[?&]ms/.test(q) ? "ms" : "en"); localStorage.setItem(KEYS[1], get("mm", "150"));
+    var f = document.createElement("iframe"); f.width = 390; f.height = 800; f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + "#v-" + get("ref", "43-3-16") + "-auto-" + get("lay", "square"); document.body.append(f);
+    await new Promise(function (r) { f.onload = r; }); await wait(2500); var w = f.contentWindow, d = f.contentDocument, blob = null; w.URL.createObjectURL = function (b) { blob = b; return "#"; }; w.HTMLAnchorElement.prototype.click = function () { };
+    if (get("tile")) { d.querySelector('#order [data-tile="' + get("tile") + '"]').click(); d.querySelector("#onePrint").click(); } else d.querySelector("#savePrint").click();
+    var t0 = performance.now(); d.querySelector('[data-pick="1"]').click(); while (d.querySelector("#saveGo").disabled && performance.now() - t0 < 60000) await wait(50); var ms = Math.round(performance.now() - t0); d.querySelector("#saveGo").click();
+    var a = new Uint8Array(await blob.arrayBuffer()), s = ""; for (var i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192));
+    var boxes = s.match(/\/MediaBox \[[^\]]*\](?: \/BleedBox \[[^\]]*\] \/TrimBox \[[^\]]*\])?/g), re = /\/DCTDecode \/Length (\d+) >>\nstream\n/g, m, n = 0;
+    sum.textContent = boxes.length + " pages, " + (a.length / 1e6).toFixed(1) + " MB, " + ms + " ms";
+    while ((m = re.exec(s))) { var at = m.index + m[0].length, u = URL.createObjectURL(new Blob([a.subarray(at, at + +m[1])], { type: "image/jpeg" })), g = document.createElement("figure"), im = document.createElement("img"), c = document.createElement("figcaption"); im.src = u; await im.decode();
+      if (get("zoom")) { if (n === 1) { im.style.cssText = "width:" + im.naturalWidth * +get("zoom") + "px"; } else { n++; re.lastIndex = at + +m[1]; continue; } } else im.style.width = get("px", "220") + "px";
+      c.textContent = im.naturalWidth + " × " + im.naturalHeight + " " + boxes[n].replace(/\/|Box/g, ""); g.append(im, get("px") || get("zoom") ? "" : c); document.querySelector("#out").append(g); n++; re.lastIndex = at + +m[1]; }
+  } catch (e) { sum.textContent = "Stopped: " + e.message; }
+  KEYS.forEach(function (k, i) { if (was[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, was[i]); }); document.title = "done";
+})();
+</script>

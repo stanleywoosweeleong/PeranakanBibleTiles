@@ -209,7 +209,8 @@ html[data-page=play] body{background:#123A2E}
 .vlist b{display:block}.vlist button.row{display:flow-root;width:100%;text-align:left;border:0;background:none;color:inherit;padding:0;font-weight:inherit;line-height:inherit;overflow-wrap:anywhere}.vlist .row>img{float:left;width:clamp(100px,34%,150px);height:auto;aspect-ratio:1;margin:0 12px 4px 0}
 /* every verse with one tile, book by book */
 #find details{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:4px 12px}#find h3{margin-top:6px}#find summary b{flex:1;min-width:0}#find details[open]{padding-bottom:12px}#find details[open]>summary{top:calc(var(--top) + 60px)}
-#find .in{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px}#find .in button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}#find .in b{display:block;color:var(--maroon)}
+#seekIn{display:block;width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:1.1rem;font-weight:600;padding:8px 12px;-webkit-appearance:none;appearance:none}#seek label{font-weight:600}#seekList:empty{display:none}
+#find .in,#seekList{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px}#find .in button,#seekList button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}#find .in b,#seekList b{display:block;color:var(--maroon)}
 .nowval .sum{display:block;font-weight:700;margin-top:4px}
 mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weight:700}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
 .blist{display:grid;grid-template-columns:1fr;gap:12px;padding:0;margin:0;list-style:none}
@@ -309,6 +310,11 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="card stack" id="more" hidden></div>
     <div class="card" id="bless" role="group" aria-labelledby="blessT" hidden></div>
     <div class="card stack"><h3 data-t="findT"></h3>
+      <details id="seek"><summary data-t="seekT"></summary><div class="stack">
+        <label for="seekIn" data-t="seekL"></label>
+        <input id="seekIn" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p id="seekSays" role="status"></p><div id="seekList"></div>
+        <button type="button" class="go alt" id="seekMore" data-t="seekMore" hidden></button></div></details>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>

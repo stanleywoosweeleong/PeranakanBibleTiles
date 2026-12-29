@@ -13,7 +13,7 @@ async function boot(o={}){const errs=[],vc=new VirtualConsole();vc.on('jsdomErro
   /* one language at a time: ONLY=ms node tests/app-test.js. Run the three side by side to save time. */
   for(const L of (process.env.ONLY||'zh,en,ms').split(',')){
     const p=await boot({store:{lang:L}});ok(p.q('#first').hidden,L+' no picker second time');ok(p.txt('#langBtn')===exp[L][0],L+' button shows current language');ok(p.txt('#ref')===exp[L][1],L+' ref');ok(p.txt('#vtext').startsWith(exp[L][2]),L+' text '+p.txt('#vtext').slice(0,30));
-    ok(p.qa('select,input').length===0,'no dropdowns');ok(p.qa('[data-t]').every(x=>x.textContent.trim()),L+' no empty words');ok(!/undefined|\{\w+\}/.test(p.w.document.body.textContent.replace(/[^]*<\/script>/,'').split('var APP_URL')[0]),L+' no holes in text');
+    ok(p.qa('select,input:not(#seekIn),[placeholder]').length===0,'no dropdowns, one box to type in, nothing written in it');ok(p.qa('[data-t]').every(x=>x.textContent.trim()),L+' no empty words');ok(!/undefined|\{\w+\}/.test(p.w.document.body.textContent.replace(/[^]*<\/script>/,'').split('var APP_URL')[0]),L+' no holes in text');
     const vis=[...p.w.document.body.children].filter(x=>x.tagName!=='SCRIPT'&&x.tagName!=='STYLE'&&x.id!=='first').map(x=>x.textContent).join(' ');
     if(L!=='zh')ok(!/[\u4e00-\u9fff]/.test(vis.replace(/中文/g,'')),L+' no stray Chinese');if(L==='zh')ok(!/\bapp\b/i.test(vis),'zh says 软件');
     /* pick Psalm 119:176 through the buttons */

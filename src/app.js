@@ -67,6 +67,8 @@ function vSrc(x) { return x.state !== "ok" ? "" : x.avb ? t.srcAvb : t.src + (x.
 var ZHSENSE = { "45-16-24": "Erastus the chamberlain of the city saluteth you, and Quartus a brother.", "50-1-16": [50, 1, 17], "50-1-17": [50, 1, 16], "62-5-7": "And it is the Spirit that beareth witness, because the Spirit is truth." };
 function sense(b, c, v) { var z = lang === "zh" && ZHSENSE[[b, c, v].join("-")]; return !TEXT.kjv ? "" : typeof z === "string" ? z : z ? TEXT.kjv[index(z[0], z[1], z[2])] : TEXT.kjv[index(b, c, v)]; }
 /* does this tile stay off the verse (src/unfit.js)? Asked of the verse whose words are read */
+/* what a verse may carry beside its number tiles: 2 word tiles and a blessing, 1 word tiles only, 0 neither (src/unfit.js) */
+function may(b, c, v) { var z = lang === "zh" && ZHSENSE[[b, c, v].join("-")]; return !WORDLIST.hard(sense(b, c, v)) ? 2 : z && typeof z !== "string" ? UNFIT.allows(z[0], z[1], z[2]) : UNFIT.allows(b, c, v); }
 function off(kind, k, b, c, v) { var z = lang === "zh" && ZHSENSE[[b, c, v].join("-")]; return z && typeof z !== "string" ? UNFIT.off(kind, k, z[0], z[1], z[2]) : UNFIT.off(kind, k, b, c, v); }
 /* Which value fits a verse? The verses matched by hand come first, then what the King James words point to (src/match.js).
    Verses where the word is turned round are left out (src/unfit.js). list holds every value that fits, best first; the first is the one the app uses. */
@@ -77,7 +79,7 @@ function autoValue(b, c, v) {
   /* a promise tile is offered only for the verses that hold the promise; the key verse of a value keeps its value first */
   var p = VT.PROMISES.filter(function (k) { return PROMISEART.AT[k].some(function (r) { return r[0] === b && r[1] === c && r[2] === v; }); })[0];
   if (p) list.splice(list.length && READY[list[0]] && READY[list[0]][0].join() === [b, c, v].join() ? 1 : 0, 0, p);
-  if (list.indexOf("spirit") < 0 && MATCH.spirit(kjv) && !WORDLIST.hard(kjv) && !off("v", "spirit", b, c, v)) list.push("spirit");
+  if (list.indexOf("spirit") < 0 && MATCH.spirit(kjv) && may(b, c, v) && !off("v", "spirit", b, c, v)) list.push("spirit");
   return list.length ? { value: list[0], why: why(list[0]), list: list, says: why, fits: true } : { value: "word", why: TEXT.kjv ? t.whyNone : "", list: ["word"], says: function (k) { return k === "word" ? t.whyNone : t.whyPick; } };
 }
 /* the name and the meaning of what stands in the heart of the verse: a value or a promise */
@@ -91,7 +93,7 @@ function fitsValue(k, a) { return k === "word" || a.list.indexOf(k) >= 0 || cree
 function notHere(k) { return off("d", k, S.b, S.c, S.v); }
 function wordsHere() { return WORDLIST.read(sense(S.b, S.c, S.v), notHere).map(function (x) { return x.id; }); }
 function wordsNow() {
-  var own = TEXT.kjv ? WORDLIST.pick(sense(S.b, S.c, S.v), notHere) : []; if (!S.words) return own;
+  var own = TEXT.kjv ? WORDLIST.pick(sense(S.b, S.c, S.v), notHere, may(S.b, S.c, S.v)) : []; if (!S.words) return own;
   var here = wordsHere(), kept = S.words.filter(function (k) { return here.indexOf(k) >= 0 || creedLays("d", k); });
   return kept.length || !S.words.length ? kept : own;
 }
@@ -176,9 +178,9 @@ function caption() {
 /* Sin, Death and Judgment never go out alone. version: only where it is another Bible than the verse above it */
 function hopeFor() { var r = MATCH.HOPE[current().value]; return !r || r.join() === [S.b, S.c, S.v].join() ? null : besideIt(t.hopeC, r); }
 /* a blessing goes with The Word where no value, promise or sign fits the verse itself (src/bless.js). Never with a verse of hope,
-   and never beside killing, idols or evil, where it could read as if the deed were blessed */
+   and never beside killing, idols, evil or a sorrow, where it could read as if the deed were blessed */
 function blessFor() {
-  if (!TEXT.kjv || current().value !== "word" || autoValue(S.b, S.c, S.v).fits || WORDLIST.hard(sense(S.b, S.c, S.v)) || UNFIT.turned(S.b, S.c, S.v)) return null;
+  if (!TEXT.kjv || current().value !== "word" || autoValue(S.b, S.c, S.v).fits || may(S.b, S.c, S.v) < 2 || UNFIT.turned(S.b, S.c, S.v)) return null;
   var r = BLESS.pick(index(S.b, S.c, S.v), [S.b, S.c, S.v]), h = besideIt(t.bless, r); return h.text ? h : null;
 }
 function besideIt(label, r) {
@@ -194,7 +196,7 @@ function fromHash(h) {
 }
 /* The tiles of this verse that other verses have too, straight under the verse: one tap opens the list. Four rows, the rest folded in.
    The Word only where the verse itself speaks of it, not where it stands because nothing else fits. NMANY: tools/count_values.js */
-var NMANY = {trinity:11,love:463,joy:423,peace:221,patience:100,kindness:45,goodness:119,faithful:125,gentle:39,control:39,grace:353,mercy:327,forgive:133,hope:185,healing:126,light:205,truth:205,word:501,holy:340,justice:281,humble:66,service:92,sacrifice:108,obey:213,courage:210,wisdom:364,faith:479,prayer:393,worship:499,thanks:131,caring:254,giving:97,unity:68,mission:225,sin:152,death:54,judgment:144,atonement:110,repentance:92,redemption:128,christmas:41,palms:34,supper:25,ascension:28,pentecost:26,spirit:223,withthee:4,rest:3,strength:2,guide:2,needs:3,keep:3,ask:4,wayout:1,good:2,comfort:3,oldage:2,reap:2,newheart:2,child:3,finish:2,never:2,life:3,risen:4,again:3,crown:3,newearth:3,notears:3,noah:2,season:1,nations:3,throne:3,future:2,restore:2,sure:2}, moreNow = "";
+var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
 function leads(v) {
   var own = autoValue(S.b, S.c, S.v), a = v === "word" && (!own.fits || own.list.indexOf("word") < 0) ? [] : [VT.heart(v)];
   return TEXT.kjv ? a.concat(wordsNow().map(function (k) { return "d-" + k; })) : [];
@@ -320,6 +322,43 @@ function promShow() {
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
+/* a verse from the words someone remembers (src/seek.js). SEEN is what is on the screen: the verses in their order, how many are
+   written, and the marks. It looks again when the words, the language or the text change, and a moment after the last letter */
+var SEEN = null, AVBAT = Object.keys(AVB).map(function (k) { return k.split("-").map(Number); }).sort(function (a, b) { return index(a[0], a[1], a[2]) - index(b[0], b[1], b[2]); }), KNOWN = {}, seekClock;
+Object.keys(READY).forEach(function (k) { READY[k].forEach(function (r) { KNOWN[index(r[0], r[1], r[2])] = 1; }); }); AVBAT.forEach(function (r) { KNOWN[index(r[0], r[1], r[2])] = 1; });
+function lineAt(i) { for (var b = 1; b < 66 && START[b][0] <= i; ) b++; var p = place(b, i); return [b, p[0], p[1]]; }
+/* someone may type the reference itself: John 3:16, 约翰福音3:16 */
+function named(q) {
+  var m = /^(.*?[^\d\s:.])[\s第]*(\d+)(?:[\s:.：章篇第]+(\d+))?[\s节章篇]*$/.exec(q.trim()), k, b, c, v; if (!m) return null;
+  k = m[1].toLowerCase().replace(/[\s.]/g, "").replace(/^psalm$/, "psalms"); if (k.length < 2) return null;
+  [names, BOOKS.en].some(function (list) { b = list.map(function (n) { return n.toLowerCase().replace(/\s/g, ""); }); b = b.indexOf(k) + 1 || b.findIndex(function (n) { return n.indexOf(k) === 0; }) + 1; return b; });
+  if (b && COUNTS[b - 1].length === 1 && !m[3]) { c = 1; v = +m[2]; } else { c = +m[2]; v = +(m[3] || 1); }
+  return b && valid(b, c, v) ? [b, c, v] : null;
+}
+function seekRow(r) {
+  var x = verseText(r[0], r[1], r[2]), out = "", from = 0; if (x.state !== "ok") return "";
+  SEEN.spots(x.text).forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
+  return '<button type="button" data-verse="' + r.join("-") + '"><b>' + esc(held(r[0], r[1], r[2], x)) + '</b><span lang="' + vLang(x) + '">' + out + esc(x.text.slice(from)) + "</span></button>";
+}
+function seekShow() {
+  if (!$("#seek").open) return;
+  var q = $("#seekIn").value, id = lang === "zh" ? "cuv" : "kjv", says = fill(t.seekIn, { n: much(lang === "ms" ? AVBAT.length : 31102) }), r = named(q), x, h = "";
+  SEEN = null;
+  if (r) SEEN = { list: [r], n: 20, spots: function () { return []; } };
+  else if (lang !== "ms" && !TEXT[id]) { if (q.trim()) { says = failed[id] ? t.textFail : t.loading; h = failed[id] ? '<button type="button" data-again="1"><b>' + esc(t.again) + "</b></button>" : ""; } }
+  else {
+    x = SEEK.find(lang, q, lang === "ms" ? AVBAT.map(function (r) { return AVB[r.join("-")]; }) : TEXT[id], function (i) { return KNOWN[i] || lang === "ms"; });
+    if (x) { SEEN = { list: x.list.map(lang === "ms" ? function (i) { return AVBAT[i]; } : lineAt), n: 20, spots: x.spots }; says = !x.list.length ? t.seekNo + (lang === "zh" ? "" : " ") + says : x.most ? t.seekMost : x.list.length === 1 ? t.findOne : fill(t.findMany, { n: much(x.list.length) }); if (lang === "ms" && x.list.length) says += (x.most ? " " : ". ") + fill(t.seekAvb, { n: AVBAT.length }); }
+    else if (q.trim().length > 1) says = t.seekNo + (lang === "zh" ? "" : " ") + says;
+  }
+  $("#seekSays").textContent = says; $("#seekList").innerHTML = SEEN ? SEEN.list.slice(0, SEEN.n).map(seekRow).join("") : h; $("#seekMore").hidden = !SEEN || SEEN.list.length <= SEEN.n;
+}
+$("#seekIn").addEventListener("input", function (e) { if (e.isComposing) return; clearTimeout(seekClock); seekClock = setTimeout(seekShow, 180); });
+$("#seekIn").addEventListener("compositionend", function () { clearTimeout(seekClock); seekClock = setTimeout(seekShow, 30); });
+$("#seekIn").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { clearTimeout(seekClock); seekShow(); e.target.blur(); } });     /* the keyboard goes, the verses stay */
+$("#seekMore").onclick = function () { var a = SEEN.n; SEEN.n += 20; $("#seekList").insertAdjacentHTML("beforeend", SEEN.list.slice(a, SEEN.n).map(seekRow).join("")); this.hidden = SEEN.list.length <= SEEN.n; };
+/* the words and the verses found stay in the closed row, for the next look */
+$("#seekList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; } var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up(); };
 /* the great days in the order of the Gospel; day is the one being looked at. A verse opens with the tile of its day in the set */
 var day = null;
 function greatShow() {
@@ -424,7 +463,7 @@ $("#find").addEventListener("click", function (e) {
    laid already, the tile takes the place of the most common one */
 function laid(id) {
   var k = id.slice(2), w = wordsNow(); if (id[0] !== "d") { layTile(id); return; }
-  if (w.indexOf(k) >= 0 || WORDLIST.hard(sense(S.b, S.c, S.v))) return;
+  if (w.indexOf(k) >= 0 || !may(S.b, S.c, S.v)) return;
   if (w.length === 6) toggleWord(w.slice().sort(function (a, b) { return WORDLIST.MANY[b] - WORDLIST.MANY[a]; })[0]);
   toggleWord(k);
 }
@@ -457,8 +496,9 @@ function lists() {
   if ($("#bookPick").open) $("#bookGrid").innerHTML = bookButtons(1, 66, 0, function (n) { return can("b", READ.b, n); });
 }
 ["#bookPick", "#kindPick", "#ready", "#proms", "#great"].forEach(function (x) { $(x).addEventListener("toggle", lists); });
-function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawFind(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
-function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawFind(); if (G) drawPlay(); }
+$("#seek").addEventListener("toggle", function () { retry(); if (!SEEN) seekShow(); });
+function redraw() { warn = ""; buildStatic(); if (open) openPick(open); lists(); drawMake(); drawRead(); drawCreed(); drawFind(); SEEN = null; seekShow(); wayBack($("#creedBack").hidden ? null : fromCreed); if (G) drawPlay(); }
+function drawTexts() { drawMake(); drawTitle(); drawRead(); drawCreed(); drawFind(); seekShow(); if (G) drawPlay(); }
 /* both files at once, and each is shown as it comes */
 function ensureText() { need().forEach(function (id) { if (!TEXT[id]) load(id).then(drawTexts); }); }
 window.addEventListener("online", retryNow);

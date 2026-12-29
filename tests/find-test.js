@@ -22,7 +22,7 @@ const K=file('text/kjv-1.txt').trim().split('\n');
   p.tap('#creedBack');await wait(80);yes(on()==='find'&&books().filter(x=>x.open).map(x=>x.dataset.book).join()==='0,42'&&!!p.q('#find [data-verse="43-4-14"]'),l+' back at the list, with the same books open: '+books().filter(x=>x.open).map(x=>x.dataset.book));
   await wait(420);p.tap('#p-find .back');await wait(80);yes(on()==='key',l+' and back to the Key: '+on());
   /* a hard verse stands in the list, and opens without word tiles */
-  const hard=(()=>{let i=0;for(let b=0;b<66;b++)for(let c=0;c<C[b].length;c++)for(let v=1;v<=C[b][c];v++,i++)if(W.hard(K[i])&&W.spots(K[i],'water').length)return[b+1,c+1,v].join('-')})();
+  const hard=(()=>{let i=0;for(let b=0;b<66;b++)for(let c=0;c<C[b].length;c++)for(let v=1;v<=C[b][c];v++,i++)if(W.hard(K[i])&&!UF.allows(b+1,c+1,v)&&!UF.off('d','water',b+1,c+1,v)&&W.spots(K[i],'water').length)return[b+1,c+1,v].join('-')})();
   await to('#tile-d-water');await open(+hard.split('-')[0]-1);yes(on()==='find'&&!!p.q('#find [data-verse="'+hard+'"]'),l+' the hard verse is there '+hard);p.tap('#find [data-verse="'+hard+'"]');await wait(40);yes(!p.tiles().includes('d-'),l+' and stays bare: '+p.tiles());
   /* six words laid already: the tile still comes in */
   let six=null;{let i=0;out:for(let b=0;b<66;b++)for(let c=0;c<C[b].length;c++)for(let v=1;v<=C[b][c];v++,i++){const a=W.pick(K[i]);if(a.length===6){const r=W.read(K[i]).map(x=>x.id).filter(k=>!a.includes(k));if(r.length){six=[[b+1,c+1,v].join('-'),r[0]];break out}}}}

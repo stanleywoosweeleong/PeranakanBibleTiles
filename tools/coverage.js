@@ -9,7 +9,7 @@ const K = fs.readFileSync(R + "/text/kjv-1.txt", "utf8").split("\n").filter(Bool
 C.forEach((ch, b) => (Array.isArray(ch) ? ch : ch.split(",")).forEach((v, c) => { for (let i = 1; i <= +v; i++) refs.push([b + 1, c + 1, i]); }));
 let word = 0, value = 0, hard = 0, either = 0, tiles = 0; const bare = [];
 refs.forEach((r, i) => {
-  const s = K[i], w = W.pick(s, k => U.off("d", k, ...r)), h = (M.HAND[r.join("-")] || []).concat(M.read(s).map(x => x.value).filter(k => !U.off("v", k, ...r))), v = h.some(x => x !== "word"), hd = W.hard(s);
+  const s = K[i], w = W.pick(s, k => U.off("d", k, ...r), U.allows(...r)), h = (M.HAND[r.join("-")] || []).concat(M.read(s).map(x => x.value).filter(k => !U.off("v", k, ...r))), v = h.some(x => x !== "word"), hd = W.hard(s) && !U.allows(...r);
   if (w.length) word++; if (v) value++; if (w.length || v) either++; else if (hd) hard++; else bare.push([r.join("."), s]); tiles += w.length;
 });
 const pc = n => (100 * n / refs.length).toFixed(1) + "%", say = (t, n) => console.log(t.padEnd(66) + String(n).padStart(7) + pc(n).padStart(8));
