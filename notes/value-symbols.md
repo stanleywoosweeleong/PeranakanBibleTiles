@@ -238,6 +238,20 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | The shepherds | 牧羊人 | Para gembala | Flocks and crooks: shepherds keeping watch by night; Lights all round: a multitude of the heavenly host | Luke 2:13 | Luke 2:8 | Luke 2:13, Luke 2:15, Luke 2:20 |
 | The wise men and the star | 博士与星 | Orang dari Timur dan bintang | A great star, and roads from every side: wise men from the east; Gold and jars: gold, and frankincense, and myrrh | Matthew 2:11 | Matthew 2:2 | Matthew 2:10, Matthew 2:1, Matthew 2:9 |
 
+## The gifts of the Holy Spirit
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| The word of wisdom | 智慧的言语 | Kata-kata hikmah | Nine beads to a side: nine gifts, one and the selfsame Spirit; Light from above and good fruits: the wisdom that is from above | James 3:17 | 1 Corinthians 2:13 | 1 Corinthians 12:8, Luke 21:15, 1 Corinthians 2:7 |
+| The word of knowledge | 知识的言语 | Kata-kata pengetahuan | Nine beads to a side: nine gifts, one and the selfsame Spirit; A star of rose diamonds: the lips of knowledge are a precious jewel | Proverbs 20:15 | 1 Corinthians 2:12 | 1 Corinthians 12:8, 1 Corinthians 1:5, Proverbs 20:15 |
+| The gift of faith | 信心的恩赐 | Kurnia iman | Nine beads to a side: nine gifts, one and the selfsame Spirit; Mountains with a way between them: all faith, so that I could remove mountains | 1 Corinthians 13:2 | 1 Corinthians 12:9 | 1 Corinthians 13:2, Acts 6:5, Acts 11:24 |
+| Gifts of healing | 医病的恩赐 | Kurnia menyembuhkan | Nine beads to a side: nine gifts, one and the selfsame Spirit; Flasks of oil and olive sprigs: anointing him with oil in the name of the Lord | James 5:14 | James 5:14 | 1 Corinthians 12:9, Acts 3:6, 1 Corinthians 12:28 |
+| The working of miracles | 行异能 | Mengerjakan mukjizat | Nine beads to a side: nine gifts, one and the selfsame Spirit; Water from the opened rock: which turned the rock into a standing water | Psalm 114:8 | Hebrews 2:4 | 1 Corinthians 12:10, Acts 19:11, Galatians 3:5 |
+| The gift of prophecy | 作先知 | Kurnia bernubuat | Nine beads to a side: nine gifts, one and the selfsame Spirit; Stones laid one on another, and a scroll: he that prophesieth edifieth the church | 1 Corinthians 14:4 | 1 Corinthians 14:3 | 1 Corinthians 12:10, 1 Corinthians 14:4, 1 Corinthians 14:29 |
+| Discerning of spirits | 辨别诸灵 | Membezakan roh-roh | Nine beads to a side: nine gifts, one and the selfsame Spirit; The nyiru, the tray that keeps the good rice: prove all things; hold fast that which is good | 1 Thessalonians 5:21 | 1 John 4:1 | 1 Corinthians 12:10, 1 Thessalonians 5:21, Hebrews 5:14 |
+| Kinds of tongues | 说方言 | Bertutur dalam pelbagai lidah | Nine beads to a side: nine gifts, one and the selfsame Spirit; Ribbons of many colours: so many kinds of voices in the world | 1 Corinthians 14:10 | 1 Corinthians 14:2 | 1 Corinthians 12:10, 1 Corinthians 14:10, 1 Corinthians 14:39 |
+| Interpretation of tongues | 翻方言 | Mentafsirkan lidah-lidah | Nine beads to a side: nine gifts, one and the selfsame Spirit; The same ribbons, gathered into an open book: pray that he may interpret | 1 Corinthians 14:13 | 1 Corinthians 14:13 | 1 Corinthians 12:10, 1 Corinthians 14:27, 1 Corinthians 14:5 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24; Accountable to God, 1 John 2:1; No other gods before me, 1 John 1:9; No graven image, 1 John 1:9; Take not his name in vain, 1 John 1:9; Thou shalt not kill, 1 John 1:9; Thou shalt not commit adultery, 1 John 1:9; Thou shalt not steal, 1 John 1:9; Thou shalt not bear false witness, 1 John 1:9; Thou shalt not covet, 1 John 1:9.

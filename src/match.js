@@ -54,6 +54,7 @@ var ALSO = {
    Christian mission: the verses themselves and a few that say the same; no country, people or organisation is named.
    The feasts of Israel: the places in the law that set them, and New Testament verses that name them; no date and no reading of the times.
    Advent and Christmas: what the prophets said, and Luke 1-2 and Matthew 1-2; no number of the wise men, no verse on Herod.
+   The gifts of the Spirit: the verses that name them and those that say how they are used; none that promises healing to everyone who asks (Mark 16:17-18, James 5:15), and no soothsaying.
    For Christians who suffer: no verse that lays blame on a people or asks for revenge, and none that promises a return for a gift (2 Corinthians 9:6 and
    9:8, Proverbs 19:17).
    In LIFE the tile comes first; in LATE another tile keeps the first place and this one can be chosen beside it. */
@@ -145,7 +146,16 @@ var LIFE = {
   marysyes: "42.1.38 42.1.45 42.1.30 42.1.35",
   immanuel: "40.1.23 23.7.14 23.8.10 43.1.14",
   shepherds: "42.2.8 42.2.13 42.2.15 42.2.20 42.2.9 42.2.16 42.2.17 42.2.18",
-  magi: "40.2.2 40.2.10 40.2.1 40.2.9"
+  magi: "40.2.2 40.2.10 40.2.1 40.2.9",
+  wiseword: "46.2.13 46.12.8 42.21.15 46.2.7",
+  knowword: "46.2.12 46.12.8 46.1.5 20.20.15",
+  giftfaith: "46.12.9 46.13.2 44.6.5 44.11.24",
+  giftheal: "59.5.14 46.12.9 44.3.6 46.12.28",
+  mighty: "58.2.4 46.12.10 44.19.11 48.3.5 46.12.29",
+  prophecy: "46.14.3 46.12.10 46.14.4 46.14.29 61.1.21 52.5.20 44.11.28",
+  discern: "62.4.1 46.12.10 52.5.21 58.5.14 62.4.2",
+  tongues: "46.14.2 46.12.10 46.14.10 46.14.39 46.14.28 44.10.46 44.19.6",
+  interpret: "46.14.13 46.12.10 46.14.27 46.14.5 46.14.26"
 };
 var LATE = {
   christ: "43.15.13 43.15.9 43.13.34 43.10.11 45.5.8 45.8.37 45.8.39 49.5.2 62.3.16 54.1.14 62.4.9 62.4.10",
@@ -272,7 +282,7 @@ function way(s) {
   return out;
 }
 /* Advent and the birth: a week of Advent never leads a verse; the tile that led it before stays first. The four of the story lead their own verses */
-var WAIT = { light: "23.9.2", hope: "45.15.12 45.15.13 19.130.5", peace: "23.9.6 42.2.14 42.1.79 23.9.7", joy: "42.2.10 42.1.14 23.35.10 50.4.4", love: "62.4.9 62.4.10 43.3.17", grace: "45.5.8 43.1.14", faith: "42.1.45", christmas: "23.7.14 42.1.30 42.1.35", marysyes: "42.1.38", immanuel: "40.1.23", shepherds: "42.2.8 42.2.13 42.2.15 42.2.20 42.2.9 42.2.16 42.2.17 42.2.18", magi: "40.2.2 40.2.10 40.2.1 40.2.9" };
+var WAIT = { light: "23.9.2", hope: "45.15.12 45.15.13 19.130.5", peace: "23.9.6 42.2.14 42.1.79 23.9.7", joy: "42.2.10 42.1.14 23.35.10 50.4.4", love: "62.4.9 62.4.10 43.3.17 46.13.2", healing: "44.3.6", rich: "46.1.5", grace: "45.5.8 43.1.14", faith: "42.1.45", christmas: "23.7.14 42.1.30 42.1.35", marysyes: "42.1.38", immanuel: "40.1.23", shepherds: "42.2.8 42.2.13 42.2.15 42.2.20 42.2.9 42.2.16 42.2.17 42.2.18", magi: "40.2.2 40.2.10 40.2.1 40.2.9" };
 var HAND = {};     /* verse -> values, best first */
 [{ commission: "40.28.20", everynation: "66.7.9", sendme: "23.6.8", goodfeet: "23.52.7" }, WAIT, READY, DAYS, LIFE, MORE, ALSO, LATE].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
 
@@ -355,7 +365,7 @@ function read(s) {
    so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
 function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { hopeweek: "23.9.2", peaceweek: "23.9.6", joyweek: "42.2.10", loveweek: "62.4.9", marysyes: "42.1.38", immanuel: "43.1.14", shepherds: "42.2.13", magi: "40.2.11", passover: "2.12.11", unleavened: "3.23.6", firstfruits: "46.15.20", weeks: "3.23.15", trumpets: "4.10.10", atoneday: "3.16.12", booths: "43.7.37", commission: "40.28.20", sendme: "23.6.6", setapart: "44.13.4", goodfeet: "23.52.7", helpers: "64.1.6", everynation: "66.7.9", seadry: "2.14.22", manna: "2.16.14", cana: "43.2.7", loaves: "40.14.20", lazarus: "43.11.44", samaritan: "42.10.34", prodigal: "42.15.22", mustard: "40.13.32", onepearl: "40.13.46", lamps: "40.25.4", talents: "40.25.14", nogods: "2.20.3", noidol: "2.20.4", holyname: "2.28.36", keepday: "2.20.10", parents: "2.20.12", nokill: "2.20.13", noadult: "2.20.14", nosteal: "2.20.15", nolie: "20.25.18", nocovet: "2.20.17", spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
+var SIGN = { wiseword: "59.3.17", knowword: "20.20.15", giftfaith: "46.13.2", mighty: "19.114.8", prophecy: "46.14.4", discern: "52.5.21", tongues: "46.14.10", hopeweek: "23.9.2", peaceweek: "23.9.6", joyweek: "42.2.10", loveweek: "62.4.9", marysyes: "42.1.38", immanuel: "43.1.14", shepherds: "42.2.13", magi: "40.2.11", passover: "2.12.11", unleavened: "3.23.6", firstfruits: "46.15.20", weeks: "3.23.15", trumpets: "4.10.10", atoneday: "3.16.12", booths: "43.7.37", commission: "40.28.20", sendme: "23.6.6", setapart: "44.13.4", goodfeet: "23.52.7", helpers: "64.1.6", everynation: "66.7.9", seadry: "2.14.22", manna: "2.16.14", cana: "43.2.7", loaves: "40.14.20", lazarus: "43.11.44", samaritan: "42.10.34", prodigal: "42.15.22", mustard: "40.13.32", onepearl: "40.13.46", lamps: "40.25.4", talents: "40.25.14", nogods: "2.20.3", noidol: "2.20.4", holyname: "2.28.36", keepday: "2.20.10", parents: "2.20.12", nokill: "2.20.13", noadult: "2.20.14", nosteal: "2.20.15", nolie: "20.25.18", nocovet: "2.20.17", spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */

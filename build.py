@@ -16,6 +16,17 @@ src = lambda n: slim.get(n) or (root / "src" / n).read_text(encoding="utf-8")
 DESC = "Turn any Bible verse into a set of nine Peranakan-style tiles, and read the tiles back. Chinese, English and Malay. Works offline. By Woo Brothers."
 
 
+
+# the program without its comments, which are for the source (tools/bare.js)
+def bare(js):
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "app.js").write_text(js, encoding="utf-8")
+        with open(Path(d) / "bare.js", "w+", encoding="utf-8") as f:
+            subprocess.run(["node", "tools/bare.js", str(Path(d) / "app.js")], cwd=root, stdout=f, check=True)
+            f.seek(0)
+            return f.read()
+
+
 def page(preview):
     links = "" if preview else f"""<meta name="theme-color" content="#5E0F1D">
 <meta property="og:type" content="website">
@@ -38,6 +49,7 @@ def page(preview):
     search = '<meta name="claude:search" content="A tool that turns any Bible verse into a set of nine Peranakan-style tiles, like a picture code, and reads the tiles back to the verse. Pick a book, chapter and verse, choose a value tile and a layout, and save the picture. Also a tile code maker, scripture mosaic, verse cipher.">\n' if preview else ""
     js = "\n".join([f'var APP_URL={json.dumps(APP_URL)},PREVIEW={"true" if preview else "false"},COUNTS={src("counts.json").strip()};function GONE(){{throw new Error("this drawing is not in the app")}}', src("install.js"), src("i18n.js"), src("i18n-more.js"), src("i18n-life.js"), src("i18n-groups.js"), src("whole.js"), src("lines.js"), src("meanings.js"), src("avb.js"), src("glaze.js"), src("ornament.js"), src("words.js"), src("wordlist.js"), src("zhwords.js"), src("books.js"), src("values.js"), src("promises.js"), src("local.js"), src("parts.js"), src("weave-words.js"), src("weave-books.js"), src("weave-values.js"), src("weave-new.js"), src("pattern.js"), src("church.js"), src("creed.js"), src("pages.js"), src("news.js"), src("themes.js"), src("bless.js"), src("tiles.js"), src("door.js"), src("pdf.js"), src("match.js"), src("unfit.js"), src("seek.js"), src("quiet.js"), src("keypic.js"), src("app.js")])
     assert "</script" not in js
+    js = bare(js)
     return f"""<!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
