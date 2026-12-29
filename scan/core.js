@@ -84,10 +84,10 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
   function own(e, V, px, W, H) {
     var G = 1200, n = V.appLay.length / G, buf = new Float32Array(G), q = shrink(px, W, H), all = [], i, z = [-.05, 0, .05];
     for (i = 0; i < n; i++) all.push({ i: i, vec: dot(e, V.appVec, i * V.dim), lay: -1, P: null });
-    all.sort(function (a, b) { return b.vec - a.vec; }); all = all.slice(0, 90); var near = all.slice(0, 5);
+    all.sort(function (a, b) { return b.vec - a.vec; }); var near = all.slice(0, 5); all.forEach(function (b, j) { b.late = j >= 90; }); /* every tile is laid over the photo: the recogniser alone leaves some of the mourning ones out */
     [.34, .39, .44, .49].forEach(function (s) { z.forEach(function (x) { z.forEach(function (y) { var P = [x, y, s, 0, 1]; grid(q, P, buf); all.forEach(function (b) { var g = dot(buf, V.appLay, b.i * G); if (g > b.lay) { b.lay = g; b.P = P; } }); }); }); });
-    all.sort(function (a, b) { return b.lay - a.lay; }); var top = all.slice(0, 6); near.forEach(function (b) { if (top.indexOf(b) < 0) top.push(b); });
-    top.forEach(function (b) {
+    all.sort(function (a, b) { return b.lay - a.lay; }); var top = all.slice(0, 6); all.filter(function (b) { return !b.late; }).slice(0, 6).concat(near).forEach(function (b) { if (top.indexOf(b) < 0) top.push(b); });
+    function climb(b) {
       /* the tile may lie on another side */
       for (var u = 1; u < 4; u++) { var T = b.P.slice(); T[3] += u * Math.PI / 2; var h = dot(grid(q, T, buf), V.appLay, b.i * G); if (h > b.lay + .02) { b.lay = h; b.P = T; } }
       /* climb from the best place, and again from a smaller and a larger one, because a pattern also half fits itself at a wrong size */
@@ -97,7 +97,12 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
         for (var r = 0; r < 7; r++) { var up = false; for (var k = 0; k < 5; k++) for (var d = -1; d < 2; d += 2) { var P = p.slice(); P[k] += d * st[k]; var g = dot(grid(q, P, buf), V.appLay, b.i * G); if (g > best) { best = g; p = P; up = true; } } if (!up) st = st.map(function (x) { return x / 2; }); }
         if (best > b.lay) { b.lay = best; b.P = p; }
       });
-    });
+    }
+    top.forEach(climb);
+    /* nothing lies well on the photo yet: the right tile may have started badly, so look at the next ones too */
+    if (!top.some(function (b) { return b.lay > .87; })) { var more = all.filter(function (b) { return top.indexOf(b) < 0; }).slice(0, 14); more.forEach(climb); top = top.concat(more); }
+    /* a tile the recogniser itself did not think of must lie well on the photo */
+    top = top.filter(function (b) { return !b.late || b.lay >= .7; });
     top.sort(function (a, b) { return b.lay + b.vec - a.lay - a.vec; });
     top = V.twins ? twin(top, V, px, W, H) : top;
     /* usual colours or the colours of mourning? Lay both pictures of the winner over the photo at its best place */
