@@ -84,7 +84,7 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
   function own(e, V, px, W, H) {
     var G = 1200, n = V.appLay.length / G, buf = new Float32Array(G), q = shrink(px, W, H), all = [], i, z = [-.05, 0, .05];
     for (i = 0; i < n; i++) all.push({ i: i, vec: dot(e, V.appVec, i * V.dim), lay: -1, P: null });
-    all.sort(function (a, b) { return b.vec - a.vec; }); all = all.slice(0, 60); var near = all.slice(0, 5);
+    all.sort(function (a, b) { return b.vec - a.vec; }); all = all.slice(0, 90); var near = all.slice(0, 5);
     [.34, .39, .44, .49].forEach(function (s) { z.forEach(function (x) { z.forEach(function (y) { var P = [x, y, s, 0, 1]; grid(q, P, buf); all.forEach(function (b) { var g = dot(buf, V.appLay, b.i * G); if (g > b.lay) { b.lay = g; b.P = P; } }); }); }); });
     all.sort(function (a, b) { return b.lay - a.lay; }); var top = all.slice(0, 6); near.forEach(function (b) { if (top.indexOf(b) < 0) top.push(b); });
     top.forEach(function (b) {
@@ -99,7 +99,10 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
       });
     });
     top.sort(function (a, b) { return b.lay + b.vec - a.lay - a.vec; });
-    return V.twins ? twin(top, V, px, W, H) : top;
+    top = V.twins ? twin(top, V, px, W, H) : top;
+    /* usual colours or the colours of mourning? Lay both pictures of the winner over the photo at its best place */
+    var N = V.appN || n; if (n > N && top[0]) { grid(q, top[0].P, buf); var w = top[0].i % N; top[0].tone = dot(buf, V.appLay, (w + N) * G) - dot(buf, V.appLay, w * G); }
+    return top;
   }
   /* First, Second and Third books share a pattern and differ only in small stones: lay a finer picture over the photo and look at just those places */
   function twin(top, V, px, W, H) {
@@ -113,7 +116,7 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
     function bare(a, o) { var v = g.spots.map(function (c) { return a[o + c]; }); [0, 1, 2].forEach(function (e) { var t = 0, n = 0; g.spots.forEach(function (c, k) { if (Math.floor(c / (M * M)) === e) { t += v[k]; n++; } }); g.spots.forEach(function (c, k) { if (Math.floor(c / (M * M)) === e) v[k] -= t / n; }); }); return unit(v); }
     var x = bare(buf, 0), score = g.ids.map(function (i, j) { return { i: i, e: -dot(x, bare(F.look, at[j]), 0) }; }).sort(function (a, b) { return a.e - b.e; });
     var lead = top[0], rest = top.slice(1).filter(function (b) { return g.ids.indexOf(b.i) < 0; });
-    return score.map(function (x) { return { i: x.i, vec: lead.vec, lay: lead.lay, P: P, e: x.e }; }).concat(rest);
+    var out = score.map(function (x) { return { i: x.i, vec: lead.vec, lay: lead.lay, P: P, e: x.e }; }).concat(rest); out[0].gap = score[1].e - score[0].e; return out;
   }
 
   /* V: {dim, looks:[{id, general:bool}...] with vectors in V.t, everyday pictures in V.n, known tiles in V.k} */
@@ -136,8 +139,8 @@ function hist(px,W,H){ /* colours of the photo, evened for the light it was take
     var r = { top: top, name: name, next: order.slice(1, 3), sure: best[top] - not, known: known && known.score >= V.knownAt ? known.id : null, knownScore: known ? known.score : 0 };
     if (r.sure <= 0 && !r.known) r.name = "any";
     if (V.appLay && V.appLay.length) {
-      var a = own(e, V, px, W, H), b = a[0], sum = b.lay + b.vec, ahead = a.every(function (x) { return x === b || x.lay === b.lay || x.lay < b.lay - .12; }); r.fit = b.lay;
-      if (b.lay >= .75 || !r.known && (b.lay >= .66 && sum >= 1.42 || sum >= 1.48 || b.lay >= .58 && sum >= 1.4 && ahead)) { r.app = b.i; r.known = null; r.near = a.slice(1).filter(function (x) { return x.lay + x.vec > sum - .06; }).slice(0, 2).map(function (x) { return x.i; }); }
+      var N = V.appN || V.appVec.length / d, a = own(e, V, px, W, H), b = a[0], sum = b.lay + b.vec, ahead = a.every(function (x) { return x === b || x.lay === b.lay || x.i % N === b.i % N || x.lay < b.lay - .12; }); r.fit = b.lay; r.sum = sum;
+      if (b.lay >= .75 && sum >= 1.4 || !r.known && (b.lay >= .66 && sum >= 1.42 || sum >= 1.48 || b.lay >= .58 && sum >= 1.4 && ahead)) { r.app = b.i % N; r.tone = b.tone; if (b.gap !== undefined) { r.gap = b.gap; r.series = V.twins.groups.find(function (x) { return x.ids.indexOf(b.i) >= 0; }).ids.map(function (i) { return i % N; }); } r.known = null; r.near = a.slice(1).filter(function (x) { return x.lay + x.vec > sum - .06; }).map(function (x) { return x.i % N; }).filter(function (x, i, l) { return x !== r.app && l.indexOf(x) === i; }).slice(0, 2); }
     }
     return r;
   }

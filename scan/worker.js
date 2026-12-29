@@ -16,7 +16,7 @@ function tiles(m) {
     var q = new Int8Array(b), o = new Float32Array(q.length); if (q.length !== n * d) throw 0;
     for (var i = 0; i < q.length; i += d) o.set(ScanCore.unit(q.subarray(i, i + d)), i); return o; }); }
   if (!m.tiles) return Promise.resolve();
-  return Promise.all([get(m.tiles.vec, V.dim, m.tiles.n), get(m.tiles.lay, 1200, m.tiles.n)]).then(function (a) { V.appVec = a[0]; V.appLay = a[1];
+  return Promise.all([get(m.tiles.vec, V.dim, m.tiles.looks), get(m.tiles.lay, 1200, m.tiles.looks)]).then(function (a) { V.appVec = a[0]; V.appLay = a[1]; V.appN = m.tiles.n;
     var t = m.tiles.twins; return t && get(t.look, 3 * t.size * t.size, Object.keys(t.at).length).then(function (l) { V.twins = { size: t.size, at: t.at, groups: t.groups, look: l }; });
   }).catch(function () { });
 }
