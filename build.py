@@ -5,7 +5,7 @@ Inputs:  src/template.html, src/install.js (keeping the app on a phone), src/i18
 Outputs: index.html (the app), preview/index.html (same app for a private preview page: no offline worker, says where the real app is)
 The verse text stays in text/*.txt so an app update never downloads it again.
 """
-import base64, json, re, subprocess, sys
+import base64, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 root = Path(__file__).parent
@@ -57,7 +57,12 @@ def page(preview):
 
 
 # the Malay Bible's own limits: 1,000 verses and half of a book
-avb = json.loads(subprocess.run(["node", "-p", "JSON.stringify(require('./src/avb.js'))"], cwd=root, capture_output=True, text=True, check=True).stdout)
+def from_node(what):     # through a file: a pipe can cut an answer of more than 64 KB
+    with tempfile.TemporaryFile("w+", encoding="utf-8") as f:
+        subprocess.run(["node", "-p", what], cwd=root, stdout=f, check=True)
+        f.seek(0)
+        return f.read()
+avb = json.loads(from_node("JSON.stringify(require('./src/avb.js'))"))
 counts, per = json.loads(src("counts.json")), {}
 for k, words in avb.items():
     b, c, v = map(int, k.split("-"))

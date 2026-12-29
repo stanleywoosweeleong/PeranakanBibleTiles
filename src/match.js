@@ -51,6 +51,7 @@ var ALSO = {
    A disciple: nothing on one person ruling another (not Hebrews 13:17), and no verse that threatens (not Matthew 12:36, Luke 12:47-48).
    The ten commandments: Exodus 20 and Deuteronomy 5, and passages that say the same; no punishment, and nothing that mocks what others worship.
    Miracles and parables: each its own passage and the places in the Bible that tell the same; no other healing or story borrows the tile.
+   Christian mission: the verses themselves and a few that say the same; no country, people or organisation is named.
    For Christians who suffer: no verse that lays blame on a people or asks for revenge, and none that promises a return for a gift (2 Corinthians 9:6 and
    9:8, Proverbs 19:17).
    In LIFE the tile comes first; in LATE another tile keeps the first place and this one can be chosen beside it. */
@@ -61,7 +62,7 @@ var LIFE = {
   bold: "44.4.31 20.28.1 49.6.19 49.6.20 44.4.29 44.4.13 58.10.19 49.3.12 50.1.20 50.1.14 44.9.27 44.13.46 44.14.3 44.18.26 44.19.8 44.28.31 52.2.2 24.23.29",
   journey: "2.33.14 2.13.21 19.139.9 19.139.10 1.28.15 1.28.20 1.24.56 1.46.4 2.23.20 4.10.33 5.1.31 5.1.33 5.2.7 15.8.31 19.107.7 19.107.30 23.52.12 45.15.24 64.1.6",
   meal: "54.4.4 46.10.31 19.145.15 43.6.11 54.4.5 42.24.30 44.27.35 45.14.6 5.8.10 19.104.14 19.104.15 19.104.28 19.136.25",
-  fasting: "40.6.17 40.6.18 29.2.12 44.13.3 40.6.16 44.13.2 44.14.23 15.8.21 15.8.23 16.1.4 27.9.3 14.20.3 17.4.16 19.35.13 29.1.14 32.3.5 40.4.2 40.9.15 40.17.21 42.2.37",
+  fasting: "40.6.17 40.6.18 29.2.12 44.13.3 40.6.16 44.14.23 15.8.21 15.8.23 16.1.4 27.9.3 14.20.3 17.4.16 19.35.13 29.1.14 32.3.5 40.4.2 40.9.15 40.17.21 42.2.37",
   gospel: "47.4.7 47.4.5 41.5.19 42.8.39 43.1.45 43.4.29 43.4.39 44.4.20 44.5.42 44.8.35 46.1.17 46.2.2 46.9.23 52.2.4 52.2.8 57.1.6 40.10.32",
   born: "43.3.3 43.3.5 47.5.17 60.1.23 43.1.13 43.3.6 43.3.7 43.3.8 48.6.15 49.4.24 51.3.10 59.1.18 60.1.3 62.5.1",
   setfree: "43.8.36 45.6.14 45.6.18 45.6.22 45.8.2 19.124.7 19.118.5 19.119.45 19.142.7 19.18.19",
@@ -71,7 +72,7 @@ var LIFE = {
   dedicate: "9.1.27 9.1.28 41.10.14 42.18.16 9.2.19 9.2.18 9.2.26 40.19.14 40.19.15 40.18.5 42.2.22 42.2.27 42.2.28 42.2.40 5.6.7 49.6.4 55.3.15",
   baptism: "45.6.4 40.3.13 48.3.27 49.4.5 45.6.3 41.1.9 42.3.21 43.1.33 44.2.41 44.8.12 44.8.36 44.8.38 44.9.18 44.10.47 44.10.48 44.16.15 44.16.33 44.18.8 44.19.5 51.2.12",
   fellowship: "44.2.42 44.2.46 45.15.7 46.1.9 47.1.5 47.2.1 60.4.9 64.1.5 39.3.16 19.119.63 20.17.17",
-  together: "19.122.1 40.18.20 60.2.5 19.122.4 19.22.22 19.22.25 19.26.8 19.26.12 19.27.4 19.34.3 19.35.18 19.65.4 19.68.26 19.84.4 19.107.32 19.111.1 23.2.3 33.4.2 38.8.21 16.8.6 44.11.26 44.13.44 46.14.26 49.2.22 54.3.15 58.2.12 66.7.9",
+  together: "19.122.1 40.18.20 60.2.5 19.122.4 19.22.22 19.22.25 19.26.8 19.26.12 19.27.4 19.34.3 19.35.18 19.65.4 19.68.26 19.84.4 19.107.32 19.111.1 23.2.3 33.4.2 38.8.21 16.8.6 44.11.26 44.13.44 46.14.26 49.2.22 54.3.15 58.2.12",
   remember: "58.13.3 51.4.18 55.1.8 58.10.34 58.10.33 58.10.32 55.1.16 60.5.9 19.69.33 50.1.7",
   intercede: "44.12.5 47.1.11 19.79.11 50.1.19 57.1.22 44.12.12 53.3.1 58.13.18 19.102.20",
   firm: "47.4.9 40.5.10 60.4.16 60.5.10 40.5.11 40.5.12 50.1.29 60.4.12 60.4.13 60.4.14 60.3.14 60.1.7 44.5.41 43.15.20 55.3.12 55.2.9 55.4.17 55.4.18 53.1.4 50.1.12 66.7.14",
@@ -119,7 +120,15 @@ var LIFE = {
   mustard: "40.13.31 40.13.32 41.4.31 41.4.32 42.13.19 41.4.30 42.13.18",
   onepearl: "40.13.45 40.13.46",
   lamps: "40.25.1 40.25.4 40.25.13 40.25.10 40.25.6 40.25.7 40.25.2 40.25.3 40.25.8",
-  talents: "40.25.21 40.25.23 40.25.14 40.25.15 40.25.16 40.25.17 40.25.20 40.25.22"
+  talents: "40.25.21 40.25.23 40.25.14 40.25.15 40.25.16 40.25.17 40.25.20 40.25.22",
+  commission: "40.28.19 40.28.20 40.28.18",
+  sendme: "23.6.8 9.3.4 9.3.10 24.1.7",
+  reapers: "40.9.38 40.9.37 42.10.2 43.4.35 43.4.36",
+  setapart: "44.13.2 44.13.4 44.14.26 45.1.1",
+  comeover: "44.16.9 44.16.10",
+  goodfeet: "45.10.15 23.52.7 34.1.15",
+  helpers: "64.1.8 64.1.7 46.3.9 50.4.3 47.8.23 45.16.3 40.10.40",
+  everynation: "66.7.9 66.7.10 19.22.27 19.67.3 19.86.9 66.15.4 19.117.1"
 };
 var LATE = {
   christ: "43.15.13 43.15.9 43.13.34 43.10.11 45.5.8 45.8.37 45.8.39 49.5.2 62.3.16 54.1.14 62.4.9 62.4.10",
@@ -128,7 +137,7 @@ var LATE = {
   bold: "58.4.16 55.1.7 45.1.16 58.13.6 19.138.3 47.3.12 54.3.13 62.4.17",
   journey: "19.121.8 19.121.3 5.31.8 6.1.9 1.24.27",
   meal: "40.6.11 44.2.46 29.2.26 46.10.30 40.14.19 41.6.41 42.9.16 40.15.36 41.8.6",
-  fasting: "29.2.13 23.58.6 40.4.4",
+  fasting: "29.2.13 23.58.6 40.4.4 44.13.2",
   gospel: "41.16.15 40.28.19 44.1.8 45.1.16 45.10.14 45.10.15 46.9.16 60.3.15 62.1.3 20.11.30 23.52.7 19.96.2 19.107.2 44.20.24",
   born: "43.1.12 56.3.5 45.6.4 49.2.5 51.2.13 26.36.26",
   setfree: "43.8.32 23.61.1 42.4.18 46.10.13 48.5.1 48.5.13 45.7.25 19.40.2 19.107.14 47.3.17 19.116.16 19.146.7",
@@ -138,7 +147,7 @@ var LATE = {
   dedicate: "41.10.16 40.18.10 42.2.52 55.1.5 5.6.6 19.78.4 19.139.13 19.139.14 19.22.10 19.71.6 23.40.11",
   baptism: "40.28.19 40.3.16 41.1.10 40.3.6 40.3.11 40.3.15 41.1.4 41.1.8 42.3.16 44.2.38 44.22.16 46.12.13",
   fellowship: "19.133.1 62.1.7 62.1.3 44.2.44 58.10.24 58.10.25 58.13.1 45.12.5 45.12.10 45.12.13 48.6.2 48.6.10 49.4.3 46.12.26 43.13.35 52.5.11 20.27.17 57.1.7 60.4.8",
-  together: "19.84.1 19.84.2 19.84.10 19.95.6 19.100.4 19.149.1 45.15.6 49.2.21 49.5.19 14.5.13 15.3.11 44.20.7 23.56.7 58.10.25",
+  together: "19.84.1 19.84.2 19.84.10 19.95.6 19.100.4 19.149.1 45.15.6 49.2.21 49.5.19 14.5.13 15.3.11 44.20.7 23.56.7 58.10.25 66.7.9",
   remember: "46.12.26 45.12.15 40.25.36",
   intercede: "49.6.18 51.4.3 44.4.29 45.15.30",
   firm: "47.4.8 45.8.35 45.8.37 45.12.12 43.16.33 66.2.10 47.12.10 45.8.18 44.16.25",
@@ -147,7 +156,7 @@ var LATE = {
   gather: "2.35.5 13.29.9",
   cheer: "2.35.5 2.35.21 13.29.9 47.8.3", tithe: "20.3.9 5.26.10", secret: "45.12.8", pity: "42.12.33 20.14.21 20.14.31 23.58.7 59.1.27 42.19.8 62.3.17 48.2.10",
   cost: "47.8.3 41.12.44 58.13.16 42.19.8", yourself: "46.6.20 46.6.19 23.6.8 14.29.31", free: "45.8.2 45.6.18 45.6.22 43.8.36", spiritual: "45.8.32 49.2.6 61.1.4 19.103.2", rich: "51.1.27 49.1.18 49.2.7 66.2.9 54.6.18", supplied: "40.6.33 11.17.16",
-  teach: "40.11.29 19.32.8 20.19.20", account: "21.4.9 21.4.10 48.6.2 58.3.13 58.10.24 51.3.16 52.5.11", answer: "47.5.10 21.12.14", giving: "47.9.7", sacrifice: "45.12.1", manna: "43.6.32 2.16.16", oilstay: "42.4.26", calm: "19.107.29 19.65.7 19.89.9", sight: "43.9.3 43.9.5", prodigal: "42.15.18 42.15.21", lamps: "42.12.35", talents: "42.19.13 42.19.17"
+  teach: "40.11.29 19.32.8 20.19.20", account: "21.4.9 21.4.10 48.6.2 58.3.13 58.10.24 51.3.16 52.5.11", answer: "47.5.10 21.12.14", giving: "47.9.7", sacrifice: "45.12.1", manna: "43.6.32 2.16.16", oilstay: "42.4.26", calm: "19.107.29 19.65.7 19.89.9", sight: "43.9.3 43.9.5", prodigal: "42.15.18 42.15.21", lamps: "42.12.35", talents: "42.19.13 42.19.17", setapart: "44.13.3", goodfeet: "49.6.15", helpers: "64.1.6 64.1.5"
 };
 /* A verse for this moment: the groups of the card, each thing with its tile and its verses. A verse opens with that tile where the tile
    fits it, and with its own tile otherwise. The verses for a family in mourning open in the colours of mourning (src/quiet.js) */
@@ -161,6 +170,7 @@ var MOMENTS = [
   ["church", { marriage: ["v-marriage", "1.2.24 21.4.12 51.3.14 43.2.2"], dedicate: ["v-dedicate", "9.1.27 9.1.28 41.10.14"], baptism: ["v-baptism", "40.28.19 45.6.4 48.3.27 40.3.16"],
     fellowship: ["v-fellowship", "44.2.42 19.133.1 45.15.7"], together: ["v-together", "19.122.1 40.18.20 60.2.5"] }],
   ["disciple", { obey: ["v-obey", "43.14.15 59.1.22"], teach: ["v-teach", "20.9.9 19.25.4 20.25.12"], account: ["v-account", "20.27.17 59.5.16 21.4.10"], answer: ["v-answer", "45.14.12 58.4.13"] }],
+  ["mission", { mission: ["v-mission", "44.1.8 41.16.15"], commission: ["v-commission", "40.28.19 40.28.20 40.28.18"], sendme: ["v-sendme", "23.6.8"], reapers: ["v-reapers", "40.9.38 40.9.37"], setapart: ["v-setapart", "44.13.2 44.13.3"], comeover: ["v-comeover", "44.16.9"], goodfeet: ["v-goodfeet", "45.10.15 23.52.7"], helpers: ["v-helpers", "64.1.8 64.1.7"], everynation: ["v-everynation", "66.7.9"] }],
   ["suffer", { remember: ["v-remember", "58.13.3 46.12.26 51.4.18"], intercede: ["v-intercede", "44.12.5 47.1.11 19.79.11"], firm: ["v-firm", "47.4.8 47.4.9 40.5.10 60.4.16"], enemies: ["v-enemies", "40.5.44 40.5.45 45.12.14"],
     relief: ["v-relief", "44.11.29 47.8.4 48.6.10"], gather: ["v-gather", "46.16.1 46.16.2 47.8.21"], never: ["q-never", "45.8.38 45.8.39"] }],
   ["give", { cheer: ["v-cheer", "47.9.7 2.35.29 47.8.12"], tithe: ["v-tithe", "39.3.10 3.27.30 1.28.22"], mites: ["v-mites", "41.12.43 41.12.44"], secret: ["v-secret", "40.6.3 40.6.4"], pity: ["v-pity", "20.19.17 5.15.11 20.31.20"],
@@ -245,7 +255,7 @@ function way(s) {
   return out;
 }
 var HAND = {};     /* verse -> values, best first */
-[READY, DAYS, LIFE, MORE, ALSO, LATE].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
+[{ commission: "40.28.20", everynation: "66.7.9", sendme: "23.6.8", goodfeet: "23.52.7" }, READY, DAYS, LIFE, MORE, ALSO, LATE].forEach(function (S) { Object.keys(S).forEach(function (k) { S[k].trim().split(" ").forEach(function (r) { r = r.replace(/\./g, "-"); if (!HAND[r]) HAND[r] = []; if (HAND[r].indexOf(k) < 0) HAND[r].push(k); }); }); });
 
 /* words that look like a value but are not one here */
 var SKIP = [
@@ -326,7 +336,7 @@ function read(s) {
    so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
 function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { seadry: "2.14.22", manna: "2.16.14", cana: "43.2.7", loaves: "40.14.20", lazarus: "43.11.44", samaritan: "42.10.34", prodigal: "42.15.22", mustard: "40.13.32", onepearl: "40.13.46", lamps: "40.25.4", talents: "40.25.14", nogods: "2.20.3", noidol: "2.20.4", holyname: "2.28.36", keepday: "2.20.10", parents: "2.20.12", nokill: "2.20.13", noadult: "2.20.14", nosteal: "2.20.15", nolie: "20.25.18", nocovet: "2.20.17", spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
+var SIGN = { commission: "40.28.20", sendme: "23.6.6", setapart: "44.13.4", goodfeet: "23.52.7", helpers: "64.1.6", everynation: "66.7.9", seadry: "2.14.22", manna: "2.16.14", cana: "43.2.7", loaves: "40.14.20", lazarus: "43.11.44", samaritan: "42.10.34", prodigal: "42.15.22", mustard: "40.13.32", onepearl: "40.13.46", lamps: "40.25.4", talents: "40.25.14", nogods: "2.20.3", noidol: "2.20.4", holyname: "2.28.36", keepday: "2.20.10", parents: "2.20.12", nokill: "2.20.13", noadult: "2.20.14", nosteal: "2.20.15", nolie: "20.25.18", nocovet: "2.20.17", spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */

@@ -200,6 +200,19 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | The ten virgins’ lamps | 十个童女的灯 | Lampu sepuluh anak dara | What Jesus taught: Be ready, for we know neither the day nor the hour; Lamps alight: five were wise; Jars of oil: they took oil with their lamps | Matthew 25:4 | Matthew 25:1 | Matthew 25:4, Matthew 25:13, Matthew 25:10 |
 | The talents | 按才干受托 | Talenta | What Jesus taught: Be faithful with what the Lord puts in your care; Bundles tied in cloth: the master’s goods, given to his servants to keep; Keys: faithful over a few things, ruler over many | Matthew 25:14 | Matthew 25:21 | Matthew 25:23, Matthew 25:14, Matthew 25:15 |
 
+## Christian mission
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| The Great Commission | 大使命 | Amanat Agung | Open book, four ways: teaching all that he commanded; Roads to the corners: go, and teach all nations; Unbroken ring: I am with you alway | Matthew 28:20 | Matthew 28:19 | Matthew 28:20, Matthew 28:18 |
+| Here am I; send me | 我在这里，请差遣我 | Ini aku, utuslah aku | Live coal in the tongs: the prophet’s lips made clean; Rising smoke: the house was filled with smoke; Flower opened wide: Here am I; send me | Isaiah 6:6 | Isaiah 6:8 | 1 Samuel 3:4, 1 Samuel 3:10, Jeremiah 1:7 |
+| Labourers for the harvest | 求主打发工人 | Pekerja untuk tuaian | Sheaves of ripe grain: the harvest is plenteous; Sickles lying ready: pray for labourers | Matthew 9:38 | Matthew 9:38 | Matthew 9:37, Luke 10:2, John 4:35 |
+| Sent by the Holy Spirit | 圣灵的差遣 | Diutus oleh Roh Kudus | Two staffs bound together: Barnabas and Saul, set apart; Flame over them: sent by the Holy Ghost; Sails: they went by sea | Acts 13:4 | Acts 13:2 | Acts 13:4, Acts 14:26, Romans 1:1 |
+| Come over and help us | 请过来帮助我们 | Marilah menolong kami | House with its lamp lit on the far shore: Come over, and help us; Boats on the night water: at once they made ready to go | Acts 16:9 | Acts 16:9 | Acts 16:10 |
+| Beautiful feet | 佳美的脚踪 | Kaki yang indah | Beaded slippers, the kasut manek of the Nyonyas: the feet of those who bring good news; Mountains: they come over the mountains to bring it | Isaiah 52:7 | Romans 10:15 | Isaiah 52:7, Nahum 1:15 |
+| Working together | 一同作工 | Rakan sekerja | Carrying pole with two baskets, the kandar: one load, borne together, food for the way; Lantern: light for their road; Hearts: we help them, and share in the work | 3 John 1:6 | 3 John 1:8 | 3 John 1:7, 1 Corinthians 3:9, Philippians 4:3 |
+| Every nation and tongue | 各国各族各民各方 | Segala bangsa dan bahasa | Cloth of many patterns, in one circle: every nation, kindred, people and tongue; White robes: they stand before the throne; One light in the middle: the Lamb | Revelation 7:9 | Revelation 7:9 | Revelation 7:10, Psalm 22:27, Psalm 67:3 |
+
 ## A verse of hope beside a hard one
 
 Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24; Accountable to God, 1 John 2:1; No other gods before me, 1 John 1:9; No graven image, 1 John 1:9; Take not his name in vain, 1 John 1:9; Thou shalt not kill, 1 John 1:9; Thou shalt not commit adultery, 1 John 1:9; Thou shalt not steal, 1 John 1:9; Thou shalt not bear false witness, 1 John 1:9; Thou shalt not covet, 1 John 1:9.

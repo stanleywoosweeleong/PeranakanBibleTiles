@@ -16,7 +16,7 @@ const text=(b,c,v)=>K[C.slice(0,b-1).flat().concat(C[b-1].slice(0,c-1)).reduce((
  for(const l of process.env.ONLY?[process.env.ONLY]:['en','zh','ms']){
   const p=await boot(l),X=TT[l],d=p.w.document;await wait(900);const open=()=>{p.q('#life').open=true;p.q('#life').dispatchEvent(new p.w.Event('toggle'))};
   ok(p.q('#life summary').textContent===X.momT&&!p.q('#lifeList').firstChild,l+' closed at first');open();await wait(20);
-  ok([...d.querySelectorAll('#lifeList .lab')].map(x=>x.textContent).join()===['lead','praise','day','church','disciple','suffer','give','free','hard','mourn'].map(k=>X.mg[k]).join(),l+' ten groups');
+  ok([...d.querySelectorAll('#lifeList .lab')].map(x=>x.textContent).join()===['lead','praise','day','church','disciple','mission','suffer','give','free','hard','mourn'].map(k=>X.mg[k]).join(),l+' eleven groups');
   for(const [g,o] of M.MOMENTS)for(const k in o)for(const r of o[k].at){
    open();await wait(1);const at=l+' '+g+'/'+k+' '+r.join('-');p.tap(`#lifeList [data-mom="${g}/${k}"]`);ok(p.q('#lifeList .nowval b').textContent===X.mm[k][0]&&p.q('#lifeList .nowval').textContent.includes(X.mm[k][1]),at+' name and line');
    p.tap(`#lifeList [data-go="${r.join('-')}"]`);const S=p.w.__vt.state(),tiles=p.q('#setpic img').dataset.tiles.split(','),k2=o[k].tile.slice(2);
@@ -29,7 +29,7 @@ const text=(b,c,v)=>K[C.slice(0,b-1).flat().concat(C[b-1].slice(0,c-1)).reduce((
     ok(!/be strong|at least|坚强些|节哀|至少/i.test(X.sorry+X.mm[k][1]),at+' gentle')}}
   /* the blessing for a wedding or a child stays with the verse that was opened for it */
   open();await wait(1);p.tap('#lifeList [data-mom="church/marriage"]');p.tap('#lifeList [data-go="1-2-24"]');ok(p.q('#sendSet').href.includes(encodeURIComponent(X.wish.marriage)),l+' blessing');p.tap('#nextV');ok(!p.q('#sendSet').href.includes(encodeURIComponent(X.wish.marriage)),l+' no blessing on the next verse');
-  ok(M.HAND['40-28-19'][0]==='trinity'&&M.HAND['40-28-19'].includes('baptism')&&M.HAND['21-4-12'][0]==='unity'&&M.HAND['1-2-24'][0]==='marriage'&&!M.HAND['41-16-16'],'who leads');
+  ok(M.HAND['40-28-19'][0]==='trinity'&&M.HAND['40-28-19'].includes('commission')&&M.HAND['40-28-20'][0]==='commission'&&M.HAND['40-28-19'].includes('baptism')&&M.HAND['21-4-12'][0]==='unity'&&M.HAND['1-2-24'][0]==='marriage'&&!M.HAND['41-16-16'],'who leads');
   /* a mourning verse: the usual colours are one tap away, and stay with the verse only */
   const go=h=>{p.w.location.hash='#'+h;p.w.dispatchEvent(new p.w.Event('hashchange'))};go('m-19-34-18-near-square');ok(p.w.__vt.state().quiet,l+' a link opens in quiet colours');p.tap('#tones [data-tone="0"]');ok(!p.w.__vt.state().quiet&&p.q('#says').textContent===X.says,l+' usual');p.tap('#tones [data-tone="1"]');ok(p.w.__vt.state().quiet,l+' quiet again');
   p.tap('#nextV');ok(!p.w.__vt.state().quiet&&p.q('#toneBox').hidden,l+' the next verse in the usual colours');p.tap('#prevV');ok(!p.w.__vt.state().quiet,l+' and back');go('m-43-3-16-love-square');ok(!p.w.__vt.state().quiet,l+' John 3:16 never turns quiet');

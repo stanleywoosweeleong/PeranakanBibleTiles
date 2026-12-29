@@ -71,6 +71,19 @@ Eight tiles, from Scripture only. No payment, link, organisation or amount stand
 - **Accountable to one another (Proverbs 27:17, James 5:16):** two farm hoes (cangkul) set edge to edge, iron and not a weapon, with a shoot between them. Left out: verses where one person rules another, Hebrews 13:17 among them.
 - **Accountable to God (Romans 14:12):** open scrolls and rice bowed low, for "every knee shall bow". The chapter says it so that nobody judges a brother or sister, and the line under the name says the same. Left out: Matthew 12:36 and Luke 12:47-48. Like Sin, Death and Judgment, this tile always names a verse of hope: 1 John 2:1.
 
+## Christian mission
+
+Mission (Acts 1:8), the light of the cross over the seas, opens the group; Sharing the gospel stays with a Christian's day. No missionary outside the Bible, no organisation, no country of today, and no people as a target is named. No globe, map, flag or face.
+
+- **The Great Commission (Matthew 28:19-20):** the open book four ways, roads to the corners, and a ring without a break for "I am with you alway". It leads on verse 19; the Trinity and Baptism can be chosen there.
+- **Here am I; send me (Isaiah 6:8):** the live coal in the tongs (6:6-7) and the smoke of the house (6:4). No seraph is drawn.
+- **Labourers for the harvest (Matthew 9:37-38):** sheaves, and sickles lying ready.
+- **Sent by the Holy Spirit (Acts 13:2-4):** two staffs bound together for Barnabas and Saul, a flame, and sails. The dove keeps its own tiles.
+- **Come over and help us (Acts 16:9):** a house with its lamp lit across the night water.
+- **Beautiful feet (Romans 10:15, Isaiah 52:7):** the beaded slippers of the Nyonyas, the kasut manek, and the mountains.
+- **Working together (3 John 1:7-8):** one carrying pole with two baskets, the kandar, and a lantern, for verse 6: bring them forward on their journey.
+- **Every nation and tongue (Revelation 7:9):** cloth of many patterns in one circle, white robes, one light. The palm branches keep their own tile.
+
 ## The colours of mourning
 
 The set turns blue, white and silver, with quiet greens. Red becomes dark blue and gold becomes silver. The three rows stay apart: silver is the book, dark blue the chapter, blue the verse.
