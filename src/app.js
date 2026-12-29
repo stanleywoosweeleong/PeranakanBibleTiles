@@ -161,6 +161,7 @@ function drawMake() {
   $("#orderSum").textContent = fill(t.order, { n: total });
   $("#order").innerHTML = Object.keys(count).map(function (id) { return '<button type="button" data-tile="' + id + '" aria-label="' + esc(tileName(id) + " × " + count[id]) + '">' + pic(id) + esc(soft(tileName(id))) + "<b>× " + count[id] + "</b>" + "</button>"; }).join("");
   $("#sendSet").href = "https://wa.me/?text=" + encodeURIComponent(caption()); getReady();
+  if (!$("#tileDlg").hidden) drawTile();     /* the words of the verse came while the window was open */
   store.set("last", hash());
 }
 /* the words under the picture in WhatsApp: the reference, the verse, its Bible, a verse of hope where one belongs, and the link that opens the same tiles */
@@ -238,7 +239,9 @@ function step(d) {
   var r = beside(d); if (!r) return false;
   var y = $("#setpic").getBoundingClientRect().top; var kept = $("#creedBack").hidden; go(r[0], r[1], r[2]); $("#creedBack").hidden = kept; window.scrollBy(0, $("#setpic").getBoundingClientRect().top - y); return true;
 }
-function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = store.get("swiped") === "1"; }
+function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = learnt(); }
+/* the line under the picture goes once both its ways have been used: a tap on a tile, and a swipe */
+function learnt() { return store.get("swiped") === "1" && store.get("tapped") === "1"; }
 function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; waiting = false; retry(); openPick(null); drawMake(); }
 
 /* ---------- pickers ---------- */
@@ -295,7 +298,7 @@ function hopeBox(k) {
   var x = verseText(r[0], r[1], r[2]);
   return '<button type="button" class="hope" data-go="' + r.join("-") + '"><span><b>' + esc(t.hopeV) + '</b><span class="at">' + esc(held(r[0], r[1], r[2], x)) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>";
 }
-document.addEventListener("click", function (e) { var x = e.target.closest("button.hope"); if (!x) return; var r = x.dataset.go.split("-"); if (page !== "make") visit("make"); go(+r[0], +r[1], +r[2]); up(); });
+document.addEventListener("click", function (e) { var x = e.target.closest("button.hope"); if (!x) return; var r = x.dataset.go.split("-"); closeAll(); if (page !== "make") visit("make"); go(+r[0], +r[1], +r[2]); up(); });
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
@@ -437,7 +440,7 @@ function findOpen(id) {
   FIND = next; findNow = ""; visit("find");
 }
 document.addEventListener("click", function (e) { var x = e.target.closest("[data-find]"); if (x) findOpen(x.dataset.find); });
-$("#findTile").onclick = function (e) { var x = e.target.closest("#findPrint"); if (x) oneTile(FIND.id, x, true); };
+$("#findTile").onclick = function (e) { var x = e.target.closest("#findPrint"); if (x) oneTile(FIND.id, x); };
 function lists() {
   if ($("#proms").open && !$("#promList").firstChild) promShow();
   if ($("#great").open && !$("#greatList").firstChild) greatShow();
@@ -464,13 +467,14 @@ $("#again").onclick = retryNow;
 function setLang(l) { lang = l; store.set("lang", l); redraw(); ensureText(); }
 $$("[data-lang]").forEach(function (x) { x.onclick = function () { $("#first").hidden = true; closeAll(); setLang(x.dataset.lang); }; });
 $("#prevV").onclick = function () { step(-1); }; $("#nextV").onclick = function () { step(1); };
+var swiped = 0;
 /* a sideways swipe on the picture. It never blocks scrolling, starts away from the screen's edge (the phone's own swipe back) and moves one verse at a time */
 (function () {
-  var f = $("#setpic"), a = null, dx = 0;
+  var f = $("#setpic"), a = null, dx = 0;     /* swiped: when a finger last moved the picture sideways */
   function shift(x) { var i = f.querySelector("img"); if (i) { i.style.transform = x ? "translateX(" + x + "px)" : ""; i.style.opacity = x ? .75 : ""; } }
   function end(e) {
-    if (!a) return; var s = a, x = dx, n = e.type === "touchend" && s.side && Math.abs(x) > 45 ? (x < 0 ? 1 : -1) : 0; a = null; dx = 0;
-    if (n && step(n)) { store.set("swiped", "1"); $("#swipeNote").hidden = true; return; }
+    if (!a) return; var s = a, x = dx, n = e.type === "touchend" && s.side && Math.abs(x) > 45 ? (x < 0 ? 1 : -1) : 0; a = null; dx = 0; if (s.side) swiped = Date.now();
+    if (n && step(n)) { store.set("swiped", "1"); $("#swipeNote").hidden = learnt(); return; }
     f.classList.add("back"); shift(0); setTimeout(function () { f.classList.remove("back"); }, 200);
   }
   f.addEventListener("touchstart", function (e) { var p = e.touches[0]; if (e.touches.length > 1) { a = null; dx = 0; shift(0); return; } a = p.clientX < 24 || p.clientX > innerWidth - 24 ? null : { x: p.clientX, y: p.clientY, side: 0 }; dx = 0; }, { passive: true });
@@ -481,6 +485,31 @@ $("#prevV").onclick = function () { step(-1); }; $("#nextV").onclick = function 
   }, { passive: true });
   f.addEventListener("touchend", end); f.addEventListener("touchcancel", end);
 })();
+/* ---------- a tap on a tile in the picture: the tile large, its name, what it says in this verse, and what its sign means ---------- */
+var one = null;     /* the tile in that window */
+/* which tile lies under the finger: a tile is 200 wide, a joint 8, the edge 16 (VT.setSVG). On a joint: the nearest tile */
+function tileAt(img, x, y) {
+  var r = rows(), b = img.getBoundingClientRect(), k = (r[0].length * 208 + 24) / b.width, n = function (p, m) { return Math.max(0, Math.min(m - 1, Math.floor((p * k - 12) / 208))); };
+  return r[n(y - b.top, r.length)][n(x - b.left, r[0].length)];
+}
+function number(id, digits, line) { var n = +id[1]; return "<p><b>" + esc(fill(t.onePet[Math.min(n, 2)], { n: n })) + "</b></p><p>" + esc(line) + "</p><p>" + esc(fill(t.oneMorse, { n: n })) + morse(n) + "</p>"; }
+function tileSays(id) {
+  var k = id.slice(2), join = lang === "zh" ? "、" : ", ", cur, x, d;
+  if (/^[bce]\d$/.test(id)) { d = id[0] === "b" ? (S.b < 10 ? "0" : "") + S.b : String(id[0] === "c" ? S.c : S.v);
+    return number(id, d, id[0] === "b" ? fill(t.rBook, { d: d.split("").join(join), n: S.b, name: names[S.b - 1] }) : fill(d.length < 2 ? t[id[0] === "c" ? "rCh" : "rVs"] : t[id[0] === "c" ? "oneC" : "oneE"], { d: d.split("").join(join), n: +d })); }
+  if (id[0] === "k") return "<p>" + esc(fill(t.oneBook, { m: meaning(+id.slice(1)) })) + "</p>";
+  if (id === "ps") return "<p>" + esc(t.plains) + "</p>";
+  if (id[0] === "w") return "<p>" + esc(t.wd[k]) + "</p><p>" + esc(t.wearNote) + "</p>";
+  if (id[0] === "d") { x = verseText(S.b, S.c, S.v); return (t.ds[k] ? "<p>" + esc(t.ds[k]) + "</p>" : "") + '<p>' + esc(t.oneWord) + '</p><blockquote class="vtext" lang="' + vLang(x) + '">' + (x.state === "ok" ? marked(id, x, S.b, S.c, S.v) : esc(x.state === "failed" ? t.textFail : t.loading)) + '</blockquote><p class="at">' + esc(held(S.b, S.c, S.v, x)) + "</p>"; }
+  cur = current(); return "<p><b>" + esc(cur.why) + "</b></p><p>" + esc(id === "q-spirit" ? t.spiritD : t.vd[k] || fill(t.promWho, { w: t.qw[k] })) + "</p>" + hopeBox(k);
+}
+function drawTile() { if (!one) return; $("#oneName").textContent = tileName(one); $("#oneBig").innerHTML = pic(one); $("#oneSays").innerHTML = tileSays(one); $("#oneFind").hidden = !canFind(one); $("#oneFind").dataset.find = one; }
+function knowTile(id, from) { one = id; retry(); drawTile(); openD($("#tileDlg"), from); $("#tileDlg .sheet-card").scrollTop = 0; }
+$("#setpic").addEventListener("click", function (e) {
+  var i = e.target.closest("img"); if (!i || Date.now() - swiped < 400) return;     /* the finger that swiped is not a tap */
+  store.set("tapped", "1"); $("#swipeNote").hidden = learnt(); knowTile(tileAt(i, e.clientX, e.clientY), null);
+});
+$("#onePrint").onclick = function () { var from = back; closeAll(); oneTile(one, from); };
 $("#vals").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.value = x.dataset.v; drawMake(); } };
 $("#words").onclick = function (e) { var x = e.target.closest("[data-w]"); if (x) toggleWord(x.dataset.w); };
 $("#lays").onclick = function (e) { var x = e.target.closest("button"); if (x) { S.layout = x.dataset.l; drawMake(); } };
@@ -793,11 +822,10 @@ function sized(svg, w) { var m = /viewBox="(\S+) (\S+) (\S+) (\S+)"/.exec(svg), 
    On an iPhone a download link opens the phone's own file viewer over the app, and that offers whatever app it knows (a video editor, for an SVG).
    So wherever files can be shared, an iPhone gets only the share list (Save Image, Save to Files, Print), which closes back into the app. */
 var picks = null;
-function save(list, from, at, title, find) {
+function save(list, from, at, title) {
   picks = list; $("#savePick").hidden = list.length < 2;
   $("#savePick").innerHTML = list.length < 2 ? "" : list.map(function (o, i) { return '<button type="button" class="b" data-pick="' + i + '">' + esc(t[o.pick]) + "</button>"; }).join("");
   $("#saveTitle").textContent = title || (from && from.id === "savePrint" ? t.savePrint : t.saveTitle);     /* the window says what the button said */
-  $("#saveFind").hidden = !find; $("#saveFind").dataset.find = find || "";
   openD($("#saveDlg"), from);
   /* the line under the picture keeps the room of the longest one, so the window stands still while one chooses */
   var h = $("#saveHint"), high = 0; h.style.minHeight = ""; list.forEach(function (o) { h.textContent = o.say(isApple(), { mm: 150 }); high = Math.max(high, h.offsetHeight); }); h.style.minHeight = high ? high + "px" : "";
@@ -912,9 +940,9 @@ $("#savePic").onclick = function () {
     { pick: "pickTiles", alt: alt, name: name + "-tiles", ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, S.layout === "row" ? 2700 : 1800) }], this, store.get("pic") === "1" ? 1 : 0);
 };
 $("#savePrint").onclick = function () { var r = rows(); save(prints(finestSet(), r[0].length, r.length, fileName(), refName(S.b, S.c, S.v), fill(t.inTiles, { r: refName(S.b, S.c, S.v) })), this); };
-$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) oneTile(x.dataset.tile, x); };
-/* one tile: to print, to save, and the way to its verses; here: that list is open already */
-function oneTile(id, from, here) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id)), from, 0, tileName(id), !here && canFind(id) ? id : ""); }
+$("#order").onclick = function (e) { var x = e.target.closest("[data-tile]"); if (x) knowTile(x.dataset.tile, x); };
+/* one tile: to print and to save */
+function oneTile(id, from) { save(prints(finest(function () { return VT.tileSVG(id); }), 1, 1, "tile-" + VT.fileName(id), t.oneTile, tileName(id)), from, 0, tileName(id)); }
 $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pick: "", alt: t.keyTitle, name: "verse-tiles-key-" + (lang || "en"), ext: ".png", look: svg, say: said("saveHint", "picIos"), make: picture(svg, 1800) }], this); };
 
 /* the address of a tile's verses, such as #tile-d-water */

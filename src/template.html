@@ -241,7 +241,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
 #bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
-.logobig{width:min(56vw,230px)}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
+.logobig{width:min(56vw,230px)}#setpic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
 .hope{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}.hope b{color:var(--maroon)}.hope span span{display:block;margin-top:3px}.hope .at{font-weight:700}
 
 /* bottom bar */
@@ -261,7 +261,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .wb-link{font-weight:700;color:var(--maroon);overflow-wrap:anywhere}
 .share-url{width:100%;padding:8px 10px;border-radius:8px;background:var(--bg);font:600 .88rem/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 /* the picture gives way, so the button always stands on the screen */
-#saveDlg .sheet-card>:not(img){flex:none}#savePick .b{padding:6px 4px;font-size:min(1rem,4.7vw)}.savepic{display:block;max-width:100%;flex:0 1 auto;min-height:150px;object-fit:contain;max-height:52vh;max-height:62dvh;border-radius:6px;border:1.5px solid var(--line)}
+.sheet-card>:not(img){flex:none}#savePick .b{padding:6px 4px;font-size:min(1rem,4.7vw)}.savepic{display:block;max-width:100%;flex:0 1 auto;min-height:150px;object-fit:contain;max-height:52vh;max-height:62dvh;border-radius:6px;border:1.5px solid var(--line)}
 .first{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:radial-gradient(circle at 50% 38%,#7F1829,#4A0A16);color:#FFFCF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
 .first img{width:min(360px,80vw,44vh);height:auto;display:block}.logo img{width:100%;height:100%;border-radius:4px}#plain{float:left;width:84px;margin:0 12px 4px 0}#plain img{display:block;width:100%;height:auto}
 .first h1{color:#FFFCF5;font-size:1.75rem;line-height:1.4}
@@ -409,6 +409,15 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <div class="hope"><span class="at ln" id="logoRef"></span><span class="ln" id="logoVerse"></span><span class="ln" id="logoSrc"></span></div>
 </div></div>
 
+<div id="tileDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="oneName" hidden><div class="sheet-card">
+  <button type="button" class="sheet-x" data-close data-label="close">×</button>
+  <h2 id="oneName"></h2>
+  <div class="logobig" id="oneBig" aria-hidden="true"></div>
+  <div class="one" id="oneSays"></div>
+  <button type="button" class="go" id="oneFind" data-t="findAll"></button>
+  <button type="button" class="go alt" id="onePrint" data-t="findPrint"></button>
+</div></div>
+
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden><div class="sheet-card">
   <button type="button" class="sheet-x" data-close data-label="close">×</button>
   <h2 id="shareTitle" data-t="shareTitle"></h2>
@@ -432,7 +441,6 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <p id="saveHint"></p>
   <button type="button" class="go" id="saveGo" data-t="save"></button>
   <button type="button" class="go alt" id="saveShare" data-t="shareFile" hidden></button>
-  <button type="button" class="go alt" id="saveFind" data-t="findAll" hidden></button>
   <p id="saveStatus" role="status" aria-live="polite"></p>
 </div></div>
 
