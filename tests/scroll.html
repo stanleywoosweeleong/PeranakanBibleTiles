@@ -10,7 +10,7 @@
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, set = { lang: l, size: z, last: "v-43-3-16-auto-square" }, old = {};
   for (var k in set) { old[k] = localStorage.getItem("versetiles." + k); localStorage.setItem("versetiles." + k, set[k]); }
   var f = document.createElement("iframe"); f.width = m[1]; f.height = m[2]; document.body.appendChild(f);
-  var PAGES = [["make", ""], ["life open", "", "#life"], ["days open", "", "#great"], ["creed", "#creed"], ["prayer", "#prayer"], ["ten", "#ten"], ["gather", "#home-v-43-3-16-auto-square"], ["group", "#group-v-19-23-1-auto-square"], ["tile list", "#tile-v-love"], ["key", "key"], ["look up", "read", "#bookPick"]];
+  var PAGES = [["make", ""], ["life open", "", "#life"], ["days open", "", "#great"], ["creed", "#creed"], ["prayer", "#prayer"], ["gather", "#home-v-43-3-16-auto-square"], ["group", "#group-v-19-23-1-auto-square"], ["tile list", "#tile-v-love"], ["key", "key"], ["look up", "read", "#bookPick"]];
   for (var p of PAGES) {
     f.src = (/next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + (p[1][0] === "#" ? p[1] : ""); await new Promise(function (r) { f.onload = r; }); await wait(1500);
     var w = f.contentWindow, d = w.document, $ = function (s) { return d.querySelector(s); }; if (/^[a-z]/.test(p[1])) $('.nav [data-page="' + p[1] + '"]').click(); if (p[2]) $(p[2]).open = true; await wait(700);
