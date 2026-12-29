@@ -308,7 +308,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 /* bottom bar */
 /* 4px reach below the screen: its height is not always a whole number of px, and the page showed through under the bar */
 .nav{position:fixed;left:0;right:0;bottom:-4px;z-index:20;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px calc(9px + env(safe-area-inset-bottom,0px)*.6);box-shadow:0 40px 0 var(--card);font-size:16px}
-.nav button{border:0;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav button{border:0;padding:0;white-space:nowrap;background:none;border-radius:8px;min-height:60px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .nav svg{width:27px;height:27px;display:block}
 .nav button[aria-current=page]{background:var(--maroon);color:#fff}
 
