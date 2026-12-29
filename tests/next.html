@@ -368,7 +368,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
       <button type="button" class="line" id="prayerGo" data-page="prayer"></button>
-      <button type="button" class="line" id="newsGo" data-page="news" hidden></button>
+      <button type="button" class="line" id="newsGo" data-page="news"></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="card stack change">
@@ -3145,6 +3145,77 @@ var PAGES = {
         "Tutuplah dengan pujian. Amin bermaksud: jadilah demikian."], notes: { 8: "Sesetengah Alkitab tidak memuatkan baris ini, atau meletakkannya dalam nota. Orang Kristian sudah lama menutup doa ini dengan kata-kata seperti ini." }, from: "Matius 6:9-13, AVB", back: "Kembali ke Doa Bapa Kami" } } };
 if (typeof module !== "undefined" && module.exports) module.exports = PAGES;
 
+/* The good news in seven tiles (address #news, a row under "Need a verse?"). The words are settled: change none of them without the owner's word.
+   AT: the tile of a line and its verse. REST: the passage behind what a line says beyond its own verse. */
+var NEWS = { 
+  AT: [["v-love", 43, 3, 16], ["v-sin", 45, 3, 23], ["v-christ", 45, 5, 8], ["d-tomb", 40, 28, 6], ["v-repentance", 41, 1, 15], ["v-born", 47, 5, 17], ["q-life", 43, 10, 28]], 
+  HOPE: [45, 6, 23], 
+  REST: { 
+    L: [[[1, 1, 27]], [[45, 3, 20]], [[60, 2, 24]], [[46, 15, 4]], [[49, 2, 8]], [[49, 1, 7]], []], 
+    end: [[[45, 10, 13], [42, 18, 13]], [[41, 1, 1], [19, 1, 2]], [[44, 8, 31], [44, 2, 42]]], 
+    sendNote: [[60, 3, 15]] }, 
+  en: { 
+    title: "The good news in seven tiles", 
+    row: "Who Jesus is, and what he has done", 
+    goal: "Seven verses tell the good news of Jesus Christ. Read them from the top. Tap one to see its tiles.", 
+    L: [
+      ["God loves us", "God made us, and he loves us. He gave his own Son for us."],
+      ["We have turned away", "Every one of us has sinned. We cannot put it right by ourselves."],
+      ["Christ died for us", "Jesus died on the cross for our sins. That is how much God loves us."],
+      ["He is risen", "On the third day the grave was empty. Jesus is alive."],
+      ["Turn and believe", "Jesus calls us to turn from our sins and to trust him. It is a gift. We cannot earn it."],
+      ["A new life", "Whoever is in Christ is made new. God forgives, and gives a new beginning."],
+      ["Life for ever", "Jesus gives his people eternal life. Nobody can take them out of his hand."]], 
+    endT: "What can I do now?", 
+    end: [
+      "Speak to God in your own words. He hears you.",
+      "Read the Gospel of Mark, a little each day.",
+      "Talk with a Christian friend, or visit a church near you. Bring your questions."], 
+    sendNote: "Send this to someone who has asked, or who would be glad to read it.", 
+    send: "Send on WhatsApp", 
+    first: "Here is the good news of Jesus Christ, in seven verses.", 
+    back: "Back to the good news" }, 
+  zh: { 
+    title: "七块花砖说福音", 
+    row: "耶稣是谁，他作了什么", 
+    goal: "七节经文，说出耶稣基督的福音。请从上面读起。点一节，就看见它的花砖。", 
+    L: [
+      ["神爱我们", "神造了我们，也爱我们，把自己的儿子赐给我们。"],
+      ["我们离开了神", "我们每一个人都犯了罪，自己没有办法补救。"],
+      ["基督为我们死", "耶稣为我们的罪死在十字架上。神就是这样爱我们。"],
+      ["他复活了", "第三天，坟墓空了。耶稣活着。"],
+      ["悔改，相信", "耶稣叫我们离开罪，信靠他。这是礼物，不是靠自己赚来的。"],
+      ["新的生命", "在基督里的人，就是新造的人。神赦免我们，给我们新的开始。"],
+      ["永远的生命", "耶稣把永生赐给属他的人，谁也不能从他手里把他们夺去。"]], 
+    endT: "我现在可以作什么？", 
+    end: ["用自己的话对神说，他听得见。", "读马可福音，每天读一点。", "找一位基督徒朋友谈谈，或到附近的教会看看。有问题就问。"], 
+    sendNote: "请发给问过你的人，或乐意读的人。", 
+    send: "用 WhatsApp 发送", 
+    first: "这是耶稣基督的福音，一共七节经文。", 
+    back: "回到七块花砖说福音" }, 
+  ms: { 
+    title: "Khabar baik dalam tujuh jubin", 
+    row: "Siapa Yesus, dan apa yang telah Dia lakukan", 
+    goal: "Tujuh ayat menceritakan khabar baik tentang Yesus Kristus. Bacalah dari atas. Ketik satu ayat untuk melihat jubinnya.", 
+    L: [
+      ["Tuhan mengasihi kita", "Tuhan mencipta kita dan mengasihi kita. Dia memberikan Anak-Nya sendiri untuk kita."],
+      ["Kita telah berpaling", "Setiap orang daripada kita telah berdosa. Kita tidak dapat membetulkannya sendiri."],
+      ["Kristus mati untuk kita", "Yesus mati di kayu salib kerana dosa kita. Begitulah besarnya kasih Tuhan kepada kita."],
+      ["Dia telah bangkit", "Pada hari ketiga kubur itu kosong. Yesus hidup."],
+      ["Bertaubat dan percaya", "Yesus memanggil kita meninggalkan dosa dan percaya kepada-Nya. Ini satu pemberian. Kita tidak dapat memperolehnya dengan usaha sendiri."],
+      ["Hidup yang baharu", "Sesiapa yang ada dalam Kristus dijadikan baharu. Tuhan mengampuni dan memberikan permulaan yang baharu."],
+      ["Hidup yang kekal", "Yesus memberikan hidup yang kekal kepada umat-Nya. Tiada siapa dapat merampas mereka daripada tangan-Nya."]], 
+    endT: "Apakah yang boleh saya lakukan sekarang?", 
+    end: [
+      "Berbicaralah dengan Tuhan dengan kata-kata sendiri. Dia mendengar.",
+      "Bacalah Injil Markus, sedikit demi sedikit setiap hari.",
+      "Berbuallah dengan rakan Kristian, atau lawatilah gereja yang berdekatan. Bawalah soalan anda."], 
+    sendNote: "Hantarkan kepada orang yang pernah bertanya, atau yang gembira membacanya.", 
+    send: "Hantar melalui WhatsApp", 
+    first: "Inilah khabar baik tentang Yesus Kristus, dalam tujuh ayat.", 
+    back: "Kembali ke khabar baik" } };
+if (typeof module !== "undefined" && module.exports) module.exports = NEWS;
+
 /* The blessings. Three verses in four have no value tile of their own and carry The Word: the open Bible for faith, the gold buds
    for hope, the heart-shaped leaves for love (1 Corinthians 13:13). Under such a verse stands one short blessing from Scripture,
    under a heading of its own, because it is a gift to the reader and not the meaning of the verse.
@@ -4664,18 +4735,18 @@ $("#creed").onclick = function (e) {
 };
 $("#creedBack").onclick = function () { var i = fromCreed, k = wayOf(i); if (at && STEPS[at - 1] && STEPS[at - 1].p === k) { goBack(); return; } if (k === "find") { findOpen(FIND.id); return; } turn(k); var x = $("#" + k + ' [data-line="' + (k === "creed" ? i : i.split("-")[1]) + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 /* ---------- the Lord's Prayer, "Gather round this verse" and the good news (src/pages.js, src/news.js) ----------
-   Each is a page with an address of its own, opened from Make like the Creed. The good news is there only when build.py takes it in. */
-var GOOD = typeof NEWS === "undefined" ? null : NEWS, SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
+   Each is a page with an address of its own, opened from Make like the Creed. */
+var SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
 var FORM = "home", prayerNow = "", newsNow = "", gatherNow = "";     /* FORM: the steps for home or for a group */
-function words(k) { return (k === "news" ? GOOD : PAGES[k.toUpperCase()])[lang || "en"]; }
+function words(k) { return (k === "news" ? NEWS : PAGES[k.toUpperCase()])[lang || "en"]; }
 /* the passages that a step or a line rests on; a tap opens one */
 function passages(list) { return list && list.length ? '<div class="pass">' + list.map(function (r) { return '<button type="button" data-rest="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div>" : ""; }
 function buildPages() {
   var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i aria-hidden="true">›</i></button>'; };
   $("#prayerGo").textContent = $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
   $("#gatherT").textContent = g.title; $("#gatherGoal").textContent = g.goal; $("#gatherPrint").textContent = g.print; $("#gatherSend").textContent = g.send;
-  $("#gatherCard").innerHTML = row("gather", "v-unity", g); $("#newsGo").hidden = !GOOD;
-  if (GOOD) { $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send; }
+  $("#gatherCard").innerHTML = row("gather", "v-unity", g);
+  $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send;
 }
 /* a line with its tile, its words, one line on it and its verse */
 function lineRow(i, q, head, own, say) {
@@ -4687,8 +4758,8 @@ function drawPages() {
   if (page === "prayer") { w = words("prayer");
     h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
     if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
-  if (page === "news" && GOOD) { w = words("news");
-    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, GOOD.AT[i], s[0], false, s[1]) + hopeBox(GOOD.AT[i][0].slice(2)) + passages(GOOD.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(GOOD.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(GOOD.REST.sendNote) + "</div>";
+  if (page === "news") { w = words("news");
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(NEWS.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
     if (h !== newsNow) $("#news").innerHTML = newsNow = h; }
   if (page === "gather") { w = words("gather"); G2 = PAGES.GATHER.REST; x = verseText(S.b, S.c, S.v); hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
     $("#gatherForm").innerHTML = ["home", "group"].map(function (k) { return '<button type="button" class="b" data-form="' + k + '" aria-pressed="' + (FORM === k) + '">' + esc(w[k]) + "</button>"; }).join("");
@@ -4715,14 +4786,14 @@ function gatherCaption() {
 function gatherHash() { return FORM + "-" + hash(current().value); }
 function gatherAsked() { var m = /^#(home|group)-([vm]-.+)$/.exec(location.hash); if (!m || !fromHash(m[2])) return false; FORM = m[1]; return true; }
 /* the screen that the address asks for, other than a verse; null: none */
-function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" && GOOD ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
+function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
 ["prayer", "news", "gather"].forEach(function (k) {
   $("#p-" + k).addEventListener("click", function (e) {
     var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray]"), d = x && x.dataset, r, i; if (!x) return;
     if (d.form) { FORM = d.form; drawPages(); getReady(); mark("replaceState"); return; }
     if (d.pray) { visit("prayer"); return; }
     if (d.rest) { r = d.rest.split("-"); i = x.closest("li") && x.closest("li").querySelector("[data-line]"); visit("make"); go(+r[0], +r[1], +r[2]); wayBack(k + (k === "gather" ? "" : "-" + (i ? i.dataset.line : 0))); return; }
-    r = (k === "news" ? GOOD : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
+    r = (k === "news" ? NEWS : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
   });
 });
 $("#gatherPic").addEventListener("click", function (e) { var i = e.target.closest("img"); if (i) knowTile(tileAt(i, e.clientX, e.clientY), null); });
@@ -4737,10 +4808,10 @@ $("#gatherPrint").onclick = function () {
   save([one], this, 0, w.title);
 };
 /* the good news goes out as its seven tiles in one row of pictures, with the verses named in the words */
-function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = GOOD.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
-if (GOOD) $("#newsSend").onclick = function (e) {
+function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
+$("#newsSend").onclick = function (e) {
   if (!canSend()) { this.href = "https://wa.me/?text=" + encodeURIComponent(newsCaption()); return; } e.preventDefault();
-  var a = GOOD.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
+  var a = NEWS.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
   toPicture(q.svg, q.w, q.h, q.h, "image/jpeg").then(function (b) { return navigator.share({ files: [new File([b], "good-news.jpg", { type: "image/jpeg" })], text: say }); }).catch(function (e) { if (e && e.name !== "AbortError") sendSay("waFail"); });
 };
 /* ---------- every verse with one tile, book by book ----------
