@@ -432,18 +432,18 @@ $("#creed").onclick = function (e) {
 };
 $("#creedBack").onclick = function () { var i = fromCreed, k = wayOf(i); if (at && STEPS[at - 1] && STEPS[at - 1].p === k) { goBack(); return; } if (k === "find") { findOpen(FIND.id); return; } turn(k); var x = $("#" + k + ' [data-line="' + (k === "creed" ? i : i.split("-")[1]) + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 /* ---------- the Lord's Prayer, "Gather round this verse" and the good news (src/pages.js, src/news.js) ----------
-   Each is a page with an address of its own, opened from Make like the Creed. The good news is there only when build.py takes it in. */
-var GOOD = typeof NEWS === "undefined" ? null : NEWS, SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
+   Each is a page with an address of its own, opened from Make like the Creed. */
+var SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
 var FORM = "home", prayerNow = "", newsNow = "", gatherNow = "";     /* FORM: the steps for home or for a group */
-function words(k) { return (k === "news" ? GOOD : PAGES[k.toUpperCase()])[lang || "en"]; }
+function words(k) { return (k === "news" ? NEWS : PAGES[k.toUpperCase()])[lang || "en"]; }
 /* the passages that a step or a line rests on; a tap opens one */
 function passages(list) { return list && list.length ? '<div class="pass">' + list.map(function (r) { return '<button type="button" data-rest="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div>" : ""; }
 function buildPages() {
   var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i aria-hidden="true">›</i></button>'; };
   $("#prayerGo").textContent = $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
   $("#gatherT").textContent = g.title; $("#gatherGoal").textContent = g.goal; $("#gatherPrint").textContent = g.print; $("#gatherSend").textContent = g.send;
-  $("#gatherCard").innerHTML = row("gather", "v-unity", g); $("#newsGo").hidden = !GOOD;
-  if (GOOD) { $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send; }
+  $("#gatherCard").innerHTML = row("gather", "v-unity", g);
+  $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send;
 }
 /* a line with its tile, its words, one line on it and its verse */
 function lineRow(i, q, head, own, say) {
@@ -455,8 +455,8 @@ function drawPages() {
   if (page === "prayer") { w = words("prayer");
     h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
     if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
-  if (page === "news" && GOOD) { w = words("news");
-    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, GOOD.AT[i], s[0], false, s[1]) + hopeBox(GOOD.AT[i][0].slice(2)) + passages(GOOD.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(GOOD.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(GOOD.REST.sendNote) + "</div>";
+  if (page === "news") { w = words("news");
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(NEWS.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
     if (h !== newsNow) $("#news").innerHTML = newsNow = h; }
   if (page === "gather") { w = words("gather"); G2 = PAGES.GATHER.REST; x = verseText(S.b, S.c, S.v); hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
     $("#gatherForm").innerHTML = ["home", "group"].map(function (k) { return '<button type="button" class="b" data-form="' + k + '" aria-pressed="' + (FORM === k) + '">' + esc(w[k]) + "</button>"; }).join("");
@@ -483,14 +483,14 @@ function gatherCaption() {
 function gatherHash() { return FORM + "-" + hash(current().value); }
 function gatherAsked() { var m = /^#(home|group)-([vm]-.+)$/.exec(location.hash); if (!m || !fromHash(m[2])) return false; FORM = m[1]; return true; }
 /* the screen that the address asks for, other than a verse; null: none */
-function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" && GOOD ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
+function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
 ["prayer", "news", "gather"].forEach(function (k) {
   $("#p-" + k).addEventListener("click", function (e) {
     var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray]"), d = x && x.dataset, r, i; if (!x) return;
     if (d.form) { FORM = d.form; drawPages(); getReady(); mark("replaceState"); return; }
     if (d.pray) { visit("prayer"); return; }
     if (d.rest) { r = d.rest.split("-"); i = x.closest("li") && x.closest("li").querySelector("[data-line]"); visit("make"); go(+r[0], +r[1], +r[2]); wayBack(k + (k === "gather" ? "" : "-" + (i ? i.dataset.line : 0))); return; }
-    r = (k === "news" ? GOOD : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
+    r = (k === "news" ? NEWS : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
   });
 });
 $("#gatherPic").addEventListener("click", function (e) { var i = e.target.closest("img"); if (i) knowTile(tileAt(i, e.clientX, e.clientY), null); });
@@ -505,10 +505,10 @@ $("#gatherPrint").onclick = function () {
   save([one], this, 0, w.title);
 };
 /* the good news goes out as its seven tiles in one row of pictures, with the verses named in the words */
-function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = GOOD.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
-if (GOOD) $("#newsSend").onclick = function (e) {
+function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
+$("#newsSend").onclick = function (e) {
   if (!canSend()) { this.href = "https://wa.me/?text=" + encodeURIComponent(newsCaption()); return; } e.preventDefault();
-  var a = GOOD.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
+  var a = NEWS.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
   toPicture(q.svg, q.w, q.h, q.h, "image/jpeg").then(function (b) { return navigator.share({ files: [new File([b], "good-news.jpg", { type: "image/jpeg" })], text: say }); }).catch(function (e) { if (e && e.name !== "AbortError") sendSay("waFail"); });
 };
 /* ---------- every verse with one tile, book by book ----------
@@ -955,8 +955,21 @@ $("#titleBtn").onclick = function () { retry(); openD($("#titleDlg"), this); };
 /* share box (Woo Brothers standard) */
 $("#shareUrl").textContent = APP_URL.replace("https://", ""); $("#previewNote").hidden = !PREVIEW;
 $("#shareBtn").onclick = function () { var n = false; try { n = !!navigator.share && window.top === window; } catch (e) { } $("#shareMore").hidden = !n; $("#shareStatus").textContent = "";
-  /* how to keep it on the home screen: for this phone, and on a computer for both */
-  $("#install").innerHTML = (isApple() ? [t.install] : /Android/.test(navigator.userAgent) ? [t.installA] : [t.install, t.installA]).map(esc).join("<br>"); openD($("#shareDlg"), this); };
+  $("#installNote").hidden = true; $("#install").open = false; drawInstall(); openD($("#shareDlg"), this); };
+/* on the home screen: the button where the phone would ask now (src/install.js), and the steps: for this phone; for both kinds on a
+   computer and in the installed app, where they are for a friend's phone */
+function drawInstall() {
+  var mine = INSTALL.inside() ? "" : isApple() ? "I" : /Android/.test(navigator.userAgent) ? "A" : "";
+  $("#installBtn").hidden = !INSTALL.can();
+  $("#installHow").innerHTML = ["I", "A"].filter(function (k) { return !mine || k === mine; }).map(function (k) { return (mine ? "" : "<b>" + (k === "I" ? "iPhone" : "Android") + "</b>") + "<ol>" + t["in" + k].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol><p>" + esc(t["in" + k + "x"]) + "</p>"; }).join("");
+  if (INSTALL.done()) installSays("inOk");
+}
+function installSays(k) { $("#installNote").textContent = t[k]; $("#installNote").hidden = false; }
+INSTALL.watch(function () { if (!$("#shareDlg").hidden) drawInstall(); });
+$("#installBtn").onclick = function () {
+  this.hidden = true; $("#installNote").hidden = true;
+  INSTALL.ask().then(function (r) { installSays(r === "accepted" ? "inOk" : "inNo"); if (r !== "accepted") $("#install").open = true; }, function () { $("#install").open = true; });
+};
 $("#shareCopy").onclick = function () {
   function bad() { $("#shareStatus").textContent = t.copyFail; }
   try { navigator.clipboard.writeText(APP_URL).then(function () { $("#shareStatus").textContent = t.copied; }, bad); } catch (e) { bad(); }

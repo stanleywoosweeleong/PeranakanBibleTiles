@@ -304,8 +304,10 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .sheet-x{position:sticky;top:-18px;z-index:1;flex:none;align-self:flex-end;margin:-18px -12px -38px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:30px;line-height:1}
 .sheet-card h2{font-size:1.3rem;padding:0 44px}
 .sheet-card .go{width:100%}.sheet-card>*{max-width:100%}
-.qr-box{background:#fff;padding:10px;border-radius:10px;width:min(220px,60vw);border:1.5px solid var(--line)}
+.qr-box{background:#fff;padding:9px;border-radius:10px;width:min(180px,48vw);border:1.5px solid var(--line)}
 .qr-box svg{display:block;width:100%;height:auto}
+/* on a phone's home screen: one row that opens, in sight without scrolling, and the button where the phone offers it */
+#install{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:4px 14px;text-align:left}#install>summary{position:static;box-shadow:none;margin:0;background:none}#install ol{margin:2px 0 10px;padding-left:1.4em;display:grid;gap:5px;line-height:1.4}#install b{color:var(--maroon)}#install p{margin:0 0 10px;line-height:1.4}.share2{width:100%;display:flex;gap:8px}
 .wb-link{font-weight:700;color:var(--maroon);overflow-wrap:anywhere}
 .share-url{width:100%;padding:8px 10px;border-radius:8px;background:var(--bg);font:600 .88rem/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 /* the picture gives way, so the button always stands on the screen */
@@ -366,7 +368,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
       <button type="button" class="line" id="prayerGo" data-page="prayer"></button>
-      <button type="button" class="line" id="newsGo" data-page="news" hidden></button>
+      <button type="button" class="line" id="newsGo" data-page="news"></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="card stack change">
@@ -512,14 +514,15 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <h2 id="shareTitle" data-t="shareTitle"></h2>
   <div class="qr-box"><!--QR--><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code: https://stanleywoosweeleong.github.io/PeranakanBibleTiles/" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h3v1h-3zM14 2h3v1h-3zM19 2h2v1h-2zM24 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h3v1h-3zM20 4h4v1h-4zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM12 5h2v1h-2zM16 5h1v1h-1zM18 5h2v1h-2zM23 5h1v1h-1zM25 5h2v1h-2zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM14 6h2v1h-2zM17 6h4v1h-4zM23 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM17 7h3v1h-3zM22 7h1v1h-1zM25 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM21 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM5 10h6v1h-6zM16 10h1v1h-1zM18 10h2v1h-2zM21 10h1v1h-1zM26 10h2v1h-2zM30 10h1v1h-1zM32 10h3v1h-3zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h2v1h-2zM17 11h1v1h-1zM19 11h3v1h-3zM25 11h1v1h-1zM30 11h3v1h-3zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h4v1h-4zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h2v1h-2zM23 12h1v1h-1zM25 12h2v1h-2zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h2v1h-2zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM21 13h2v1h-2zM29 13h1v1h-1zM32 13h2v1h-2zM2 14h1v1h-1zM4 14h2v1h-2zM7 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM21 14h2v1h-2zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM34 14h1v1h-1zM2 15h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h5v1h-5zM19 15h2v1h-2zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM5 16h1v1h-1zM7 16h8v1h-8zM17 16h2v1h-2zM21 16h1v1h-1zM23 16h2v1h-2zM26 16h1v1h-1zM28 16h1v1h-1zM3 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM34 17h1v1h-1zM2 18h2v1h-2zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h6v1h-6zM2 19h5v1h-5zM11 19h2v1h-2zM14 19h2v1h-2zM17 19h2v1h-2zM20 19h4v1h-4zM27 19h2v1h-2zM30 19h1v1h-1zM32 19h3v1h-3zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h1v1h-1zM14 20h2v1h-2zM17 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h1v1h-1zM5 21h2v1h-2zM9 21h1v1h-1zM11 21h2v1h-2zM16 21h3v1h-3zM20 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h5v1h-5zM2 22h1v1h-1zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h3v1h-3zM21 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM33 22h2v1h-2zM2 23h3v1h-3zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h5v1h-5zM18 23h1v1h-1zM20 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h2v1h-2zM2 24h1v1h-1zM4 24h2v1h-2zM8 24h1v1h-1zM11 24h1v1h-1zM15 24h5v1h-5zM22 24h1v1h-1zM24 24h2v1h-2zM28 24h1v1h-1zM30 24h2v1h-2zM33 24h2v1h-2zM2 25h1v1h-1zM6 25h2v1h-2zM12 25h2v1h-2zM16 25h2v1h-2zM19 25h1v1h-1zM21 25h1v1h-1zM25 25h5v1h-5zM32 25h1v1h-1zM34 25h1v1h-1zM2 26h4v1h-4zM8 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM21 26h1v1h-1zM25 26h7v1h-7zM33 26h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM17 27h2v1h-2zM20 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h2v1h-2zM2 28h7v1h-7zM10 28h4v1h-4zM16 28h3v1h-3zM21 28h2v1h-2zM24 28h3v1h-3zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM16 29h2v1h-2zM21 29h1v1h-1zM24 29h3v1h-3zM30 29h3v1h-3zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM21 30h2v1h-2zM24 30h7v1h-7zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h2v1h-2zM15 31h4v1h-4zM21 31h7v1h-7zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h2v1h-2zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM11 32h2v1h-2zM14 32h2v1h-2zM17 32h1v1h-1zM21 32h1v1h-1zM26 32h1v1h-1zM29 32h2v1h-2zM32 32h3v1h-3zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM21 33h2v1h-2zM24 33h1v1h-1zM27 33h8v1h-8zM2 34h7v1h-7zM10 34h1v1h-1zM12 34h1v1h-1zM17 34h3v1h-3zM25 34h6v1h-6z" fill="#000"/></svg><!--/QR--></div>
   <p data-t="shareHint"></p>
+  <button type="button" id="installBtn" class="go" data-t="inBtn" hidden></button>
+  <p id="installNote" role="status" aria-live="polite" hidden></p>
+  <details id="install"><summary data-t="inHow"></summary><div id="installHow"></div></details>
   <p id="previewNote" data-t="preview" hidden></p>
-  <p class="wb-row"><span data-t="moreApps">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
   <p id="shareUrl" class="share-url" tabindex="0" translate="no"></p>
   <a id="shareWa" class="go wa" href="https://wa.me/" target="_blank" rel="noopener" data-t="wa">Share on WhatsApp</a>
-  <button type="button" id="shareCopy" class="go alt" data-t="copy">Copy link</button>
-  <button type="button" id="shareMore" class="go alt" data-t="more" hidden>More…</button>
-  <p id="install"></p>
+  <div class="share2"><button type="button" id="shareCopy" class="go alt" data-t="copy">Copy link</button><button type="button" id="shareMore" class="go alt" data-t="more" hidden>More…</button></div>
   <p id="shareStatus" role="status" aria-live="polite"></p>
+  <p class="wb-row"><span data-t="moreApps">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
 </div></div>
 
 <div id="saveDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle" hidden><div class="sheet-card">
@@ -541,6 +544,25 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 </div>
 <script>
 var APP_URL="https://stanleywoosweeleong.github.io/PeranakanBibleTiles/",PREVIEW=false,COUNTS=[[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26],[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38],[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34],[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13],[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12],[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33],[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25],[22,23,18,22],[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13],[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25],[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53],[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30],[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30],[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23],[11,70,13,24,17,22,28,36,15,44],[11,20,32,23,19,19,73,18,38,39,36,47,31],[22,23,15,17,14,14,10,17,32,3],[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17],[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6],[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31],[18,26,22,16,20,12,29,17,18,20,10,14],[17,17,11,16,16,13,13,14],[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24],[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34],[22,22,66,22,22],[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35],[21,49,30,37,31,28,28,27,27,21,45,13],[11,23,5,19,15,11,16,14,17,15,12,14,16,9],[20,32,21],[15,16,15,13,27,14,17,14,15],[21],[17,10,10,11],[16,13,12,13,15,16,20],[15,13,19],[17,20,19],[18,15,20],[15,23],[21,13,10,14,11,15,14,23,17,12,17,14,9,21],[14,17,18,6],[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20],[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20],[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53],[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25],[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31],[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27],[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24],[24,17,18,18,21,18,16,24,15,18,33,21,14],[24,21,29,31,26,18],[23,22,21,32,33,24],[30,30,21,23],[29,23,25,18],[10,20,13,18,28],[12,17,18],[20,15,16,16,25,21],[18,26,17,22],[16,15,15],[25],[14,18,19,16,14,20,28,13,28,39,40,29,25],[27,26,18,17,20],[25,25,22,19,14],[21,22,18],[10,29,24,21,21],[13],[14],[25],[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]];function GONE(){throw new Error("this drawing is not in the app")}
+/* Keeping the app on a phone's home screen. Nothing on the web may install itself: Android always asks the owner first, and only after a tap.
+   Chrome and its relations (Samsung Internet, Edge) hand the page an event when the app may be installed; it is kept here from the
+   first moment, for the button "Install this app" in the window Share. The event is good for one question; the browser sends another when
+   it may be asked again. preventDefault is left out on purpose: the small bar that Chrome itself may show at the first visit goes on showing.
+   An iPhone, and a page that is open inside another app, send no event: there the written steps stand alone.
+   INSTALL.can()    the browser would ask now        INSTALL.inside()   this is the installed app
+   INSTALL.ask()    puts the question -> "accepted" or "dismissed"; fails where the browser will not ask
+   INSTALL.watch(f) f() when any of this changes     INSTALL.done()     it was installed while this page was open */
+var INSTALL = (function () {
+  var offer = null, done = false, tell = function () { };
+  window.addEventListener("beforeinstallprompt", function (e) { offer = e; tell(); });
+  window.addEventListener("appinstalled", function () { offer = null; done = true; tell(); });
+  function inside() { try { return navigator.standalone === true || ["standalone", "fullscreen", "minimal-ui"].some(function (m) { return window.matchMedia("(display-mode: " + m + ")").matches; }); } catch (e) { return false; } }
+  return {
+    can: function () { return !!offer && !done && !inside(); }, inside: inside, done: function () { return done; }, watch: function (f) { tell = f; },
+    ask: function () { var e = offer; offer = null; return new Promise(function (ok) { ok(e.prompt()); }).then(function (r) { return e.userChoice || r; }).then(function (r) { return r.outcome; }); }
+  };
+})();
+
 /* All words in the three languages. Keep the same keys in each. */
 var BOOKS = {
   en: "Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(","),
@@ -580,7 +602,7 @@ en: {
   localTitle: "What is Peranakan in the tiles", localText: "The bunga raya and the rose come from Nyonya blouses, and the jasmine from Nyonya hairpins. Cempaka, bunga telang, bunga kantan, semalu, rice and mangosteen all grow in Malaysia. The feast is a tok panjang, the cup, bowl, basin and jar are Nyonya porcelain, the water vessel is a kendi, the house is a Malacca town house, and its half doors are the pintu pagar. Grace before food stands on Nyonya plates, and the pearls beside the broken-hearted are what Nyonyas wore in mourning. The verses for a family in mourning turn blue, white and silver, because red and gold were put away in mourning. The edges of the book tiles follow carved wood, porcelain blossoms, beadwork, the scalloped edge of a sarong and kebaya lace. A quarter flower sits in the corners of nearly every tile, so four tiles laid together make a whole jasmine.", localStay: "What Scripture itself names stays as it is: the cross, the crown of thorns, the ark of the covenant, the two tables of stone, the vine, the olive, the lamp and the lilies.", designTitle: "About the design", designText: "The tiles are inspired by the Peranakan art deco installation in the church. Each is a pattern and not a picture: one small piece is drawn, mirrored and turned, until the tile is even on all four sides. A few keep one centre, because their sign should not be turned or repeated: the cross, the crown of thorns, the Trinity, the dove, the great white throne, and Alpha and Omega. The tile for Sin is broken on purpose. Pieces of Peranakan dress stand in between. The colour of a book tile’s frame shows its part of the Bible. All 298 are new drawings, so nobody’s artwork is copied. The signs and their meanings are this app’s own choice, not the church’s.",
   srcTitle: "Bible text", srcText: "English: King James Version. Chinese: Chinese Union Version, 1919. Both are out of copyright. Malay: the verses marked AVB are from the Alkitab Versi Borneo. Verses it does not yet have here are shown in English on the Malay screens. Verse numbers follow the King James Version.",
   shareTitle: "Share this app", shareHint: "Scan this code with a phone camera to open the app.", moreApps: "More apps:", wa: "Share on WhatsApp", copy: "Copy link", more: "More…", copied: "Link copied.", copyFail: "Press and hold the address to copy it.", shareMsg: "Verse Tiles: turn any Bible verse into nine Peranakan-style tiles. Free, and works offline.", preview: "Private preview. The app itself is at this address.",
-  update: "A new version is ready. Tap to load it.", install: "On iPhone: tap Share in Safari, then Add to Home Screen.", installA: "On Android: in Chrome, tap the three dots, then Add to Home screen.",
+  update: "A new version is ready. Tap to load it.", 
   v: { trinity: "The Trinity", love: "Love", joy: "Joy", peace: "Peace", patience: "Patience", kindness: "Kindness", goodness: "Goodness", faithful: "Faithfulness", gentle: "Gentleness", control: "Self-control", grace: "Grace", mercy: "Mercy", forgive: "Forgiveness", hope: "Hope", healing: "Healing", light: "Light", truth: "Truth", word: "The Word", holy: "Holiness", justice: "Justice", humble: "Humility", service: "Service", sacrifice: "Sacrifice", obey: "Obedience", courage: "Courage", wisdom: "Wisdom", faith: "Faith", prayer: "Prayer", worship: "Worship", thanks: "Thankfulness", caring: "Caring", giving: "Generosity", unity: "Unity", mission: "Mission", sin: "Sin", death: "Death", judgment: "Judgment", atonement: "Atonement", repentance: "Repentance", redemption: "Redemption", christmas: "Christmas", palms: "Palm Sunday", supper: "The Lord’s Supper", ascension: "The Ascension", pentecost: "Pentecost" },
   w: { kebaya: "Kebaya", kerosang: "Kerosang", pending: "Silver belt", sarong: "Sarong", manek: "Beaded slippers" },
   wd: { kebaya: "The lace blouse, cut like openwork", kerosang: "The gold brooch set with stones that closes the kebaya", pending: "The chased silver belt", sarong: "The batik skirt, with the bunga raya", manek: "The beadwork on the slippers, one bead at a time" },
@@ -618,7 +640,7 @@ zh: {
   localTitle: "花砖里的娘惹风味", localText: "大红花和玫瑰来自娘惹的可巴雅，茉莉来自娘惹的发簪。黄兰、蝶豆花、火炬姜花、含羞草、稻子和山竹，都在马来西亚生长。筵席画成娘惹长桌宴；杯、碗、盆、罐是娘惹瓷，水壶是军持；房屋是马六甲的老排屋，门是老屋的半截门。谢饭画在娘惹盘子上；伤心的人旁边的珍珠，是娘惹守丧时戴的。给守丧家庭的经文用蓝、白、银色，因为守丧时不用红色和金色。书卷花砖的边取自木雕、瓷器小花、珠绣、纱笼的波浪边和可巴雅花边。几乎每块花砖四角都有四分之一朵花，四块拼在一起，就成了一朵完整的茉莉花。", localStay: "圣经自己指明的，就保持原样：十字架、荆棘冠冕、约柜、两块石版、葡萄树、橄榄、灯和百合花。", designTitle: "关于设计", designText: "花砖的灵感来自教会里的娘惹装饰艺术（Art Deco）装置：每一块都是花纹，不是一幅画：先画一小块，对着翻过去，再转四次，直到四面都匀称。有几块只留一个中心，因为那记号不该转来转去，也不该重复：十字架、荆棘冠冕、三位一体、鸽子、白色的大宝座，还有阿拉法和俄梅戛。“罪”那一块是有意破开的。中间穿插娘惹服饰的图案。书卷花砖边框的颜色表示它属于圣经的哪一部分。298款都是重新画的，没有照抄别人的作品。记号和它们的意思是本软件自己选的，不代表教会的说法。",
   srcTitle: "圣经译本", srcText: "英文：英王钦定本（King James Version）。中文：1919年和合本。两个译本都已过版权期。马来文：标明 AVB 的经文取自 Alkitab Versi Borneo，还没有收入的经文在马来文画面上显示英文。节数按照英王钦定本。",
   shareTitle: "分享这个软件", shareHint: "用手机相机扫这个码，就能打开软件。", moreApps: "更多软件：", wa: "用 WhatsApp 分享", copy: "复制链接", more: "更多……", copied: "链接已复制。", copyFail: "请长按网址复制。", shareMsg: "经文花砖：把任何一节圣经变成九块娘惹风格花砖。免费，离线也能用。", preview: "私人预览。正式的软件在这个网址。",
-  update: "新版本已就绪，点此更新。", install: "iPhone：在 Safari 点“分享”，再点“添加到主屏幕”。", installA: "安卓手机：在 Chrome 点右上角的三个点，再点“添加到主屏幕”。",
+  update: "新版本已就绪，点此更新。", 
   v: { trinity: "三位一体", love: "爱", joy: "喜乐", peace: "平安", patience: "忍耐", kindness: "恩慈", goodness: "良善", faithful: "信实", gentle: "温柔", control: "节制", grace: "恩典", mercy: "怜悯", forgive: "饶恕", hope: "盼望", healing: "医治", light: "光", truth: "真理", word: "神的话", holy: "圣洁", justice: "公义", humble: "谦卑", service: "服事", sacrifice: "舍己", obey: "顺服", courage: "勇敢", wisdom: "智慧", faith: "信心", prayer: "祷告", worship: "敬拜", thanks: "感恩", caring: "关怀", giving: "慷慨", unity: "合一", mission: "宣教", sin: "罪", death: "死", judgment: "审判", atonement: "赎罪", repentance: "悔改", redemption: "救赎", christmas: "圣诞节", palms: "棕枝主日", supper: "圣餐", ascension: "耶稣升天", pentecost: "五旬节" },
   w: { kebaya: "可巴雅", kerosang: "胸针", pending: "银腰带", sarong: "纱笼", manek: "珠鞋" },
   wd: { kebaya: "可巴雅上的镂空蕾丝", kerosang: "镶宝石的金胸针，用来扣住可巴雅", pending: "雕花的银腰带", sarong: "峇迪纱笼，上面有大红花", manek: "珠鞋上的珠绣，一颗一颗绣上去" },
@@ -656,7 +678,7 @@ ms: {
   localTitle: "Unsur Peranakan pada jubin", localText: "Bunga raya dan ros datang daripada kebaya Nyonya, dan melur daripada cucuk sanggul Nyonya. Cempaka, bunga telang, bunga kantan, semalu, padi dan manggis tumbuh di Malaysia. Jamuan dilukis sebagai tok panjang; cawan, mangkuk, besen dan bekas ialah porselin Nyonya; bekas airnya ialah kendi; rumah ialah rumah kedai Melaka dengan pintu pagarnya. Doa syukur makan dilukis pada pinggan Nyonya, dan mutiara di sisi yang patah hati ialah mutiara yang dipakai Nyonya semasa berkabung. Ayat untuk keluarga yang berkabung bertukar menjadi biru, putih dan perak, kerana merah dan emas tidak dipakai semasa berkabung. Tepi jubin kitab mengikut ukiran kayu, bunga porselin, sulaman manik, tepi sarung yang beralun dan renda kebaya. Suku bunga terletak di penjuru hampir setiap jubin, jadi empat jubin yang dirapatkan menjadi sekuntum melur yang penuh.", localStay: "Apa yang disebut oleh Alkitab sendiri dikekalkan: salib, mahkota duri, tabut perjanjian, dua loh batu, pokok anggur, zaitun, pelita dan bunga lili.", designTitle: "Tentang reka bentuk", designText: "Jubin ini diilhamkan oleh instalasi art deco Peranakan di gereja: setiap jubin ialah corak, bukan gambar. Satu bahagian kecil dilukis, dicerminkan dan diputar sehingga jubin itu seimbang di keempat-empat sisi. Beberapa jubin mengekalkan satu pusat, kerana lambangnya tidak patut diputar atau diulang: salib, mahkota duri, Tritunggal, merpati, takhta putih yang besar, serta Alfa dan Omega. Jubin Dosa sengaja dilukis pecah. Corak pakaian Peranakan ada di antaranya. Warna bingkai jubin kitab menunjukkan bahagian Alkitab. Kesemua 298 ialah lukisan baharu, jadi karya orang lain tidak ditiru. Lambang dan maknanya ialah pilihan aplikasi ini sendiri, bukan pilihan gereja.",
   srcTitle: "Teks Alkitab", srcText: "Bahasa Inggeris: King James Version. Bahasa Cina: Chinese Union Version, 1919. Tempoh hak cipta kedua-duanya sudah tamat. Bahasa Melayu: ayat yang bertanda AVB dipetik daripada Alkitab Versi Borneo. Ayat yang belum ada di sini ditunjukkan dalam bahasa Inggeris. Nombor ayat mengikut King James Version.",
   shareTitle: "Kongsi aplikasi ini", shareHint: "Imbas kod ini dengan kamera telefon untuk membuka aplikasi.", moreApps: "Lagi aplikasi:", wa: "Kongsi di WhatsApp", copy: "Salin pautan", more: "Lagi…", copied: "Pautan disalin.", copyFail: "Tekan lama pada alamat untuk menyalinnya.", shareMsg: "Jubin Ayat: tukar mana-mana ayat Alkitab kepada sembilan jubin gaya Peranakan. Percuma, dan boleh digunakan tanpa internet.", preview: "Pratonton peribadi. Aplikasi sebenar ada di alamat ini.",
-  update: "Versi baharu sudah sedia. Ketik untuk memuatkannya.", install: "iPhone: ketik Share dalam Safari, kemudian Add to Home Screen.", installA: "Android: dalam Chrome, ketik tiga titik, kemudian Add to Home screen.",
+  update: "Versi baharu sudah sedia. Ketik untuk memuatkannya.", 
   v: { trinity: "Tritunggal", love: "Kasih", joy: "Sukacita", peace: "Damai", patience: "Kesabaran", kindness: "Budi baik", goodness: "Kebaikan", faithful: "Kesetiaan", gentle: "Lemah lembut", control: "Penguasaan diri", grace: "Anugerah", mercy: "Belas kasihan", forgive: "Pengampunan", hope: "Harapan", healing: "Penyembuhan", light: "Terang", truth: "Kebenaran", word: "Firman", holy: "Kekudusan", justice: "Keadilan", humble: "Kerendahan hati", service: "Pelayanan", sacrifice: "Pengorbanan", obey: "Ketaatan", courage: "Keberanian", wisdom: "Hikmat", faith: "Iman", prayer: "Doa", worship: "Penyembahan", thanks: "Kesyukuran", caring: "Prihatin", giving: "Kemurahan hati", unity: "Kesatuan", mission: "Misi", sin: "Dosa", death: "Kematian", judgment: "Penghakiman", atonement: "Pendamaian", repentance: "Pertaubatan", redemption: "Penebusan", christmas: "Krismas", palms: "Minggu Palma", supper: "Perjamuan Kudus", ascension: "Kenaikan Yesus", pentecost: "Pentakosta" },
   w: { kebaya: "Kebaya", kerosang: "Kerosang", pending: "Tali pinggang perak", sarong: "Sarung", manek: "Kasut manek" },
   wd: { kebaya: "Renda tebuk pada baju kebaya", kerosang: "Kerosang emas bertatah permata untuk mengancing kebaya", pending: "Tali pinggang perak berukir", sarong: "Kain batik dengan bunga raya", manek: "Sulaman manik pada kasut, sebutir demi sebutir" },
@@ -685,6 +707,9 @@ en: {
   qw: ["To Israel, whom God had redeemed. Hebrews 13:5 gives the same promise to believers.", "To all who labour and are heavy laden: come to Christ, and take his yoke.", "To those who wait upon the Lord.", "To those who trust the Lord and acknowledge him in all their ways.", "To those who seek first the kingdom of God, and his righteousness.", "To those whose help comes from the Lord.", "To those who ask, seek and knock. 1 John 5:14 adds: according to his will.", "To the church in Corinth: God is faithful, and makes a way so that we can bear it.", "To those who love God and are called according to his purpose.", "To those who mourn.", "To the house of Israel, even to grey hairs.", "To those who do good and do not faint.", "To the house of Israel, when God cleanses them. Jeremiah 31:33 calls it the new covenant.", "To those who receive Christ and believe on his name.", "To the disciples of Jesus. Acts 2:38 to 39 passes the promise on to all whom God calls.", "To believers in Philippi: what God began in them, he will finish.", "To those who are in Christ Jesus.", "To the sheep of Christ, who hear his voice and follow him.", "To whoever believes in Jesus, first said to Martha at her brother’s grave.", "To the disciples, on the night before the cross.", "To those who endure temptation and love the Lord.", "To those who look for it, living in holiness.", "To God’s people, in the new heaven and the new earth.", "To Noah and every living creature on the earth.", "To all the earth, while it remains.", "To Abraham. Galatians 3:8 reads in it the good news for all nations.", "To David. Luke 1:32 to 33 gives it to Jesus.", "To the exiles in Babylon, after seventy years.", "To Judah, called to turn to the Lord with all the heart.", "Of every word that God sends out."],
   words: "Words of the verse", wordsNone: "No word tile fits this verse, and that is normal. The number tiles still give the book, chapter and verse.", wordsFail: "The word tiles could not load. The app asks for them again at the next verse.", wordsHard: "No word tile is laid on this verse. Tap one below to add it.", wordsHint: "Tap to add or take away.", wordsMax: "Six is the most. Take one away first.",
   rWord: "Jade green tiles: what the verse speaks of, in its order: {w}. They picture the verse and are not part of the number.", rProm: "A promise of God: {v}. {d}",
+  inBtn: "Install this app", inHow: "How to put it on a phone", inOk: "It is being installed. Look for Verse Tiles among your apps.", inNo: "Nothing was installed. You can still do it later, from here or with these steps.",
+  inI: ["Open this page in Safari.", "Tap the Share sign, a square with an arrow. If you do not see it, tap the three dots first.", "Choose Add to Home Screen, then Add."], inA: ["Open this page in Chrome.", "Tap the three dots at the top right.", "Choose Add to Home screen, then Install."],
+  inIx: "Opened from WhatsApp or another app? Tap Copy link here, then paste it into Safari.", inAx: "Opened from WhatsApp or another app? Tap Copy link here, then paste it into Chrome.",
   whyProm: "This verse holds a promise of God.", whySpirit: "This verse speaks of the Holy Spirit.", spiritD: "A white dove, because the Spirit of God came down like a dove, Matthew 3:16", says: "Gold book, red chapter, blue verse.", swipe: "Tap a tile to know it. Swipe left or right for another verse.", onePet: ["An empty ring is 0.", "1 petal, the number 1.", "{n} petals, the number {n}."], oneC: "Red tiles: {d} is chapter {n}", oneE: "Blue tiles: {d} is verse {n}", oneMorse: "The beads and bars on each side say {n} in Morse code.", oneBook: "The sign of this book: {m}", oneWord: "The verse speaks of it:", prevV: "Verse before", nextV: "Next verse", promFind: "Find a promise of God", promPick: "What do you need to hear today? Tap a promise.", promBack: "Show all {n} promises", tileT: "Verses with this tile", findAll: "See every verse with this tile", findPrint: "Print or save this tile", findBack: "Back to the verses of this tile", findTap: "Tap a tile to see every verse that has it.", findOne: "1 verse", findMany: "{n} verses", findIn: "{v} in 1 book", findIns: "{v} in {b} books", findD: "Every verse where the King James Version has a word of this tile. The word is marked.", findV: "The verses this tile fits, by their meaning and by the words of the King James Version.", findH: "The verses this tile fits, chosen by their meaning.", findQ: "The verses that hold this promise.", findNo: "The Bible text is needed for this list, and it could not load.",
   mkSize: "Size of a tile", mkHint: "A PDF for a tile maker: each design on its own page, {mm} × {mm} mm, with {cut} mm round it to cut off.", mkIos: "Tap the button, then send it or choose Save to Files.", mkFor: "Verse Tiles: for the tile maker", mkSum: "{n} tiles, {d} designs", mkTile: "A finished tile: {mm} × {mm} mm", mkCut: "Each tile page: {all} × {all} mm, so cut {cut} mm off every side. Print at 100%.", mkWall: "The wall, edge to edge: {w} × {h} mm, without joints", mkTest: "Colours can change in the kiln. Fire one test tile first.", mkPage: "page {n}",
   seekT: "Find a verse by its words", seekL: "Type the words you remember.", seekIn: "All {n} verses of the King James Version are searched.", seekAvb: "From the {n} AVB verses in this app.", seekMost: "No verse has all these words. These come closest.", seekNo: "No verse found. Try fewer words, or another word.", seekMore: "Show more verses",
@@ -704,6 +729,9 @@ zh: {
   qw: ["给神所救赎的以色列。希伯来书13:5把同样的应许给信徒。", "给一切劳苦担重担的人：到基督这里来，负他的轭。", "给等候耶和华的人。", "给专心仰赖耶和华、在一切事上都认定他的人。", "给先求神的国和他的义的人。", "给从耶和华得帮助的人。", "给祈求、寻找、叩门的人。约翰一书5:14说：照他的旨意求。", "给哥林多教会：神是信实的，总要开一条出路，叫人能忍受得住。", "给爱神、按他旨意被召的人。", "给哀恸的人。", "给以色列家，直到发白的时候。", "给行善不丧志、不灰心的人。", "给以色列家，就是神洁净他们的时候。耶利米书31:33称它为新约。", "给接待基督、信他名的人。", "给耶稣的门徒。使徒行传2:38至39把应许给一切蒙神召来的人。", "给腓立比的信徒：神开始的工，他必完成。", "给在基督耶稣里的人。", "给听基督的声音、跟随他的羊。", "给一切信耶稣的人，最先在马大兄弟的坟墓前对她说的。", "给门徒，在主上十字架的前一夜。", "给忍受试探、爱主的人。", "给盼望这日子、过圣洁生活的人。", "给神的子民，在新天新地里。", "给挪亚和地上一切有生命的。", "给全地，只要地还存留。", "给亚伯拉罕。加拉太书3:8说，这就是给万国的福音。", "给大卫。路加福音1:32至33说，这国位赐给耶稣。", "给被掳到巴比伦的人，在七十年满了以后。", "给犹大，就是蒙召一心归向耶和华的人。", "神所说的每一句话。"],
   words: "经文里的字", wordsNone: "这一节没有适合的字砖，这很正常。数字砖仍然写明是哪一卷、哪一章、哪一节。", wordsFail: "字砖载入不了。到下一节经文时，软件会再试一次。", wordsHard: "这一节没有放字砖。点下面的字砖，就能加上。", wordsHint: "点一下加上或拿掉。", wordsMax: "最多六块。请先拿掉一块。",
   rWord: "玉绿色花砖：经文说到的事物，按经文的次序：{w}。它们只画出经文的内容，不算在数字里。", rProm: "神的应许：{v}。{d}",
+  inBtn: "安装这个软件", inHow: "怎样放到手机主屏幕", inOk: "正在安装。请在手机的软件里找“Verse Tiles”。", inNo: "没有安装。以后随时可以在这里安装，或照着下面的步骤做。",
+  inI: ["用 Safari 打开这一页。", "点“分享”（方框加箭头）。看不到的话，先点三个点。", "选“添加到主屏幕”，再点“添加”。"], inA: ["用 Chrome 打开这一页。", "点右上角的三个点。", "选“添加到主屏幕”，再点“安装”。"],
+  inIx: "是从 WhatsApp 或别的软件里打开的吗？请点这里的“复制链接”，再贴到 Safari。", inAx: "是从 WhatsApp 或别的软件里打开的吗？请点这里的“复制链接”，再贴到 Chrome。",
   whyProm: "这节经文里有神的应许。", whySpirit: "这节经文说到圣灵。", spiritD: "白色的鸽子，因为神的灵仿佛鸽子降下（马太福音3:16）", says: "金是书卷，红是章，蓝是节。", swipe: "点一块花砖，看它的意思。左右滑动，换一节经文。", onePet: ["空圆圈，数字0。", "1片花瓣，数字1。", "{n}片花瓣，数字{n}。"], oneC: "红色花砖：{d}，第{n}章", oneE: "蓝色花砖：{d}，第{n}节", oneMorse: "每边的珠子和短条，是{n}的摩尔斯电码。", oneBook: "这卷书的记号：{m}", oneWord: "经文说到它：", prevV: "上一节", nextV: "下一节", promFind: "找一个神的应许", promPick: "今天您需要听见什么？点一个应许。", promBack: "再看全部{n}个应许", tileT: "有这块花砖的经文", findAll: "看有这块花砖的所有经文", findPrint: "打印或保存这块花砖", findBack: "返回这块花砖的经文", findTap: "点一块花砖，看有它的所有经文。", findOne: "1节经文", findMany: "{n}节经文", findIn: "1卷书里有{v}", findIns: "{b}卷书里有{v}", findD: "英文钦定本里用到这个字的每一节。中文里有这个字就标出，译法不同的不标。", findV: "适合这块花砖的经文，按意思和英文钦定本的用词选出。", findH: "适合这块花砖的经文，按意思选出。", findQ: "有这个应许的经文。", findNo: "这份清单需要圣经经文，但是经文载入不了。",
   mkSize: "花砖的大小", mkHint: "给花砖厂的 PDF：每种花砖一页，{mm} × {mm} 毫米，每边另加{cut}毫米可裁去。", mkIos: "点按钮，再发送，或选“存储到文件”。", mkFor: "经文花砖：给花砖厂", mkSum: "共{n}块，{d}种", mkTile: "成品每块：{mm} × {mm} 毫米", mkCut: "每页：{all} × {all} 毫米，每边裁去{cut}毫米。按100%打印。", mkWall: "整面墙，一块贴一块：{w} × {h} 毫米，不含砖缝", mkTest: "烧制后颜色可能不同，请先试烧一块。", mkPage: "第{n}页",
   seekT: "用几个字找经文", seekL: "输入您记得的字。", seekIn: "在和合本的{n}节经文里找。", seekAvb: "只在本软件的{n}节 AVB 经文里找。", seekMost: "没有一节有全部这些字。下面的最接近。", seekNo: "没有找到。少输入几个字，或换一个字试试。", seekMore: "再看更多经文",
@@ -723,6 +751,9 @@ ms: {
   qw: ["Kepada Israel yang telah ditebus Tuhan. Ibrani 13:5 memberikan janji yang sama kepada orang percaya.", "Kepada semua yang letih dan berbeban berat: datanglah kepada Kristus dan pikullah kuk-Nya.", "Kepada mereka yang menantikan Tuhan.", "Kepada mereka yang percaya kepada Tuhan dan mengakui Dia dalam segala jalan mereka.", "Kepada mereka yang mencari dahulu kerajaan Tuhan dan kebenaran-Nya.", "Kepada mereka yang pertolongannya datang daripada Tuhan.", "Kepada mereka yang meminta, mencari dan mengetuk. 1 Yohanes 5:14 menambah: menurut kehendak-Nya.", "Kepada jemaat di Korintus: Tuhan setia dan membuka jalan supaya kita dapat menanggungnya.", "Kepada mereka yang mengasihi Tuhan dan dipanggil menurut maksud-Nya.", "Kepada mereka yang berdukacita.", "Kepada kaum Israel, sehingga rambut memutih.", "Kepada mereka yang berbuat baik dan tidak putus asa.", "Kepada kaum Israel, apabila Tuhan menyucikan mereka. Yeremia 31:33 menyebutnya perjanjian baharu.", "Kepada mereka yang menerima Kristus dan percaya kepada nama-Nya.", "Kepada murid-murid Yesus. Kisah Para Rasul 2:38 hingga 39 meneruskannya kepada semua yang dipanggil Tuhan.", "Kepada orang percaya di Filipi: apa yang Tuhan mulakan, Dia akan sempurnakan.", "Kepada mereka yang berada di dalam Kristus Yesus.", "Kepada domba Kristus, yang mendengar suara-Nya dan mengikut Dia.", "Kepada setiap orang yang percaya kepada Yesus, mula-mula dikatakan kepada Marta di kubur saudaranya.", "Kepada murid-murid, pada malam sebelum salib.", "Kepada mereka yang tahan godaan dan mengasihi Tuhan.", "Kepada mereka yang menantikannya dengan hidup yang kudus.", "Kepada umat Tuhan, di langit dan bumi yang baharu.", "Kepada Nuh dan segala makhluk hidup di bumi.", "Kepada seluruh bumi, selama bumi masih ada.", "Kepada Abraham. Galatia 3:8 membaca di dalamnya khabar baik bagi segala bangsa.", "Kepada Daud. Lukas 1:32 hingga 33 memberikannya kepada Yesus.", "Kepada orang buangan di Babilon, selepas tujuh puluh tahun.", "Kepada Yehuda, yang dipanggil kembali kepada Tuhan dengan segenap hati.", "Tentang setiap firman yang diucapkan Tuhan."],
   words: "Perkataan dalam ayat", wordsNone: "Tiada jubin perkataan yang sesuai dengan ayat ini, dan itu biasa. Jubin nombor tetap menunjukkan kitab, bab dan ayatnya.", wordsFail: "Jubin perkataan tidak dapat dimuatkan. Aplikasi akan mencuba lagi pada ayat seterusnya.", wordsHard: "Tiada jubin perkataan diletakkan pada ayat ini. Ketik satu di bawah untuk menambahnya.", wordsHint: "Ketik untuk menambah atau membuang.", wordsMax: "Paling banyak enam. Buang satu dahulu.",
   rWord: "Jubin hijau jed: perkara yang disebut ayat ini, mengikut susunannya: {w}. Ia menggambarkan ayat dan bukan sebahagian daripada nombor.", rProm: "Janji Tuhan: {v}. {d}",
+  inBtn: "Pasang aplikasi ini", inHow: "Cara meletakkannya pada telefon", inOk: "Aplikasi sedang dipasang. Cari Verse Tiles antara aplikasi anda.", inNo: "Tiada apa-apa dipasang. Anda masih boleh memasangnya kemudian, dari sini atau dengan langkah ini.",
+  inI: ["Buka halaman ini dalam Safari.", "Ketik tanda Share, iaitu petak dengan anak panah. Jika tidak nampak, ketik tiga titik dahulu.", "Pilih Add to Home Screen, kemudian Add."], inA: ["Buka halaman ini dalam Chrome.", "Ketik tiga titik di penjuru kanan atas.", "Pilih Add to Home screen, kemudian Install."],
+  inIx: "Dibuka dari WhatsApp atau aplikasi lain? Ketik Salin pautan di sini, kemudian tampalkannya dalam Safari.", inAx: "Dibuka dari WhatsApp atau aplikasi lain? Ketik Salin pautan di sini, kemudian tampalkannya dalam Chrome.",
   whyProm: "Ayat ini mengandungi janji Tuhan.", whySpirit: "Ayat ini menyebut tentang Roh Kudus.", spiritD: "Burung merpati putih, kerana Roh Tuhan turun seperti burung merpati, Matius 3:16", says: "Emas kitab, merah bab, biru ayat.", swipe: "Ketik satu jubin untuk mengenalnya. Leret ke kiri atau ke kanan untuk ayat lain.", onePet: ["Gelang kosong, nombor 0.", "1 kelopak, nombor 1.", "{n} kelopak, nombor {n}."], oneC: "Jubin merah: {d} ialah bab {n}", oneE: "Jubin biru: {d} ialah ayat {n}", oneMorse: "Manik dan palang di setiap sisi menyebut {n} dalam kod Morse.", oneBook: "Lambang kitab ini: {m}", oneWord: "Ayat ini menyebutnya:", prevV: "Ayat sebelumnya", nextV: "Ayat seterusnya", promFind: "Cari janji Tuhan", promPick: "Apa yang anda perlu dengar hari ini? Ketik satu janji.", promBack: "Lihat kesemua {n} janji", tileT: "Ayat dengan jubin ini", findAll: "Lihat semua ayat dengan jubin ini", findPrint: "Cetak atau simpan jubin ini", findBack: "Kembali ke ayat jubin ini", findTap: "Ketik satu jubin untuk melihat semua ayatnya.", findOne: "1 ayat", findMany: "{n} ayat", findIn: "{v} dalam 1 kitab", findIns: "{v} dalam {b} kitab", findD: "Setiap ayat yang ada perkataan jubin ini dalam King James Version, Alkitab bahasa Inggeris. Perkataan itu ditandakan; ayat bahasa Melayu mungkin memakai perkataan lain.", findV: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya dan perkataan King James Version, Alkitab bahasa Inggeris.", findH: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya.", findQ: "Ayat yang mengandungi janji ini.", findNo: "Senarai ini memerlukan teks Alkitab, tetapi teks itu tidak dapat dimuatkan.",
   mkSize: "Saiz jubin", mkHint: "PDF untuk pembuat jubin: satu halaman setiap corak, {mm} × {mm} mm, dengan {cut} mm di setiap sisi untuk dipotong.", mkIos: "Ketik butang, kemudian hantar atau pilih Save to Files.", mkFor: "Jubin Ayat: untuk pembuat jubin", mkSum: "{n} jubin, {d} corak", mkTile: "Jubin siap: {mm} × {mm} mm", mkCut: "Setiap halaman jubin: {all} × {all} mm, jadi potong {cut} mm di setiap sisi. Cetak pada 100%.", mkWall: "Dinding, jubin rapat: {w} × {h} mm, tanpa ruang antara jubin", mkTest: "Warna boleh berubah selepas dibakar. Bakar satu jubin percubaan dahulu.", mkPage: "halaman {n}",
   seekT: "Cari ayat melalui perkataannya", seekL: "Taip perkataan yang anda ingat.", seekIn: "Hanya {n} ayat AVB dalam aplikasi ini dicari. Ayat lain belum ada dalam bahasa Melayu di sini.", seekAvb: "Daripada {n} ayat AVB dalam aplikasi ini.", seekMost: "Tiada ayat yang mengandungi semua perkataan ini. Yang berikut paling hampir.", seekNo: "Tiada ayat ditemui. Cuba kurangkan perkataan, atau guna perkataan lain.", seekMore: "Lihat lebih banyak ayat",
@@ -3114,6 +3145,77 @@ var PAGES = {
         "Tutuplah dengan pujian. Amin bermaksud: jadilah demikian."], notes: { 8: "Sesetengah Alkitab tidak memuatkan baris ini, atau meletakkannya dalam nota. Orang Kristian sudah lama menutup doa ini dengan kata-kata seperti ini." }, from: "Matius 6:9-13, AVB", back: "Kembali ke Doa Bapa Kami" } } };
 if (typeof module !== "undefined" && module.exports) module.exports = PAGES;
 
+/* The good news in seven tiles (address #news, a row under "Need a verse?"). The words are settled: change none of them without the owner's word.
+   AT: the tile of a line and its verse. REST: the passage behind what a line says beyond its own verse. */
+var NEWS = { 
+  AT: [["v-love", 43, 3, 16], ["v-sin", 45, 3, 23], ["v-christ", 45, 5, 8], ["d-tomb", 40, 28, 6], ["v-repentance", 41, 1, 15], ["v-born", 47, 5, 17], ["q-life", 43, 10, 28]], 
+  HOPE: [45, 6, 23], 
+  REST: { 
+    L: [[[1, 1, 27]], [[45, 3, 20]], [[60, 2, 24]], [[46, 15, 4]], [[49, 2, 8]], [[49, 1, 7]], []], 
+    end: [[[45, 10, 13], [42, 18, 13]], [[41, 1, 1], [19, 1, 2]], [[44, 8, 31], [44, 2, 42]]], 
+    sendNote: [[60, 3, 15]] }, 
+  en: { 
+    title: "The good news in seven tiles", 
+    row: "Who Jesus is, and what he has done", 
+    goal: "Seven verses tell the good news of Jesus Christ. Read them from the top. Tap one to see its tiles.", 
+    L: [
+      ["God loves us", "God made us, and he loves us. He gave his own Son for us."],
+      ["We have turned away", "Every one of us has sinned. We cannot put it right by ourselves."],
+      ["Christ died for us", "Jesus died on the cross for our sins. That is how much God loves us."],
+      ["He is risen", "On the third day the grave was empty. Jesus is alive."],
+      ["Turn and believe", "Jesus calls us to turn from our sins and to trust him. It is a gift. We cannot earn it."],
+      ["A new life", "Whoever is in Christ is made new. God forgives, and gives a new beginning."],
+      ["Life for ever", "Jesus gives his people eternal life. Nobody can take them out of his hand."]], 
+    endT: "What can I do now?", 
+    end: [
+      "Speak to God in your own words. He hears you.",
+      "Read the Gospel of Mark, a little each day.",
+      "Talk with a Christian friend, or visit a church near you. Bring your questions."], 
+    sendNote: "Send this to someone who has asked, or who would be glad to read it.", 
+    send: "Send on WhatsApp", 
+    first: "Here is the good news of Jesus Christ, in seven verses.", 
+    back: "Back to the good news" }, 
+  zh: { 
+    title: "七块花砖说福音", 
+    row: "耶稣是谁，他作了什么", 
+    goal: "七节经文，说出耶稣基督的福音。请从上面读起。点一节，就看见它的花砖。", 
+    L: [
+      ["神爱我们", "神造了我们，也爱我们，把自己的儿子赐给我们。"],
+      ["我们离开了神", "我们每一个人都犯了罪，自己没有办法补救。"],
+      ["基督为我们死", "耶稣为我们的罪死在十字架上。神就是这样爱我们。"],
+      ["他复活了", "第三天，坟墓空了。耶稣活着。"],
+      ["悔改，相信", "耶稣叫我们离开罪，信靠他。这是礼物，不是靠自己赚来的。"],
+      ["新的生命", "在基督里的人，就是新造的人。神赦免我们，给我们新的开始。"],
+      ["永远的生命", "耶稣把永生赐给属他的人，谁也不能从他手里把他们夺去。"]], 
+    endT: "我现在可以作什么？", 
+    end: ["用自己的话对神说，他听得见。", "读马可福音，每天读一点。", "找一位基督徒朋友谈谈，或到附近的教会看看。有问题就问。"], 
+    sendNote: "请发给问过你的人，或乐意读的人。", 
+    send: "用 WhatsApp 发送", 
+    first: "这是耶稣基督的福音，一共七节经文。", 
+    back: "回到七块花砖说福音" }, 
+  ms: { 
+    title: "Khabar baik dalam tujuh jubin", 
+    row: "Siapa Yesus, dan apa yang telah Dia lakukan", 
+    goal: "Tujuh ayat menceritakan khabar baik tentang Yesus Kristus. Bacalah dari atas. Ketik satu ayat untuk melihat jubinnya.", 
+    L: [
+      ["Tuhan mengasihi kita", "Tuhan mencipta kita dan mengasihi kita. Dia memberikan Anak-Nya sendiri untuk kita."],
+      ["Kita telah berpaling", "Setiap orang daripada kita telah berdosa. Kita tidak dapat membetulkannya sendiri."],
+      ["Kristus mati untuk kita", "Yesus mati di kayu salib kerana dosa kita. Begitulah besarnya kasih Tuhan kepada kita."],
+      ["Dia telah bangkit", "Pada hari ketiga kubur itu kosong. Yesus hidup."],
+      ["Bertaubat dan percaya", "Yesus memanggil kita meninggalkan dosa dan percaya kepada-Nya. Ini satu pemberian. Kita tidak dapat memperolehnya dengan usaha sendiri."],
+      ["Hidup yang baharu", "Sesiapa yang ada dalam Kristus dijadikan baharu. Tuhan mengampuni dan memberikan permulaan yang baharu."],
+      ["Hidup yang kekal", "Yesus memberikan hidup yang kekal kepada umat-Nya. Tiada siapa dapat merampas mereka daripada tangan-Nya."]], 
+    endT: "Apakah yang boleh saya lakukan sekarang?", 
+    end: [
+      "Berbicaralah dengan Tuhan dengan kata-kata sendiri. Dia mendengar.",
+      "Bacalah Injil Markus, sedikit demi sedikit setiap hari.",
+      "Berbuallah dengan rakan Kristian, atau lawatilah gereja yang berdekatan. Bawalah soalan anda."], 
+    sendNote: "Hantarkan kepada orang yang pernah bertanya, atau yang gembira membacanya.", 
+    send: "Hantar melalui WhatsApp", 
+    first: "Inilah khabar baik tentang Yesus Kristus, dalam tujuh ayat.", 
+    back: "Kembali ke khabar baik" } };
+if (typeof module !== "undefined" && module.exports) module.exports = NEWS;
+
 /* The blessings. Three verses in four have no value tile of their own and carry The Word: the open Bible for faith, the gold buds
    for hope, the heart-shaped leaves for love (1 Corinthians 13:13). Under such a verse stands one short blessing from Scripture,
    under a heading of its own, because it is a gift to the reader and not the meaning of the verse.
@@ -4633,18 +4735,18 @@ $("#creed").onclick = function (e) {
 };
 $("#creedBack").onclick = function () { var i = fromCreed, k = wayOf(i); if (at && STEPS[at - 1] && STEPS[at - 1].p === k) { goBack(); return; } if (k === "find") { findOpen(FIND.id); return; } turn(k); var x = $("#" + k + ' [data-line="' + (k === "creed" ? i : i.split("-")[1]) + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 /* ---------- the Lord's Prayer, "Gather round this verse" and the good news (src/pages.js, src/news.js) ----------
-   Each is a page with an address of its own, opened from Make like the Creed. The good news is there only when build.py takes it in. */
-var GOOD = typeof NEWS === "undefined" ? null : NEWS, SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
+   Each is a page with an address of its own, opened from Make like the Creed. */
+var SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
 var FORM = "home", prayerNow = "", newsNow = "", gatherNow = "";     /* FORM: the steps for home or for a group */
-function words(k) { return (k === "news" ? GOOD : PAGES[k.toUpperCase()])[lang || "en"]; }
+function words(k) { return (k === "news" ? NEWS : PAGES[k.toUpperCase()])[lang || "en"]; }
 /* the passages that a step or a line rests on; a tap opens one */
 function passages(list) { return list && list.length ? '<div class="pass">' + list.map(function (r) { return '<button type="button" data-rest="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div>" : ""; }
 function buildPages() {
   var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i aria-hidden="true">›</i></button>'; };
   $("#prayerGo").textContent = $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
   $("#gatherT").textContent = g.title; $("#gatherGoal").textContent = g.goal; $("#gatherPrint").textContent = g.print; $("#gatherSend").textContent = g.send;
-  $("#gatherCard").innerHTML = row("gather", "v-unity", g); $("#newsGo").hidden = !GOOD;
-  if (GOOD) { $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send; }
+  $("#gatherCard").innerHTML = row("gather", "v-unity", g);
+  $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send;
 }
 /* a line with its tile, its words, one line on it and its verse */
 function lineRow(i, q, head, own, say) {
@@ -4656,8 +4758,8 @@ function drawPages() {
   if (page === "prayer") { w = words("prayer");
     h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
     if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
-  if (page === "news" && GOOD) { w = words("news");
-    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, GOOD.AT[i], s[0], false, s[1]) + hopeBox(GOOD.AT[i][0].slice(2)) + passages(GOOD.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(GOOD.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(GOOD.REST.sendNote) + "</div>";
+  if (page === "news") { w = words("news");
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(NEWS.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
     if (h !== newsNow) $("#news").innerHTML = newsNow = h; }
   if (page === "gather") { w = words("gather"); G2 = PAGES.GATHER.REST; x = verseText(S.b, S.c, S.v); hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
     $("#gatherForm").innerHTML = ["home", "group"].map(function (k) { return '<button type="button" class="b" data-form="' + k + '" aria-pressed="' + (FORM === k) + '">' + esc(w[k]) + "</button>"; }).join("");
@@ -4684,14 +4786,14 @@ function gatherCaption() {
 function gatherHash() { return FORM + "-" + hash(current().value); }
 function gatherAsked() { var m = /^#(home|group)-([vm]-.+)$/.exec(location.hash); if (!m || !fromHash(m[2])) return false; FORM = m[1]; return true; }
 /* the screen that the address asks for, other than a verse; null: none */
-function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" && GOOD ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
+function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
 ["prayer", "news", "gather"].forEach(function (k) {
   $("#p-" + k).addEventListener("click", function (e) {
     var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray]"), d = x && x.dataset, r, i; if (!x) return;
     if (d.form) { FORM = d.form; drawPages(); getReady(); mark("replaceState"); return; }
     if (d.pray) { visit("prayer"); return; }
     if (d.rest) { r = d.rest.split("-"); i = x.closest("li") && x.closest("li").querySelector("[data-line]"); visit("make"); go(+r[0], +r[1], +r[2]); wayBack(k + (k === "gather" ? "" : "-" + (i ? i.dataset.line : 0))); return; }
-    r = (k === "news" ? GOOD : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
+    r = (k === "news" ? NEWS : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
   });
 });
 $("#gatherPic").addEventListener("click", function (e) { var i = e.target.closest("img"); if (i) knowTile(tileAt(i, e.clientX, e.clientY), null); });
@@ -4706,10 +4808,10 @@ $("#gatherPrint").onclick = function () {
   save([one], this, 0, w.title);
 };
 /* the good news goes out as its seven tiles in one row of pictures, with the verses named in the words */
-function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = GOOD.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
-if (GOOD) $("#newsSend").onclick = function (e) {
+function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
+$("#newsSend").onclick = function (e) {
   if (!canSend()) { this.href = "https://wa.me/?text=" + encodeURIComponent(newsCaption()); return; } e.preventDefault();
-  var a = GOOD.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
+  var a = NEWS.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
   toPicture(q.svg, q.w, q.h, q.h, "image/jpeg").then(function (b) { return navigator.share({ files: [new File([b], "good-news.jpg", { type: "image/jpeg" })], text: say }); }).catch(function (e) { if (e && e.name !== "AbortError") sendSay("waFail"); });
 };
 /* ---------- every verse with one tile, book by book ----------
@@ -5156,8 +5258,21 @@ $("#titleBtn").onclick = function () { retry(); openD($("#titleDlg"), this); };
 /* share box (Woo Brothers standard) */
 $("#shareUrl").textContent = APP_URL.replace("https://", ""); $("#previewNote").hidden = !PREVIEW;
 $("#shareBtn").onclick = function () { var n = false; try { n = !!navigator.share && window.top === window; } catch (e) { } $("#shareMore").hidden = !n; $("#shareStatus").textContent = "";
-  /* how to keep it on the home screen: for this phone, and on a computer for both */
-  $("#install").innerHTML = (isApple() ? [t.install] : /Android/.test(navigator.userAgent) ? [t.installA] : [t.install, t.installA]).map(esc).join("<br>"); openD($("#shareDlg"), this); };
+  $("#installNote").hidden = true; $("#install").open = false; drawInstall(); openD($("#shareDlg"), this); };
+/* on the home screen: the button where the phone would ask now (src/install.js), and the steps: for this phone; for both kinds on a
+   computer and in the installed app, where they are for a friend's phone */
+function drawInstall() {
+  var mine = INSTALL.inside() ? "" : isApple() ? "I" : /Android/.test(navigator.userAgent) ? "A" : "";
+  $("#installBtn").hidden = !INSTALL.can();
+  $("#installHow").innerHTML = ["I", "A"].filter(function (k) { return !mine || k === mine; }).map(function (k) { return (mine ? "" : "<b>" + (k === "I" ? "iPhone" : "Android") + "</b>") + "<ol>" + t["in" + k].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol><p>" + esc(t["in" + k + "x"]) + "</p>"; }).join("");
+  if (INSTALL.done()) installSays("inOk");
+}
+function installSays(k) { $("#installNote").textContent = t[k]; $("#installNote").hidden = false; }
+INSTALL.watch(function () { if (!$("#shareDlg").hidden) drawInstall(); });
+$("#installBtn").onclick = function () {
+  this.hidden = true; $("#installNote").hidden = true;
+  INSTALL.ask().then(function (r) { installSays(r === "accepted" ? "inOk" : "inNo"); if (r !== "accepted") $("#install").open = true; }, function () { $("#install").open = true; });
+};
 $("#shareCopy").onclick = function () {
   function bad() { $("#shareStatus").textContent = t.copyFail; }
   try { navigator.clipboard.writeText(APP_URL).then(function () { $("#shareStatus").textContent = t.copied; }, bad); } catch (e) { bad(); }

@@ -278,8 +278,10 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .sheet-x{position:sticky;top:-18px;z-index:1;flex:none;align-self:flex-end;margin:-18px -12px -38px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:30px;line-height:1}
 .sheet-card h2{font-size:1.3rem;padding:0 44px}
 .sheet-card .go{width:100%}.sheet-card>*{max-width:100%}
-.qr-box{background:#fff;padding:10px;border-radius:10px;width:min(220px,60vw);border:1.5px solid var(--line)}
+.qr-box{background:#fff;padding:9px;border-radius:10px;width:min(180px,48vw);border:1.5px solid var(--line)}
 .qr-box svg{display:block;width:100%;height:auto}
+/* on a phone's home screen: one row that opens, in sight without scrolling, and the button where the phone offers it */
+#install{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:4px 14px;text-align:left}#install>summary{position:static;box-shadow:none;margin:0;background:none}#install ol{margin:2px 0 10px;padding-left:1.4em;display:grid;gap:5px;line-height:1.4}#install b{color:var(--maroon)}#install p{margin:0 0 10px;line-height:1.4}.share2{width:100%;display:flex;gap:8px}
 .wb-link{font-weight:700;color:var(--maroon);overflow-wrap:anywhere}
 .share-url{width:100%;padding:8px 10px;border-radius:8px;background:var(--bg);font:600 .88rem/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 /* the picture gives way, so the button always stands on the screen */
@@ -340,7 +342,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
       <button type="button" class="line" id="prayerGo" data-page="prayer"></button>
-      <button type="button" class="line" id="newsGo" data-page="news" hidden></button>
+      <button type="button" class="line" id="newsGo" data-page="news"></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="card stack change">
@@ -486,14 +488,15 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <h2 id="shareTitle" data-t="shareTitle"></h2>
   <div class="qr-box"><!--QR--><!--/QR--></div>
   <p data-t="shareHint"></p>
+  <button type="button" id="installBtn" class="go" data-t="inBtn" hidden></button>
+  <p id="installNote" role="status" aria-live="polite" hidden></p>
+  <details id="install"><summary data-t="inHow"></summary><div id="installHow"></div></details>
   <p id="previewNote" data-t="preview" hidden></p>
-  <p class="wb-row"><span data-t="moreApps">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
   <p id="shareUrl" class="share-url" tabindex="0" translate="no"></p>
   <a id="shareWa" class="go wa" href="https://wa.me/" target="_blank" rel="noopener" data-t="wa">Share on WhatsApp</a>
-  <button type="button" id="shareCopy" class="go alt" data-t="copy">Copy link</button>
-  <button type="button" id="shareMore" class="go alt" data-t="more" hidden>More…</button>
-  <p id="install"></p>
+  <div class="share2"><button type="button" id="shareCopy" class="go alt" data-t="copy">Copy link</button><button type="button" id="shareMore" class="go alt" data-t="more" hidden>More…</button></div>
   <p id="shareStatus" role="status" aria-live="polite"></p>
+  <p class="wb-row"><span data-t="moreApps">More apps:</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
 </div></div>
 
 <div id="saveDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle" hidden><div class="sheet-card">
