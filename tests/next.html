@@ -90,6 +90,8 @@ section.page{display:flex;flex-direction:column;gap:12px}
 .books button[aria-pressed=true]{border-color:var(--maroon);background:#FBE9D3}
 img.bt{display:block;width:100%;height:auto;aspect-ratio:1}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px;align-items:start}
+.fold{border-top:1.5px solid var(--line)}.fold>button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;border:0;background:none;text-align:left;font-weight:500;line-height:1.3}.fold>button img{width:52px;height:52px;flex:none;border-radius:4px}.fold>button span{flex:1;min-width:0}.fold>button b{display:block;font-weight:700}
+.fold>button i{width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}.fold>button[aria-expanded=true] i{transform:rotate(225deg);margin-top:6px}.fold>button[aria-expanded=true] b{color:var(--maroon)}.fold>p{margin:0 0 10px}.fold>.vals{padding-bottom:14px}
 .vals button{border:2px solid transparent;border-radius:10px;background:none;padding:4px 0;min-width:0;font-weight:600;font-size:min(.96rem,19px);line-height:1.2;overflow-wrap:break-word;hyphens:manual}
 .vals button img{margin-bottom:5px}#order{margin-top:8px}#order b{display:block}
 .alts{display:flex;flex-wrap:wrap;gap:8px}
@@ -917,6 +919,7 @@ var ADD = { en: {
     secret: "Bud between two leaves: the gift that no one is told of\nLight above it: your Father sees in secret", pity: "Open door with bread: deal thy bread to the hungry\nWheat in the corners: the corners of the field, left for the poor", cost: "Winnowing trays and sheaves: the threshing floor of Araunah, which David bought at its price",
     perfume: "Flask of alabaster: opened for Jesus\nPink flowers: spikenard, very costly\nCurling lines: its scent filled the house", yourself: "Heart with a growing shoot: a living sacrifice\nCross in the middle: by the mercies of God",
     free: "Yokes broken in two: the yoke of bondage\nBranches in flower: stand fast in the liberty of Christ", bonds: "Iron bands burst open: he brake their bands in sunder\nMorning light: out of darkness", spiritual: "Dew on young rice: blessings that come down from above\nWhite flowers and stars: in heavenly places in Christ", rich: "Empty wooden bowls: for your sakes he became poor\nRipe mangosteens: that ye might be rich\nCross in the middle: the grace of our Lord Jesus Christ", supplied: "Pots of rice: food for today\nFolded cloth: clothes to wear", teach: "Nyonya earrings: a wise word to an ear that listens\nHearts: ready to learn", account: "Hoes set edge to edge: iron sharpeneth iron\nYoung shoots: friends who help each other grow", answer: "Open scrolls: every one of us shall give account of himself to God\nRice bowed low: every knee shall bow\nLight in the middle: all things are open before him" },
+  momPick: "Tap a group, then a tile.",
   mg: { give: "Giving and offering", free: "Freedom and blessing in Christ", disciple: "Growing as a disciple" },
   mm: { cheer: ["A cheerful giver", "As each one purposes in the heart, and not because he must."], tithe: ["The tithe", "Israel brought the tenth part into the house of God."], mites: ["The widow’s two mites", "It was very small, and Jesus said she gave more than all."], secret: ["Giving in secret", "It is enough that the Father sees."],
     pity: ["Kindness to the poor", "Open your hand wide to your brother in need."], cost: ["Sacrificial giving", "David would not offer to God what cost him nothing."], perfume: ["Mary’s perfume", "Very costly, and she gave it to Jesus."], yourself: ["Giving yourself", "They first gave their own selves to the Lord."],
@@ -929,6 +932,7 @@ zh: {
     secret: "两片叶子里的花蕾：不叫人知道的施舍\n上面的光：你父在暗中察看", pity: "敞开的门和饼：把你的饼分给饥饿的人\n四角的麦穗：田角的庄稼，留给穷人", cost: "簸箕和禾捆：亚劳拿的禾场，大卫按着价值买下来",
     perfume: "玉瓶：为耶稣打开\n粉红的花：哪哒，极贵的香膏\n卷起的线：屋里满了膏的香气", yourself: "长出新芽的心：活祭\n中间的十字架：神的慈悲",
     free: "断成两半的轭：奴仆的轭\n开花的枝子：基督释放了我们，要站立得稳", bonds: "崩开的铁箍：他折断他们的绑索\n晨光：从黑暗中领他们出来", spiritual: "嫩稻上的露水：从上头降下的福气\n白花和星：天上各样属灵的福气", rich: "空的木碗：他为你们成了贫穷\n成熟的山竹：叫你们可以成为富足\n中间的十字架：我们主耶稣基督的恩典", supplied: "满锅的米饭：今天的食物\n叠好的布：身上的衣服", teach: "娘惹耳环：智慧人的劝戒，在顺从的人耳中\n心：愿意受教", account: "两把锄头：铁磨铁，朋友相感也是如此\n新苗：朋友一同长进", answer: "展开的书卷：我们各人必要将自己的事在神面前说明\n低垂的稻穗：万膝必向主跪拜\n中间的光：万物在他眼前都是敞开的" },
+  momPick: "先点一组，再点一块花砖。",
   mg: { give: "捐献与奉献", free: "在基督里的自由与福气", disciple: "作主门徒" },
   mm: { cheer: ["甘心乐意", "各人随本心所酌定的，不要勉强。"], tithe: ["十分之一", "以色列人把十分之一送进神的殿。"], mites: ["寡妇的两个小钱", "钱很小，耶稣却说她投的比众人还多。"], secret: ["暗中施舍", "有天父看见，就够了。"],
     pity: ["怜悯贫穷", "向有需要的弟兄松开手。"], cost: ["牺牲的奉献", "大卫不肯用白得之物献给神。"], perfume: ["马利亚的香膏", "极贵的香膏，她献给了耶稣。"], yourself: ["献上自己", "他们先把自己献给主。"],
@@ -936,16 +940,17 @@ zh: {
 ms: {
   g: ["Pemberian dan persembahan", "Kebebasan dan berkat dalam Kristus", "Bertumbuh sebagai murid Kristus"],
   v: { cheer: "Memberi dengan gembira", tithe: "Persembahan sepersepuluh", mites: "Dua keping wang balu miskin", secret: "Memberi secara tersembunyi", pity: "Mengasihani orang miskin", cost: "Memberi dengan pengorbanan", perfume: "Minyak wangi Maria", yourself: "Menyerahkan diri",
-    free: "Bebas dalam Kristus", bonds: "Belenggu diputuskan", spiritual: "Berkat rohani", rich: "Kaya dalam Kristus", supplied: "Segala keperluan dibekalkan", teach: "Hati yang mahu diajar", account: "Bertanggungjawab sesama kita", answer: "Bertanggungjawab kepada Tuhan" },
+    free: "Bebas dalam Kristus", bonds: "Belenggu diputuskan", spiritual: "Berkat rohani", rich: "Kaya dalam Kristus", supplied: "Segala keperluan dibekalkan", teach: "Hati yang mahu diajar", account: "Saling menegur dan mendoakan", answer: "Menjawab kepada Tuhan" },
   vd: { cheer: "Bakul hadiah: seperti bakul siah yang dibawa keluarga Nyonya ke majlis\nBunga yang melimpah: hati yang gembira", tithe: "Sembilan butir, dan yang kesepuluh diangkat di atasnya: sepersepuluh daripada hasil tanah ialah milik TUHAN", mites: "Dua keping wang tembaga: semua yang ada padanya\nRuang kosong di sekelilingnya: nampak sedikit sahaja\nHati di tengah: dia memberi lebih daripada semua orang",
     secret: "Kuntum di antara dua daun: pemberian yang tidak diberitahukan\nCahaya di atasnya: Bapamu melihat yang tersembunyi", pity: "Pintu terbuka dan roti: berilah rotimu kepada orang yang lapar\nGandum di empat penjuru: tepi ladang yang ditinggalkan untuk orang miskin", cost: "Nyiru dan berkas gandum: tempat pembantingan bijirin Arauna, yang dibeli Daud dengan harga yang layak",
     perfume: "Botol pualam: dibuka untuk Yesus\nBunga merah jambu: narwastu, sangat mahal\nGaris berliku: keharumannya memenuhi rumah", yourself: "Hati yang bertunas: korban yang hidup\nSalib di tengah: demi belas kasihan Tuhan",
     free: "Kuk yang patah dua: kuk perhambaan\nDahan yang berbunga: berdiri teguh dalam kebebasan Kristus", bonds: "Gelang besi yang pecah: rantai pengikat dihancurkan\nCahaya pagi: keluar daripada kegelapan", spiritual: "Embun pada padi muda: berkat yang turun dari atas\nBunga putih dan bintang: di syurga dalam Kristus", rich: "Mangkuk kayu yang kosong: Dia menjadi miskin kerana kamu\nManggis yang ranum: supaya kamu menjadi kaya\nSalib di tengah: kasih kurnia Tuhan kita Yesus Kristus", supplied: "Periuk nasi: makanan hari ini\nKain berlipat: pakaian", teach: "Anting-anting Nyonya: teguran orang bijaksana pada telinga yang mendengar\nHati: sedia belajar", account: "Dua cangkul: besi menajamkan besi\nTunas muda: sahabat yang bertumbuh bersama", answer: "Gulungan terbuka: setiap orang memberi jawapan tentang dirinya kepada Tuhan\nPadi yang tunduk: setiap lutut akan bertelut\nCahaya di tengah: segala-galanya terbuka di hadapan-Nya" },
+  momPick: "Ketik satu kumpulan, kemudian satu jubin.",
   mg: { give: "Pemberian dan persembahan", free: "Kebebasan dan berkat dalam Kristus", disciple: "Bertumbuh sebagai murid Kristus" },
   mm: { cheer: ["Memberi dengan gembira", "Setiap orang mengikut kerelaan hatinya, bukan kerana terpaksa."], tithe: ["Persembahan sepersepuluh", "Umat Israel membawa sepersepuluh ke rumah Tuhan."], mites: ["Dua keping wang balu miskin", "Nilainya sangat kecil, tetapi Yesus berkata dia memberi lebih daripada semua."], secret: ["Memberi secara tersembunyi", "Cukuplah Bapa yang melihatnya."],
     pity: ["Mengasihani orang miskin", "Bukalah tanganmu lebar-lebar bagi saudara yang memerlukan."], cost: ["Memberi dengan pengorbanan", "Daud tidak mahu memberi kepada Tuhan sesuatu yang percuma."], perfume: ["Minyak wangi Maria", "Sangat mahal, dan dia memberikannya kepada Yesus."], yourself: ["Menyerahkan diri", "Mereka mempersembahkan diri pertama-tama kepada Tuhan."],
-    free: ["Bebas dalam Kristus", "Kristus membebaskan kita supaya kita saling melayani dengan kasih."], bonds: ["Belenggu diputuskan", "Mereka berseru kepada Tuhan, dan Dia membawa mereka keluar."], spiritual: ["Berkat rohani", "Sudah dikurniakan kepada kita dalam Kristus."], rich: ["Kaya dalam Kristus", "Dia menjadi miskin demi kita. Kekayaan ini ialah kasih kurnia-Nya, bukan wang."], supplied: ["Segala keperluan dibekalkan", "Apa yang kita perlukan, Bapa tahu."], teach: ["Hati yang mahu diajar", "Orang bijaksana masih mahu belajar."], account: ["Bertanggungjawab sesama kita", "Berterus terang, dan saling mendoakan."], answer: ["Bertanggungjawab kepada Tuhan", "Setiap orang bertanggungjawab kepada Tuhan, maka kita tidak saling menghakimi."], obey: ["Ketaatan", "Kerana kita mengasihi Dia, kita menurut firman-Nya."] } } };
-["en", "zh", "ms"].forEach(function (l) { var a = ADD[l], o = T[l]; Object.keys(a).forEach(function (k) { if (Array.isArray(a[k])) o[k] = o[k].concat(a[k]); else Object.keys(a[k]).forEach(function (x) { o[k][x] = a[k][x]; }); }); });
+    free: ["Bebas dalam Kristus", "Kristus membebaskan kita supaya kita saling melayani dengan kasih."], bonds: ["Belenggu diputuskan", "Mereka berseru kepada Tuhan, dan Dia membawa mereka keluar."], spiritual: ["Berkat rohani", "Sudah dikurniakan kepada kita dalam Kristus."], rich: ["Kaya dalam Kristus", "Dia menjadi miskin demi kita. Kekayaan ini ialah kasih kurnia-Nya, bukan wang."], supplied: ["Segala keperluan dibekalkan", "Apa yang kita perlukan, Bapa tahu."], teach: ["Hati yang mahu diajar", "Orang bijaksana masih mahu belajar."], account: ["Saling menegur dan mendoakan", "Besi menajamkan besi. Begitu juga seorang sahabat."], answer: ["Menjawab kepada Tuhan", "Setiap orang bertanggungjawab kepada Tuhan, maka kita tidak saling menghakimi."], obey: ["Ketaatan", "Kerana kita mengasihi Dia, kita menurut firman-Nya."] } } };
+["en", "zh", "ms"].forEach(function (l) { var a = ADD[l], o = T[l]; Object.keys(a).forEach(function (k) { if (typeof a[k] === "string") o[k] = a[k]; else if (Array.isArray(a[k])) o[k] = o[k].concat(a[k]); else Object.keys(a[k]).forEach(function (x) { o[k][x] = a[k][x]; }); }); });
 };
 if (typeof module !== "undefined" && module.exports) module.exports = GROUPWORDS; else GROUPWORDS(T);
 
@@ -4047,6 +4052,10 @@ var LATE = {
    fits it, and with its own tile otherwise. The verses for a family in mourning open in the colours of mourning (src/quiet.js) */
 var MOMENTS = [
   ["lead", { christ: ["v-christ", "49.3.19 45.8.35 48.2.20"], eternity: ["v-eternity", "19.90.2 43.17.3 58.13.8"] }],
+  ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
+    fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
+  ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
+    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }],
   ["praise", { praise: ["v-worship", "19.150.1 19.150.6 19.95.6 43.4.24"], sabbath: ["d-sabbath", "2.20.8 41.2.27 58.4.9"], sing: ["d-harp", "19.33.2 51.3.16"], dance: ["d-dance", "19.149.3 19.30.11 10.6.14"],
     shofar: ["d-shofar", "19.150.3 3.25.9 19.98.6"], trumpet: ["d-trumpet", "46.15.52"], timbrel: ["d-timbrel", "19.150.4 19.81.2 2.15.20"], cymbal: ["d-cymbal", "19.150.5 13.16.5 15.3.10"], strings: ["d-strings", "19.150.4 19.33.2 23.38.20"] }],
   ["day", { pray: ["v-prayer", "50.4.6 40.7.7 52.5.17"], encourage: ["v-encourage", "52.5.11 58.12.12 58.10.24"], bold: ["v-bold", "44.4.31 20.28.1 49.6.19"], meal: ["v-meal", "54.4.4 46.10.31 19.145.15"],
@@ -4054,16 +4063,12 @@ var MOMENTS = [
     gospel: ["v-gospel", "47.4.7 47.4.5 41.5.19 41.16.15"], born: ["v-born", "43.3.3 43.3.5 47.5.17 60.1.23"], pure: ["v-pure", "40.5.8 19.51.10 50.4.8"] }],
   ["church", { marriage: ["v-marriage", "1.2.24 21.4.12 51.3.14 43.2.2"], dedicate: ["v-dedicate", "9.1.27 9.1.28 41.10.14"], baptism: ["v-baptism", "40.28.19 45.6.4 48.3.27 40.3.16"],
     fellowship: ["v-fellowship", "44.2.42 19.133.1 45.15.7"], together: ["v-together", "19.122.1 40.18.20 60.2.5"] }],
-  ["suffer", { remember: ["v-remember", "58.13.3 46.12.26 51.4.18"], intercede: ["v-intercede", "44.12.5 47.1.11 19.79.11"], firm: ["v-firm", "47.4.8 47.4.9 40.5.10 60.4.16"], enemies: ["v-enemies", "40.5.44 40.5.45 45.12.14"],
-    relief: ["v-relief", "44.11.29 47.8.4 48.6.10"], gather: ["v-gather", "46.16.1 46.16.2 47.8.21"], never: ["q-never", "45.8.38 45.8.39"] }],
+  ["disciple", { obey: ["v-obey", "43.14.15 59.1.22"], teach: ["v-teach", "20.9.9 19.25.4 20.25.12"], account: ["v-account", "20.27.17 59.5.16 21.4.10"], answer: ["v-answer", "45.14.12 58.4.13"] }],
+  ["free", { free: ["v-free", "48.5.1 47.3.17 48.5.13"], bonds: ["v-bonds", "19.107.14 19.116.16 44.16.26"], spiritual: ["v-spiritual", "49.1.3 43.1.16 61.1.3"], rich: ["v-rich", "47.8.9 49.3.8 47.6.10"], supplied: ["v-supplied", "50.4.19 40.6.32 19.34.10"] }],
   ["give", { cheer: ["v-cheer", "47.9.7 2.35.29 47.8.12"], tithe: ["v-tithe", "39.3.10 3.27.30 1.28.22"], mites: ["v-mites", "41.12.43 41.12.44"], secret: ["v-secret", "40.6.3 40.6.4"], pity: ["v-pity", "20.19.17 5.15.11 20.31.20"],
     cost: ["v-cost", "10.24.24 47.8.2 47.8.3"], perfume: ["v-perfume", "43.12.3 41.14.8 41.14.9"], yourself: ["v-yourself", "45.12.1 47.8.5 45.14.8"] }],
-  ["free", { free: ["v-free", "48.5.1 47.3.17 48.5.13"], bonds: ["v-bonds", "19.107.14 19.116.16 44.16.26"], spiritual: ["v-spiritual", "49.1.3 43.1.16 61.1.3"], rich: ["v-rich", "47.8.9 49.3.8 47.6.10"], supplied: ["v-supplied", "50.4.19 40.6.32 19.34.10"] }],
-  ["disciple", { obey: ["v-obey", "43.14.15 59.1.22"], teach: ["v-teach", "20.9.9 19.25.4 20.25.12"], account: ["v-account", "20.27.17 59.5.16 21.4.10"], answer: ["v-answer", "45.14.12 58.4.13"] }],
-  ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
-    fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
-  ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
-    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }]
+  ["suffer", { remember: ["v-remember", "58.13.3 46.12.26 51.4.18"], intercede: ["v-intercede", "44.12.5 47.1.11 19.79.11"], firm: ["v-firm", "47.4.8 47.4.9 40.5.10 60.4.16"], enemies: ["v-enemies", "40.5.44 40.5.45 45.12.14"],
+    relief: ["v-relief", "44.11.29 47.8.4 48.6.10"], gather: ["v-gather", "46.16.1 46.16.2 47.8.21"], never: ["q-never", "45.8.38 45.8.39"] }]
 ];
 /* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before */
 var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
@@ -5024,17 +5029,21 @@ $("#seekList").onclick = function (e) {
 };
 /* a verse for this moment (MATCH.MOMENTS): praise, a Christian's day, church life, those who suffer, hard times, a family in mourning. mom is the thing being looked at,
    as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
-var mom = null;
+var mom = null, momG = null;     /* momG: the group that is open */
 function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
 function momShow() {
   var g = mom && momOf(mom), pics = function (group, id) { return inTone(group === "mourn", function () { return pic(id); }); };
   $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
-    "<p>" + esc(t.momPick) + "</p>" + MATCH.MOMENTS.map(function (q) { return '<div class="lab">' + esc(t.mg[q[0]]) + "</div>" + (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") + '<div class="vals">' + Object.keys(q[1]).map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>"; }).join("");
+    "<p>" + esc(t.momPick) + "</p><div>" + MATCH.MOMENTS.map(function (q) {
+      var ks = Object.keys(q[1]), on = momG === q[0], few = ks.slice(0, 3).map(function (k) { return t.mm[k][0]; }).join(lang === "zh" ? "、" : ", ") + (ks.length > 3 ? "…" : "");
+      return '<div class="fold"><button type="button" data-group="' + q[0] + '" aria-expanded="' + on + '">' + pics(q[0], q[1][ks[0]].tile) + "<span><b>" + esc(t.mg[q[0]]) + "</b>" + (on ? "" : esc(few)) + '</span><i aria-hidden="true"></i></button>' + (on ? (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") +
+        '<div class="vals">' + ks.map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>" : "") + "</div>"; }).join("") + "</div>";
 }
 $("#lifeList").onclick = function (e) {
-  var x = e.target.closest("button"); if (!x) return;
+  var x = e.target.closest("button"), at; if (!x) return;
+  if (x.dataset.group) { at = x.getBoundingClientRect().top; momG = momG === x.dataset.group ? null : x.dataset.group; momShow(); x = $('#lifeList [data-group="' + x.dataset.group + '"]'); x.focus({ preventScroll: true }); window.scrollBy(0, x.getBoundingClientRect().top - at); return; }     /* the row that was tapped stays where it is */
   if (x.dataset.mom !== undefined) { var from = mom; mom = x.dataset.mom || null; momShow(); (from && !mom && $('#lifeList [data-mom="' + from + '"]') || $("#life")).scrollIntoView({ block: mom ? "start" : "center" }); return; }
-  var r = x.dataset.go.split("-").map(Number), g = momOf(mom), k = g.tile.slice(2); $("#life").open = false; mom = null; $("#lifeList").innerHTML = "";
+  var r = x.dataset.go.split("-").map(Number), g = momOf(mom), k = g.tile.slice(2); $("#life").open = false; mom = momG = null; $("#lifeList").innerHTML = "";
   go(r[0], r[1], r[2]); S.quiet = g.group === "mourn"; S.wish = t.wish[g.key] ? g.key : null;
   if (g.tile[0] === "d") laid(g.tile); else if (!TEXT.kjv || fitsValue(k, autoValue(r[0], r[1], r[2]))) S.value = k;
   drawMake(); up();
