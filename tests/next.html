@@ -251,7 +251,9 @@ html[data-page=play] body{background:#123A2E}
 .vlist b{display:block}.vlist button.row{display:flow-root;width:100%;text-align:left;border:0;background:none;color:inherit;padding:0;font-weight:inherit;line-height:inherit;overflow-wrap:anywhere}.vlist .row>img{float:left;width:clamp(100px,34%,150px);height:auto;aspect-ratio:1;margin:0 12px 4px 0}
 /* every verse with one tile, book by book */
 #find details{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:4px 12px}#find h3{margin-top:6px}#find summary b{flex:1;min-width:0}#find details[open]{padding-bottom:12px}#find details[open]>summary{top:calc(var(--top) + 60px)}
-#seekIn{display:block;width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:1.1rem;font-weight:600;padding:8px 12px;-webkit-appearance:none;appearance:none}#seek label{font-weight:600}#seekList:empty{display:none}
+#seekIn{display:block;width:100%;min-height:58px;border:2px solid var(--maroon);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:1.4rem;font-weight:600;padding:8px 12px;-webkit-appearance:none;appearance:none}#seek label{font-weight:600}#seekList:empty{display:none}#seekList .lab{margin-top:6px}#seekList button.go{text-align:center;display:flex;font-weight:700;border:2px solid var(--maroon);background:#fff;color:var(--maroon)}
+/* while the keyboard is up the bar would stand half behind it */
+.typing .nav,.typing .once{visibility:hidden}
 #find .in,#seekList{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px}#find .in button,#seekList button{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}#find .in b,#seekList b{display:block;color:var(--maroon)}
 .nowval .sum{display:block;font-weight:700;margin-top:4px}
 mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weight:700}.vlist h4{margin:10px 0 0;font-size:1.05rem;color:var(--ink)}
@@ -367,8 +369,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="seek"><summary data-t="seekT"></summary><div class="stack">
         <label for="seekIn" data-t="seekL"></label>
         <input id="seekIn" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-        <p id="seekSays" role="status"></p><div id="seekList"></div>
-        <button type="button" class="go alt" id="seekMore" data-t="seekMore" hidden></button></div></details>
+        <p id="seekSays" role="status"></p><div id="seekList"></div></div></details>
       <details id="life"><summary data-t="momT"></summary><div class="stack" id="lifeList"></div></details>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
@@ -726,7 +727,7 @@ en: {
   inIx: "Opened from WhatsApp or another app? Tap Copy link here, then paste it into Safari.", inAx: "Opened from WhatsApp or another app? Tap Copy link here, then paste it into Chrome.",
   whyProm: "This verse holds a promise of God.", whySpirit: "This verse speaks of the Holy Spirit.", spiritD: "A white dove, because the Spirit of God came down like a dove, Matthew 3:16", says: "Gold book, red chapter, blue verse.", swipe: "Tap a tile to know it. Swipe left or right for another verse.", onePet: ["An empty ring is 0.", "1 petal, the number 1.", "{n} petals, the number {n}."], oneC: "Red tiles: {d} is chapter {n}", oneE: "Blue tiles: {d} is verse {n}", oneMorse: "The beads and bars on each side say {n} in Morse code.", oneBook: "The sign of this book: {m}", oneWord: "The verse speaks of it:", prevV: "Verse before", nextV: "Next verse", promFind: "Find a promise of God", promPick: "What do you need to hear today? Tap a promise.", promBack: "Show all {n} promises", tileT: "Verses with this tile", findAll: "See every verse with this tile", findPrint: "Print or save this tile", findBack: "Back to the verses of this tile", findTap: "Tap a tile to see every verse that has it.", findOne: "1 verse", findMany: "{n} verses", findIn: "{v} in 1 book", findIns: "{v} in {b} books", findD: "Every verse where the King James Version has a word of this tile. The word is marked.", findV: "The verses this tile fits, by their meaning and by the words of the King James Version.", findH: "The verses this tile fits, chosen by their meaning.", findQ: "The verses that hold this promise.", findNo: "The Bible text is needed for this list, and it could not load.",
   mkSize: "Size of a tile", mkHint: "A PDF for a tile maker: each design on its own page, {mm} × {mm} mm, with {cut} mm round it to cut off.", mkIos: "Tap the button, then send it or choose Save to Files.", mkFor: "Verse Tiles: for the tile maker", mkSum: "{n} tiles, {d} designs", mkTile: "A finished tile: {mm} × {mm} mm", mkCut: "Each tile page: {all} × {all} mm, so cut {cut} mm off every side. Print at 100%.", mkWall: "The wall, edge to edge: {w} × {h} mm, without joints", mkTest: "Colours can change in the kiln. Fire one test tile first.", mkPage: "page {n}",
-  seekT: "Find a verse by its words", seekL: "Type the words you remember.", seekIn: "All {n} verses of the King James Version are searched.", seekAvb: "From the {n} AVB verses in this app.", seekMost: "No verse has all these words. These come closest.", seekNo: "No verse found. Try fewer words, or another word.", seekMore: "Show more verses",
+  seekT: "Find a verse by its words", seekL: "Type the words you remember, in English, Chinese or Malay.", seekIn: "Searched: all {n} verses in English (King James Version) and in Chinese (Union Version), and {m} verses in Malay (AVB).", seekAvb: "Only the {n} AVB verses in this app are searched.", seekBy: { en: "English, King James Version: ", zh: "Chinese, Union Version: ", ms: "Malay, AVB: " }, seekTwo: "Found in English and in Malay. The same word can mean something else in the other language.", seekMix: "{n}, with your words taken from more than one language.", seekMost: "No verse has all these words. These come closest.", seekNo: "No verse found. Try fewer words, or another word.", seekMore: "Show more verses",
   greatT: "The great days of the Gospel", greatPick: "From the birth of Jesus to his return, in the order of the Gospel. Tap a day.", greatBack: "Show all the great days",
   gd: { christmas: ["Christmas", "Jesus Christ is born in Bethlehem."], baptism: ["The baptism of Jesus", "The Spirit comes down like a dove, and the Father speaks from heaven."], palms: ["Palm Sunday", "Jesus rides into Jerusalem as King, and the people lay branches and garments in his way."], supper: ["The Lord’s Supper", "On the night he was betrayed, Jesus gives his disciples the bread and the cup, to remember him."], friday: ["Good Friday", "Jesus dies on the cross for our sins."], easter: ["Easter", "On the third day Jesus rises from the dead."], ascension: ["The Ascension", "Forty days after he rose, Jesus is taken up into heaven."], pentecost: ["Pentecost", "The Holy Spirit comes upon the disciples in Jerusalem."], again: ["Christ’s return", "Jesus will come again, as he promised."] }, promWho: "To whom: {w}",
   wordTitle: "The {n} word tiles", wordKey: "They hang above the numbers and show what the verse speaks of. They picture the verse and do not spell it, and they have no beads and bars. The number under each name is how many verses use the word.",
@@ -749,7 +750,7 @@ zh: {
   inIx: "是从 WhatsApp 或别的软件里打开的吗？请点这里的“复制链接”，再贴到 Safari。", inAx: "是从 WhatsApp 或别的软件里打开的吗？请点这里的“复制链接”，再贴到 Chrome。",
   whyProm: "这节经文里有神的应许。", whySpirit: "这节经文说到圣灵。", spiritD: "白色的鸽子，因为神的灵仿佛鸽子降下（马太福音3:16）", says: "金是书卷，红是章，蓝是节。", swipe: "点一块花砖，看它的意思。左右滑动，换一节经文。", onePet: ["空圆圈，数字0。", "1片花瓣，数字1。", "{n}片花瓣，数字{n}。"], oneC: "红色花砖：{d}，第{n}章", oneE: "蓝色花砖：{d}，第{n}节", oneMorse: "每边的珠子和短条，是{n}的摩尔斯电码。", oneBook: "这卷书的记号：{m}", oneWord: "经文说到它：", prevV: "上一节", nextV: "下一节", promFind: "找一个神的应许", promPick: "今天您需要听见什么？点一个应许。", promBack: "再看全部{n}个应许", tileT: "有这块花砖的经文", findAll: "看有这块花砖的所有经文", findPrint: "打印或保存这块花砖", findBack: "返回这块花砖的经文", findTap: "点一块花砖，看有它的所有经文。", findOne: "1节经文", findMany: "{n}节经文", findIn: "1卷书里有{v}", findIns: "{b}卷书里有{v}", findD: "英文钦定本里用到这个字的每一节。中文里有这个字就标出，译法不同的不标。", findV: "适合这块花砖的经文，按意思和英文钦定本的用词选出。", findH: "适合这块花砖的经文，按意思选出。", findQ: "有这个应许的经文。", findNo: "这份清单需要圣经经文，但是经文载入不了。",
   mkSize: "花砖的大小", mkHint: "给花砖厂的 PDF：每种花砖一页，{mm} × {mm} 毫米，每边另加{cut}毫米可裁去。", mkIos: "点按钮，再发送，或选“存储到文件”。", mkFor: "经文花砖：给花砖厂", mkSum: "共{n}块，{d}种", mkTile: "成品每块：{mm} × {mm} 毫米", mkCut: "每页：{all} × {all} 毫米，每边裁去{cut}毫米。按100%打印。", mkWall: "整面墙，一块贴一块：{w} × {h} 毫米，不含砖缝", mkTest: "烧制后颜色可能不同，请先试烧一块。", mkPage: "第{n}页",
-  seekT: "用几个字找经文", seekL: "输入您记得的字。", seekIn: "在和合本的{n}节经文里找。", seekAvb: "只在本软件的{n}节 AVB 经文里找。", seekMost: "没有一节有全部这些字。下面的最接近。", seekNo: "没有找到。少输入几个字，或换一个字试试。", seekMore: "再看更多经文",
+  seekT: "用几个字找经文", seekL: "输入您记得的字，中文、英文、马来文都可以。", seekIn: "找的是中文（和合本）和英文（King James Version）全部{n}节经文，还有马来文（AVB）{m}节。", seekAvb: "只找本软件里的{n}节 AVB 经文。", seekBy: { en: "英文，King James Version：", zh: "中文，和合本：", ms: "马来文，AVB：" }, seekTwo: "英文和马来文里都找到了。同一个字，在两种语言里意思可能不同。", seekMix: "{n}，您输入的字分别在不同的语言里。", seekMost: "没有一节有全部这些字。下面的最接近。", seekNo: "没有找到。少输入几个字，或换一个字试试。", seekMore: "再看更多经文",
   greatT: "福音里的大日子", greatPick: "从耶稣降生到他再来，照福音的次序。点一个日子。", greatBack: "再看所有的大日子",
   gd: { christmas: ["圣诞节", "耶稣基督降生在伯利恒。"], baptism: ["耶稣受洗", "圣灵仿佛鸽子降下，天父从天上说话。"], palms: ["棕枝主日", "耶稣骑驴进耶路撒冷，百姓把衣服和树枝铺在路上，迎接他们的王。"], supper: ["圣餐", "耶稣被卖的那一夜，把饼和杯给门徒，叫他们记念他。"], friday: ["受难日", "耶稣为我们的罪死在十字架上。"], easter: ["复活节", "第三天，耶稣从死里复活。"], ascension: ["耶稣升天", "耶稣复活后四十天，被接到天上。"], pentecost: ["五旬节", "圣灵在耶路撒冷降临在门徒身上。"], again: ["基督再来", "耶稣必照他的应许再来。"] }, promWho: "给谁的应许：{w}",
   wordTitle: "{n}块字砖", wordKey: "字砖挂在数字上面，画出经文说到的事物。它们不拼字，四边也没有圆点和长条。名称下面的数字，是用到这个字的经文节数，照英文钦定本计算。",
@@ -772,7 +773,7 @@ ms: {
   inIx: "Dibuka dari WhatsApp atau aplikasi lain? Ketik Salin pautan di sini, kemudian tampalkannya dalam Safari.", inAx: "Dibuka dari WhatsApp atau aplikasi lain? Ketik Salin pautan di sini, kemudian tampalkannya dalam Chrome.",
   whyProm: "Ayat ini mengandungi janji Tuhan.", whySpirit: "Ayat ini menyebut tentang Roh Kudus.", spiritD: "Burung merpati putih, kerana Roh Tuhan turun seperti burung merpati, Matius 3:16", says: "Emas kitab, merah bab, biru ayat.", swipe: "Ketik satu jubin untuk mengenalnya. Leret ke kiri atau ke kanan untuk ayat lain.", onePet: ["Gelang kosong, nombor 0.", "1 kelopak, nombor 1.", "{n} kelopak, nombor {n}."], oneC: "Jubin merah: {d} ialah bab {n}", oneE: "Jubin biru: {d} ialah ayat {n}", oneMorse: "Manik dan palang di setiap sisi menyebut {n} dalam kod Morse.", oneBook: "Lambang kitab ini: {m}", oneWord: "Ayat ini menyebutnya:", prevV: "Ayat sebelumnya", nextV: "Ayat seterusnya", promFind: "Cari janji Tuhan", promPick: "Apa yang anda perlu dengar hari ini? Ketik satu janji.", promBack: "Lihat kesemua {n} janji", tileT: "Ayat dengan jubin ini", findAll: "Lihat semua ayat dengan jubin ini", findPrint: "Cetak atau simpan jubin ini", findBack: "Kembali ke ayat jubin ini", findTap: "Ketik satu jubin untuk melihat semua ayatnya.", findOne: "1 ayat", findMany: "{n} ayat", findIn: "{v} dalam 1 kitab", findIns: "{v} dalam {b} kitab", findD: "Setiap ayat yang ada perkataan jubin ini dalam King James Version, Alkitab bahasa Inggeris. Perkataan itu ditandakan; ayat bahasa Melayu mungkin memakai perkataan lain.", findV: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya dan perkataan King James Version, Alkitab bahasa Inggeris.", findH: "Ayat yang sesuai dengan jubin ini, dipilih mengikut maksudnya.", findQ: "Ayat yang mengandungi janji ini.", findNo: "Senarai ini memerlukan teks Alkitab, tetapi teks itu tidak dapat dimuatkan.",
   mkSize: "Saiz jubin", mkHint: "PDF untuk pembuat jubin: satu halaman setiap corak, {mm} × {mm} mm, dengan {cut} mm di setiap sisi untuk dipotong.", mkIos: "Ketik butang, kemudian hantar atau pilih Save to Files.", mkFor: "Jubin Ayat: untuk pembuat jubin", mkSum: "{n} jubin, {d} corak", mkTile: "Jubin siap: {mm} × {mm} mm", mkCut: "Setiap halaman jubin: {all} × {all} mm, jadi potong {cut} mm di setiap sisi. Cetak pada 100%.", mkWall: "Dinding, jubin rapat: {w} × {h} mm, tanpa ruang antara jubin", mkTest: "Warna boleh berubah selepas dibakar. Bakar satu jubin percubaan dahulu.", mkPage: "halaman {n}",
-  seekT: "Cari ayat melalui perkataannya", seekL: "Taip perkataan yang anda ingat.", seekIn: "Hanya {n} ayat AVB dalam aplikasi ini dicari. Ayat lain belum ada dalam bahasa Melayu di sini.", seekAvb: "Daripada {n} ayat AVB dalam aplikasi ini.", seekMost: "Tiada ayat yang mengandungi semua perkataan ini. Yang berikut paling hampir.", seekNo: "Tiada ayat ditemui. Cuba kurangkan perkataan, atau guna perkataan lain.", seekMore: "Lihat lebih banyak ayat",
+  seekT: "Cari ayat melalui perkataannya", seekL: "Taip perkataan yang anda ingat, dalam bahasa Melayu, Inggeris atau Cina.", seekIn: "Yang dicari: {m} ayat dalam bahasa Melayu (AVB), dan semua {n} ayat dalam bahasa Inggeris (King James Version) dan bahasa Cina (Union Version).", seekAvb: "Hanya {n} ayat AVB dalam aplikasi ini dicari.", seekBy: { en: "Bahasa Inggeris, King James Version: ", zh: "Bahasa Cina, Union Version: ", ms: "Bahasa Melayu, AVB: " }, seekTwo: "Ditemui dalam bahasa Inggeris dan bahasa Melayu. Perkataan yang sama mungkin berbeza maknanya dalam bahasa yang lain.", seekMix: "{n}, dengan perkataan anda daripada lebih daripada satu bahasa.", seekMost: "Tiada ayat yang mengandungi semua perkataan ini. Yang berikut paling hampir.", seekNo: "Tiada ayat ditemui. Cuba kurangkan perkataan, atau guna perkataan lain.", seekMore: "Lihat lebih banyak ayat",
   greatT: "Hari-hari besar dalam Injil", greatPick: "Daripada kelahiran Yesus hingga kedatangan-Nya kembali, mengikut urutan Injil. Ketik satu hari.", greatBack: "Lihat semua hari besar",
   gd: { christmas: ["Krismas", "Yesus Kristus dilahirkan di Betlehem."], baptism: ["Pembaptisan Yesus", "Roh Kudus turun seperti burung merpati, dan Bapa bersabda dari syurga."], palms: ["Minggu Palma", "Yesus menunggang keldai ke Yerusalem sebagai Raja, dan orang ramai menghamparkan dahan dan pakaian di jalan."], supper: ["Perjamuan Kudus", "Pada malam Dia diserahkan, Yesus memberikan roti dan cawan kepada murid-murid-Nya, sebagai peringatan akan Dia."], friday: ["Jumaat Agung", "Yesus mati di kayu salib kerana dosa kita."], easter: ["Paskah", "Pada hari ketiga Yesus bangkit daripada kematian."], ascension: ["Kenaikan Yesus", "Empat puluh hari selepas bangkit, Yesus diangkat ke syurga."], pentecost: ["Pentakosta", "Roh Kudus turun ke atas murid-murid di Yerusalem."], again: ["Kedatangan Kristus kembali", "Yesus akan datang kembali, seperti janji-Nya."] }, promWho: "Kepada siapa: {w}",
   wordTitle: "{n} jubin perkataan", wordKey: "Ia tergantung di atas nombor dan menunjukkan perkara yang disebut ayat itu. Ia menggambarkan ayat dan tidak mengejanya, dan tiada manik dan bar. Nombor di bawah setiap nama ialah bilangan ayat yang memakai perkataan itu dalam Alkitab Inggeris.",
@@ -4173,6 +4174,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = UNFIT;
           each, the verses this app knows best (first(i) is true), then the order of the Bible
    most   true when no line holds every word: then list has the few lines that hold most of them
    spots  where the words stand in a line, [from, length] each, to mark them
+   best   0 the words side by side, 1 the same as beginnings, 2 whole words apart, 3 only beginnings of words (dia in diadem)
+SEEK.cross(words, en, zh, ms) is for words of more than one language, "love 爱" or "Tuhan is my shepherd": the verses in which every
+   word stands in one of the three texts. The lines have the same places in all; an empty line is a verse that a text does not have.
+   spots(line, "en" or "zh" or "ms") marks what was found in that text.
    English is the King James Bible, so today's words find its words too: you finds thee, loves finds loveth, savior finds saviour. */
 var SEEK = (function () {
   "use strict";
@@ -4222,7 +4227,7 @@ var SEEK = (function () {
     });
     /* where the words stand apart, the small ones (the, of, in) stay without a mark */
     function marks(s) { var by = whole.every(function (r) { return r.test(s); }) ? whole : wide, some = U.some(function (x) { return x.big; }); return join([].concat.apply([], by.filter(function (r, i) { return !some || U[i].big; }).map(function (r) { return everywhere(r, s); }))); }
-    if (hits.length) { var side = T.length > 1; return { list: order(hits, first), most: false, spots: function (s) { return near.test(s) && side ? join(everywhere(near, s)) : marks(s); } }; }
+    if (hits.length) { var side = T.length > 1; return { list: order(hits, first), most: false, best: hits.reduce(function (a, h) { return Math.min(a, h[1]); }, 3), spots: function (s) { return near.test(s) && side ? join(everywhere(near, s)) : marks(s); } }; }
     var big = U.filter(function (x) { return x.big; }); if (U.length < 3 || big.length < 2) return { list: [], most: false, spots: function () { return []; } };
     var bre = big.map(function (x) { return edge(x.wide); }), pairs = T.slice(1).map(function (x, i) { return edge(T[i].wide + "[^a-z]+" + x.wide); });
     hits = nearest(texts, bre, function (s) { var now = 0, top = 0; pairs.forEach(function (p) { now = p.test(s) ? now + 1 : 0; top = Math.max(top, now); }); return top / pairs.length; }, .5, first);
@@ -4246,7 +4251,21 @@ var SEEK = (function () {
     return { list: hits, most: hits.length > 0, spots: spots(gaps(two)) };
   }
   function find(lang, q, texts, first) { return lang === "zh" ? chinese(q, texts, first) : latin(lang, q, texts, first); }
-  return { find: find };
+  /* a Latin word belongs to English where the King James text has it whole, and to Malay where the Malay verses have it; both may be true */
+  function cross(q, en, zh, ms, first) {
+    var T = [], good = true, marks = { en: [], zh: [], ms: [] }, han = q.replace(/上帝/g, "神").replace(/您|祢/g, "你").replace(/祂/g, "他").split(NOT).filter(Boolean).slice(0, 12), w = words(q.replace(/[㐀-鿿]+/g, " ")).slice(0, 24), one = {};
+    if (w.some(function (x) { return !SMALL.test(x); })) w = w.filter(function (x) { return !SMALL.test(x); });
+    w.forEach(function (x) {
+      if (one[x]) return; one[x] = 1; var e = edge(term(x, "en").whole), m = edge(term(x, "ms").whole), m2 = edge(term(x, "ms").wide), has = function (re, a) { return a.some(function (s) { return s && re.test(s); }); }, o = {};
+      if (has(e, en)) o.en = e; if (has(m, ms)) o.ms = m; else if (!o.en && has(m2, ms)) o.ms = m2;
+      if (o.en) marks.en.push(o.en); if (o.ms) marks.ms.push(o.ms); if (!o.en && !o.ms) good = false; T.push(o);
+    });
+    han.forEach(function (p) { var re = new RegExp("()(" + p.split("").join("[^㐀-鿿]*") + ")"); marks.zh.push(re); T.push({ zh: re }); });
+    if (!good || T.length < 2) return { list: [], spots: function () { return []; } };
+    var hits = []; en.forEach(function (s, i) { for (var j = 0; j < T.length; j++) { var o = T[j]; if (!(o.en && o.en.test(s) || o.ms && ms[i] && o.ms.test(ms[i]) || o.zh && zh && zh[i] && o.zh.test(zh[i]))) return; } hits.push([i, 0]); });
+    return { list: order(hits, first), spots: function (s, l) { return join([].concat.apply([], marks[l].map(function (r) { return everywhere(r, s); }))); } };
+  }
+  return { find: find, cross: cross };
 })();
 if (typeof module !== "undefined") module.exports = SEEK;
 
@@ -4355,15 +4374,17 @@ function load(id) {
     .then(function () { clearTimeout(clock); busy[id] = null; });
 }
 /* the Bible that is shown, and the King James text, which chooses the word tiles in every language */
-function need() { return lang === "zh" ? ["cuv", "kjv"] : ["kjv"]; }
+function need() { return lang === "zh" || HAN ? ["cuv", "kjv"] : ["kjv"]; }
+var HAN = false;     /* Chinese words were typed in the search, whatever language the app is in: then the Chinese text is needed too */
 /* a text that did not come is asked for again: at the next verse or screen, when the phone is online again, or by the button */
 function retry() { if (!need().some(function (id) { return failed[id]; })) return false; ensureText(); return true; }
 function retryNow() { if (retry()) drawTexts(); }
 /* Chinese: "<" means the words sit in the verse before, ">" in the verse after */
-function verseText(b, c, v) {
-  var avb = lang === "ms" && AVB[[b, c, v].join("-")];
-  if (avb) return { state: "ok", text: avb, merged: false, avb: true };
-  var id = lang === "zh" ? "cuv" : "kjv", a = TEXT[id];
+function verseText(b, c, v) { return lang === "ms" && AVB[[b, c, v].join("-")] ? textIn("avb", b, c, v) : textIn(lang === "zh" ? "cuv" : "kjv", b, c, v); }
+/* the words of one Bible, whatever language the app is in: kjv, cuv or avb (only where the app has the verse) */
+function textIn(id, b, c, v) {
+  if (id === "avb") return { state: "ok", text: AVB[[b, c, v].join("-")], merged: false, avb: true };
+  var a = TEXT[id];
   if (!a) return { state: failed[id] ? "failed" : "loading" };
   var i = index(b, c, v), from, to;
   if (a[i] === ">") i++;
@@ -4657,43 +4678,83 @@ function promShow() {
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
-/* a verse from the words someone remembers (src/seek.js). SEEN is what is on the screen: the verses in their order, how many are
-   written, and the marks. It looks again when the words, the language or the text change, and a moment after the last letter */
+/* a verse from the words someone remembers (src/seek.js), typed in any of the three languages, whatever language the app is in: Chinese
+   signs are looked for in the Chinese text, Latin letters in the English and in the Malay, and each verse stands in the Bible it was
+   found in. SEEN is what is on the screen: parts, each { by: the texts a verse is shown in, list, n: how many are written, spots }.
+   It looks again when the words, the language or the text change, and a moment after the last letter */
 var SEEN = null, AVBAT = Object.keys(AVB).map(function (k) { return k.split("-").map(Number); }).sort(function (a, b) { return index(a[0], a[1], a[2]) - index(b[0], b[1], b[2]); }), KNOWN = {}, seekClock;
 Object.keys(READY).forEach(function (k) { READY[k].forEach(function (r) { KNOWN[index(r[0], r[1], r[2])] = 1; }); }); AVBAT.forEach(function (r) { KNOWN[index(r[0], r[1], r[2])] = 1; });
+var AVBTEXT = AVBAT.map(function (r) { return AVB[r.join("-")]; }), FILE = { en: "kjv", zh: "cuv", ms: "avb" }, SHORT = { kjv: "KJV", cuv: "CUV", avb: "AVB" };
 function lineAt(i) { for (var b = 1; b < 66 && START[b][0] <= i; ) b++; var p = place(b, i); return [b, p[0], p[1]]; }
-/* someone may type the reference itself: John 3:16, 约翰福音3:16 */
+/* someone may type the reference itself, with the book's name in any of the languages: John 3:16, 约翰福音3:16, Yohanes 3:16 -> [b, c, v, language] */
 function named(q) {
-  var m = /^(.*?[^\d\s:.])[\s第]*(\d+)(?:[\s:.：章篇第]+(\d+))?[\s节章篇]*$/.exec(q.trim()), k, b, c, v; if (!m) return null;
-  k = m[1].toLowerCase().replace(/[\s.]/g, "").replace(/^psalm$/, "psalms"); if (k.length < 2) return null;
-  [names, BOOKS.en].some(function (list) { b = list.map(function (n) { return n.toLowerCase().replace(/\s/g, ""); }); b = b.indexOf(k) + 1 || b.findIndex(function (n) { return n.indexOf(k) === 0; }) + 1; return b; });
+  var m = /^(.*?[^\d\s:.])[\s第]*(\d+)(?:[\s:.：章篇第]+(\d+))?[\s节章篇]*$/.exec(q.trim()), k, b = 0, l, c, v; if (!m) return null;
+  k = m[1].toLowerCase().replace(/[\s.-]/g, "").replace(/^psalm$/, "psalms"); if (k.length < 2) return null;
+  var all = [lang || "en", "en", "ms", "zh"], at = function (x, whole) { return BOOKS[x].findIndex(function (n) { n = n.toLowerCase().replace(/[\s-]/g, ""); return whole ? n === k : n.indexOf(k) === 0; }) + 1; };
+  [true, false].some(function (whole) { return all.some(function (x) { b = at(x, whole); l = x; return b; }); });
   if (b && COUNTS[b - 1].length === 1 && !m[3]) { c = 1; v = +m[2]; } else { c = +m[2]; v = +(m[3] || 1); }
-  return b && valid(b, c, v) ? [b, c, v] : null;
+  return b && valid(b, c, v) ? [b, c, v, l] : null;
 }
-function seekRow(r) {
-  var x = verseText(r[0], r[1], r[2]), out = "", from = 0; if (x.state !== "ok") return "";
-  SEEN.spots(x.text).forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
-  return '<button type="button" data-verse="' + r.join("-") + '"><b>' + esc(held(r[0], r[1], r[2], x)) + '</b><span lang="' + vLang(x) + '">' + out + esc(x.text.slice(from)) + "</span></button>";
+/* one verse found: its place, the Bible it stands in, and its words with the marks; twice or three times where the words came from more than one text */
+function seekRow(p, r) {
+  var h = p.by.map(function (l) {
+    var id = FILE[l]; if (id === "avb" && !AVB[r.join("-")]) return "";
+    var x = textIn(id, r[0], r[1], r[2]), out = "", from = 0, spots; if (x.state !== "ok") return ""; spots = p.spots(x.text, l); if (p.by.length > 1 && !spots.length) return "";
+    spots.forEach(function (q) { out += esc(x.text.slice(from, q[0])) + "<mark>" + esc(x.text.slice(q[0], q[0] + q[1])) + "</mark>"; from = q[0] + q[1]; });
+    return "<b>" + esc(held(r[0], r[1], r[2], x)) + " · " + (l === "zh" && lang === "zh" ? "和合本" : SHORT[id]) + '</b><span lang="' + (l === "zh" ? "zh-Hans" : l) + '">' + out + esc(x.text.slice(from)) + "</span>";
+  }).join("");
+  return h && '<button type="button" data-verse="' + r.join("-") + '">' + h + "</button>";
+}
+function seekPart(p, i) {
+  return (p.head ? '<div class="lab">' + esc(p.head) + "</div>" : "") + p.list.slice(0, p.n).map(function (r) { return seekRow(p, r); }).join("") + seekMore(p, i) + (p.by.indexOf("ms") >= 0 && p.list.length ? "<p>" + esc(t.srcAvb) + "</p>" : "");
+}
+function seekMore(p, i) { return p.list.length > p.n ? '<button type="button" class="go" data-more="' + i + '">' + esc(t.seekMore) + "</button>" : ""; }
+function many(n) { return n === 1 ? t.findOne : fill(t.findMany, { n: much(n) }); }
+/* the parts for these words, and what to say of them; null: too little was typed */
+function seekFor(q) {
+  var han = /[㐀-鿿]/.test(q), latin = /[a-z]/i.test(q), first = function (i) { return KNOWN[i]; }, sp = lang === "zh" ? "" : " ", X = {}, on, cross, best;
+  function look(l) { var x = l === "ms" ? SEEK.find(l, q, AVBTEXT, function () { return true; }) : SEEK.find(l, q, TEXT[FILE[l]], first); return x && { by: [l], list: x.list.map(l === "ms" ? function (i) { return AVBAT[i]; } : lineAt), n: 20, spots: x.spots, most: x.most, best: x.best, share: x.list.length / (l === "ms" ? AVBAT.length : 31102) }; }
+  function told(p) { return t.seekBy[p.by[0]] + many(p.list.length) + (p.by[0] === "ms" ? (lang === "zh" ? "。" : ". ") + fill(t.seekAvb, { n: AVBAT.length }) : ""); }
+  function mixed() {
+    var ms = new Array(31102), zh = TEXT.cuv; AVBAT.forEach(function (r, i) { ms[index(r[0], r[1], r[2])] = AVBTEXT[i]; }); for (var i = 0; i < 31102; i++) if (!ms[i]) ms[i] = "";
+    var x = SEEK.cross(q, TEXT.kjv, zh, ms, first); return x.list.length ? { by: [lang].concat(["zh", "en", "ms"].filter(function (l) { return l !== lang; })), list: x.list.map(lineAt), n: 20, spots: x.spots } : null;
+  }
+  (han ? ["zh"] : []).concat(latin ? ["en", "ms"] : []).forEach(function (l) { X[l] = look(l); });
+  if (!Object.keys(X).some(function (l) { return X[l]; })) return null;
+  if (han && latin) { cross = mixed(); if (cross) return { says: fill(t.seekMix, { n: many(cross.list.length) }), parts: [cross] }; }
+  on = Object.keys(X).map(function (l) { return X[l]; }).filter(function (p) { return p && p.list.length && !p.most; });
+  /* a language that has only longer words beginning so gives way to one that has the word itself: dia is Malay, and not the diadem */
+  best = Math.min.apply(null, on.map(function (p) { return p.best; })); if (!han && on.length > 1 && best < 3) on = on.filter(function (p) { return p.best < 3; });
+  on.sort(function (a, b) { return (b.by[0] === lang) - (a.by[0] === lang) || b.share - a.share; });
+  if (on.length > 1) { on.forEach(function (p) { p.n = 10; p.head = told(p); }); return { says: han ? t.seekMost : t.seekTwo, parts: on }; }
+  if (on.length) return { says: (han && latin ? t.seekMost + sp : "") + told(on[0]), parts: on };
+  if (!han && (cross = mixed())) return { says: fill(t.seekMix, { n: many(cross.list.length) }), parts: [cross] };
+  on = Object.keys(X).map(function (l) { return X[l]; }).filter(function (p) { return p && p.list.length; }).sort(function (a, b) { return (b.by[0] === lang) - (a.by[0] === lang); }).slice(0, 1);
+  return on.length ? { says: t.seekMost, parts: on } : { says: "", parts: [] };
 }
 function seekShow() {
   if (!$("#seek").open) return;
-  var q = $("#seekIn").value, id = lang === "zh" ? "cuv" : "kjv", says = fill(t.seekIn, { n: much(lang === "ms" ? AVBAT.length : 31102) }), r = named(q), x, h = "";
-  SEEN = null;
-  if (r) SEEN = { list: [r], n: 20, spots: function () { return []; } };
-  else if (lang !== "ms" && !TEXT[id]) { if (q.trim()) { says = failed[id] ? t.textFail : t.loading; h = failed[id] ? '<button type="button" data-again="1"><b>' + esc(t.again) + "</b></button>" : ""; } }
-  else {
-    x = SEEK.find(lang, q, lang === "ms" ? AVBAT.map(function (r) { return AVB[r.join("-")]; }) : TEXT[id], function (i) { return KNOWN[i] || lang === "ms"; });
-    if (x) { SEEN = { list: x.list.map(lang === "ms" ? function (i) { return AVBAT[i]; } : lineAt), n: 20, spots: x.spots }; says = !x.list.length ? t.seekNo + (lang === "zh" ? "" : " ") + says : x.most ? t.seekMost : x.list.length === 1 ? t.findOne : fill(t.findMany, { n: much(x.list.length) }); if (lang === "ms" && x.list.length) says += (x.most ? " " : ". ") + fill(t.seekAvb, { n: AVBAT.length }); }
-    else if (q.trim().length > 1) says = t.seekNo + (lang === "zh" ? "" : " ") + says;
-  }
-  $("#seekSays").textContent = says; $("#seekList").innerHTML = SEEN ? SEEN.list.slice(0, SEEN.n).map(seekRow).join("") : h; $("#seekMore").hidden = !SEEN || SEEN.list.length <= SEEN.n;
+  var q = $("#seekIn").value, all = fill(t.seekIn, { n: much(31102), m: AVBAT.length }), says = all, r = named(q), x, h = "", lost;
+  SEEN = null; HAN = r ? r[3] === "zh" : /[㐀-鿿]/.test(q); lost = (HAN ? ["cuv"] : []).concat((r ? !HAN : /[a-z]/i.test(q)) ? ["kjv"] : []).filter(function (id) { return !TEXT[id]; });
+  if (lost.length) { ensureText(); says = lost.some(function (id) { return failed[id]; }) ? t.textFail : t.loading; h = says === t.textFail ? '<button type="button" data-again="1"><b>' + esc(t.again) + "</b></button>" : ""; }
+  else if (r) { x = r[3] === "ms" && !AVB[r.slice(0, 3).join("-")] ? lang === "zh" && TEXT.cuv ? "zh" : "en" : r[3]; SEEN = [{ by: [x], list: [r.slice(0, 3)], n: 20, spots: function () { return []; } }]; says = t.seekBy[x] + t.findOne; }
+  else if ((x = seekFor(q))) { SEEN = x.parts; says = x.says || t.seekNo + (lang === "zh" ? "" : " ") + all; }
+  else if (q.trim().length > 1) says = t.seekNo + (lang === "zh" ? "" : " ") + all;
+  $("#seekSays").textContent = says; $("#seekList").innerHTML = SEEN ? SEEN.map(seekPart).join("") : h;
 }
 $("#seekIn").addEventListener("input", function (e) { if (e.isComposing) return; clearTimeout(seekClock); seekClock = setTimeout(seekShow, 180); });
 $("#seekIn").addEventListener("compositionend", function () { clearTimeout(seekClock); seekClock = setTimeout(seekShow, 30); });
 $("#seekIn").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { clearTimeout(seekClock); seekShow(); e.target.blur(); } });     /* the keyboard goes, the verses stay */
-$("#seekMore").onclick = function () { var a = SEEN.n; SEEN.n += 20; $("#seekList").insertAdjacentHTML("beforeend", SEEN.list.slice(a, SEEN.n).map(seekRow).join("")); this.hidden = SEEN.list.length <= SEEN.n; };
+/* the bar at the foot gives way while the keyboard is up, and comes back with it gone, however it goes */
+function typing() { var v = window.visualViewport; document.documentElement.classList.toggle("typing", !!v && document.activeElement === $("#seekIn") && v.height < window.innerHeight - 120); }
+if (window.visualViewport) window.visualViewport.addEventListener("resize", typing);
+["focus", "blur"].forEach(function (n) { $("#seekIn").addEventListener(n, function () { setTimeout(typing, 0); }); });
 /* the words and the verses found stay in the closed row, for the next look */
-$("#seekList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; } var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up(); };
+$("#seekList").onclick = function (e) {
+  var x = e.target.closest("button"), p, a; if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; }
+  if (x.dataset.more) { p = SEEN[x.dataset.more]; a = p.n; p.n += 20; x.insertAdjacentHTML("beforebegin", p.list.slice(a, p.n).map(function (r) { return seekRow(p, r); }).join("")); if (p.list.length <= p.n) x.remove(); return; }
+  var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up();
+};
 /* a verse for this moment (MATCH.MOMENTS): praise, a Christian's day, church life, those who suffer, hard times, a family in mourning. mom is the thing being looked at,
    as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
 var mom = null;
