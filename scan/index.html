@@ -151,19 +151,24 @@ function download(v, tell) {
 function engine() {
   clearTimeout(rest);
   if (ready) return ready;
-  put("tilescan.run", ver + ":start"); worker = new Worker("./worker.js");
+  running(ver + ":start"); worker = new Worker("./worker.js");
   return ready = new Promise(function (ok, no) {
-    worker.onmessage = function (e) { if (e.data.type === "ready") { rep.start = e.data.ms; put("tilescan.run", null); ok(); } else if (e.data.type === "error") no(new Error(e.data.text)); };
+    worker.onmessage = function (e) { if (e.data.type === "ready") { rep.start = e.data.ms; running(""); ok(); } else if (e.data.type === "error") no(new Error(e.data.text)); };
     worker.onerror = function (e) { no(new Error(e.message || "worker")); };
     var m = D.models[ver]; worker.postMessage({ type: "start", cache: FILES, engine: D.engine, model: m.model, vec: m.vec, V: m.V, tiles: D.tiles && { n: D.tiles.n, looks: D.tiles.looks, lay: D.tiles.lay, vec: D.tiles.vec[ver], twins: D.tiles.twins } });
   });
 }
-function stop() { if (worker) worker.terminate(); worker = null; ready = null; }
+function stop() { if (worker) worker.terminate(); worker = null; ready = null; running(""); }
+/* A phone that runs out of memory closes the page without a word, and only that may leave this mark behind. So it stands only while the scan works
+   on a page in sight: it goes when the person leaves, closes the page or turns to something else, and comes back if they return while it still works */
+var busy = "";
+function running(what) { busy = what; mark(); }
+function mark(gone) { put("tilescan.busy", busy && !gone && !document.hidden ? busy : null); }
 function look(p) {
   return engine().then(function () {
-    show("look"); put("tilescan.run", ver + ":look");
+    show("look"); running(ver + ":look");
     return new Promise(function (ok, no) {
-      worker.onmessage = function (e) { put("tilescan.run", null); if (e.data.type === "seen") { rep.look = e.data.ms; put("tilescan.fell", null); ok(e.data.r); } else no(new Error(e.data.text)); };
+      worker.onmessage = function (e) { running(""); if (e.data.type === "seen") { rep.look = e.data.ms; put("tilescan.stops", null); ok(e.data.r); } else no(new Error(e.data.text)); };
       worker.postMessage({ type: "look", px: p.px, w: p.w, h: p.h });
     });
   }).then(function (r) { rest = setTimeout(stop, 45000); return r; });
@@ -218,16 +223,18 @@ function scan(src) {
   rep = { get: rep.get, start: ready ? rep.start : 0 }; openAll = false;
   open(src).then(function (p) { photo = p; return go(); }).catch(fail);
 }
-function go() { return data.then(function () { return missing(ver); }).then(function (m) { if (m.length) { show("get"); return; } if (rep.get === undefined) rep.get = null; show("start"); return look(photo).then(function (r) { answer(r, "scan"); }); }); }
+/* only the last thing asked for may change the screen: a scan or a download from before the person left is let go */
+var turn = 0;
+function go() { var my = ++turn; return data.then(function () { return missing(ver); }).then(function (m) { if (my !== turn) return; if (m.length) { show("get"); return; } if (rep.get === undefined) rep.get = null; show("start"); return look(photo).then(function (r) { if (my === turn) answer(r, "scan"); }); }).catch(function (e) { if (my === turn) throw e; }); }
 function fail(e) {
-  var m = String(e && e.message || e); stop(); put("tilescan.run", null);
+  var m = String(e && e.message || e); stop();
   broke = /^(net|full|photo|close)$/.test(m) ? m : /simd|CompileError|WebAssembly\.(Module|instantiate)|invalid opcode/i.test(m) ? "old" : /Failed to fetch|Load failed|NetworkError/i.test(m) ? "net" : m;
   show("fail");
 }
 function getIt() {
-  var t0 = Date.now(); show("getting");
+  var t0 = Date.now(), my = ++turn; show("getting");
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { });
-  download(ver, function (a, b) { var i = $(".prog i"), p = $("#gp"); if (i) { i.style.width = a / b * 100 + "%"; p.textContent = t("getting", { a: Math.round(a / MB), b: Math.round(b / MB) }); } }).then(function () { rep.get = Date.now() - t0; return photo ? go() : show("home"); }).catch(fail);
+  download(ver, function (a, b) { if (my !== turn) return; var i = $(".prog i"), p = $("#gp"); if (i) { i.style.width = a / b * 100 + "%"; p.textContent = t("getting", { a: Math.round(a / MB), b: Math.round(b / MB) }); } }).then(function () { if (my !== turn) return; rep.get = Date.now() - t0; return photo ? go() : show("home"); }, function (e) { if (my === turn) throw e; }).catch(fail);
 }
 function secs(ms) { return t("sec", { n: ms < 9950 ? (ms / 1000).toFixed(1) : Math.round(ms / 1000) }); }
 function phone() { var u = navigator.userAgent, m = u.match(/(iPhone|iPad)[^)]*OS (\d+[_\d]*)/), v = u.match(/Version\/([\d.]+)/), a = u.match(/Android ([\d.]+); ([^;)]+)/); return m ? m[1] + ", iOS " + (v ? v[1] : m[2].replace(/_/g, ".")) : a ? a[2] + ", Android " + a[1] : (u.match(/\(([^;)]+)/) || [0, "?"])[1]; }
@@ -260,7 +267,7 @@ var AVB = "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited";
 function button(id, text, alt) { return '<button type="button" class="go' + (alt ? " alt" : "") + '" id="' + id + '">' + text + "</button>"; }
 var VIEW = {
   home: function () { return "<section><h2>" + t("h") + "</h2><p>" + t("lead") + '</p><div class="two"><div><span class="ph good"><i style="background-image:url(' + SAMPLE + ')"></i></span><span class="yes">✓</span> ' + t("good") + '</div><div><span class="ph bad" style="background-image:linear-gradient(rgba(60,45,35,.35),rgba(60,45,35,.35))"><i style="background-image:url(' + SAMPLE + ');background-size:100%;box-shadow:0 0 0 3px #B9AE99,' + [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]].map(function (p) { return "calc(" + p[0] + "*36px) calc(" + p[1] + "*36px) 0 -1px #E9E0CC"; }).join(",") + '"></i></span><span class="no">✗</span> ' + t("bad") + "</div></div>" + button("take", t("take")) + button("sample", t("sample"), 1) + "<p>" + t("priv") + "</p></section>"; },
-  get: function () { var o = { m: mb(ver) }; return "<section>" + pic() + "<h2>" + t("getH") + "</h2><p>" + t("get", o) + "</p>" + button("getb", t("getB", o)) + (get("tilescan.fell") ? "" : ver === "big" ? button("small", t("lighter", { m: mb("small") }), 1) : button("larger", t("larger", { m: mb("big") }), 1)) + "<p>" + t("priv") + "</p></section>"; },
+  get: function () { var o = { m: mb(ver) }; return "<section>" + pic() + "<h2>" + t("getH") + "</h2><p>" + t("get", o) + "</p>" + button("getb", t("getB", o)) + (get("tilescan.stops") ? "" : ver === "big" ? button("small", t("lighter", { m: mb("small") }), 1) : button("larger", t("larger", { m: mb("big") }), 1)) + "<p>" + t("priv") + "</p></section>"; },
   getting: function () { return "<section>" + pic() + '<h2 id="gp">' + t("getting", { a: 0, b: mb(ver) }) + '</h2><div class="prog"><i></i></div><p>' + t("keep") + "</p></section>"; },
   start: function () { return "<section>" + pic() + "<h2>" + t("starting") + "</h2><p>" + t("keep") + "</p></section>"; },
   look: function () { return "<section>" + pic() + "<h2>" + t("looking") + "</h2><p>" + t("keep") + "</p></section>"; },
@@ -270,7 +277,7 @@ var VIEW = {
     return "<section>" + pic() + '<div class="frame"><h2>' + esc(head) + '</h2><p class="line">' + esc(line) + '</p>' + words(v) + ["hope", "bless"].map(function (k) { return a.e[k] && !a.known ? '<div class="hope"><h3>' + t(k) + "</h3>" + words(a.e[k]) + "</div>" : ""; }).join("") + "</div>" + (v.r ? '<a class="go alt" id="tiles" href="' + inTiles(v, a.e.id) + '">' + t("tiles") + "</a>" : "") + (a.list.length > 1 ? button("more", t("more"), 1) : "") + "<h3>" + t(a.e.pair ? "which" : "wrong") + '</h3><div class="chips">' + near.map(chip).join("") + '<button type="button" class="b" id="other" aria-expanded="' + openAll + '">' + t("other") + "</button></div>" + (openAll ? all() : "") + button("take", t("again")) + report() + "</section>";
   },
   fail: function () { var k = T[lang][broke] ? broke : ""; return '<section><div class="warn"><h2>' + t("err") + "</h2><p>" + (k ? T[lang][k] : t("odd")) + "</p>" + (D && TESTING ? "<p>" + esc(phone()) + " · " + t(ver, { m: mb(ver) }) + (k ? "" : " · " + esc(broke)) + "</p>" : "") + (k === "old" || k === "close" ? "" : button("again", t("tryAgain")) + (!k && ver === "big" && D ? button("small", t("trySmall", { m: mb("small") }), 1) : "")) + home(k === "old" || k === "close") + "</div></section>"; },
-  crash: function () { var w = crashed.split(":"), s = w[0] === "small", no = s && +get("tilescan.fell") > 1; return '<section><div class="warn"><h2>' + t(no ? "cannotH" : "crashH") + "</h2><p>" + (no ? t("cannot") : s ? t("fell") : t("crash", { w: t(w[1] === "look" ? "wLook" : "wStart") })) + "</p>" + (TESTING ? "<p>" + esc(phone()) + " · " + t(s ? "small" : "big", { m: mb(s ? "small" : "big") }) + "</p>" : "") + (s ? "" : button("small", t("trySmall", { m: mb("small") }))) + (no ? home(1) + button("home", t("tryAgain"), 1) : button("home", t("tryAgain"), !s) + home()) + "</div></section>"; },
+  crash: function () { var w = crashed.split(":"), s = w[0] === "small", no = s && +get("tilescan.stops") > 1; return '<section><div class="warn"><h2>' + t(no ? "cannotH" : "crashH") + "</h2><p>" + (no ? t("cannot") : s ? t("fell") : t("crash", { w: t(w[1] === "look" ? "wLook" : "wStart") })) + "</p>" + (TESTING ? "<p>" + esc(phone()) + " · " + t(s ? "small" : "big", { m: mb(s ? "small" : "big") }) + "</p>" : "") + (s ? "" : button("small", t("trySmall", { m: mb("small") }))) + (no ? home(1) + button("home", t("tryAgain"), 1) : button("home", t("tryAgain"), !s) + home()) + "</div></section>"; },
   lang: function () { return '<section class="pickl"><h2>Verse Tiles · 经文花砖 · Jubin Ayat</h2>' + [["zh", "中文"], ["en", "English"], ["ms", "Malay"]].map(function (l) { return '<button type="button" class="go alt" data-l="' + l[0] + '">' + l[1] + "</button>"; }).join("") + "</section>"; }
 };
 function home(first) { return button("lookup", t("lookup"), !first); }
@@ -321,8 +328,13 @@ document.addEventListener("click", function (e) {
 $("#file").addEventListener("change", function () { var f = this.files[0]; if (!f) return; var u = URL.createObjectURL(f); scan(u); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") langs(false); if (e.key === "Tab") document.documentElement.classList.add("keys"); }, true);
 /* back in this page from the app, where language or text size may have been changed */
-window.addEventListener("pageshow", function (e) { if (!e.persisted) return; var l = get("versetiles.lang"), z = +get("versetiles.size"); if (T[l]) lang = l; if (z === 0 || z === 1 || z === 2) size = z; if (view === "getting") return; show(); });
-var crashed = get("tilescan.run"); put("tilescan.run", null); if (/^small/.test(crashed || "")) put("tilescan.fell", +get("tilescan.fell") + 1);
+window.addEventListener("pageshow", function (e) { if (!e.persisted) return; var l = get("versetiles.lang"), z = +get("versetiles.size"); if (T[l]) lang = l; if (z === 0 || z === 1 || z === 2) size = z; 
+  if (view === "start" || view === "look") { stop(); show("start"); go().catch(fail); } else if (view === "getting") { turn++; show(photo ? "get" : "home"); } else show(); });
+window.addEventListener("pagehide", function () { mark(1); });
+document.addEventListener("visibilitychange", function () { mark(); });
+/* "run" and "fell" are the names from before, which also counted people who only left: they count for nothing now */
+["tilescan.run", "tilescan.fell"].forEach(function (k) { put(k, null); });
+var crashed = get("tilescan.busy"); put("tilescan.busy", null); if (/^small/.test(crashed || "")) put("tilescan.stops", +get("tilescan.stops") + 1);
 /* while testing: scan/?test#tile=v-word shows the answer for one of the app's tiles without a photo, to check its screen; #tile=v-word~quiet in the colours of mourning, ~maybe when they can't be told, k09~pair for books that can't be told apart, v-x~v-y for two tiles that look alike */
 var peek = TESTING && /^#tile=([a-z]-?[a-z0-9-]+)(~quiet|~maybe|~pair|~[a-z]-[a-z0-9-]+)?$/.exec(location.hash) || [];
 if (peek[1] && lang) data.then(function () { var i = D.app.findIndex(function (e) { return e.id === peek[1]; }); if (i < 0) return; photo = { url: SAMPLE }; rep = {}; answer({ top: "flower", name: "flower", next: ["fish", "vase"], sure: 0, known: null, knownScore: 0, app: i, near: [], fit: 1, lead: 0, rival: D.app.findIndex(function (e) { return "~" + e.id === peek[2]; }), tone: peek[2] === "~quiet" ? .3 : peek[2] === "~maybe" ? 0 : -.3, gap: peek[2] === "~pair" ? 0 : undefined, series: D.tiles.twins.groups.map(function (g) { return g.ids; }).filter(function (g) { return g.indexOf(i) >= 0; })[0] }, "scan"); }).catch(fail);

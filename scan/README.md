@@ -13,5 +13,6 @@ Photograph any tile and get a Bible verse. A page of its own that the app opens 
 - Example tile: The Metropolitan Museum of Art, Open Access (CC0). Verse choices are a draft.
 - "See this verse in tiles" opens the verse in the app. The tile that was scanned stands beside it only where the app itself would offer it there (`r` in `data.json`). The answer comes back when the person steps back.
 - Everyone starts with the 37 MB download. The larger one (61 MB) is offered beside it: it knows the app's tiles no better, only those from elsewhere. When a phone stops halfway, the page offers the lighter one; when that one stops twice, it says the phone can't run the scan and leads back to Look up.
+- Only a page that vanishes in sight while the scan works counts as a stop (`tilescan.busy`, then `tilescan.stops`). Leaving, closing or turning to something else doesn't.
 - The result box is shown only at `scan/?test`. Nobody else sees it.
 - `screens.html` shows every screen at any width, language and text size (`?l=ms&z=2&w=440&full=1`), and with `?run` looks for anything too wide.
