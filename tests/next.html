@@ -317,7 +317,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .sheet-card h2{font-size:1.3rem;padding:0 44px}
 /* lines break evenly in a window, and nowhere is one word left alone; in Chinese between words, and first after a stop (src/lines.js) */
 p,li,.lab{text-wrap:pretty}.sheet-card>p,.sheet-card>div>p,.sheet-card h2,.once p,h1,h2,h3,button,.b{text-wrap:balance}
-.phrased{word-break:keep-all;overflow-wrap:anywhere}one-part{display:inline-block;max-width:100%;text-wrap:wrap}one-stop,.ends{margin-right:-.5em}
+.phrased{word-break:keep-all;overflow-wrap:anywhere}one-part{display:inline-block;max-width:100%}.ends{max-width:calc(100% - .5em);margin-right:-.5em}
 .sheet-card .go{width:100%}.sheet-card>*{max-width:100%}
 .qr-box{background:#fff;padding:9px;border-radius:10px;width:min(180px,48vw);border:1.5px solid var(--line)}
 .qr-box svg{display:block;width:100%;height:auto}
@@ -946,7 +946,7 @@ var WHOLE = (function () {
 if (typeof module !== "undefined" && module.exports) module.exports = WHOLE;
 
 /* Chinese lines in a window: they break between words and never inside one, first after a stop; and the full stop at the end, which is
-   half empty, does not push a centred line to the left. The words stay as they are: only <wbr> and two empty-handed boxes are set
+   half empty, does not push a centred line to the left. The words stay as they are: only <wbr> and empty-handed boxes are set
    between them, so what is copied is plain text. A phone that cannot find words (no Intl.Segmenter) is left as it was.
    In every language the last line holds more than one short word.
    LINES.words(s)  -> the pieces of a line that stay whole
@@ -981,10 +981,9 @@ var LINES = (function () {
     if (!HAN.test(s)) { parts = /^([^]*\S\s+\S+\s+)(\S+\s\S+)$/.exec(s); if (!parts || n.nextSibling || parts[2].length > 20 || !p.closest("p,small,.lab")) return; box = document.createElement("one-line"); end = document.createTextNode(parts[2]); done.add(end); done.add(n); box.append(end); n.nodeValue = parts[1]; n.after(box); return; }
     if (!cutter) return; box = document.createDocumentFragment(); mid = !p.closest(".hope") && p.closest(".sheet-card,.once,.aloud"); end = mid && !mid.matches(".aloud") && !n.nextSibling && /。$/.test(s); if (end) s = s.slice(0, -1);
     parts = s.length < 46 && mid ? s.match(/[^，；：。！？]+[，；：。！？”’」』）》]*|[，；：。！？”’」』）》]+/g) : [s];
-    parts.forEach(function (x, i) { var b = parts.length > 1 ? document.createElement("one-part") : box; pieces(b, x); if (end && i === parts.length - 1) { if (b === box) stop(b); else { var z = document.createTextNode("。"); done.add(z); b.append(z); b.className = "ends"; } } if (b !== box) box.append(b); });
+    parts.forEach(function (x, i) { var b = parts.length > 1 || end ? document.createElement("one-part") : box, z; pieces(b, x); if (end && i === parts.length - 1) { z = document.createTextNode("。"); done.add(z); b.append(z); b.className = "ends"; } if (b !== box) box.append(b); });
     p.classList.add("phrased"); n.replaceWith(box);
   }
-  function stop(b) { var x = document.createElement("one-stop"), n = document.createTextNode("。"); done.add(n); x.append(n); b.append(x); }
   function walk(el) { if (el.nodeType === 3) return set(el); if (el.nodeType !== 1) return; var w = document.createTreeWalker(el, 4), list = [], n; while ((n = w.nextNode())) list.push(n); list.forEach(set); }
   function keep(roots, on) {
     if (!done) return;
