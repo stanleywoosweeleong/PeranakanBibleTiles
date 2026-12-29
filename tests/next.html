@@ -108,7 +108,7 @@ summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px soli
 details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 
 /* a book's name, a verse's address: whole (src/whole.js) */
-one-line{display:inline-block;max-width:100%}
+one-line,one-name{display:inline-block;max-width:100%}
 
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:10px;padding:5px;border:1.5px solid var(--line)}
@@ -846,24 +846,26 @@ if (typeof module !== "undefined" && module.exports) module.exports = LIFEWORDS;
 /* The name of a book and a verse's address stay whole: 1 Corinthians, Song of Solomon and Psalm 23:5 never break at the end of a line,
    on any screen and in every language. This is the one place that sees to it; nothing else needs a thought for it.
    WHOLE.find(text, names)  -> [[from, to], ...], the parts of a line that belong together, with the mark that follows them
-   WHOLE.keep(root, names)  -> sets each of them in <one-line>, now and whenever the page changes. The words stay as they are, with
+   WHOLE.keep(root, names, soft) -> sets each of them in <one-line>, now and whenever the page changes. The words stay as they are, with
                                ordinary spaces, so what is copied or shared is plain text. Where even a whole line is too short for
-                               one, it breaks inside itself (one-line is an inline block) */
+                               one, it breaks inside itself (one-line is an inline block): before the chapter first, and inside the name, at the
+                               syllable that soft() marks, only where the name alone is too wide. A number never leaves its name */
 var WHOLE = (function () {
-  var made = {};
+  var made = {}, soft = null;
   function rule(names) {
     var key = names.join(); if (made[key]) return made[key];
-    var all = names.concat(names[18] === "Psalms" ? ["Psalm"] : []).sort(function (a, b) { return b.length - a.length; }).join("|").replace(/ /g, "[ \\u00a0]");
-    return (made[key] = new RegExp("[(\\[（“]*(" + all + ")([ \\u00a0]?\\d+(?::\\d+(?: ?[-–] ?\\d+(?::\\d+)?)?)?)?(?![A-Za-z\\d])[.,;:!?)\\]”。，、；：！？）》]*", "g"));
+    var all = names.concat(names[18] === "Psalms" ? ["Psalm"] : []); if (soft) all = all.concat(all.map(soft).filter(function (n) { return n.indexOf("\u00ad") > 0; }));
+    all = all.sort(function (a, b) { return b.length - a.length; }).join("|").replace(/[ \u00a0]/g, "[ \\u00a0]");
+    return (made[key] = new RegExp("([(\\[（“]*)(" + all + ")([ \\u00a0]?\\d+(?::\\d+(?: ?[-–] ?\\d+(?::\\d+)?)?)?)?(?![A-Za-z\\d])[.,;:!?)\\]”。，、；：！？）》]*", "g"));
   }
   function find(s, names) {
     var out = [], m, r = rule(names); r.lastIndex = 0;
-    while ((m = r.exec(s))) { if (m.index && /[A-Za-z\d]/.test(s[m.index - 1])) { r.lastIndex = m.index + 1; continue; } if (m[2] || /[ \-\u3000-\u9fff]/.test(m[1])) out.push([m.index, m.index + m[0].length]); }
+    while ((m = r.exec(s))) { if (m.index && /[A-Za-z\d]/.test(s[m.index - 1])) { r.lastIndex = m.index + 1; continue; } if (m[3] || /[ \-\u3000-\u9fff]/.test(m[2])) out.push([m.index, m.index + m[0].length, m.index + m[1].length + m[2].length]); }
     return out;
   }
   function set(node, names) {
-    var s = node.nodeValue, all, box, at = 0; if (s.length < 3 || !(all = find(s, names)).length) return; box = document.createElement("one-text");
-    all.forEach(function (q) { if (q[0] > at) box.append(s.slice(at, q[0])); var x = document.createElement("one-line"); x.textContent = s.slice(q[0], q[1]); box.append(x); at = q[1]; });
+    var s = node.nodeValue, all, box, at = 0, b, n; if (s.length < 3 || !(all = find(s, names)).length) return; box = document.createElement("one-text");
+    all.forEach(function (q) { if (q[0] > at) box.append(s.slice(at, q[0])); var x = document.createElement("one-line"); n = s.slice(q[0], q[2]); if (/\d/.test(s.slice(q[2], q[1]))) { b = document.createElement("one-name"); b.textContent = n; x.append(b, s.slice(q[2], q[1])); } else x.textContent = s.slice(q[0], q[1]); box.append(x); at = q[1]; });
     if (at < s.length) box.append(s.slice(at)); node.replaceWith(box.childNodes.length === 1 ? box.firstChild : box);
   }
   /* the verse itself is left alone, and so are the row of book, chapter and verse, which fits its own words, and the rows of books */
@@ -873,7 +875,8 @@ var WHOLE = (function () {
     if (el.nodeType !== 1 || el.closest(OUT)) return;
     var w = document.createTreeWalker(el, 4), list = [], n; while ((n = w.nextNode())) if (n.nodeValue.length > 2 && !n.parentElement.closest(OUT)) list.push(n); list.forEach(function (x) { set(x, names); });
   }
-  function keep(root, names) {
+  function keep(root, names, softly) {
+    soft = softly;
     var eye = new MutationObserver(function (all) { all.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.isConnected) walk(n, names()); }); }); eye.takeRecords(); });
     walk(root, names()); eye.observe(root, { childList: true, subtree: true });
   }
@@ -4320,7 +4323,8 @@ function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps"
 function bookPic(n) { return pic(VT.bookId(n)); }
 function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
 /* where a long name may break under its picture */
-function soft(s) { return s.replace(/^([123]) /, "$1\u00a0").replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
+function tied(s) { return s.replace(/^([123]) /, "$1\u00a0"); }     /* the number of a book stays with its name */
+function soft(s) { return tied(s).replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Chroni(?=cles)|Tesalo(?=nika)|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
 function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; for (var n = from; n <= to; n++) if (!only || only(n)) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
@@ -4330,12 +4334,12 @@ function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documen
 /* only when the width changes: the bars of a browser fold while one scrolls, and nothing may be measured again then */
 var wide = window.innerWidth;
 window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitEnd(); });
-/* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
-   too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
+/* a long book name gets smaller, to four fifths at most; then it takes a second line, at a space or, as a numbered book has none
+   to give (its number stays with its name), at a syllable: 1 Thessa-lonians. Only a word that is still too wide gets smaller again. It is never cut */
 function fitRefs() {
-  var b = $("#valB"), s = b.firstChild, room, k; if (!s) return; b.classList.remove("two"); s.style.fontSize = ""; room = b.clientWidth; if (!room) return;
+  var b = $("#valB"), s = b.firstChild, room, k; if (!s) return; b.classList.remove("two"); s.textContent = tied(names[S.b - 1]); s.style.fontSize = ""; room = b.clientWidth; if (!room) return;
   k = room / s.scrollWidth; if (k >= 1 && s.offsetWidth <= room) return; k = Math.min(k, room / s.offsetWidth);
-  if (k < .8 && / /.test(s.textContent)) { b.classList.add("two"); s.style.fontSize = "80%"; k = s.scrollWidth > room ? .8 * room / s.scrollWidth : .8; }
+  if (k < .8 && /[ \-\u00ad]/.test(soft(names[S.b - 1]).replace(/^\d /, ""))) { s.textContent = soft(names[S.b - 1]); b.classList.add("two"); s.style.fontSize = "80%"; k = s.scrollWidth > room ? .8 * room / s.scrollWidth : .8; }
   s.style.fontSize = Math.floor(k * 98) + "%";
 }
 $("#mini").onclick = up;
@@ -4344,7 +4348,7 @@ function drawSet() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
   $("#p-make").classList.toggle("quiet", S.quiet); $("#says").textContent = said2("says"); $("#toneBox").hidden = !mourns();
   $$("#tones button").forEach(function (x) { x.setAttribute("aria-pressed", (x.dataset.tone === "1") === S.quiet); });
-  $("#valB").innerHTML = "<span>" + esc(names[S.b - 1].replace(/^([123]) /, "$1\u00a0")) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#valB").innerHTML = "<span>" + esc(tied(names[S.b - 1])) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   $("#hope").innerHTML = hopeBox(v); $("#hope").hidden = !MATCH.HOPE[v];
   drawWords();
@@ -5315,7 +5319,7 @@ $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pi
 function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if (!m || VT.allIds().indexOf(m[1]) < 0) return false; FIND = f && f.id === m[1] ? f : { id: m[1], open: null }; findNow = ""; return true; }
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
-WHOLE.keep(document.body, function () { return names; });
+WHOLE.keep(document.body, function () { return names; }, soft);
 setSize();
 if (!fromHash(location.hash) && !gatherAsked()) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }
