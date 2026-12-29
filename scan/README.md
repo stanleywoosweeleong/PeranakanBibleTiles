@@ -1,5 +1,5 @@
-# Scan a tile (test page)
-Photograph any tile and get a Bible verse. A page of its own: the main app does not link to it, and nothing outside this folder belongs to it.
+# Scan a tile
+Photograph any tile and get a Bible verse. A page of its own that the app opens from Look up; nothing outside this folder belongs to it. It looks and speaks like the app: the same header, Back, language and text size (kept under the app's own names, `versetiles.lang` and `versetiles.size`). Back leads to Look up, as the phone's own step back when the person came from the app, otherwise by the address `../#read`.
 
 - `index.html` the page, `worker.js` runs the recogniser, `core.js` prepares the photo and picks the answer, `data.json` holds the verse collection, `sw.js` keeps the small files for use without internet.
 - `engine/` ONNX Runtime Web 1.17.3 (MIT, Microsoft). Newer versions ask an iPhone for more memory than it allows, so do not update it without trying it on one.
@@ -11,4 +11,7 @@ Photograph any tile and get a Bible verse. A page of its own: the main app does 
 - The large files are fetched only when the person agrees, and kept in the store `tile-scan-files`. A changed file needs a new number in its name.
 - The photo never leaves the phone.
 - Example tile: The Metropolitan Museum of Art, Open Access (CC0). Verse choices are a draft.
-- The result box that asks for a screenshot is for testing only. Before the app links here, switch it off: in `index.html`, replace everything from `/* TESTING:` to `END TESTING */` with `var TESTING = null;` (or build with `PUBLIC=1`). Nothing else changes.
+- "See this verse in tiles" opens the verse in the app. The tile that was scanned stands beside it only where the app itself would offer it there (`r` in `data.json`). The answer comes back when the person steps back.
+- Everyone starts with the 37 MB download. The larger one (61 MB) is offered beside it: it knows the app's tiles no better, only those from elsewhere. When a phone stops halfway, the page offers the lighter one; when that one stops twice, it says the phone can't run the scan and leads back to Look up.
+- The result box is shown only at `scan/?test`. Nobody else sees it.
+- `screens.html` shows every screen at any width, language and text size (`?l=ms&z=2&w=440&full=1`), and with `?run` looks for anything too wide.
