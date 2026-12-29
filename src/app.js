@@ -120,11 +120,12 @@ function pic(id) { return '<img class="bt" alt="" decoding="async" data-id="' + 
 /* several tiles as one picture */
 function setPic(r, o, alt) { var q = sized(tone(VT.setSVG(r, o)), r[0].length * 208); return '<img alt="' + esc(alt || "") + '" data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="' + coded(q.svg) + '">'; }
 /* what a tile is called, for those who hear the screen */
-function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps" ? t.psName : /^[bce]\d$/.test(id) ? { b: t.book, c: t.chapter, e: t.verse }[id[0]] + " " + n : id[0] === "k" ? names[n - 1] : id[0] === "d" ? t.d[k] : id[0] === "w" ? t.w[k] : nm(k); }
+function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps" ? t.psName : /^[bce]\d$/.test(id) ? fill(said2("numT")[id[0]], { n: n }) : id[0] === "k" ? names[n - 1] : id[0] === "d" ? t.d[k] : id[0] === "w" ? t.w[k] : nm(k); }
 function bookPic(n) { return pic(VT.bookId(n)); }
 function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
 /* where a long name may break under its picture */
-function soft(s) { return s.replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
+function tied(s) { return s.replace(/^([123]) /, "$1\u00a0"); }     /* the number of a book stays with its name */
+function soft(s) { return tied(s).replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Chroni(?=cles)|Tesalo(?=nika)|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
 function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; for (var n = from; n <= to; n++) if (!only || only(n)) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
@@ -134,12 +135,12 @@ function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documen
 /* only when the width changes: the bars of a browser fold while one scrolls, and nothing may be measured again then */
 var wide = window.innerWidth;
 window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitEnd(); });
-/* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
-   too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
+/* a long book name gets smaller, to four fifths at most; then it takes a second line, at a space or, as a numbered book has none
+   to give (its number stays with its name), at a syllable: 1 Thessa-lonians. Only a word that is still too wide gets smaller again. It is never cut */
 function fitRefs() {
-  var b = $("#valB"), s = b.firstChild, room, k; if (!s) return; b.classList.remove("two"); s.style.fontSize = ""; room = b.clientWidth; if (!room) return;
+  var b = $("#valB"), s = b.firstChild, room, k; if (!s) return; b.classList.remove("two"); s.textContent = tied(names[S.b - 1]); s.style.fontSize = ""; room = b.clientWidth; if (!room) return;
   k = room / s.scrollWidth; if (k >= 1 && s.offsetWidth <= room) return; k = Math.min(k, room / s.offsetWidth);
-  if (k < .8 && / /.test(s.textContent)) { b.classList.add("two"); s.style.fontSize = "80%"; k = s.scrollWidth > room ? .8 * room / s.scrollWidth : .8; }
+  if (k < .8 && /[ \-\u00ad]/.test(soft(names[S.b - 1]).replace(/^\d /, ""))) { s.textContent = soft(names[S.b - 1]); b.classList.add("two"); s.style.fontSize = "80%"; k = s.scrollWidth > room ? .8 * room / s.scrollWidth : .8; }
   s.style.fontSize = Math.floor(k * 98) + "%";
 }
 $("#mini").onclick = up;
@@ -148,7 +149,7 @@ function drawSet() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
   $("#p-make").classList.toggle("quiet", S.quiet); $("#says").textContent = said2("says"); $("#toneBox").hidden = !mourns();
   $$("#tones button").forEach(function (x) { x.setAttribute("aria-pressed", (x.dataset.tone === "1") === S.quiet); });
-  $("#valB").innerHTML = "<span>" + esc(names[S.b - 1]) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#valB").innerHTML = "<span>" + esc(tied(names[S.b - 1])) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   $("#hope").innerHTML = hopeBox(v); $("#hope").hidden = !MATCH.HOPE[v];
   drawWords();
@@ -167,7 +168,7 @@ function drawSet() {
   var bl = blessFor(); $("#bless").hidden = !bl;
   $("#bless").innerHTML = bl ? '<div class="from">' + pic("v-word") + '<div><h3 id="blessT">' + esc(bl.label) + "</h3><p>" + esc(t.blessTile) + '</p></div></div><blockquote class="vtext" lang="' + bl.lang + '">' + esc(bl.text) + '</blockquote><p class="at">' + esc(bl.ref) + "</p>" + (bl.version ? "<p>" + esc(bl.version) + "</p>" : "") : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
-  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(said2("rBook"), { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(said2("rCh"), { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
+  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(said2("rBook"), { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b }) + fill(t.inName, { name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(said2("rCh"), { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
   var worn = Object.keys(count).filter(function (id) { return id[0] === "w"; });
   if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
@@ -327,13 +328,13 @@ function much(n) { return String(n).replace(/(\d)(?=\d{3}$)/, "$1,"); }
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
 function readyShow() {
-  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: OWNS })) + "</button>" :
+  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2 wide2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: OWNS })) + "</button>" :
     grouped(function (k) { return '<button type="button" data-fam="' + k + '">' + pic("v-" + k) + esc(soft(t.v[k])) + "</button>"; });
 }
 /* a promise first, then its verses; prom is the promise being looked at */
 var prom = null;
 function promShow() {
-  $("#promList").innerHTML = prom ? '<div class="nowval">' + pic("q-" + prom) + "<p><b>" + esc(t.q[prom]) + "</b>" + esc(fill(t.promWho, { w: t.qw[prom] })) + '</p></div><div class="grid2">' + PROMISEART.AT[prom].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-prom="">' + esc(fill(t.promBack, { n: VT.PROMISES.length })) + "</button>" :
+  $("#promList").innerHTML = prom ? '<div class="nowval">' + pic("q-" + prom) + "<p><b>" + esc(t.q[prom]) + "</b>" + esc(fill(t.promWho, { w: t.qw[prom] })) + '</p></div><div class="grid2 wide2">' + PROMISEART.AT[prom].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-prom="">' + esc(fill(t.promBack, { n: VT.PROMISES.length })) + "</button>" :
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
@@ -380,7 +381,7 @@ var mom = null;
 function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
 function momShow() {
   var g = mom && momOf(mom), pics = function (group, id) { return inTone(group === "mourn", function () { return pic(id); }); };
-  $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
+  $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
     "<p>" + esc(t.momPick) + "</p>" + MATCH.MOMENTS.map(function (q) { return '<div class="lab">' + esc(t.mg[q[0]]) + "</div>" + (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") + '<div class="vals">' + Object.keys(q[1]).map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#lifeList").onclick = function (e) {
@@ -395,7 +396,7 @@ $("#lifeList").onclick = function (e) {
 var day = null;
 function greatShow() {
   var g = day && MATCH.GREAT[day];
-  $("#greatList").innerHTML = g ? '<div class="nowval">' + pic(g.tile) + "<p><b>" + esc(t.gd[day][0]) + "</b>" + esc(t.gd[day][1]) + '</p></div><div class="grid2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-day="">' + esc(t.greatBack) + "</button>" :
+  $("#greatList").innerHTML = g ? '<div class="nowval">' + pic(g.tile) + "<p><b>" + esc(t.gd[day][0]) + "</b>" + esc(t.gd[day][1]) + '</p></div><div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-day="">' + esc(t.greatBack) + "</button>" :
     "<p>" + esc(t.greatPick) + '</p><div class="vals">' + Object.keys(MATCH.GREAT).map(function (k) { return '<button type="button" data-day="' + k + '">' + pic(MATCH.GREAT[k].tile) + esc(t.gd[k][0]) + "</button>"; }).join("") + "</div>";
 }
 $("#greatList").onclick = function (e) {
@@ -647,11 +648,11 @@ function tileAt(img, x, y) {
   var r = rows(), b = img.getBoundingClientRect(), k = (r[0].length * 208 + 24) / b.width, n = function (p, m) { return Math.max(0, Math.min(m - 1, Math.floor((p * k - 12) / 208))); };
   return r[n(y - b.top, r.length)][n(x - b.left, r[0].length)];
 }
-function number(id, digits, line) { var n = +id[1]; return "<p><b>" + esc(fill(t.onePet[Math.min(n, 2)], { n: n })) + "</b></p><p>" + esc(line) + "</p><p>" + esc(fill(t.oneMorse, { n: n })) + morse(n) + "</p>"; }
+function number(id, digits, line, name) { var n = +id[1]; return "<p><b>" + esc(fill(t.onePet[Math.min(n, 2)], { n: n })) + "</b></p><p>" + esc(line) + (name ? "<b class=\"ln\">" + esc(name) + "</b>" : "") + "</p><p>" + esc(fill(t.oneMorse, { n: n })) + morse(n) + "</p>"; }
 function tileSays(id) {
   var k = id.slice(2), join = lang === "zh" ? "、" : ", ", cur, x, d;
   if (/^[bce]\d$/.test(id)) { d = id[0] === "b" ? (S.b < 10 ? "0" : "") + S.b : String(id[0] === "c" ? S.c : S.v);
-    return number(id, d, id[0] === "b" ? fill(said2("rBook"), { d: d.split("").join(join), n: S.b, name: names[S.b - 1] }) : fill(id[0] === "c" ? said2(d.length < 2 ? "rCh" : "oneC") : t[d.length < 2 ? "rVs" : "oneE"], { d: d.split("").join(join), n: +d })); }
+    return number(id, d, id[0] === "b" ? fill(said2("rBook"), { d: d.split("").join(join), n: S.b }) : fill(id[0] === "c" ? said2(d.length < 2 ? "rCh" : "oneC") : t[d.length < 2 ? "rVs" : "oneE"], { d: d.split("").join(join), n: +d }), id[0] === "b" ? names[S.b - 1] : ""); }
   if (id[0] === "k") return "<p>" + esc(fill(t.oneBook, { m: meaning(+id.slice(1)) })) + "</p>";
   if (id === "ps") return "<p>" + esc(t.plains) + "</p>";
   if (id[0] === "w") return "<p>" + esc(wearSays(k)) + "</p><p>" + esc(t.wearNote) + "</p>";
@@ -1119,6 +1120,7 @@ $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pi
 function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if (!m || VT.allIds().indexOf(m[1]) < 0) return false; FIND = f && f.id === m[1] ? f : { id: m[1], open: null }; findNow = ""; return true; }
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
+WHOLE.keep(document.body, function () { return names; }, soft);
 setSize();
 if (!fromHash(location.hash) && !gatherAsked()) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }

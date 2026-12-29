@@ -62,6 +62,12 @@ function sheet(o) {
     return (o.more ? written(o.more).then(function (q) { pages.push(q); }) : Promise.resolve()).then(function () { return { blob: new Blob(book(pages, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; });
   }); });
 }
+/* the pieces of a line that may stand on a line of their own: a word, a Chinese character, and a book's name or a verse's address, whole */
+function pieces(s) {
+  var out = [], at = 0, cut = function (q) { out = out.concat(q.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+\s*|\s+/g) || []); };
+  (typeof WHOLE === "undefined" ? [] : WHOLE.find(s, BOOKS[/[\u4e00-\u9fff]/.test(s) ? "zh" : typeof document !== "undefined" && document.documentElement.lang === "ms" ? "ms" : "en"])).forEach(function (q) { var to = q[1]; while (s[to] === " ") to++; cut(s.slice(at, q[0])); out.push(s.slice(q[0], to)); at = to; });
+  cut(s.slice(at)); return out;
+}
 /* a page of words, A4. list: { s: words, big | head | small, gap: some room above it, then: words that stay with it }. They are set as
    large as the page allows, all alike, to be read across a table */
 function written(list) {
@@ -72,7 +78,7 @@ function written(list) {
     all.forEach(function (x) {
       var mm = (x.big ? 8 : x.head ? 5.6 : x.small ? 4.2 : 4.9) * k, line = "", out = [];
       g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? 'Georgia,"Songti SC","Noto Serif SC",serif' : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
-      (x.s.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+\s*|\s+/g) || []).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
+      pieces(x.s).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
       if (line) out.push(line); y += (x.big ? 2 : x.head ? 3.4 : x.gap ? 4 : 1) * k;
       out.forEach(function (s) { y += mm * 1.38; if (paint) g.fillText(s, dot(M), dot(y)); });
     });

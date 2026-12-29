@@ -72,6 +72,8 @@ section.page{display:flex;flex-direction:column;gap:12px}
 .refs button[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pick{display:flex;flex-direction:column;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+/* verses to tap: two in a row only where the longest name of a book, such as 1 Corinthians, stands whole */
+.wide2{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(50% - 3px,6.7em + 20px)),1fr))}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.nums .b{padding:4px 0}.grid3 .b{padding:6px 2px;font-size:min(1rem,5.4vw)}
 .b{border:1.5px solid var(--line);border-radius:8px;background:#fff;min-height:46px;padding:6px 8px;font-weight:600;line-height:1.25;text-align:center}
@@ -106,6 +108,9 @@ details[open]>summary,.mini{box-shadow:0 7px 7px -4px var(--card)}
 .pickbar{position:sticky;top:var(--top);z-index:5;padding:4px 0;background:var(--bg);display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.pickbar .b{padding:4px;font-size:clamp(17px,4.5vw,1.1rem)}.pickbar .shut:only-child{grid-column:1/-1}.pickbar .shut{padding:4px 10px;color:var(--maroon);border-color:var(--maroon)}
 summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}
 details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
+
+/* a book's name, a verse's address: whole (src/whole.js) */
+one-line,one-name{display:inline-block;max-width:100%}
 
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:10px;padding:5px;border:1.5px solid var(--line)}
@@ -283,7 +288,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
 #bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
-.logobig{width:min(56vw,230px)}#setpic img,#gatherPic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
+.logobig{width:min(56vw,230px)}#setpic img,#gatherPic img{cursor:pointer}.one{display:grid;gap:8px;width:100%;line-height:1.4;overflow-wrap:anywhere}.one b{color:var(--maroon)}.one .ln{display:block;margin-top:3px}.one .hope{text-align:left}.one blockquote{margin:0;font-size:1.06rem;line-height:1.45}.one svg.m{height:12px;width:auto;display:block;margin:6px auto 0}.logobig img{width:100%;height:auto;display:block;border-radius:6px}.hope .ln{display:block;margin-top:3px}.sheet .hope{text-align:left;font-weight:500}.hope .at.ln{margin:0}
 .hope{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}.hope b{color:var(--maroon)}.hope span span{display:block;margin-top:3px}.hope .at{font-weight:700}
 
 /* bottom bar */
@@ -550,7 +555,7 @@ en: {
   value: "Heart of the verse", layout: "Layout", square: "Square", row: "One row", wall: "Wall",
   ready: "Verses to start from", loading: "Loading the verse…", textFail: "The verse text could not load. Once it comes, it stays on your phone. The tiles are still correct.",
   whyWord: "The verse says “{w}”.", whyNone: "It stands for faith, hope and love.", whyPick: "Your choice.", whySet: "Suggested for this verse.", others: "Other tiles that fit this verse", backVals: "Show all {n} again", keyVerse: "Key verse: {r}", trinTitle: "The Trinity", trinText: "Father, Son and Holy Spirit, one God. This is who God is and not a value, so the tile stands by itself. The app suggests it only for verses that speak of all three.", g: ["Father, Son and Holy Spirit", "The fruit of the Spirit", "What God gives us", "Becoming like Christ", "Living with God and one another", "The way of salvation", "The great days"], hopeV: "A verse of hope beside it", bless: "A blessing for you", blessTile: "The Word tile stands for faith, hope and love.",
-  reads: "How this set reads", rBook: "Gold tiles: {d} is book {n}, {name}", rPic: "The tile between them is the sign of {name}: {m}", rVal: "Heart of the verse: {v}. {d}.", rWear: "Peranakan clothing, not part of the number: {w}", noVal: "Numbers fill all nine places here, so the value tile shows only in the Wall layout.", rCh: "Red tiles: chapter {n}", rVs: "Blue tiles: verse {n}",
+  reads: "How this set reads", rBook: "Gold tiles: {d} is book {n}", inName: " ({name})", numT: { b: "Gold {n}", c: "Red {n}", e: "Blue {n}" }, rPic: "The tile between them is the sign of {name}: {m}", rVal: "Heart of the verse: {v}. {d}.", rWear: "Peranakan clothing, not part of the number: {w}", noVal: "Numbers fill all nine places here, so the value tile shows only in the Wall layout.", rCh: "Red tiles: chapter {n}", rVs: "Blue tiles: verse {n}",
   savePic: "Save picture", savePrint: "Print tiles", sendSet: "Send on WhatsApp", order: "Tiles in this set ({n})", orderHint: "Tap a tile to know it, or to print it.", moreT: "More verses by tile", moreMore: "{n} more tiles",
   waPick: "Choose WhatsApp in the list that opens.", waCopied: "The verse is copied too. If the words are missing under the picture, paste them there.", waMissing: "If the picture is missing, send it alone.", waAlone: "Send only the picture", waAgain: "The picture is ready now. Tap the green button once more.", waSaved: "The picture is saved on this device. WhatsApp opens with the verse: attach the picture there.", waFail: "The picture could not be handed over. Use Save picture, then attach it in WhatsApp.", merged: "The Chinese Union Version joins these verses, so they are shown together.", src: "King James Version", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
   pickDoor: "Door frame", pickTiles: "Tiles only", pickPdf: "To print", pickMaker: "Tile maker", pickSvg: "Drawing (SVG)", shareSave: "Save or share", sharePrint: "Print or save", shareFail: "The list did not open. Please tap the button again.", picIos: "Tap the button, then choose Save Image.", pdfWait: "An A4 page, ready to print.", pdfHint: "An A4 page, ready to print. Each tile comes out {mm} × {mm} mm.", pdfIos: "Tap the button, then choose Print or Save to Files.", pdfNote: "Each tile {mm} × {mm} mm on A4 paper, printed at 100%", svgIos: "A line drawing for tile printers. An iPhone cannot show it. In the file each tile is {mm} mm wide. Tap the button, then send it or choose Save to Files.", oneTile: "Verse Tiles", srcShort: "King James Version",
@@ -588,7 +593,7 @@ zh: {
   value: "经文的重点", layout: "排法", square: "方形", row: "一行", wall: "整面墙",
   ready: "可以先试这些经文", loading: "正在载入经文……", textFail: "经文载入不了。请连上网络，载入一次后就会留在手机里。花砖本身没有错。",
   whyWord: "英文经文里有“{w}”。", whyNone: "这块花砖代表信、望、爱。", whyPick: "这是您选的。", whySet: "这是为这节经文建议的。", others: "也适合这节经文的花砖", backVals: "再看全部{n}块", keyVerse: "主要经文：{r}", trinTitle: "三位一体", trinText: "圣父、圣子、圣灵，独一的神。这是说神是谁，不是一种品格，所以这块花砖自成一类。只有同时提到圣父、圣子、圣灵的经文，软件才会建议用它。", g: ["圣父、圣子、圣灵", "圣灵所结的果子", "神所赐的", "活出基督的样式", "与神同行，彼此相爱", "救恩之路", "福音里的大日子"], hopeV: "旁边有一节盼望的经文", bless: "给您的祝福", blessTile: "“神的话”这块花砖代表信、望、爱。",
-  reads: "这组花砖怎么读", rBook: "金色花砖：{d}，第{n}卷，{name}", rPic: "中间那块是{name}的记号：{m}", rVal: "经文的重点：{v}。{d}。", rWear: "娘惹服饰，不算在数字里：{w}", noVal: "这一节的九个位置都放了数字，所以主题砖只出现在“整面墙”的排法里。", rCh: "红色花砖：第{n}章", rVs: "蓝色花砖：第{n}节",
+  reads: "这组花砖怎么读", rBook: "金色花砖：{d}，第{n}卷", inName: "（{name}）", numT: { b: "金色{n}", c: "红色{n}", e: "蓝色{n}" }, rPic: "中间那块是{name}的记号：{m}", rVal: "经文的重点：{v}。{d}。", rWear: "娘惹服饰，不算在数字里：{w}", noVal: "这一节的九个位置都放了数字，所以主题砖只出现在“整面墙”的排法里。", rCh: "红色花砖：第{n}章", rVs: "蓝色花砖：第{n}节",
   savePic: "保存图片", savePrint: "打印花砖", sendSet: "用 WhatsApp 发送", order: "这组用到的花砖（{n}块）", orderHint: "点一块花砖，看它的意思，也可以打印。", moreT: "按花砖找更多经文", moreMore: "还有{n}块花砖",
   waPick: "在打开的列表里选 WhatsApp。", waCopied: "经文也已经复制。如果图片下面没有经文，就在那里粘贴。", waMissing: "如果图片没有出现，就单独发送图片。", waAlone: "只发送图片", waAgain: "图片准备好了，请再按一次绿色按钮。", waSaved: "图片已保存在这个设备上。WhatsApp 会带着经文打开，请在那里附上图片。", waFail: "图片发送不了。请先按“保存图片”，再到 WhatsApp 里附上。", merged: "和合本把这几节合在一起，所以一起显示。", src: "和合本", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
   pickDoor: "门框图", pickTiles: "只要花砖", pickPdf: "自己打印", pickMaker: "给花砖厂", pickSvg: "矢量图（SVG）", shareSave: "保存或分享", sharePrint: "打印或保存", shareFail: "列表没有打开，请再按一次按钮。", picIos: "点按钮，再选“存储图像”。", pdfWait: "一张 A4 纸，可以直接打印。", pdfHint: "一张 A4 纸，可以直接打印。每块花砖印出来是 {mm} × {mm} 毫米。", pdfIos: "点按钮，再选“打印”或“存储到文件”。", pdfNote: "用 A4 纸按 100% 打印，每块花砖 {mm} × {mm} 毫米", svgIos: "这是给花砖厂用的矢量图，iPhone 打不开。文件里每块花砖宽{mm}毫米。点按钮，再发送给厂家，或选“存储到文件”。", oneTile: "经文花砖", srcShort: "和合本",
@@ -626,7 +631,7 @@ ms: {
   value: "Inti ayat", layout: "Susunan", square: "Segi empat", row: "Satu baris", wall: "Dinding",
   ready: "Ayat untuk bermula", loading: "Memuatkan ayat…", textFail: "Teks ayat tidak dapat dimuatkan. Sekali dimuatkan, ia kekal dalam telefon. Jubinnya tetap betul.",
   whyWord: "Ayat bahasa Inggeris menyebut “{w}”.", whyNone: "Ia melambangkan iman, harapan dan kasih.", whyPick: "Pilihan anda.", whySet: "Dicadangkan untuk ayat ini.", others: "Jubin lain yang sesuai dengan ayat ini", backVals: "Lihat kesemua {n} semula", keyVerse: "Ayat utama: {r}", trinTitle: "Tritunggal", trinText: "Bapa, Anak dan Roh Kudus, Tuhan yang esa. Ini tentang siapa Tuhan dan bukan satu nilai, jadi jubin ini berdiri sendiri. Aplikasi mencadangkannya hanya untuk ayat yang menyebut ketiga-tiganya.", g: ["Bapa, Anak dan Roh Kudus", "Buah Roh", "Pemberian Tuhan", "Menjadi serupa dengan Kristus", "Hidup bersama Tuhan dan sesama", "Jalan keselamatan", "Hari-hari besar"], hopeV: "Ayat pengharapan di sisinya", bless: "Berkat untuk anda", blessTile: "Jubin Firman melambangkan iman, harapan dan kasih.",
-  reads: "Cara membaca set ini", rBook: "Jubin emas: {d} ialah kitab {n}, {name}", rPic: "Jubin di antaranya ialah lambang {name}: {m}", rVal: "Inti ayat: {v}. {d}.", rWear: "Pakaian Peranakan, bukan sebahagian daripada nombor: {w}", noVal: "Nombor mengisi kesembilan-sembilan tempat di sini, jadi jubin nilai hanya muncul dalam susunan Dinding.", rCh: "Jubin merah: bab {n}", rVs: "Jubin biru: ayat {n}",
+  reads: "Cara membaca set ini", rBook: "Jubin emas: {d} ialah kitab {n}", inName: " ({name})", numT: { b: "Emas {n}", c: "Merah {n}", e: "Biru {n}" }, rPic: "Jubin di antaranya ialah lambang {name}: {m}", rVal: "Inti ayat: {v}. {d}.", rWear: "Pakaian Peranakan, bukan sebahagian daripada nombor: {w}", noVal: "Nombor mengisi kesembilan-sembilan tempat di sini, jadi jubin nilai hanya muncul dalam susunan Dinding.", rCh: "Jubin merah: bab {n}", rVs: "Jubin biru: ayat {n}",
   savePic: "Simpan gambar", savePrint: "Cetak jubin", sendSet: "Hantar di WhatsApp", order: "Jubin dalam set ini ({n})", orderHint: "Ketik satu jubin untuk mengenalnya atau mencetaknya.", moreT: "Cari ayat ikut jubin", moreMore: "{n} jubin lagi",
   waPick: "Pilih WhatsApp dalam senarai yang dibuka.", waCopied: "Ayat ini turut disalin. Jika ayat tiada di bawah gambar, tampalkannya di situ.", waMissing: "Jika gambar tiada, hantar gambar sahaja.", waAlone: "Hantar gambar sahaja", waAgain: "Gambar sudah siap. Ketik butang hijau sekali lagi.", waSaved: "Gambar disimpan pada peranti ini. WhatsApp dibuka dengan ayat ini: lampirkan gambar di situ.", waFail: "Gambar tidak dapat dihantar. Guna Simpan gambar, kemudian lampirkannya dalam WhatsApp.", merged: "Versi Cina menggabungkan ayat-ayat ini, jadi semuanya ditunjukkan bersama.", src: "Bahasa Inggeris: King James Version. Ayat ini belum ada di sini dalam bahasa Melayu (AVB), jadi sila baca ayat ini dalam Alkitab anda.", srcAvb: "AVB. Dipetik daripada Alkitab © Borneo Sabda Limited",
   pickDoor: "Bingkai pintu", pickTiles: "Jubin sahaja", pickPdf: "Untuk dicetak", pickMaker: "Pembuat jubin", pickSvg: "Lukisan (SVG)", shareSave: "Simpan atau kongsi", sharePrint: "Cetak atau simpan", shareFail: "Senarai tidak dibuka. Sila ketik butang sekali lagi.", picIos: "Ketik butang, kemudian pilih Simpan Imej.", pdfWait: "Sehelai A4, sedia untuk dicetak.", pdfHint: "Sehelai A4, sedia untuk dicetak. Setiap jubin berukuran {mm} × {mm} mm.", pdfIos: "Ketik butang, kemudian pilih Print atau Save to Files.", pdfNote: "Setiap jubin {mm} × {mm} mm pada kertas A4, dicetak pada 100%", svgIos: "Lukisan garis untuk pencetak jubin, {mm} mm setiap jubin. iPhone tidak dapat memaparkannya. Ketik butang, kemudian hantar atau pilih Save to Files.", oneTile: "Jubin Ayat", srcShort: "King James Version (bahasa Inggeris)",
@@ -773,7 +778,7 @@ var ADD = { en: {
     remember: ["Remember them", "As bound with them, for we are one body."], intercede: ["Pray for them", "The church prayed without ceasing for Peter in prison."], firm: ["Not forsaken", "Persecuted, but not forsaken; cast down, but not destroyed."],
     enemies: ["Love your enemies", "Jesus tells us to pray for those who persecute."], relief: ["Send relief", "Each one gave as he was able, for the brethren in need."], gather: ["Gather gifts", "Each one lays something aside, and it is carried with honesty."] },
   tone: "Colours", toneOn: "For mourning", toneOff: "Usual", toneSay: "Blue, white and silver, for a family in mourning.",
-  says2: "Silver book, navy chapter, blue verse.", rBook2: "Silver tiles: {d} is book {n}, {name}", rCh2: "Dark blue tiles: chapter {n}", oneC2: "Dark blue tiles: {d} is chapter {n}",
+  says2: "Silver book, navy chapter, blue verse.", rBook2: "Silver tiles: {d} is book {n}", numT2: { b: "Silver {n}", c: "Navy {n}", e: "Blue {n}" }, rCh2: "Dark blue tiles: chapter {n}", oneC2: "Dark blue tiles: {d} is chapter {n}",
   wd2: { kerosang: "The brooch that closes the kebaya. In mourning it was worn in silver, with pearls", sarong: "The sarong, here in the blue and white of mourning", pending: "The silver belt", kebaya: "The kebaya, here in the blue and white of mourning", manek: "Beadwork for slippers, here in the blue and white of mourning" },
   sorry: "Thinking of you and your family at this time." },
 zh: {
@@ -803,7 +808,7 @@ zh: {
     remember: ["记念他们", "好像与他们同受捆绑，因为我们是一个身体。"], intercede: ["为他们祷告", "彼得在监里，教会为他切切地祷告神。"], firm: ["不被丢弃", "遭逼迫，却不被丢弃；打倒了，却不至死亡。"], enemies: ["爱仇敌", "耶稣叫我们为逼迫我们的人祷告。"],
     relief: ["送去供给", "各人照自己的力量，供给有需要的弟兄。"], gather: ["一同捐献", "各人抽出一些留着；经手的人，在主和人面前都行得光明。"] },
   tone: "颜色", toneOn: "守丧", toneOff: "平常", toneSay: "蓝、白、银色，给守丧的家庭。",
-  says2: "银是书卷，深蓝是章，蓝是节。", rBook2: "银色花砖：{d}，第{n}卷，{name}", rCh2: "深蓝色花砖：第{n}章", oneC2: "深蓝色花砖：{d}，第{n}章",
+  says2: "银是书卷，深蓝是章，蓝是节。", rBook2: "银色花砖：{d}，第{n}卷", numT2: { b: "银色{n}", c: "深蓝{n}", e: "蓝色{n}" }, rCh2: "深蓝色花砖：第{n}章", oneC2: "深蓝色花砖：{d}，第{n}章",
   wd2: { kerosang: "扣住可巴雅的胸针。守丧时戴银的，镶珍珠", sarong: "纱笼，这里用守丧的蓝白两色", pending: "银腰带", kebaya: "可巴雅，这里用守丧的蓝白两色", manek: "珠绣拖鞋的花样，这里用守丧的蓝白两色" },
   sorry: "谨向您和家人致以慰问。" },
 ms: {
@@ -833,12 +838,53 @@ ms: {
     remember: ["Ingatlah mereka", "Seolah-olah terantai bersama mereka, kerana kita satu tubuh."], intercede: ["Doakan mereka", "Jemaah berdoa dengan sungguh-sungguh untuk Petrus di dalam penjara."], firm: ["Tidak ditinggalkan", "Dianiaya, tetapi tidak ditinggalkan; dijatuhkan, tetapi tidak dimusnahkan."],
     enemies: ["Kasihilah musuhmu", "Yesus menyuruh kita mendoakan orang yang menganiaya."], relief: ["Hantar bantuan", "Setiap orang memberi menurut kemampuannya, untuk saudara yang memerlukan."], gather: ["Kumpul bantuan", "Setiap orang mengasingkan sedikit, dan ia diuruskan dengan jujur."] },
   tone: "Warna", toneOn: "Perkabungan", toneOff: "Biasa", toneSay: "Biru, putih dan perak, untuk keluarga yang berkabung.",
-  says2: "Perak kitab, biru gelap bab, biru ayat.", rBook2: "Jubin perak: {d} ialah kitab {n}, {name}", rCh2: "Jubin biru gelap: bab {n}", oneC2: "Jubin biru gelap: {d} ialah bab {n}",
+  says2: "Perak kitab, biru gelap bab, biru ayat.", rBook2: "Jubin perak: {d} ialah kitab {n}", numT2: { b: "Perak {n}", c: "Biru gelap {n}", e: "Biru {n}" }, rCh2: "Jubin biru gelap: bab {n}", oneC2: "Jubin biru gelap: {d} ialah bab {n}",
   wd2: { kerosang: "Kerosang yang mengancing kebaya. Semasa berkabung, ia daripada perak dan mutiara", sarong: "Sarung, di sini dalam biru dan putih perkabungan", pending: "Tali pinggang perak", kebaya: "Kebaya, di sini dalam biru dan putih perkabungan", manek: "Corak manik kasut, di sini dalam biru dan putih perkabungan" },
   sorry: "Salam takziah kepada anda sekeluarga." } };
 ["en", "zh", "ms"].forEach(function (l) { var a = ADD[l], o = T[l]; Object.keys(a).forEach(function (k) { if (Array.isArray(a[k]) && Array.isArray(o[k])) o[k] = o[k].concat(a[k]); else if (o[k] && typeof o[k] === "object") Object.keys(a[k]).forEach(function (x) { o[k][x] = a[k][x]; }); else o[k] = a[k]; }); });
 };
 if (typeof module !== "undefined" && module.exports) module.exports = LIFEWORDS; else LIFEWORDS(T);
+
+/* The name of a book and a verse's address stay whole: 1 Corinthians, Song of Solomon and Psalm 23:5 never break at the end of a line,
+   on any screen and in every language. This is the one place that sees to it; nothing else needs a thought for it.
+   WHOLE.find(text, names)  -> [[from, to], ...], the parts of a line that belong together, with the mark that follows them
+   WHOLE.keep(root, names, soft) -> sets each of them in <one-line>, now and whenever the page changes. The words stay as they are, with
+                               ordinary spaces, so what is copied or shared is plain text. Where even a whole line is too short for
+                               one, it breaks inside itself (one-line is an inline block): before the chapter first, and inside the name, at the
+                               syllable that soft() marks, only where the name alone is too wide. A number never leaves its name */
+var WHOLE = (function () {
+  var made = {}, soft = null;
+  function rule(names) {
+    var key = names.join(); if (made[key]) return made[key];
+    var all = names.concat(names[18] === "Psalms" ? ["Psalm"] : []); if (soft) all = all.concat(all.map(soft).filter(function (n) { return n.indexOf("\u00ad") > 0; }));
+    all = all.sort(function (a, b) { return b.length - a.length; }).join("|").replace(/[ \u00a0]/g, "[ \\u00a0]");
+    return (made[key] = new RegExp("([(\\[（“]*)(" + all + ")([ \\u00a0]?\\d+(?::\\d+(?: ?[-–] ?\\d+(?::\\d+)?)?)?)?(?![A-Za-z\\d])[.,;:!?)\\]”。，、；：！？）》]*", "g"));
+  }
+  function find(s, names) {
+    var out = [], m, r = rule(names); r.lastIndex = 0;
+    while ((m = r.exec(s))) { if (m.index && /[A-Za-z\d]/.test(s[m.index - 1])) { r.lastIndex = m.index + 1; continue; } if (m[3] || /[ \-\u3000-\u9fff]/.test(m[2])) out.push([m.index, m.index + m[0].length, m.index + m[1].length + m[2].length]); }
+    return out;
+  }
+  function set(node, names) {
+    var s = node.nodeValue, all, box, at = 0, b, n; if (s.length < 2 || !(all = find(s, names)).length) return; box = document.createElement("one-text");
+    all.forEach(function (q) { if (q[0] > at) box.append(s.slice(at, q[0])); var x = document.createElement("one-line"); n = s.slice(q[0], q[2]); if (/\d/.test(s.slice(q[2], q[1]))) { b = document.createElement("one-name"); b.textContent = n; x.append(b, s.slice(q[2], q[1])); } else x.textContent = s.slice(q[0], q[1]); box.append(x); at = q[1]; });
+    if (at < s.length) box.append(s.slice(at)); node.replaceWith(box.childNodes.length === 1 ? box.firstChild : box);
+  }
+  /* the verse itself is left alone, and so are the row of book, chapter and verse, which fits its own words, and the rows of books */
+  var OUT = "one-line,script,style,svg,textarea,.vtext,#valB,.books";
+  function walk(el, names) {
+    if (el.nodeType === 3) { if (el.parentElement && !el.parentElement.closest(OUT)) set(el, names); return; }
+    if (el.nodeType !== 1 || el.closest(OUT)) return;
+    var w = document.createTreeWalker(el, 4), list = [], n; while ((n = w.nextNode())) if (n.nodeValue.length > 1 && !n.parentElement.closest(OUT)) list.push(n); list.forEach(function (x) { set(x, names); });
+  }
+  function keep(root, names, softly) {
+    soft = softly;
+    var eye = new MutationObserver(function (all) { all.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.isConnected) walk(n, names()); }); }); eye.takeRecords(); });
+    walk(root, names()); eye.observe(root, { childList: true, subtree: true });
+  }
+  return { find: find, keep: keep };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = WHOLE;
 
 /* What the picture on each book tile stands for, in the three languages, with the verse it comes from.
    REFS: [chapter, verse] in the book itself, or [book, chapter, verse] when the picture comes from another book. */
@@ -3455,6 +3501,12 @@ function sheet(o) {
     return (o.more ? written(o.more).then(function (q) { pages.push(q); }) : Promise.resolve()).then(function () { return { blob: new Blob(book(pages, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; });
   }); });
 }
+/* the pieces of a line that may stand on a line of their own: a word, a Chinese character, and a book's name or a verse's address, whole */
+function pieces(s) {
+  var out = [], at = 0, cut = function (q) { out = out.concat(q.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+\s*|\s+/g) || []); };
+  (typeof WHOLE === "undefined" ? [] : WHOLE.find(s, BOOKS[/[\u4e00-\u9fff]/.test(s) ? "zh" : typeof document !== "undefined" && document.documentElement.lang === "ms" ? "ms" : "en"])).forEach(function (q) { var to = q[1]; while (s[to] === " ") to++; cut(s.slice(at, q[0])); out.push(s.slice(q[0], to)); at = to; });
+  cut(s.slice(at)); return out;
+}
 /* a page of words, A4. list: { s: words, big | head | small, gap: some room above it, then: words that stay with it }. They are set as
    large as the page allows, all alike, to be read across a table */
 function written(list) {
@@ -3465,7 +3517,7 @@ function written(list) {
     all.forEach(function (x) {
       var mm = (x.big ? 8 : x.head ? 5.6 : x.small ? 4.2 : 4.9) * k, line = "", out = [];
       g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? 'Georgia,"Songti SC","Noto Serif SC",serif' : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
-      (x.s.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+\s*|\s+/g) || []).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
+      pieces(x.s).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
       if (line) out.push(line); y += (x.big ? 2 : x.head ? 3.4 : x.gap ? 4 : 1) * k;
       out.forEach(function (s) { y += mm * 1.38; if (paint) g.fillText(s, dot(M), dot(y)); });
     });
@@ -4269,11 +4321,12 @@ function pic(id) { return '<img class="bt" alt="" decoding="async" data-id="' + 
 /* several tiles as one picture */
 function setPic(r, o, alt) { var q = sized(tone(VT.setSVG(r, o)), r[0].length * 208); return '<img alt="' + esc(alt || "") + '" data-tiles="' + r.map(function (x) { return x.join(); }).join() + '" src="' + coded(q.svg) + '">'; }
 /* what a tile is called, for those who hear the screen */
-function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps" ? t.psName : /^[bce]\d$/.test(id) ? { b: t.book, c: t.chapter, e: t.verse }[id[0]] + " " + n : id[0] === "k" ? names[n - 1] : id[0] === "d" ? t.d[k] : id[0] === "w" ? t.w[k] : nm(k); }
+function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps" ? t.psName : /^[bce]\d$/.test(id) ? fill(said2("numT")[id[0]], { n: n }) : id[0] === "k" ? names[n - 1] : id[0] === "d" ? t.d[k] : id[0] === "w" ? t.w[k] : nm(k); }
 function bookPic(n) { return pic(VT.bookId(n)); }
 function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
 /* where a long name may break under its picture */
-function soft(s) { return s.replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
+function tied(s) { return s.replace(/^([123]) /, "$1\u00a0"); }     /* the number of a book stays with its name */
+function soft(s) { return tied(s).replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Chroni(?=cles)|Tesalo(?=nika)|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
 function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; for (var n = from; n <= to; n++) if (!only || only(n)) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
@@ -4283,12 +4336,12 @@ function fitMini() { var h = $("#miniBar").offsetHeight; if (h) document.documen
 /* only when the width changes: the bars of a browser fold while one scrolls, and nothing may be measured again then */
 var wide = window.innerWidth;
 window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; fitMini(); fitRefs(); fitEnd(); });
-/* a long book name gets smaller, to four fifths at most; then it takes a second line at a space; only a single word that is still
-   too wide for a very narrow screen gets smaller again. It is never cut and never broken inside a word */
+/* a long book name gets smaller, to four fifths at most; then it takes a second line, at a space or, as a numbered book has none
+   to give (its number stays with its name), at a syllable: 1 Thessa-lonians. Only a word that is still too wide gets smaller again. It is never cut */
 function fitRefs() {
-  var b = $("#valB"), s = b.firstChild, room, k; if (!s) return; b.classList.remove("two"); s.style.fontSize = ""; room = b.clientWidth; if (!room) return;
+  var b = $("#valB"), s = b.firstChild, room, k; if (!s) return; b.classList.remove("two"); s.textContent = tied(names[S.b - 1]); s.style.fontSize = ""; room = b.clientWidth; if (!room) return;
   k = room / s.scrollWidth; if (k >= 1 && s.offsetWidth <= room) return; k = Math.min(k, room / s.offsetWidth);
-  if (k < .8 && / /.test(s.textContent)) { b.classList.add("two"); s.style.fontSize = "80%"; k = s.scrollWidth > room ? .8 * room / s.scrollWidth : .8; }
+  if (k < .8 && /[ \-\u00ad]/.test(soft(names[S.b - 1]).replace(/^\d /, ""))) { s.textContent = soft(names[S.b - 1]); b.classList.add("two"); s.style.fontSize = "80%"; k = s.scrollWidth > room ? .8 * room / s.scrollWidth : .8; }
   s.style.fontSize = Math.floor(k * 98) + "%";
 }
 $("#mini").onclick = up;
@@ -4297,7 +4350,7 @@ function drawSet() {
   var cur = current(), v = cur.value, name = refName(S.b, S.c, S.v), r = rows();
   $("#p-make").classList.toggle("quiet", S.quiet); $("#says").textContent = said2("says"); $("#toneBox").hidden = !mourns();
   $$("#tones button").forEach(function (x) { x.setAttribute("aria-pressed", (x.dataset.tone === "1") === S.quiet); });
-  $("#valB").innerHTML = "<span>" + esc(names[S.b - 1]) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
+  $("#valB").innerHTML = "<span>" + esc(tied(names[S.b - 1])) + "</span>"; $("#valC").textContent = S.c; $("#valV").textContent = S.v;
   $("#nowVal").innerHTML = pic(VT.heart(v)) + "<p><b>" + esc(nm(v)) + "</b>" + esc(promiseHere(v, S.b, S.c, S.v) ? t.whyProm + " " + fill(t.promWho, { w: t.qw[v] }) : cur.why) + "</p>";
   $("#hope").innerHTML = hopeBox(v); $("#hope").hidden = !MATCH.HOPE[v];
   drawWords();
@@ -4316,7 +4369,7 @@ function drawSet() {
   var bl = blessFor(); $("#bless").hidden = !bl;
   $("#bless").innerHTML = bl ? '<div class="from">' + pic("v-word") + '<div><h3 id="blessT">' + esc(bl.label) + "</h3><p>" + esc(t.blessTile) + '</p></div></div><blockquote class="vtext" lang="' + bl.lang + '">' + esc(bl.text) + '</blockquote><p class="at">' + esc(bl.ref) + "</p>" + (bl.version ? "<p>" + esc(bl.version) + "</p>" : "") : "";
   var bb = (S.b < 10 ? "0" : "") + S.b;
-  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(said2("rBook"), { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b, name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(said2("rCh"), { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
+  $("#how").innerHTML = '<p><i class="bg-b"></i><span>' + esc(fill(said2("rBook"), { d: bb[0] + (lang === "zh" ? "、" : ", ") + bb[1], n: S.b }) + fill(t.inName, { name: names[S.b - 1] })) + '</span></p><p class="pic">' + bookPic(S.b) + "<span>" + esc(fill(t.rPic, { name: names[S.b - 1], m: meaning(S.b) })) + '</span></p><p><i class="bg-c"></i><span>' + esc(fill(said2("rCh"), { n: S.c })) + '</span></p><p><i class="bg-e"></i><span>' + esc(fill(t.rVs, { n: S.v })) + "</span></p>" + (VT.hasValue(S.c, S.v) || S.layout === "wall" ? '<p class="pic">' + pic(VT.heart(v)) + "<span>" + esc(promiseHere(v, S.b, S.c, S.v) ? fill(t.rProm, { v: t.q[v], d: t.qw[v] }) : fill(t.rVal, { v: nm(v), d: t.vd[v] || t.spiritD })) + "</span></p>" : "");
   var count = {}, total = 0; r.forEach(function (q) { q.forEach(function (id) { count[id] = (count[id] || 0) + 1; total++; }); });
   var worn = Object.keys(count).filter(function (id) { return id[0] === "w"; });
   if (worn.length) $("#how").innerHTML += '<p class="pic">' + pic(worn[0]) + "<span>" + esc(fill(t.rWear, { w: worn.map(function (id) { return t.w[id.slice(2)]; }).join(lang === "zh" ? "、" : ", ") })) + "</span></p>";
@@ -4476,13 +4529,13 @@ function much(n) { return String(n).replace(/(\d)(?=\d{3}$)/, "$1,"); }
 /* verses to start from: choose a value, then one of its verses; fam is the value being looked at */
 var fam = null;
 function readyShow() {
-  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: OWNS })) + "</button>" :
+  $("#readyList").innerHTML = fam ? '<div class="nowval">' + pic("v-" + fam) + "<p><b>" + esc(t.v[fam]) + "</b>" + esc(t.vd[fam]) + "</p></div>" + hopeBox(fam) + '<div class="grid2 wide2">' + READY[fam].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-fam="">' + esc(fill(t.backVals, { n: OWNS })) + "</button>" :
     grouped(function (k) { return '<button type="button" data-fam="' + k + '">' + pic("v-" + k) + esc(soft(t.v[k])) + "</button>"; });
 }
 /* a promise first, then its verses; prom is the promise being looked at */
 var prom = null;
 function promShow() {
-  $("#promList").innerHTML = prom ? '<div class="nowval">' + pic("q-" + prom) + "<p><b>" + esc(t.q[prom]) + "</b>" + esc(fill(t.promWho, { w: t.qw[prom] })) + '</p></div><div class="grid2">' + PROMISEART.AT[prom].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-prom="">' + esc(fill(t.promBack, { n: VT.PROMISES.length })) + "</button>" :
+  $("#promList").innerHTML = prom ? '<div class="nowval">' + pic("q-" + prom) + "<p><b>" + esc(t.q[prom]) + "</b>" + esc(fill(t.promWho, { w: t.qw[prom] })) + '</p></div><div class="grid2 wide2">' + PROMISEART.AT[prom].map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-prom="">' + esc(fill(t.promBack, { n: VT.PROMISES.length })) + "</button>" :
     "<p>" + esc(t.promPick) + "</p>" + PROMISEART.GROUPS.map(function (g, i) { return '<div class="lab">' + esc(t.qg[i]) + '</div><div class="vals">' + g.map(function (k) { return '<button type="button" data-prom="' + k + '">' + pic("q-" + k) + esc(t.q[k]) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#promList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.prom !== undefined) { prom = x.dataset.prom || null; promShow(); $("#proms").scrollIntoView({ block: "start" }); } else { var r = x.dataset.go.split("-"), k = prom; $("#proms").open = false; prom = null; $("#promList").innerHTML = ""; go(+r[0], +r[1], +r[2]); S.value = k; drawMake(); up(); } };
@@ -4529,7 +4582,7 @@ var mom = null;
 function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
 function momShow() {
   var g = mom && momOf(mom), pics = function (group, id) { return inTone(group === "mourn", function () { return pic(id); }); };
-  $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
+  $("#lifeList").innerHTML = g ? '<div class="nowval">' + pics(g.group, g.tile) + "<p><b>" + esc(t.mm[g.key][0]) + "</b>" + esc(t.mm[g.key][1]) + "</p></div>" + (g.group === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : t.wish[g.key] ? "<p>" + esc(t.momWish) + "</p>" : "") + '<div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-mom="">' + esc(t.momBack) + "</button>" :
     "<p>" + esc(t.momPick) + "</p>" + MATCH.MOMENTS.map(function (q) { return '<div class="lab">' + esc(t.mg[q[0]]) + "</div>" + (q[0] === "mourn" ? "<p>" + esc(t.momQuiet) + "</p>" : "") + '<div class="vals">' + Object.keys(q[1]).map(function (k) { return '<button type="button" data-mom="' + q[0] + "/" + k + '">' + pics(q[0], q[1][k].tile) + esc(soft(t.mm[k][0])) + "</button>"; }).join("") + "</div>"; }).join("");
 }
 $("#lifeList").onclick = function (e) {
@@ -4544,7 +4597,7 @@ $("#lifeList").onclick = function (e) {
 var day = null;
 function greatShow() {
   var g = day && MATCH.GREAT[day];
-  $("#greatList").innerHTML = g ? '<div class="nowval">' + pic(g.tile) + "<p><b>" + esc(t.gd[day][0]) + "</b>" + esc(t.gd[day][1]) + '</p></div><div class="grid2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-day="">' + esc(t.greatBack) + "</button>" :
+  $("#greatList").innerHTML = g ? '<div class="nowval">' + pic(g.tile) + "<p><b>" + esc(t.gd[day][0]) + "</b>" + esc(t.gd[day][1]) + '</p></div><div class="grid2 wide2">' + g.at.map(function (r) { return '<button type="button" class="b" data-go="' + r.join("-") + '">' + esc(soft(refName(r[0], r[1], r[2]))) + "</button>"; }).join("") + '</div><button type="button" class="go alt" data-day="">' + esc(t.greatBack) + "</button>" :
     "<p>" + esc(t.greatPick) + '</p><div class="vals">' + Object.keys(MATCH.GREAT).map(function (k) { return '<button type="button" data-day="' + k + '">' + pic(MATCH.GREAT[k].tile) + esc(t.gd[k][0]) + "</button>"; }).join("") + "</div>";
 }
 $("#greatList").onclick = function (e) {
@@ -4796,11 +4849,11 @@ function tileAt(img, x, y) {
   var r = rows(), b = img.getBoundingClientRect(), k = (r[0].length * 208 + 24) / b.width, n = function (p, m) { return Math.max(0, Math.min(m - 1, Math.floor((p * k - 12) / 208))); };
   return r[n(y - b.top, r.length)][n(x - b.left, r[0].length)];
 }
-function number(id, digits, line) { var n = +id[1]; return "<p><b>" + esc(fill(t.onePet[Math.min(n, 2)], { n: n })) + "</b></p><p>" + esc(line) + "</p><p>" + esc(fill(t.oneMorse, { n: n })) + morse(n) + "</p>"; }
+function number(id, digits, line, name) { var n = +id[1]; return "<p><b>" + esc(fill(t.onePet[Math.min(n, 2)], { n: n })) + "</b></p><p>" + esc(line) + (name ? "<b class=\"ln\">" + esc(name) + "</b>" : "") + "</p><p>" + esc(fill(t.oneMorse, { n: n })) + morse(n) + "</p>"; }
 function tileSays(id) {
   var k = id.slice(2), join = lang === "zh" ? "、" : ", ", cur, x, d;
   if (/^[bce]\d$/.test(id)) { d = id[0] === "b" ? (S.b < 10 ? "0" : "") + S.b : String(id[0] === "c" ? S.c : S.v);
-    return number(id, d, id[0] === "b" ? fill(said2("rBook"), { d: d.split("").join(join), n: S.b, name: names[S.b - 1] }) : fill(id[0] === "c" ? said2(d.length < 2 ? "rCh" : "oneC") : t[d.length < 2 ? "rVs" : "oneE"], { d: d.split("").join(join), n: +d })); }
+    return number(id, d, id[0] === "b" ? fill(said2("rBook"), { d: d.split("").join(join), n: S.b }) : fill(id[0] === "c" ? said2(d.length < 2 ? "rCh" : "oneC") : t[d.length < 2 ? "rVs" : "oneE"], { d: d.split("").join(join), n: +d }), id[0] === "b" ? names[S.b - 1] : ""); }
   if (id[0] === "k") return "<p>" + esc(fill(t.oneBook, { m: meaning(+id.slice(1)) })) + "</p>";
   if (id === "ps") return "<p>" + esc(t.plains) + "</p>";
   if (id[0] === "w") return "<p>" + esc(wearSays(k)) + "</p><p>" + esc(t.wearNote) + "</p>";
@@ -5268,6 +5321,7 @@ $("#saveKey").onclick = function () { var svg = KEYPIC(t, names, VT); save([{ pi
 function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if (!m || VT.allIds().indexOf(m[1]) < 0) return false; FIND = f && f.id === m[1] ? f : { id: m[1], open: null }; findNow = ""; return true; }
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
+WHOLE.keep(document.body, function () { return names; }, soft);
 setSize();
 if (!fromHash(location.hash) && !gatherAsked()) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }
