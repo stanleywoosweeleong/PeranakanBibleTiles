@@ -3619,6 +3619,8 @@ var LATE = {
    fits it, and with its own tile otherwise. The verses for a family in mourning open in the colours of mourning (src/quiet.js) */
 var MOMENTS = [
   ["lead", { christ: ["v-christ", "49.3.19 45.8.35 48.2.20"], eternity: ["v-eternity", "19.90.2 43.17.3 58.13.8"] }],
+  ["praise", { praise: ["v-worship", "19.150.1 19.150.6 19.95.6 43.4.24"], sabbath: ["d-sabbath", "2.20.8 41.2.27 58.4.9"], sing: ["d-harp", "19.33.2 51.3.16"], dance: ["d-dance", "19.149.3 19.30.11 10.6.14"],
+    shofar: ["d-shofar", "19.150.3 3.25.9 19.98.6"], trumpet: ["d-trumpet", "46.15.52"], timbrel: ["d-timbrel", "19.150.4 19.81.2 2.15.20"], cymbal: ["d-cymbal", "19.150.5 13.16.5 15.3.10"], strings: ["d-strings", "19.150.4 19.33.2 23.38.20"] }],
   ["day", { pray: ["v-prayer", "50.4.6 40.7.7 52.5.17"], encourage: ["v-encourage", "52.5.11 58.12.12 58.10.24"], bold: ["v-bold", "44.4.31 20.28.1 49.6.19"], meal: ["v-meal", "54.4.4 46.10.31 19.145.15"],
     supper: ["v-supper", "42.22.19 40.26.26 46.11.26"], fasting: ["v-fasting", "40.6.17 40.6.18 29.2.12 44.13.3"], keep: ["q-keep", "19.121.7 19.121.8 19.91.4"], journey: ["v-journey", "2.33.14 2.13.21 19.139.9 19.139.10"],
     gospel: ["v-gospel", "47.4.7 47.4.5 41.5.19 41.16.15"], born: ["v-born", "43.3.3 43.3.5 47.5.17 60.1.23"], pure: ["v-pure", "40.5.8 19.51.10 50.4.8"] }],
@@ -3629,9 +3631,7 @@ var MOMENTS = [
   ["hard", { loss: ["v-near", "19.34.18 19.147.3 43.11.35"], lonely: ["q-withthee", "58.13.5 23.41.10"], setfree: ["v-setfree", "43.8.36 48.5.1 46.10.13"], worry: ["v-peace", "50.4.7 43.14.27 60.5.7 23.26.3"],
     fear: ["v-courage", "19.23.4 55.1.7 6.1.9"], sick: ["v-healing", "19.41.3 24.17.14"], guilt: ["v-forgive", "62.1.9 23.1.18 19.103.12"] }],
   ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
-    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }],
-  ["praise", { praise: ["v-worship", "19.150.1 19.150.6 19.95.6 43.4.24"], sabbath: ["d-sabbath", "2.20.8 41.2.27 58.4.9"], sing: ["d-harp", "19.33.2 51.3.16"], dance: ["d-dance", "19.149.3 19.30.11 10.6.14"],
-    shofar: ["d-shofar", "19.150.3 3.25.9 19.98.6"], trumpet: ["d-trumpet", "46.15.52"], timbrel: ["d-timbrel", "19.150.4 19.81.2 2.15.20"], cymbal: ["d-cymbal", "19.150.5 13.16.5 15.3.10"], strings: ["d-strings", "19.150.4 19.33.2 23.38.20"] }]
+    notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }]
 ];
 /* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before */
 var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
@@ -4530,7 +4530,7 @@ $("#seekIn").addEventListener("keydown", function (e) { if (e.key === "Enter" &&
 $("#seekMore").onclick = function () { var a = SEEN.n; SEEN.n += 20; $("#seekList").insertAdjacentHTML("beforeend", SEEN.list.slice(a, SEEN.n).map(seekRow).join("")); this.hidden = SEEN.list.length <= SEEN.n; };
 /* the words and the verses found stay in the closed row, for the next look */
 $("#seekList").onclick = function (e) { var x = e.target.closest("button"); if (!x) return; if (x.dataset.again) { retryNow(); seekShow(); return; } var r = x.dataset.verse.split("-").map(Number); $("#seek").open = false; go(r[0], r[1], r[2]); up(); };
-/* a verse for this moment (MATCH.MOMENTS): a Christian's day, hard times, a family in mourning, praise. mom is the thing being looked at,
+/* a verse for this moment (MATCH.MOMENTS): praise, a Christian's day, church life, those who suffer, hard times, a family in mourning. mom is the thing being looked at,
    as "group/thing". A verse opens with the tile of its thing where the tile fits it; for a family in mourning, in quiet colours */
 var mom = null;
 function momOf(x) { var a = x.split("/"), g = MATCH.MOMENTS.filter(function (q) { return q[0] === a[0]; })[0][1][a[1]]; return { group: a[0], key: a[1], tile: g.tile, at: g.at }; }
