@@ -864,7 +864,7 @@ var WHOLE = (function () {
     return out;
   }
   function set(node, names) {
-    var s = node.nodeValue, all, box, at = 0, b, n; if (s.length < 3 || !(all = find(s, names)).length) return; box = document.createElement("one-text");
+    var s = node.nodeValue, all, box, at = 0, b, n; if (s.length < 2 || !(all = find(s, names)).length) return; box = document.createElement("one-text");
     all.forEach(function (q) { if (q[0] > at) box.append(s.slice(at, q[0])); var x = document.createElement("one-line"); n = s.slice(q[0], q[2]); if (/\d/.test(s.slice(q[2], q[1]))) { b = document.createElement("one-name"); b.textContent = n; x.append(b, s.slice(q[2], q[1])); } else x.textContent = s.slice(q[0], q[1]); box.append(x); at = q[1]; });
     if (at < s.length) box.append(s.slice(at)); node.replaceWith(box.childNodes.length === 1 ? box.firstChild : box);
   }
@@ -873,7 +873,7 @@ var WHOLE = (function () {
   function walk(el, names) {
     if (el.nodeType === 3) { if (el.parentElement && !el.parentElement.closest(OUT)) set(el, names); return; }
     if (el.nodeType !== 1 || el.closest(OUT)) return;
-    var w = document.createTreeWalker(el, 4), list = [], n; while ((n = w.nextNode())) if (n.nodeValue.length > 2 && !n.parentElement.closest(OUT)) list.push(n); list.forEach(function (x) { set(x, names); });
+    var w = document.createTreeWalker(el, 4), list = [], n; while ((n = w.nextNode())) if (n.nodeValue.length > 1 && !n.parentElement.closest(OUT)) list.push(n); list.forEach(function (x) { set(x, names); });
   }
   function keep(root, names, softly) {
     soft = softly;
