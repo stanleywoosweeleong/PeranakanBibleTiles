@@ -36,12 +36,16 @@ html{overflow-x:hidden}body{overflow:clip;position:relative}
 html{font-size:calc(17px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--top) + 8px)}
 /* a link to one of these pages opens at its top, title and goal in sight: their address is also the name of the list on them, and the browser would go down to it */
 #creed,#prayer,#news{scroll-margin-top:100vh}
+/* the ten figures of the titles. An iPhone's Georgia has old figures only, in which 0 is a small o and 1 a small I; these are as tall as
+   its capitals (from Gelasio, a face of the same widths: src/figures-OFL.txt). Chinese titles take the figures of their own face */
+@font-face{font-family:Figures;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAWwAA8AAAAACOwAAAVZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbIBwqBmA/U1RBVEQANBEICooYiHABNgIkAywLGAAEIAWBNgcgGykHUZQwzkqQj8XYVjF7wGSIJUQr3/TzdKv3Z+oWk1dqRYeVq7W7cy3YUartBFDUbYe/kfSmtO7qUs3Za/AtxSTiEbnfrx3T6S21gZcmGA0FWx+vnokIBhhjbo20iRDERTp3W/v0ixoAAQAFADqS3QDqYMgYiohK4IAqkP4QyFuCRdiKDWw2WmVhYzXo2iHYTCKrYQeADEB2J10EMG80C3ZR+eIAIhHclP7CAY6AC99T+TcCqNvgbCsSf5QUaxDeiEAVMADQvPssGloEwkYEAB++NCIyICABA5NEJOwAtHEMTYoKXBn3Aqsw8pOAjUhQZd+sDJcP5SoHIlNamT6TiTvSpjRlaDUA1pm/CxBBRxfMPhIHjEGxdEjSdzBgskyodENmleTRLSS+/ZiQPrwJvTce8KS38Sm31CU3sMk3Cck6JPZerTyPOtbI5eqSCSRebL1aqQwmWnsvKixXjkPvGnVCTegol91G4okJdYn8iO4GucOcI/aBa0jsvj2L6H8IvXIkOXROVcHAB9WypRf1OOKjipGkJGLB4s1D4vmERlXqqiVnLjgskOsuuDCmWSCsq4UKhQJ65Q/oOE2y6EgadKzfv1HaeVsvXowRHHUsEgjutXIOL5+ZQcu4vMj44a3Tysd8rv+uqvN4hwcskEOvQkHtoEnObJEbztmhLnniPpTNDGzly492he+FPfmHdNv3u4CutKVr8w7MU4pCnhIx/gV5itJjOi358gf5UmXw4g4C9dDzhgc0No2F3X0gi9LeeugAY+tY1IO7sjDtf8u+vJZZKSYWfdzWZgnXwqQvBY4zqYQp/imB0qYNmma7Qm1CdA2ZWmH6OsdCHjY4dUddPw2ad+xPpRDXQl/rEFQmNLBpR9aUc5/cPf67ldwdZziYkpfkH27GLKWYZlIW23taxhhQnJ3P3RaLjoZ1kch39gsanh64c297uee42g8w1szbaDs9JakhPsSbG+9gFHpQGPQJHopcs0aGl84ucWrjBNVrReRStluY76DEepYZpoW6VqVasTJckvhuEebHjHze6uRseCkzNQ+1sAuxjUyrHUrd7VDykbJuRaJHWz5f7B2vLobjsVWypp7h4+waeGU2oPJNh0GMGC+/5Nug61sUFJBmbPbYcmuehUn3dcryU2ZAMkhYYjsrhfNUP2dWHc/r0PyR9v7B7HkpfiHhbM7zcLr2Kd+038eCK5ZOCCq2N8wb/awpBamh7Hre1NWBd7vrgj5OfXJ1v3nbIQpk7zRVLBQqWW3NMh/BgrOtRZenDks/4oO78zILBda7WrZUnGgOKLRPC0Rp5nPMPvH7wMksopHmlLyLGbUyzJFB1DLNbm5faXyyDPYY7VYrHNjRKSyVjqSF0juiWvf3cGsWPC3dvPEer0JWmMRtnZIepVvssqahbGlz5ehmsgD/XHchqKM5u0zSXtHCr/APzZPlos8JXSNtjZyOxluivuASh6HqEMv6WH61K/AMIXvM+GB2dYf3HGpW2WwfwfxzrUVXpoxI35MGtsuu505dHXgnv1MfXt1hLhrMCSh0SA1CaWZzzD7x+pIzilIa21xx8i35XgKEUaaxQT2fHvBVFVcFAICH4i8jAOB5pv5tvv9RnuSrACYBxmPeo4YqrBNcpwAC3I9QBQTkBSDYb0wnY1ATQGCuEDnn+eYM+VMDgQlBNKP5YQKS4D0Q4PsQsOCASGoAsAIAwtWo1aaeiIBQIzY3Lty4YeMQKsUWrVSlQg1EarClqFejXKlijheqSWNprFGvAZuNr9pGtRr4cb7SAiI2XpMiTry6GlWcpePUVhCpxtHWppVyjpexhQOi/Q9TDg==) format("woff2");unicode-range:U+30-39}
+html{--title:Figures,Georgia,"Songti SC","Noto Serif SC","Times New Roman",serif}html[lang^=zh]{--title:"Songti SC","Noto Serif SC",system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html{overscroll-behavior-x:none}html.still{overflow:hidden}
 body{overflow-wrap:break-word}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 [hidden]{display:none!important}
-h1,h2,h3{font-family:Georgia,"Songti SC","Noto Serif SC","Times New Roman",serif;line-height:1.25;margin:0;font-weight:700;color:var(--maroon)}
+h1,h2,h3{font-family:var(--title);line-height:1.25;margin:0;font-weight:700;color:var(--maroon)}
 h2{font-size:clamp(17px,6.9vw,1.5rem)}h3{font-size:1.15rem}p{margin:0}
 /* the ring that shows where the keyboard is: only for one who moves with the keyboard (app.js sets .keys), never round a button after a tap */
 :focus-visible{outline:none}
@@ -52,7 +56,7 @@ h2{font-size:clamp(17px,6.9vw,1.5rem)}h3{font-size:1.15rem}p{margin:0}
 /* header: sizes in px, so the largest text size never wraps the title */
 .top{position:sticky;top:0;z-index:20;background:linear-gradient(#7A1626,#5E0F1D);border-bottom:2px solid var(--gold);color:#FFFCF5;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;font-size:17px}
 .top .logo{width:38px;height:38px;flex:none;border-radius:4px}
-.top b{flex:1;font:700 21px/1.1 Georgia,"Songti SC","Noto Serif SC",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top b{flex:1;font:700 21px/1.1 var(--title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top button{flex:none;min-width:46px;height:44px;padding:0 8px;border:1.5px solid rgba(255,252,245,.65);border-radius:8px;background:none;color:#FFFCF5;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .top .name{flex:1;min-width:0;padding:0;border:0;gap:6px;justify-content:flex-start;text-align:left}
 .top button svg{width:23px;height:23px;display:block}
@@ -101,6 +105,7 @@ details.card{border-top:1.5px solid var(--line);padding-top:12px}
 summary{font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 /* a row of such a card that opens a page of its own: as the rows beside it, with its arrow to the right */
+/* a row that opens a page, with its arrow; a heading with a rule above it is .ruled, and has none */
 .line{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:51.5px;padding:10px 0 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;font-weight:700;text-align:left}
 .line::after{content:"";width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(-45deg);margin:0 8px 0 0}
 /* an open list can always be closed: its heading stays in sight */
@@ -130,7 +135,7 @@ one-line,one-name{display:inline-block;max-width:100%}
 .mini.wide{grid-template-columns:1fr;gap:8px}.mini.wide button{order:1;width:100%;margin:0}
 @keyframes seen{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.mini img{animation:none}}
 .change{--more:var(--mini,92px)}.change>*{scroll-margin-top:var(--more)}.change details[open]>summary{top:calc(var(--top) + var(--more))}
-.change .nowval{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.change .nowval>img{width:76px;margin:0}.line{border-top:1.5px solid var(--line);padding-top:10px}
+.change .nowval{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.change .nowval>img{width:76px;margin:0}.ruled{border-top:1.5px solid var(--line);padding-top:10px}
 .how{display:grid;gap:8px}
 .how p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
 .how img{float:left;width:84px;height:84px;margin:0 12px 4px 0}
@@ -275,14 +280,17 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .bar{position:sticky;top:var(--top);z-index:10;margin:-10px -12px 0;padding:8px 12px;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px}
 .bar .b{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 12px 4px 8px;font-size:clamp(17px,4.6vw,1rem);color:var(--maroon);border-color:var(--maroon)}.bar i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}.bar h2{flex:1;min-width:0;font-size:clamp(17px,5.4vw,1.35rem)}/* the Malay titles are longer */:where(html[lang^=zh]) h2{font-size:clamp(17px,6.1vw,1.5rem)}:where(html[lang=ms]) h2{font-size:clamp(17px,5.8vw,1.5rem)}:where(html[lang=ms]) .bar h2{font-size:clamp(17px,4.7vw,1.35rem)}
 .creed img{float:left;width:clamp(104px,38%,190px);height:auto;aspect-ratio:1;border-radius:4px;margin:0 12px 6px 0}
-.creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 Georgia,"Songti SC","Noto Serif SC",serif}
+.creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 var(--title)}
 .creed span span{display:block;margin-top:5px}.creed .at{font-weight:700}
 .creed p{padding:6px 4px 0}.creed .hope{margin-top:8px}
 /* the steps of a page to read together, and the passages they rest on */
-.doing{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0;margin:0;list-style:none;counter-reset:n}.doing li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px;overflow-wrap:anywhere}
-.doing li::before{content:counter(n);width:40px;height:40px;border-radius:8px;background:var(--maroon);color:#fff;display:grid;place-items:center;font:700 1.25rem/1 Georgia,serif}
-.doing b{display:block;color:var(--maroon);font:700 1.25rem/1.3 Georgia,"Songti SC","Noto Serif SC",serif}.doing p{font-size:1.12rem;line-height:1.5}
-.pass{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.pass button{border:0;border-bottom:2px solid var(--gold);background:none;color:var(--ink);font-weight:700;padding:6px 0 3px;min-height:40px;text-align:left}.doing .b{margin-top:8px;color:var(--maroon);border-color:var(--maroon);width:100%}
+.doing{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0;margin:0;list-style:none;counter-reset:n}.doing li{counter-increment:n;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px 6px;overflow-wrap:anywhere}
+/* the number stands at the start of the first line, so that words and verses have the whole width of the card */
+.doing li>:first-child::before{content:counter(n);display:inline-block;min-width:1.5em;margin-right:.5em;border-radius:6px;background:var(--maroon);color:#fff;text-align:center;font-family:var(--title);font-weight:700}
+.doing b{display:block;color:var(--maroon);font:700 1.25rem/1.4 var(--title)}.doing p{font-size:1.2rem;line-height:1.5}.doing b+p{margin-top:4px}
+.aloud{margin:10px 0 4px;padding:12px 14px;border-radius:8px;border-left:4px solid var(--gold);background:var(--bg)}.doing .aloud p{font-size:1.4rem;line-height:1.5;font-weight:500}.aloud p+p{margin-top:8px}
+/* 44 high for a thumb; the line stays close under the words */
+.pass{display:flex;flex-wrap:wrap;gap:0 22px}.pass button{border:0;background:none;color:var(--ink);font-weight:700;padding:0;min-height:44px;text-align:left;text-decoration:underline 2px var(--gold);text-underline-offset:6px}.doing .b{margin:4px 0 8px;color:var(--maroon);border-color:var(--maroon);width:100%}
 .words2>div+div{border-top:1.5px solid var(--line);padding-top:10px}.creed>li>.pass{margin:0;padding:4px 4px 0}
 #gatherCard{padding-top:4px;padding-bottom:4px}#gatherCard button{padding:9px 0}#gatherCard button:first-child{border-top:0}#gatherPrint{grid-column:1/-1}#gatherCard span{display:block}#gatherCard b{display:block;color:var(--maroon);font-size:1.08rem}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
@@ -307,6 +315,9 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .sheet-card{position:relative;background:var(--card);border-radius:14px;padding:18px 16px;width:100%;max-width:420px;max-height:92vh;max-height:92dvh;overflow:hidden auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .sheet-x{position:sticky;top:-18px;z-index:1;flex:none;align-self:flex-end;margin:-18px -12px -38px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:30px;line-height:1}
 .sheet-card h2{font-size:1.3rem;padding:0 44px}
+/* lines break evenly in a window, and nowhere is one word left alone; in Chinese between words, and first after a stop (src/lines.js) */
+p,li,.lab{text-wrap:pretty}.sheet-card>p,.sheet-card>div>p,.sheet-card h2,.once p{text-wrap:balance}
+.phrased{word-break:keep-all;overflow-wrap:anywhere}one-part{display:inline-block}one-stop{margin-right:-.5em}
 .sheet-card .go{width:100%}.sheet-card>*{max-width:100%}
 .qr-box{background:#fff;padding:9px;border-radius:10px;width:min(180px,48vw);border:1.5px solid var(--line)}
 .qr-box svg{display:block;width:100%;height:auto}
@@ -324,7 +335,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700}
 /* the card that offers once to keep the app on an Android phone: over the bar at the foot, under every window, and never over the game */
 .once{position:fixed;left:12px;right:12px;bottom:calc(var(--nav,76px) + 10px);z-index:29;max-width:560px;margin:0 auto;background:#FFFCF5;border:2px solid var(--gold);border-radius:12px;padding:12px;box-shadow:0 6px 24px rgba(40,10,15,.35)}
-.oncerow{display:flex;gap:12px;align-items:center;margin-bottom:10px}.oncerow img{display:block;width:56px;height:56px;border-radius:4px}.oncerow b{display:block;color:var(--maroon)}.once p{margin:0;line-height:1.35}.once .go{flex:1}html[data-page="play"] .once{display:none}
+.oncerow{display:flex;gap:12px;align-items:center;margin-bottom:10px}#oncePic{flex:none}.oncerow img{display:block;width:56px;height:56px;border-radius:4px}.oncerow b{display:block;color:var(--maroon)}.once p{margin:0;line-height:1.35}.once .go{flex:1}html[data-page="play"] .once{display:none}
 html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:1fr 1fr}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
 @media(max-width:350px){.top .logo{display:none}}
 @media(min-width:700px){.vals,html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:repeat(6,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
@@ -379,18 +390,18 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     </div>
     <div class="card stack change">
       <div class="mini" id="miniBar"><button type="button" id="mini" data-label="miniUp"></button><div><h3 data-t="changeT"></h3><p data-t="changeS"></p></div></div>
-      <div class="lab line" id="lValue" data-t="value"></div>
+      <div class="lab ruled" id="lValue" data-t="value"></div>
       <div class="nowval" id="nowVal" role="status"></div>
       <div id="hope" hidden></div>
       <p id="why" hidden></p>
       <div id="lOthers" data-t="others" hidden></div>
       <div class="alts" id="vals" role="group" aria-labelledby="lOthers" hidden></div>
-      <div class="lab line" id="lWords" data-t="words"></div>
+      <div class="lab ruled" id="lWords" data-t="words"></div>
       <p id="wordNote"></p>
       <div class="vals words" id="words" role="group" aria-labelledby="lWords"></div>
-      <div class="lab line" id="lLay" data-t="layout"></div>
+      <div class="lab ruled" id="lLay" data-t="layout"></div>
       <div class="grid3" id="lays" role="group" aria-labelledby="lLay"></div>
-      <div class="stack" id="toneBox" hidden><div class="lab line" id="lTone" data-t="tone"></div><p data-t="toneSay"></p>
+      <div class="stack" id="toneBox" hidden><div class="lab ruled" id="lTone" data-t="tone"></div><p data-t="toneSay"></p>
         <div class="grid2" id="tones" role="group" aria-labelledby="lTone"><button type="button" class="b" data-tone="0" data-t="toneOff"></button><button type="button" class="b" data-tone="1" data-t="toneOn"></button></div></div>
     </div>
     <div class="card stack"><h3 data-t="reads"></h3><div class="how" id="how"></div>
@@ -934,6 +945,56 @@ var WHOLE = (function () {
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = WHOLE;
 
+/* Chinese lines in a window: they break between words and never inside one, first after a stop; and the full stop at the end, which is
+   half empty, does not push a centred line to the left. The words stay as they are: only <wbr> and two empty-handed boxes are set
+   between them, so what is copied is plain text. A phone that cannot find words (no Intl.Segmenter) is left as it was.
+   In every language the last line holds more than one short word.
+   LINES.words(s)  -> the pieces of a line that stay whole
+   LINES.keep(roots, on) -> sees to the text in these parts of the page, now and whenever it changes, while on() is true */
+var LINES = (function () {
+  var cutter = null, HAN = /[㐀-鿿]/, STOP = /[，。；：！？、”’」』）》…]/, STOPS = /[，。；：！？、”’」』）》…]/g, OPEN = /[“‘「『（《]$/, TAIL = /^[的了着过们地得吗呢吧里上下中]$/, done = typeof WeakSet === "undefined" ? null : new WeakSet();
+  /* words that the phone's own list cuts wrongly, or does not know */
+  var KNOWN = /摩尔斯电码|马六甲|老排屋|排屋|娘惹|峇峇|珠绣|珠鞋|可巴雅|大红花|花砖|花瓣|短条|珠子|磐石|经文|主的话|神的话|主的|神的|以色列|耶和华|耶稣|基督|圣灵|圣经|信经|主祷文|和合本|三位一体|空圆圈|撒玛利亚人?|哥林多前书|彩叶芋|十字架|天平|泉源|开花|数字|[A-Za-z][A-Za-z’'-]*(?: [A-Za-z][A-Za-z’'-]*)*/g;
+  try { cutter = new Intl.Segmenter("zh", { granularity: "word" }); } catch (e) { }
+  function words(s) {
+    var out = [], small = false, list = [], at = 0;     /* small: the last piece is one single sign, and may take one more */
+    if (!cutter) return [s];
+    function cut(x) { if (x) Array.from(cutter.segment(x), function (y) { list.push(y.segment); }); }
+    s.replace(KNOWN, function (m, i) { cut(s.slice(at, i)); list.push(m); at = i + m.length; }); cut(s.slice(at));
+    list.forEach(function (w) {
+      var l = out.length - 1, last = out[l] || "", single = w.length === 1 && HAN.test(w);
+      if (l >= 0 && (STOP.test(w[0]) || /^\s/.test(w) || OPEN.test(last))) { out[l] += w; small = false; return; }
+      if (l >= 0 && !STOP.test(last.slice(-1)) && !/\s$/.test(last)) {
+        if (TAIL.test(w)) { out[l] += w; small = false; return; }
+        if (single && small) { out[l] += w; small = false; return; }
+        if (/\d$/.test(last) || /^\d/.test(w) && last.length === 1) { out[l] += w; small = false; return; }     /* 第10节, 是1的 */
+      }
+      out.push(w); small = single;
+    });
+    return out;
+  }
+  /* the last line holds more than one or two signs: the last pieces are joined until they are five signs long */
+  function tail(a) { while (a.length > 2 && a[a.length - 1].replace(STOPS, "").length < 5 && (a[a.length - 2] + a[a.length - 1]).length < 10) a.splice(-2, 2, a[a.length - 2] + a[a.length - 1]); return a; }
+  function pieces(box, s) { tail(words(s)).forEach(function (w, i) { if (i) box.append(document.createElement("wbr")); var n = document.createTextNode(w); done.add(n); box.append(n); }); }
+  function set(n) {
+    var s = n.nodeValue, p = n.parentElement, box, parts, end, mid; if (done.has(n) || !p || s.length < 4 || p.closest("one-line,one-part,script,style,svg,button,a")) return;
+    if (!HAN.test(s)) { parts = /^([^]*\S\s+\S+\s+)(\S+\s\S+)$/.exec(s); if (!parts || n.nextSibling || parts[2].length > 20 || !p.closest("p,small")) return; box = document.createElement("one-line"); end = document.createTextNode(parts[2]); done.add(end); done.add(n); box.append(end); n.nodeValue = parts[1]; n.after(box); return; }
+    if (!cutter) return; box = document.createDocumentFragment(); mid = p.closest(".sheet-card,.once"); end = mid && !n.nextSibling && /。$/.test(s); if (end) s = s.slice(0, -1);
+    parts = s.length < 46 && mid ? s.match(/[^，；：。！？]+[，；：。！？”’」』）》]*|[，；：。！？”’」』）》]+/g) : [s];
+    parts.forEach(function (x, i) { var b = parts.length > 1 ? document.createElement("one-part") : box; pieces(b, x); if (end && i === parts.length - 1) stop(b); if (b !== box) box.append(b); });
+    p.classList.add("phrased"); n.replaceWith(box);
+  }
+  function stop(b) { var x = document.createElement("one-stop"), n = document.createTextNode("。"); done.add(n); x.append(n); b.append(x); }
+  function walk(el) { if (el.nodeType === 3) return set(el); if (el.nodeType !== 1) return; var w = document.createTreeWalker(el, 4), list = [], n; while ((n = w.nextNode())) list.push(n); list.forEach(set); }
+  function keep(roots, on) {
+    if (!done) return;
+    var eye = new MutationObserver(function (all) { if (on()) all.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.isConnected) walk(n); }); }); eye.takeRecords(); });
+    roots.forEach(function (r) { if (on()) walk(r); eye.observe(r, { childList: true, subtree: true }); });
+  }
+  return { words: words, keep: keep };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = LINES;
+
 /* What the picture on each book tile stands for, in the three languages, with the verse it comes from.
    REFS: [chapter, verse] in the book itself, or [book, chapter, verse] when the picture comes from another book. */
 var REFS = [[2,9],[14,22],[6,13],[17,8],[5,22],[4,20],[16,29],[2,17],[16,13],[5,3],[2,12],[11,12],[28,11],[3,17],[7,10],[6,15],[5,2],[23,10],[33,2],[25,11],[11,1],[4,3],
@@ -1155,7 +1216,7 @@ var AVB = {
   "44-2-31": "Dia telah melihat terdahulu hal ini, maka dia bercakap tentang kebangkitan Kristus, bahawa roh-Nya tidak akan ditinggalkan di alam maut, dan jasad-Nya tidak akan reput.",
   "44-2-42": "Mereka berpegang teguh pada pengajaran para rasul, dan pada persaudaraan, pembahagian roti dan doa.",
   "44-2-46": "Demikianlah setiap hari mereka di Bait Suci dengan satu hati, dan membahagi roti dari rumah ke rumah, lalu memakan rezeki mereka dengan sukacita dan tulus hati,",
-  "44-4-31": "Setelah mereka berdoa, tempat mereka berhimpun itu bergoncang. Mereka semua dipenuhi dengan Roh Kudus dan mengucap firman Allah dengan berani.",
+  "44-3-19": "Oleh itu, bertaubatlah dan berpalinglah kepada Allah, supaya dosa-dosamu dihapuskan, dan supaya masa yang memberikan kesegaran datang kelak daripada Tuhan.", "44-4-31": "Setelah mereka berdoa, tempat mereka berhimpun itu bergoncang. Mereka semua dipenuhi dengan Roh Kudus dan mengucap firman Allah dengan berani.",
   "44-8-31": "Jawabnya, “Bagaimana aku dapat memahaminya, kecuali ada orang yang membimbingku?” Dia pun mengajak Filipus naik duduk di sisinya.",
   "44-11-29": "Para murid Yesus membuat keputusan hendak menghantar bantuan, menurut kemampuan masing-masing, kepada saudara-saudara di Yudea.",
   "44-12-5": "Sementara itu Petrus dikawal rapi di dalam penjara; tetapi jemaah berdoa dengan sungguh-sungguh kepada Allah untuknya.",
@@ -1171,7 +1232,7 @@ var AVB = {
   "45-8-35": "Siapa yang akan memisahkan kita daripada kasih Kristus? Kekacauan atau kesusahan atau penganiayaan atau kebuluran atau ketelanjangan atau bahaya atau pedang?",
   "45-8-38": "Kerana aku yakin bahawa kematian mahupun kehidupan, para malaikat mahupun para pemerintah, masa kini mahupun masa depan, baik kuasa apa pun,",
   "45-8-39": "ketinggian mahupun kedalaman, baik apa pun yang lain dalam seluruh ciptaan, tidak akan dapat memisahkan kita daripada kasih Allah yang di dalam Kristus Yesus, Tuhan kita.",
-  "45-10-13": "Kerana “Sesiapa yang menyeru nama Tuhan akan diselamatkan.”",
+  "45-10-9": "Jika kamu akui dengan mulutmu bahawa Yesus ialah Tuhan dan percaya dalam hatimu bahawa Allah telah membangkitkan-Nya daripada kematian, kamu akan diselamatkan;", "45-10-13": "Kerana “Sesiapa yang menyeru nama Tuhan akan diselamatkan.”",
   "45-12-12": "Bergembiralah dalam harapan, tabah menghadapi kesusahan, dan terus-menerus berdoa.",
   "45-12-14": "Pohonlah berkat bagi orang yang menganiaya kamu, dan jangan kutuk mereka.",
   "45-15-7": "Terimalah satu sama lain, sebagaimana Kristus telah menerima kita, demi kemuliaan Allah.",
@@ -3163,13 +3224,14 @@ var PAGES = {
 if (typeof module !== "undefined" && module.exports) module.exports = PAGES;
 
 /* The good news in seven tiles (address #news, a row under "Need a verse?"). The words are settled: change none of them without the owner's word.
-   AT: the tile of a line and its verse. REST: the passage behind what a line says beyond its own verse. */
+   AT: the tile of a line and its verse. REST: the passage behind what a line says beyond its own verse.
+   pray: the prayer of the last step, one line for each breath. */
 var NEWS = { 
   AT: [["v-love", 43, 3, 16], ["v-sin", 45, 3, 23], ["v-christ", 45, 5, 8], ["d-tomb", 40, 28, 6], ["v-repentance", 41, 1, 15], ["v-born", 47, 5, 17], ["q-life", 43, 10, 28]], 
   HOPE: [45, 6, 23], 
   REST: { 
     L: [[[1, 1, 27]], [[45, 3, 20]], [[60, 2, 24]], [[46, 15, 4]], [[49, 2, 8]], [[49, 1, 7]], []], 
-    end: [[[45, 10, 13], [42, 18, 13]], [[41, 1, 1], [19, 1, 2]], [[44, 8, 31], [44, 2, 42]]], 
+    end: [[[45, 10, 13], [42, 18, 13]], [[41, 1, 1], [19, 1, 2]], [[44, 8, 31], [44, 2, 42]], [[44, 3, 19], [43, 1, 12], [45, 10, 9]]], 
     sendNote: [[60, 3, 15]] }, 
   en: { 
     title: "The good news in seven tiles", 
@@ -3187,7 +3249,8 @@ var NEWS = {
     end: [
       "Speak to God in your own words. He hears you.",
       "Read the Gospel of Mark, a little each day.",
-      "Talk with a Christian friend, or visit a church near you. Bring your questions."], 
+      "Talk with a Christian friend, or visit a church near you. Bring your questions.", "Pray to receive Jesus as your own Lord and Saviour."],
+    pray: ["Lord Jesus, I am a sinner. Please forgive me.", "I believe you died for my sins and rose again.", "I turn from my sins and invite you into my life.", "Be my Lord and my Saviour.", "Help me to follow you. Amen."], 
     sendNote: "Send this to someone who has asked, or who would be glad to read it.", 
     send: "Send on WhatsApp", 
     first: "Here is the good news of Jesus Christ, in seven verses.", 
@@ -3205,7 +3268,8 @@ var NEWS = {
       ["新的生命", "在基督里的人，就是新造的人。神赦免我们，给我们新的开始。"],
       ["永远的生命", "耶稣把永生赐给属他的人，谁也不能从他手里把他们夺去。"]], 
     endT: "我现在可以作什么？", 
-    end: ["用自己的话对神说，他听得见。", "读马可福音，每天读一点。", "找一位基督徒朋友谈谈，或到附近的教会看看。有问题就问。"], 
+    end: ["用自己的话对神说，他听得见。", "读马可福音，每天读一点。", "找一位基督徒朋友谈谈，或到附近的教会看看。有问题就问。", "向主祷告，接受耶稣作你个人的主和救主。"],
+    pray: ["主耶稣，我是个罪人，求你赦免我。", "我信你为我的罪死了，又复活了。", "我愿意离开罪，邀请你进入我的生命，作我个人的主和救主。", "求你帮助我跟随你。阿们。"], 
     sendNote: "请发给问过你的人，或乐意读的人。", 
     send: "用 WhatsApp 发送", 
     first: "这是耶稣基督的福音，一共七节经文。", 
@@ -3226,7 +3290,8 @@ var NEWS = {
     end: [
       "Berbicaralah dengan Tuhan dengan kata-kata sendiri. Dia mendengar.",
       "Bacalah Injil Markus, sedikit demi sedikit setiap hari.",
-      "Berbuallah dengan rakan Kristian, atau lawatilah gereja yang berdekatan. Bawalah soalan anda."], 
+      "Berbuallah dengan rakan Kristian, atau lawatilah gereja yang berdekatan. Bawalah soalan anda.", "Berdoalah untuk menerima Yesus sebagai Tuhan dan Penyelamat peribadi anda."],
+    pray: ["Tuhan Yesus, aku orang berdosa. Ampunilah aku.", "Aku percaya Engkau telah mati kerana dosaku dan telah bangkit semula.", "Aku bertaubat daripada dosaku dan menjemput Engkau masuk ke dalam hidupku.", "Jadilah Tuhan dan Penyelamatku.", "Tolonglah aku mengikut Engkau. Amin."], 
     sendNote: "Hantarkan kepada orang yang pernah bertanya, atau yang gembira membacanya.", 
     send: "Hantar melalui WhatsApp", 
     first: "Inilah khabar baik tentang Yesus Kristus, dalam tujuh ayat.", 
@@ -3506,7 +3571,9 @@ const lay=(s,z,w,l,bold)=>{const p=pieces(s,l),n=p.length,W=p.map(x=>wide(x,z,l,
   let g=null,x=0;for(let j=i-1;j>=0;j--){x+=W[j];if(x-end[i-1]>w&&j<i-1)break;const q=r?(best[j]||[])[r-1]:j===0?{c:0,b:[]}:null;if(!q)continue;const stop=/[，。；：！？,.;:!?]["”’」]?\s*$/.test(p[i-1]),c=q.c+Math.pow((goal-x)/goal,2)+(stop||i===n?0:l==='zh'?.03:.006);if(!g||c<g.c)g={c,b:q.b.concat(i)}}
   (best[i]=best[i]||[])[r]=g}
  const b=((best[n]||[])[k-1]||{b:[n]}).b;return b.map((e,i)=>p.slice(i?b[i-1]:0,e).join('').trim())};
-const txt=(x,y,z,s,f,o)=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" fill="${f}" ${o}>${esc(s)}</text>`;
+/* the figures of a reference: Georgia on an iPhone has only small old ones, and a picture cannot bring a face of its own; Times has tall ones, a little narrower */
+const figs=(s,o)=>/font-weight="700"/.test(o)?s.replace(/\d+(?:[:-]\d+)*/g,'<tspan font-family="\'Times New Roman\',Tinos,\'Liberation Serif\',serif">$&</tspan>'):s;
+const txt=(x,y,z,s,f,o)=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" fill="${f}" ${o}>${figs(esc(s),o)}</text>`;
 
 /* ---- the door, 1800 wide; its height follows the tiles and the words ---- */
 const lines=v=>[].concat(v||[]).filter(Boolean);
@@ -3609,7 +3676,7 @@ function sheet(o) {
         var c = document.createElement("canvas"); c.width = W; c.height = H; var g = c.getContext("2d");
         g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H); g.drawImage(im, px(p.x), px(p.y), w, h);
         var lines = o.note(p.mm), size = px(5); g.fillStyle = "#2B1118"; g.textAlign = "center"; g.textBaseline = "alphabetic";
-        lines.forEach(function (s, i) { g.font = (i ? "500 " : "700 ") + (i ? px(3.8) : size) + "px " + (i ? "system-ui,-apple-system,sans-serif" : 'Georgia,"Songti SC","Noto Serif SC",serif'); g.fillText(s, W / 2, px(p.y + p.h + 9 + i * 6.5), W - 2 * px(EDGE)); });
+        lines.forEach(function (s, i) { g.font = (i ? "500 " : "700 ") + (i ? px(3.8) : size) + "px " + (i ? "system-ui,-apple-system,sans-serif" : TITLES); g.fillText(s, W / 2, px(p.y + p.h + 9 + i * 6.5), W - 2 * px(EDGE)); });
         c.toBlob(function (b) { c.width = c.height = 1; b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .93);
       } catch (e) { no(e); }
     };
@@ -3635,7 +3702,7 @@ function written(list) {
     var y = 16;
     all.forEach(function (x) {
       var mm = (x.big ? 8 : x.head ? 5.6 : x.small ? 4.2 : 4.9) * k, line = "", out = [];
-      g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? 'Georgia,"Songti SC","Noto Serif SC",serif' : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
+      g.font = (x.big || x.head ? "700 " : "500 ") + dot(mm) + "px " + (x.big || x.head ? TITLES : "system-ui,-apple-system,sans-serif"); g.fillStyle = x.big || x.head ? "#6B1220" : "#2B1118";
       pieces(x.s).forEach(function (w) { if (line && g.measureText((line + w).replace(/\s+$/, "")).width > dot(SHORT - 2 * M) && !/^[，。；：、）”？！]/.test(w)) { out.push(line); line = ""; } line += w; });
       if (line) out.push(line); y += (x.big ? 2 : x.head ? 3.4 : x.gap ? 4 : 1) * k;
       out.forEach(function (s) { y += mm * 1.38; if (paint) g.fillText(s, dot(M), dot(y)); });
@@ -3658,7 +3725,7 @@ function painted(svg, w, h) { return new Promise(function (ok, no) { var im = ne
    every page, and only the finished JPEG of a page is kept, so an old iPhone never holds two pages at once */
 var turn = 0;     /* another size chosen meanwhile: the file that was being made stops at its next page */
 function maker(o) {
-  var mine = ++turn, c = document.createElement("canvas"), g = c.getContext("2d"), pages = [], cut = MAKER.cut, serif = 'Georgia,"Songti SC","Noto Serif SC",serif', sans = "system-ui,-apple-system,sans-serif";
+  var mine = ++turn, c = document.createElement("canvas"), g = c.getContext("2d"), pages = [], cut = MAKER.cut, serif = TITLES, sans = "system-ui,-apple-system,sans-serif";
   function size(w, h) { c.width = w; c.height = h; g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, w, h); }
   function keep(wide, tall, edge) { return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .95); }).then(read).then(function (b) { pages.push({ jpeg: b, w: c.width, h: c.height, wide: wide, tall: tall, cut: edge }); }); }
   function one(x) {
@@ -3686,6 +3753,8 @@ function maker(o) {
   }
   return o.tiles.reduce(function (job, x) { return job.then(function () { if (mine !== turn) { c.width = c.height = 1; throw new Error("another file is wanted"); } return one(x); }); }, first()).then(function () { c.width = c.height = 1; return { blob: new Blob(book(pages, o.title), { type: "application/pdf" }), mm: o.mm, pages: pages.length }; });
 }
+/* the face of the titles, with its own figures (src/template.html); a canvas needs it to be there before it writes */
+var TITLES = 'Figures,Georgia,"Songti SC","Noto Serif SC",serif'; try { document.fonts.load("700 20px Figures", "0123456789"); } catch (e) { }
 var PDF = { plan: plan, wrap: wrap, book: book, sheet: sheet, written: written, maker: maker, MAKER: MAKER };
 if (typeof module !== "undefined" && module.exports) module.exports = PDF; else root.PDF = PDF;
 })(typeof self !== "undefined" ? self : this);
@@ -4836,7 +4905,7 @@ function drawPages() {
     h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
     if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
   if (page === "news") { w = words("news");
-    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><div><p>" + esc(s) + "</p>" + passages(NEWS.REST.end[i]) + "</div></li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><p>" + esc(s) + "</p>" + (w.end[i + 1] ? "" : '<blockquote class="aloud">' + w.pray.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</blockquote>") + passages(NEWS.REST.end[i]) + "</li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
     if (h !== newsNow) $("#news").innerHTML = newsNow = h; }
   if (page === "gather") { w = words("gather"); G2 = PAGES.GATHER.REST; x = verseText(S.b, S.c, S.v); hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
     $("#gatherForm").innerHTML = ["home", "group"].map(function (k) { return '<button type="button" class="b" data-form="' + k + '" aria-pressed="' + (FORM === k) + '">' + esc(w[k]) + "</button>"; }).join("");
@@ -4844,7 +4913,7 @@ function drawPages() {
     q = inTone(S.quiet, function () { return setPic(rows(), null, refName(S.b, S.c, S.v)); });
     h = "<h3>" + esc(held(S.b, S.c, S.v, x)) + '</h3><p class="vtext" lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</p><p>" + esc(vSrc(x)) + "</p>" + hopeBox(current().value);
     $("#gatherVerse").innerHTML = h; $("#gatherPic").innerHTML = q;
-    h = "<div><h3>" + esc(w[FORM]) + "</h3>" + passages(G2[FORM]) + "</div><p>" + esc(w.restT) + '</p><ol class="doing">' + stepsNow().map(function (s, i, a) { return "<li><div><b>" + esc(s.t) + "</b><p>" + esc(s.s) + "</p>" + passages(s.at) + (FORM === "group" && i === a.length - 1 ? '<button type="button" class="b" data-pray="1">' + esc(w.toPrayer) + "</button>" : "") + "</div></li>"; }).join("") + '</ol><div class="card stack words2">' + ["free"].concat(FORM === "group" ? "safe" : [], "tiles").map(function (k) { return "<div><p>" + esc(w[k]) + "</p>" + passages(G2[k]) + "</div>"; }).join("") + "</div>";
+    h = "<div><h3>" + esc(w[FORM]) + "</h3>" + passages(G2[FORM]) + "</div><p>" + esc(w.restT) + '</p><ol class="doing">' + stepsNow().map(function (s, i, a) { return "<li><b>" + esc(s.t) + "</b><p>" + esc(s.s) + "</p>" + passages(s.at) + (FORM === "group" && i === a.length - 1 ? '<button type="button" class="b" data-pray="1">' + esc(w.toPrayer) + "</button>" : "") + "</li>"; }).join("") + '</ol><div class="card stack words2">' + ["free"].concat(FORM === "group" ? "safe" : [], "tiles").map(function (k) { return "<div><p>" + esc(w[k]) + "</p>" + passages(G2[k]) + "</div>"; }).join("") + "</div>";
     if (h !== gatherNow) $("#gather").innerHTML = gatherNow = h;
     $("#gatherSend").href = "https://wa.me/?text=" + encodeURIComponent(gatherCaption()); }
 }
@@ -4885,7 +4954,7 @@ $("#gatherPrint").onclick = function () {
   save([one], this, 0, w.title);
 };
 /* the good news goes out as its seven tiles in one row of pictures, with the verses named in the words */
-function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s) { return "- " + s; }).join("\n") + "\n\n" + APP_URL + "#news"; }
+function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s, i) { return (i + 1) + ". " + s; }).join("\n") + "\n\n" + w.pray.join("\n") + "\n\n" + APP_URL + "#news"; }
 $("#newsSend").onclick = function (e) {
   if (!canSend()) { this.href = "https://wa.me/?text=" + encodeURIComponent(newsCaption()); return; } e.preventDefault();
   var a = NEWS.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
@@ -5527,6 +5596,7 @@ function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
 WHOLE.keep(document.body, function () { return names; }, soft);
+LINES.keep($$(".sheet-card,.once,#news,#gather,#creed,#prayer"), function () { return !!lang; });
 setSize();
 if (!fromHash(location.hash) && !gatherAsked()) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }

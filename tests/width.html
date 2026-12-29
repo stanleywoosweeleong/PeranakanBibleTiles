@@ -21,6 +21,7 @@
       if (e.closest("svg") || (!card && e.closest(".sheet,.first"))) return; var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
       if (r.left < from - .05 || r.right > to + .05) faults.push(name(e) + " stands " + Math.max(from - r.left, r.right - to).toFixed(1) + " outside");
       var s = w.getComputedStyle(e); /* the Creed, the list of verses and the other pages with a way back hold a bar that goes 12 past their edge, to the edge of the screen, and no further */
+      var arrow = w.getComputedStyle(e, "::after"); if (arrow.content !== "none" && /matrix/.test(arrow.transform) && parseFloat(arrow.borderRightWidth) && !e.closest("button,a,summary")) faults.push(name(e) + " has an arrow and opens nothing");
       if (s.display !== "inline" && e.tagName !== "INPUT" && !e.matches(".sr") && e.scrollWidth > e.clientWidth + (/^p-(creed|find|prayer|gather|news)$/.test(e.id) ? 12 : 1) && e.clientWidth) faults.push(name(e) + " holds something " + (e.scrollWidth - e.clientWidth) + " too wide");
     });
     /* what holds every screen still, whatever stands in it: no part that a finger can move sideways, and nothing that can be brought into sight by moving */
