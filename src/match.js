@@ -20,13 +20,17 @@ var READY = {
   unity: "19.133.1 51.2.2 49.4.3 43.17.21", mission: "44.1.8 40.4.19 23.52.7 23.6.8",
   sin: "45.3.23 62.1.8 19.51.3 21.7.20", death: "45.5.12 23.40.7 58.9.27 1.3.19", judgment: "66.20.12 47.5.10 44.17.31 21.12.14",
   atonement: "62.2.2 3.17.11 2.12.13 45.5.11", repentance: "44.3.19 42.15.18 40.4.17 29.2.13", redemption: "60.1.18 19.107.2 48.3.13 49.1.7",
-  christmas: "42.2.7 42.2.11 40.1.23 23.7.14", palms: "43.12.13 40.21.9 42.19.38 38.9.9", supper: "42.22.19 40.26.26 46.11.26 46.10.16",
+  christmas: "42.2.7 42.2.11 40.1.23 23.7.14", tempted: "40.4.4 40.4.10 58.4.15 41.1.13", transfig: "40.17.2 40.17.5 61.1.17 42.9.29", gethsemane: "40.26.39 42.22.42 58.5.7 41.14.36",
+  palms: "43.12.13 40.21.9 42.19.38 38.9.9", supper: "42.22.19 40.26.26 46.11.26 46.10.16",
   ascension: "44.1.9 42.24.51 41.16.19 60.3.22", pentecost: "44.2.3 44.2.4 44.2.17 29.2.28"
 };
-/* The five great days go by hand only, never by a word: the day's own passages in the Gospels and Acts, the prophecies that the New
+/* The eight tiles of the great days go by hand only, never by a word: the day's own passages in the Gospels and Acts, the prophecies that the New
    Testament itself ties to it, and 1 Corinthians 10 and 11 for the Supper. In DAYS the day comes first, since the verse tells of it.
    In ALSO another tile keeps the first place (joy, peace, worship, a promise) and the day can be chosen beside it. */
 var DAYS = {
+  tempted: "40.4.1 40.4.3 40.4.7 40.4.8 40.4.9 40.4.11 41.1.12 42.4.1 42.4.4 42.4.8 42.4.12 42.4.13 42.4.14 58.2.18",
+  transfig: "40.17.1 40.17.3 40.17.4 40.17.6 40.17.7 40.17.8 41.9.2 41.9.3 41.9.4 41.9.7 41.9.8 42.9.28 42.9.30 42.9.31 42.9.32 42.9.34 42.9.35 61.1.16 61.1.18",
+  gethsemane: "40.26.36 40.26.37 40.26.38 40.26.40 40.26.42 40.26.44 40.26.46 41.14.32 41.14.33 41.14.34 41.14.35 42.22.39 42.22.41 42.22.43 42.22.44 43.18.1 43.18.11 43.12.27 58.5.8",
   christmas: "40.1.18 40.1.20 40.1.22 40.2.1 40.2.2 40.2.5 40.2.6 40.2.9 40.2.10 42.1.26 42.1.27 42.1.28 42.1.31 42.1.32 42.1.35 42.2.4 42.2.5 42.2.6 42.2.8 42.2.9 42.2.12 42.2.13 42.2.15 42.2.16 42.2.17 42.2.18 42.2.19 42.2.20 33.5.2 48.4.4",
   palms: "40.21.2 40.21.3 40.21.4 40.21.7 40.21.8 40.21.10 40.21.11 40.21.15 40.21.16 41.11.2 41.11.3 41.11.7 41.11.8 41.11.9 41.11.10 42.19.30 42.19.31 42.19.34 42.19.35 42.19.36 42.19.37 42.19.39 42.19.40 43.12.12 43.12.14 43.12.15 43.12.16 19.118.25 19.118.26",
   supper: "42.22.20 40.26.27 40.26.28 40.26.29 41.14.22 41.14.23 41.14.24 41.14.25 42.22.14 42.22.15 42.22.16 42.22.17 42.22.18 46.11.23 46.11.24 46.11.25 46.11.27 46.11.28 44.20.7",
@@ -34,6 +38,7 @@ var DAYS = {
   pentecost: "44.2.1 44.2.2 44.2.5 44.2.6 44.2.11 44.2.16 44.2.18 44.2.33 44.2.39 44.1.4 44.1.5 29.2.29 42.24.49 40.3.11 41.1.8 42.3.16 43.7.39 43.16.7 44.11.15 44.11.16"
 };
 var ALSO = {
+  tempted: "40.4.2 58.4.16", transfig: "43.1.14 47.3.18", gethsemane: "40.26.41 42.22.40 42.22.46",
   christmas: "42.2.10 42.2.14 40.1.21 40.2.11 43.1.14 50.2.7 23.9.6", palms: "40.21.5", supper: "46.10.17 44.2.42",
   ascension: "44.1.11 58.10.12 58.1.3", pentecost: "44.1.8 44.2.38"
 };
@@ -149,9 +154,11 @@ var MOMENTS = [
   ["mourn", { grief: ["v-near", "19.34.18 40.5.4 43.11.35"], comfort: ["q-comfort", "47.1.3 47.1.4"], valley: ["d-shepherd", "19.23.4"], untroubled: ["v-peace", "43.14.27 43.14.1"], risen: ["q-risen", "43.11.25"],
     notears: ["q-notears", "66.21.4"], never: ["q-never", "45.8.38 45.8.39"], christ: ["v-christ", "45.8.35"], eternity: ["v-eternity", "19.90.2"] }]
 ];
-/* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before */
-var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
-  friday: ["v-sacrifice", "43.19.18 43.19.30 23.53.6"], easter: ["d-tomb", "40.28.6 42.24.6 46.15.20"], ascension: ["v-ascension", "44.1.9 42.24.51 41.16.19"], pentecost: ["v-pentecost", "44.2.3 44.2.4 29.2.28"], again: ["q-again", "44.1.11 43.14.3 66.22.20"] };
+/* The great days, in the order of the Gospel: the tile, then the verses to open. Four stand on tiles that were there before.
+   Twelve days, three to a row: his birth and calling, the way to Jerusalem, the cross, the risen Lord */
+var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v-trinity", "40.3.16 41.1.10 42.3.22"], tempted: ["v-tempted", "40.4.4 40.4.10 58.4.15"],
+  transfig: ["v-transfig", "40.17.2 40.17.5 61.1.17"], palms: ["v-palms", "43.12.13 40.21.9 38.9.9"], supper: ["v-supper", "42.22.19 40.26.26 46.11.26"],
+  gethsemane: ["v-gethsemane", "40.26.39 42.22.42 58.5.7"], friday: ["v-sacrifice", "43.19.18 43.19.30 23.53.6"], easter: ["d-tomb", "40.28.6 42.24.6 46.15.20"], ascension: ["v-ascension", "44.1.9 42.24.51 41.16.19"], pentecost: ["v-pentecost", "44.2.3 44.2.4 29.2.28"], again: ["q-again", "44.1.11 43.14.3 66.22.20"] };
 /* Sin, Death and Judgment never stand alone, and neither does Accountable to God: each names a verse of hope beside it */
 var HOPE = { sin: [45, 6, 23], death: [46, 15, 57], judgment: [43, 5, 24], answer: [62, 2, 1] };
 ["nogods", "noidol", "holyname", "nokill", "noadult", "nosteal", "nolie", "nocovet"].forEach(function (k) { HOPE[k] = [62, 1, 9]; });     /* what the law forbids, and the forgiveness that follows a confession */

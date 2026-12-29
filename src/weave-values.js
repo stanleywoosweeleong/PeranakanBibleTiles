@@ -96,6 +96,20 @@ ascension:()=>day('B')+n(two([33,22,11,0],a=>at(P(pet(58,3.800,.75),a%22?'yel':'
 pentecost:()=>day('R')+R4(MX(P(stroke([[3,-27,3],[8,-37,6],[18,-42,7.500],[27,-37,6.500],[28,-28,5],[21,-25,2.400]]),'sky',W(1.100))+S('M7 -33C10 -39 17 -41 23 -38','white',1.500)))
  +Array.from({length:12},(_,i)=>i%3?at(at(cloven(.740),0,-50),0,0,i*30):'').join('')+R4(at(cloven(.960),0,-41))+eye('red','gold',1.360)
 };
+/* ==== three more great days ==== */
+/* the stones of the wilderness, heaped: Matthew 4:3 */
+const cairn=()=>[[-22,'sage2'],[-7.500,'honey'],[7.500,'crust'],[22,'sage']].map(([x,f])=>at(N.stone(.820,f),x,0)).join('');
+/* an old olive tree with a parted trunk and a wide crown: Matthew 26:36, Luke 22:39 */
+const OLD=()=>P('M-9 0C-5 -8 -10 -15 -5 -24L-12 -33L-8 -36L-1 -28L5 -37L9 -34L5 -24C9 -15 5 -8 10 0C5 -2 3 -5 1 -9C0 -5 -4 -2 -9 0Z','earth',W(1.400))+S('M-3 -4C0 -11 -4 -17 0 -25M4 -5C4 -11 2 -16 3 -22','honey',1.500)
+ +[[0,-60,0],[-13,-54,-30],[13,-54,30],[-20,-42,-62],[20,-42,62],[-7,-44,-12],[7,-44,12]].map(([x,y,a],i)=>at(at(leaf(20,6.500,i%2?'sage':'greenL','cel'),0,10)+MX(at(leaf(17,5.500,i%2?'greenL':'green'),0,9,42)),x,y,a)).join('')+[[-9,-49],[9,-49],[0,-39],[-17,-36],[17,-36]].map(([x,y])=>O(x,y,3.600,'grape',W(.9))).join('');
+Object.assign(D,{
+/* Matthew 4:3-4: beside the stones of the wilderness, the written word stands open; forty beads round the middle for the forty days */
+tempted:()=>day('A','#F9EBD2')+n(cairn()+at(bible(),0,26,0,.960),35)+d(N.bare(),40,.900)+hoop(circ(31),'gold',7,'')+[...Array(40)].map((_,i)=>at(O(0,-31,1.750,'mar',''),0,0,i*9)).join('')+O(0,0,25,'white',W(1.200))+star('red','gold',1.080),
+/* Matthew 17:1-2: the high mountain, and the light, white and gold, that shone from him; no figure is drawn */
+transfig:()=>day('R','peri')+even(32,a=>at(P(pet(a%22.5?78:88,a%22.5?3.400:5.200,.62),a%22.5?'yelL':'white',W(.7)),0,0,a))+n(at(N.peak('teal'),0,0,0,.960),34)+O(0,0,33,'gold',W(1.500))+O(0,0,29,'white')+even(16,a=>at(P(pet(27,3.900),a%45?'yelL':'yel',W(.8)),0,0,a))+O(0,0,8.500,'white',W(1.100))+O(0,0,4,'yel',''),
+/* Matthew 26:39: the cup, among the old olive trees of the garden, by night */
+gethsemane:()=>day('A','navy')+d(OLD(),27,.930)+n(at(chalice(),0,0,0,1.060),35)+O(0,0,31,'silver',W(1.500))+O(0,0,27,'white')+even(8,a=>a%90?at(P(pet(25,5),'sage',W(.9)),0,0,a):at(P(pet(25,5.600),'grape',W(1)),0,0,a))+O(0,0,5,'yel',W(1))
+});
 Object.keys(D).forEach(k=>T['v-'+k]=D[k]);
 /* ---- the promises: the bow of Genesis 9:13 in the four corners, a navy edge ---- */
 const bowF=(fill)=>box(100,'white')+(fill?R(-91,-91,182,182,fill,''):'')+S('M-91 -91H91V91H-91Z','yelD',2)+R4(`<path d="M-100 -96.5H100" stroke="${C.navy}" stroke-width="7"/>`)+h.bow();
