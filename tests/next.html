@@ -265,7 +265,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .doing{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0;margin:0;list-style:none;counter-reset:n}.doing li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px;overflow-wrap:anywhere}
 .doing li::before{content:counter(n);width:40px;height:40px;border-radius:8px;background:var(--maroon);color:#fff;display:grid;place-items:center;font:700 1.25rem/1 Georgia,serif}
 .doing b{display:block;color:var(--maroon);font:700 1.25rem/1.3 Georgia,"Songti SC","Noto Serif SC",serif}.doing p{font-size:1.12rem;line-height:1.5}
-.pass{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pass button{border:0;border-bottom:2px solid var(--gold);background:none;color:var(--ink);font-weight:700;padding:6px 0 3px;min-height:40px;text-align:left}.pass button+button{margin-left:10px}.doing .b{margin-top:8px;color:var(--maroon);border-color:var(--maroon);width:100%}
+.pass{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.pass button{border:0;border-bottom:2px solid var(--gold);background:none;color:var(--ink);font-weight:700;padding:6px 0 3px;min-height:40px;text-align:left}.doing .b{margin-top:8px;color:var(--maroon);border-color:var(--maroon);width:100%}
 .words2>div+div{border-top:1.5px solid var(--line);padding-top:10px}.creed>li>.pass{margin:0;padding:4px 4px 0}
 #gatherCard{padding-top:4px;padding-bottom:4px}#gatherCard button{padding:9px 0}#gatherCard button:first-child{border-top:0}#gatherPrint{grid-column:1/-1}#gatherCard span{display:block}#gatherCard b{display:block;color:var(--maroon);font-size:1.08rem}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
@@ -3515,8 +3515,8 @@ function sheet(o) {
     return (o.more ? written(o.more).then(function (q) { pages.push(q); }) : Promise.resolve()).then(function () { return { blob: new Blob(book(pages, o.name), { type: "application/pdf" }), look: jpeg, mm: p.mm, wide: p.wide }; });
   }); });
 }
-/* a page of words, A4. list: { s: words, big | head | small, gap: some room above it, then: words that stay with it }. Words too many for the page are
-   set smaller, all alike, until they fit */
+/* a page of words, A4. list: { s: words, big | head | small, gap: some room above it, then: words that stay with it }. They are set as
+   large as the page allows, all alike, to be read across a table */
 function written(list) {
   var dot = function (mm) { return Math.round(mm * DPI / 25.4); }, c = document.createElement("canvas"), g = c.getContext("2d"), M = 18, all = [];
   list.forEach(function (x) { all.push(x); if (x.then) all.push(x.then); }); c.width = dot(SHORT); c.height = dot(LONG);
@@ -3531,7 +3531,7 @@ function written(list) {
     });
     return y;
   }
-  var k = 1; while (k > .5 && lay(k) > LONG - 14) k -= .04;
+  var k = 1.5; while (k > .5 && lay(k) > LONG - 16) k -= .04;
   g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height); g.textAlign = "left"; g.textBaseline = "alphabetic"; lay(k, true);
   return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("no picture")); }, "image/jpeg", .93); }).then(read).then(function (b) { var q = { jpeg: b, w: c.width, h: c.height, wide: SHORT, tall: LONG }; c.width = c.height = 1; return q; });
 }
@@ -4333,7 +4333,7 @@ function tileName(id) { var k = id.slice(2), n = id.slice(1); return id === "ps"
 function bookPic(n) { return pic(VT.bookId(n)); }
 function meaning(n) { var r = REFS[n - 1]; return MEAN[lang || "en"][n - 1] + (lang === "zh" ? "，" : ", ") + (r.length === 3 ? refName(r[0], r[1], r[2]) : r[0] + ":" + r[1]); }
 /* where a long name may break under its picture */
-function soft(s) { return s.replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)/, "$&\u00ad"); }
+function soft(s) { return s.replace(/Encourage(?=ment)|Deutero|Ecclesi(?=astes)|Lamen(?=ta)|Corin(?=thi)|Thessa|Philip(?=pians)|Pengkhut|Faith(?=ful)|Forgive(?=n)|Thank(?=ful)|Pengua(?=sa)|Pengam(?=pun)|Penyem(?=b)|Pengor(?=b)|Keren(?=dah)|Kesyu(?=kur)|Kemu(?=rah)|Ampunkan(?=lah)|Terlaksana(?=lah)|sebagai(?=mana)/, "$&\u00ad"); }
 function bookButtons(from, to, chosen, only) { var s = '<div class="books">'; for (var n = from; n <= to; n++) if (!only || only(n)) s += '<button type="button" data-b="' + n + '" aria-pressed="' + (n === chosen) + '">' + bookPic(n) + esc(soft(names[n - 1])) + "</button>"; return s + "</div>"; }
 function morse(d) { var x = 0, s = ""; VT.MORSE[d].split("").forEach(function (m) { s += m === "." ? '<circle cx="' + (x + 5) + '" cy="5" r="4.500"/>' : '<rect x="' + x + '" y="1.500" width="17" height="7" rx="3.500"/>'; x += m === "." ? 14 : 21; }); return '<svg class="m" viewBox="0 0 ' + (x - 4) + ' 10" fill="#6B1220" aria-hidden="true">' + s + "</svg>"; }
 function rows() { var v = current().value; return VT.lay(VT.encode(S.b, S.c, S.v, v), S.layout, v, wordsNow(), VT.wearOf(S.b, S.c, S.v)); }
@@ -4654,7 +4654,7 @@ function buildPages() {
 /* a line with its tile, its words, one line on it and its verse */
 function lineRow(i, q, head, own, say) {
   var x = verseText(q[1], q[2], q[3]);
-  return '<button type="button" data-line="' + i + '">' + pic(q[0]) + '<span><b lang="' + (own ? lang === "zh" ? "zh-Hans" : t.html : t.html) + '">' + esc(head) + "</b><span>" + esc(say) + '</span><span class="at">' + esc(held(q[1], q[2], q[3], x)) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>";
+  return '<button type="button" data-line="' + i + '">' + pic(q[0]) + '<span><b lang="' + (own && lang === "zh" ? "zh-Hans" : t.html) + '">' + esc(soft(head)) + "</b><span>" + esc(say) + '</span><span class="at">' + esc(held(q[1], q[2], q[3], x)) + (x.avb ? " · AVB" : "") + '</span><span lang="' + vLang(x) + '">' + esc(x.state === "ok" ? x.text : x.state === "failed" ? t.textFail : t.loading) + "</span></span></button>";
 }
 function drawPages() {
   var P = PAGES.PRAYER, w, h, x, q, hard, G2;
