@@ -324,7 +324,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 .toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700}
 /* the card that offers once to keep the app on an Android phone: over the bar at the foot, under every window, and never over the game */
 .once{position:fixed;left:12px;right:12px;bottom:calc(var(--nav,76px) + 10px);z-index:29;max-width:560px;margin:0 auto;background:#FFFCF5;border:2px solid var(--gold);border-radius:12px;padding:12px;box-shadow:0 6px 24px rgba(40,10,15,.35)}
-.oncerow{display:flex;gap:12px;align-items:center;margin-bottom:10px}.oncerow img{width:56px;height:56px;flex:none;border-radius:8px}.oncerow b{display:block;color:var(--maroon)}.once p{margin:0;line-height:1.35}.once .go{flex:1}html[data-page="play"] .once{display:none}
+.oncerow{display:flex;gap:12px;align-items:center;margin-bottom:10px}.oncerow img{display:block;width:56px;height:56px;border-radius:4px}.oncerow b{display:block;color:var(--maroon)}.once p{margin:0;line-height:1.35}.once .go{flex:1}html[data-page="play"] .once{display:none}
 html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:1fr 1fr}html[data-z="2"] .nums{grid-template-columns:repeat(5,1fr)}html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:1fr 1fr}
 @media(max-width:350px){.top .logo{display:none}}
 @media(min-width:700px){.vals,html[data-z="2"]:not([lang^=zh]) .vals{grid-template-columns:repeat(6,1fr)}.nums,html[data-z="2"] .nums{grid-template-columns:repeat(10,1fr)}.books,html[data-z="2"]:not([lang^=zh]) .books{grid-template-columns:repeat(5,1fr)}.blist{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(6,1fr)}.act{grid-template-columns:repeat(3,1fr)}.go.wa{grid-column:auto}}
@@ -490,7 +490,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
 <button type="button" class="toast" id="toast" data-t="update" hidden></button>
 <div class="once" id="once" role="region" aria-labelledby="onceT" hidden>
-  <div id="onceAsk"><div class="oncerow"><img src="icons/verse-tiles-apple-touch-icon.png" alt=""><p><b id="onceT" data-t="onceT"></b><span data-t="onceS"></span></p></div>
+  <div id="onceAsk"><div class="oncerow"><span id="oncePic"></span><p><b id="onceT" data-t="onceT"></b><span data-t="onceS"></span></p></div>
   <div class="share2"><button type="button" class="go" id="onceGo" data-t="inBtn"></button><button type="button" class="go alt" id="onceNo" data-t="onceNo"></button></div></div>
   <p id="onceSays" role="status" aria-live="polite"></p>
 </div>
@@ -5352,7 +5352,7 @@ var onceOff = 0;
 function offerOnce() {
   if (!$("#once").hidden) { if (!INSTALL.can() && !$("#onceAsk").hidden && INSTALL.done()) onceSays("inOk"); return; }
   if (!lang || !INSTALL.can() || !INSTALL.first() || page === "play" || !$("#shareDlg").hidden) return;
-  INSTALL.seen(); $("#onceAsk").hidden = false; $("#onceSays").textContent = ""; $("#once").hidden = false;
+  INSTALL.seen(); $("#oncePic").innerHTML = pic("v-love"); $("#onceAsk").hidden = false; $("#onceSays").textContent = ""; $("#once").hidden = false;
 }
 /* the answer in one line, which goes by itself; nothing to say: the card goes at once */
 function onceSays(k) { $("#onceAsk").hidden = true; $("#onceSays").textContent = k ? t[k] : ""; $("#once").hidden = !k; clearTimeout(onceOff); if (k) onceOff = setTimeout(function () { $("#once").hidden = true; }, 9000); }
