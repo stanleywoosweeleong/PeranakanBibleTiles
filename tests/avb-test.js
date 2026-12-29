@@ -5,6 +5,8 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');let n=0,bad=0;co
 async function boot(lang,hash){const errs=[],vc=new VirtualConsole();vc.on('jsdomError',e=>{if(!/Not implemented/.test(e.message))errs.push(e.message)});
   const w=new JSDOM(html,{url:'https://x.test/PeranakanBibleTiles/'+hash,runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){w.Element.prototype.scrollIntoView=()=>{};w.scrollTo=w.scrollBy=()=>{};w.fetch=async u=>({ok:true,text:async()=>fs.readFileSync(path.join(root,u),'utf8')});w.localStorage.setItem('versetiles.lang',lang)}}).window;await wait(400);
   return{w,errs,q:s=>w.document.querySelector(s),t:s=>w.document.querySelector(s).textContent}}
+/* the app's own Malay says Tuhan. Allah stands only where it is printed so: the AVB verses, the old Creed, and the words a search looks for in them */
+for(const f of fs.readdirSync(path.join(root,'src')).filter(f=>/\.(js|html)$/.test(f)&&!['avb.js','creed.js','zhwords.js'].includes(f)))ok(!/\bAllah\b/i.test(fs.readFileSync(path.join(root,'src',f),'utf8')),'the app\'s own words say Tuhan: '+f);
 (async()=>{
   const keys=Object.keys(AVB),per={};keys.forEach(k=>{const b=k.split('-')[0];per[b]=(per[b]||0)+1});
   ok(keys.length>=151&&keys.length<=1000,'number of verses');for(const b in per)ok(per[b]*2<=CN[b-1].reduce((a,c)=>a+c),'half of book '+b);

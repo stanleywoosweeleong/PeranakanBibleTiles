@@ -582,10 +582,20 @@ $("#gatherPrint").onclick = function () {
 };
 /* the good news goes out as its seven tiles in one row of pictures, with the verses named in the words */
 function newsCaption() { var w = words("news"); return w.first + "\n\n" + w.L.map(function (s, i) { var r = NEWS.AT[i]; return s[0] + (lang === "zh" ? "：" : ": ") + refName(r[1], r[2], r[3]); }).join("\n") + "\n\n" + w.endT + "\n" + w.end.map(function (s, i) { return (i + 1) + ". " + s; }).join("\n") + "\n\n" + w.pray.join("\n") + "\n\n" + APP_URL + "#news"; }
+/* The picture is the same in every language, so it is drawn once. The page has no Save picture button: where the phone does not take the
+   picture, the next tap opens WhatsApp with the words alone */
+var newsFile = null, newsBare = false;
+function newsSay(k) { var x = $("#p-news .sendnote"); x.textContent = t[k]; x.hidden = false; }
 $("#newsSend").onclick = function (e) {
-  if (!canSend()) { this.href = "https://wa.me/?text=" + encodeURIComponent(newsCaption()); return; } e.preventDefault();
-  var a = NEWS.AT.map(function (r) { return r[0]; }), q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600), say = newsCaption();
-  toPicture(q.svg, q.w, q.h, q.h, "image/jpeg").then(function (b) { return navigator.share({ files: [new File([b], "good-news.jpg", { type: "image/jpeg" })], text: say }); }).catch(function (e) { if (e && e.name !== "AbortError") sendSay("waFail"); });
+  var say = newsCaption(), had = newsFile, a, q; if (!canSend() || newsBare) { newsBare = false; this.href = "https://wa.me/?text=" + encodeURIComponent(say); return; } e.preventDefault();
+  function go(f) {
+    newsFile = f; if (isApple()) { newsSay("newsCopied"); try { navigator.clipboard.writeText(say).catch(function () { newsSay("waPick"); }); } catch (e) { newsSay("waPick"); } }
+    return navigator.share({ files: [f], text: say });
+  }
+  function wrong(e) { if (e && e.name === "AbortError") return; console.warn(e); if (e && e.name === "NotAllowedError" && !had && newsFile) { newsSay("waAgain"); return; } newsBare = true; newsSay("newsFail"); }
+  if (had) { try { go(had).catch(wrong); } catch (e) { wrong(e); } return; }
+  a = NEWS.AT.map(function (r) { return r[0]; }); q = sized(finest(function () { return VT.setSVG([[a[0], a[1], a[2]], [a[3], "ps", a[4]], [a[5], "ps", a[6]]]); }), 1600);
+  toPicture(q.svg, q.w, q.h, q.h, "image/jpeg").then(function (b) { return go(new File([b], "good-news.jpg", { type: "image/jpeg" })); }).catch(wrong);
 };
 /* ---------- every verse with one tile, book by book ----------
    A word tile: every verse whose King James words hold it, also where the app laid other tiles, or none because the verse is hard.

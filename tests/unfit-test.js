@@ -10,6 +10,8 @@ C.forEach((b,i)=>b.forEach((v,j)=>{for(let k=1;k<=v;k++){AT[[i+1,j+1,k]]=REF.len
   ok(pairs.length>2400&&pairs.every(([t,k,r])=>U.off(t,k,...r)),'the table is read whole: '+pairs.length);
   /* nothing chosen by hand stands in it: key verses, great days, the Creed, promises, signs, blessings */
   for(const k in M.HAND)for(const v of M.HAND[k])if(U.off('v',v,...k.split('-')))ok(0,'by hand '+v+' '+k);
+  for(const k in M.HAND)if(AT[k.split('-')]===undefined)ok(0,'by hand, no such verse '+k);
+  for(const [r,yes] of [['50-1-5',1],['50-2-1',1],['47-1-5',0],['47-2-1',0]])ok((M.HAND[r]||[]).includes('fellowship')===!!yes,'Fellowship is Philippians 1:5 and 2:1, not 2 Corinthians: '+r);
   for(const q of CREED.LINES)ok(!U.off(q[0][0],q[0].slice(2),q[1],q[2],q[3]),'the Creed '+q);
   for(const k in M.GREAT)for(const r of M.GREAT[k].at)ok(!U.off(M.GREAT[k].tile[0],M.GREAT[k].tile.slice(2),...r),'great day '+k+' '+r);
   for(const r of B.all)ok(!U.turned(...r),'a blessing is not turned '+r);
