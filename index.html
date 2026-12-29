@@ -389,13 +389,14 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
       <details id="life"><summary data-t="momT"></summary><div class="stack" id="lifeList"></div></details>
       <details id="proms"><summary data-t="promFind"></summary><div class="stack" id="promList"></div></details>
       <details id="great"><summary data-t="greatT"></summary><div class="stack" id="greatList"></div></details>
-      <button type="button" class="line" id="prayerGo" data-page="prayer"></button>
+      <!-- the ways to look for a verse, then the story: the law, the feasts, the coming of Christ, what he did, the good news, the prayer, the gifts; the ready verses last -->
       <button type="button" class="line" id="tenGo" data-page="ten"></button>
-      <button type="button" class="line" id="miraclesGo" data-page="miracles"></button>
       <button type="button" class="line" id="feastsGo" data-page="feasts"></button>
       <button type="button" class="line" id="adventGo" data-page="advent"></button>
-      <button type="button" class="line" id="giftsGo" data-page="gifts"></button>
+      <button type="button" class="line" id="miraclesGo" data-page="miracles"></button>
       <button type="button" class="line" id="newsGo" data-page="news"></button>
+      <button type="button" class="line" id="prayerGo" data-page="prayer"></button>
+      <button type="button" class="line" id="giftsGo" data-page="gifts"></button>
       <details id="ready"><summary data-t="ready"></summary><div class="stack" id="readyList"></div></details>
     </div>
     <div class="card stack change">
@@ -5037,7 +5038,7 @@ function drawPages() {
     h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
     if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
   if (page === "news") { w = words("news");
-    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><p>" + esc(s) + "</p>" + (w.end[i + 1] ? "" : '<blockquote class="aloud">' + w.pray.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</blockquote>") + passages(NEWS.REST.end[i]) + "</li>"; }).join("") + "</ol>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
+    h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, NEWS.AT[i], s[0], false, s[1]) + hopeBox(NEWS.AT[i][0].slice(2)) + passages(NEWS.REST.L[i]) + "</li>"; }).join("") + "</ul><h3>" + esc(w.endT) + '</h3><ol class="doing">' + w.end.map(function (s, i) { return "<li><p>" + esc(s) + "</p>" + (w.end[i + 1] ? "" : '<blockquote class="aloud">' + w.pray.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</blockquote>") + passages(NEWS.REST.end[i]) + "</li>"; }).join("") + '</ol><button type="button" class="go" data-pray="1">' + esc(words("gather").toPrayer) + "</button>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "") + "<div><p>" + esc(w.sendNote) + "</p>" + passages(NEWS.REST.sendNote) + "</div>";
     if (h !== newsNow) $("#news").innerHTML = newsNow = h; }
   if (page === "gather") { w = words("gather"); G2 = PAGES.GATHER.REST; x = verseText(S.b, S.c, S.v); hard = !!TEXT.kjv && !may(S.b, S.c, S.v);
     $("#gatherForm").innerHTML = ["home", "group"].map(function (k) { return '<button type="button" class="b" data-form="' + k + '" aria-pressed="' + (FORM === k) + '">' + esc(w[k]) + "</button>"; }).join("");
