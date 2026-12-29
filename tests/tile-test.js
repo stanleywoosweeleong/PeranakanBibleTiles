@@ -23,4 +23,5 @@ let n=0,bad=0;const yes=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}};
   yes(!p.o||!p.log.errs.length,l+' '+p.log.errs)}
  /* the names of the parts of the game belong to the game alone: a rule for the window of a tile once shared the name "one" and made the game's tile too large for its place */
  {const css=file('src/template.html'),from=css.indexOf('/* the game: one question to a screen'),to=css.indexOf('/* key */'),rest=css.slice(0,from)+css.slice(to);yes(from>0&&to>from,'the rules of the game');for(const c of ['art','one','hang','prog','three','opts','tagged','tags'])yes(!new RegExp('\\.'+c+'(?![\\w-])').test(rest)&&!new RegExp('class="'+c+'["\\s]').test(rest),'only the game has the class '+c)}
+ yes(file('src/template.html').includes('html[data-page=play] .toast{display:none}'),'the notice of a new version stays off the game');
  console.log(bad?`${bad} of ${n} failed`:`PASS all ${n} checks`);process.exit(bad?1:0)})();

@@ -13,7 +13,7 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 6. Never used, however Peranakan: dragon, phoenix, qilin, lion knob, lotus, bat, ribbons and coins, double happiness, altar piece, peony.
 7. Only what a source shows is called Peranakan in the app. Cempaka, bunga telang, bunga kantan, semalu, mangosteen and rice are called local plants, no more.
 
-12 tiles are not even on all four sides; the last column says why.
+22 tiles are not even on all four sides; the last column says why.
 
 ## The 66 books
 
@@ -174,6 +174,16 @@ Made by `tools/make_local_notes.js`. Drawings: `src/pattern.js`, `src/parts.js`,
 | A teachable heart | Nyonya earrings: a wise word to an ear that listens; Hearts: ready to learn | even on four sides |
 | Accountable to one another | Hoes set edge to edge: iron sharpeneth iron; Young shoots: friends who help each other grow | even on four sides |
 | Accountable to God | Open scrolls: every one of us shall give account of himself to God; Rice bowed low: every knee shall bow; Light in the middle: all things are open before him | even on four sides |
+| No other gods before me | Two tables of stone: one of the ten lines in gold, the first commandment; Empty stands: no other god; Light above them: the LORD alone | one centre: the two tables of stone stand upright, the rest is even |
+| No graven image | Two tables of stone: two of the ten lines in gold, the second commandment; Broken pillars: images thrown down | one centre: the two tables of stone stand upright, the rest is even as it turns |
+| Take not his name in vain | Two tables of stone: three of the ten lines in gold, the third commandment; Gold plates with rays: his holy name, not written here; Barred doors: keep the door of my lips | one centre: the two tables of stone stand upright, the rest is even |
+| Remember the sabbath day | Two tables of stone: four of the ten lines in gold, the fourth commandment; Six beads and a light: six days of work, and the seventh for God; Hoe laid down: rest from work | one centre: the two tables of stone stand upright, the rest is even as it turns |
+| Honour thy father and thy mother | Two tables of stone: five of the ten lines in gold, the fifth commandment; Cups of tea on a tray: served to father and mother, as in a Peranakan home | one centre: the two tables of stone stand upright, the rest is even |
+| Thou shalt not kill | Two tables of stone: six of the ten lines in gold, the sixth commandment; Swords behind a bar: thou shalt not kill; Green shoots: life is God’s gift | one centre: the two tables of stone stand upright, the rest is even |
+| Thou shalt not commit adultery | Two tables of stone: seven of the ten lines in gold, the seventh commandment; Rings broken in two, behind a bar: a marriage is not to be broken | one centre: the two tables of stone stand upright, the rest is even |
+| Thou shalt not steal | Two tables of stone: eight of the ten lines in gold, the eighth commandment; Locks forced open, behind a bar: thou shalt not steal | one centre: the two tables of stone stand upright, the rest is even |
+| Thou shalt not bear false witness | Two tables of stone: nine of the ten lines in gold, the ninth commandment; Papers torn through, behind a bar: a false witness; Arrows: such words wound | one centre: the two tables of stone stand upright, the rest is even |
+| Thou shalt not covet | Two tables of stone: ten of the ten lines in gold, the tenth commandment; Houses behind a bar: thy neighbour’s house is his own | one centre: the two tables of stone stand upright, the rest is even |
 
 ## The 98 words
 

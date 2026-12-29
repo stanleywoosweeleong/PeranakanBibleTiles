@@ -7,7 +7,7 @@ async function boot(lang,hash,broken){const errs=[],vc=new VirtualConsole();vc.o
     if(broken)w.History.prototype.pushState=w.History.prototype.replaceState=()=>{throw new Error('blocked')};
     w.fetch=async u=>({ok:true,text:async()=>fs.readFileSync(path.join(root,u),'utf8')});w.localStorage.setItem('versetiles.lang',lang)}}).window;await wait(500);
   const q=s=>w.document.querySelector(s);return{w,errs,q,click:s=>q(s).click(),tap:async s=>{await wait(420);q(s).click()},on:()=>w.document.querySelector('.page:not([hidden])').id.slice(2),ref:()=>q('#ref').textContent}}
-const swipe=async p=>{p.w.history.back();await wait(+process.env.W||120)};
+const swipe=async p=>{const at=new Promise(r=>p.w.addEventListener('popstate',r,{once:true}));p.w.history.back();await Promise.race([at,wait(3000)]);await wait(+process.env.W||120)};     /* the history of jsdom answers late when the machine is busy */
 (async()=>{for(const l of (process.env.ONLY||"en zh ms").split(" ")){const X=T[l];let p=await boot(l);const first=p.ref();
   {const ids=[...p.w.document.querySelectorAll('[id]')].map(x=>x.id).filter(x=>!/^#/.test(x)),two=ids.filter((x,i)=>ids.indexOf(x)!==i);ok(!two.length,l+' every id once '+two)}
   p.w.scrollTo(0,640);await p.tap('.creedgo');ok(p.on()==='creed'&&p.w.scrollY===0&&p.w.location.hash==='#creed',l+' Creed opens at its top');
@@ -21,7 +21,7 @@ const swipe=async p=>{p.w.history.back();await wait(+process.env.W||120)};
   p.w.history.forward();await wait(30);ok(p.on()==='creed'&&p.w.scrollY===1500,l+' forward works too');await swipe(p);
   /* from another screen and back over a changed verse */
   p.click('[data-page=key]');p.click('[data-page=make]');p.click('#nextV');const second=p.ref();p.click('[data-page=play]');p.click('[data-page=read]');
-  await wait(60);await swipe(p);ok(p.on()==='make'&&p.ref()===second,l+' one swipe from any of the other three screens is Make, with the verse seen last');
+  await wait(400);await swipe(p);ok(p.on()==='make'&&p.ref()===second,l+' one swipe from any of the other three screens is Make, with the verse seen last');
   ok(p.q('.nav [aria-current]').dataset.page==='make',l+' the bar shows where one is');p.click('#prevV');ok(p.ref()===first,l+' first verse again');
   /* No loops: whatever the way out of a screen, nothing of it is left to walk back through. out(): how many swipes until the app is left */
   const start=async(h='')=>{const w=await boot(l,h);w.w.history.replaceState(w.w.history.state,'');return w},st=x=>x.w.history.state,out=async x=>{const seen=[];for(let i=0;i<12;i++){const was=st(x);x.w.history.back();await wait(110);if(st(x)===was||!st(x))break;if(!was.win||st(x).n!==was.n)seen.push(x.on())}return seen.join()},home=async(x,m)=>{const y=await out(x);ok(y===''&&x.on()==='make',l+' '+m+': '+y)};

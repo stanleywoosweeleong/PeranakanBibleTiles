@@ -213,7 +213,7 @@ function fromHash(h) {
 }
 /* The tiles of this verse that other verses have too, straight under the verse: one tap opens the list. Four rows, the rest folded in.
    The Word only where the verse itself speaks of it, not where it stands because nothing else fits. NMANY: tools/count_values.js */
-var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"christ":20,"eternity":32,"encourage":27,"bold":26,"journey":24,"meal":22,"fasting":23,"gospel":31,"born":20,"setfree":22,"pure":22,"near":17,"marriage":29,"dedicate":28,"baptism":32,"fellowship":30,"together":41,"remember":13,"intercede":13,"firm":30,"enemies":13,"relief":22,"gather":14,"cheer":10,"tithe":13,"mites":6,"secret":5,"pity":23,"cost":8,"perfume":11,"yourself":10,"free":12,"bonds":10,"spiritual":10,"rich":12,"supplied":11,"teach":22,"account":16,"answer":10,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
+var NMANY = {"trinity":11,"love":463,"joy":423,"peace":221,"patience":100,"kindness":45,"goodness":119,"faithful":125,"gentle":39,"control":39,"grace":353,"mercy":327,"forgive":133,"hope":185,"healing":126,"light":205,"truth":205,"word":501,"holy":340,"justice":281,"humble":66,"service":92,"sacrifice":108,"obey":213,"courage":210,"wisdom":364,"faith":479,"prayer":393,"worship":499,"thanks":131,"caring":254,"giving":97,"unity":68,"mission":225,"sin":152,"death":54,"judgment":144,"atonement":110,"repentance":92,"redemption":128,"christmas":41,"palms":34,"supper":25,"ascension":28,"pentecost":26,"christ":20,"eternity":32,"encourage":27,"bold":26,"journey":24,"meal":22,"fasting":23,"gospel":31,"born":20,"setfree":22,"pure":22,"near":17,"marriage":29,"dedicate":28,"baptism":32,"fellowship":30,"together":41,"remember":13,"intercede":13,"firm":30,"enemies":13,"relief":22,"gather":14,"cheer":10,"tithe":13,"mites":6,"secret":5,"pity":23,"cost":8,"perfume":11,"yourself":10,"free":12,"bonds":10,"spiritual":10,"rich":12,"supplied":11,"teach":22,"account":16,"answer":10,"nogods":8,"noidol":9,"holyname":7,"keepday":13,"parents":10,"nokill":7,"noadult":8,"nosteal":8,"nolie":9,"nocovet":7,"spirit":232,"withthee":4,"rest":3,"strength":2,"guide":2,"needs":3,"keep":3,"ask":4,"wayout":1,"good":2,"comfort":3,"oldage":2,"reap":2,"newheart":2,"child":3,"finish":2,"never":2,"life":3,"risen":4,"again":3,"crown":3,"newearth":3,"notears":3,"noah":2,"season":1,"nations":3,"throne":3,"future":2,"restore":2,"sure":2}, moreNow = "";
 function leads(v) {
   var own = autoValue(S.b, S.c, S.v), a = v === "word" && (!own.fits || own.list.indexOf("word") < 0) ? [] : [VT.heart(v)];
   return TEXT.kjv ? a.concat(wordsNow().map(function (k) { return "d-" + k; })) : [];
@@ -321,8 +321,9 @@ function hopeBox(k) {
 document.addEventListener("click", function (e) { var x = e.target.closest("button.hope"); if (!x) return; var r = x.dataset.go.split("-"); closeAll(); if (page !== "make") visit("make"); go(+r[0], +r[1], +r[2]); up(); });
 /* the two long lists of book tiles are drawn only when they are looked at */
 function valueLine(k) {
+  var L = VT.GROUPS.filter(function (x) { return x.indexOf(k) >= 0; })[0], more = L.slice(L.indexOf(k) + 1).some(function (x) { return MATCH.HOPE[k] && MATCH.HOPE[x] && MATCH.HOPE[x].join() === MATCH.HOPE[k].join(); });     /* more: a later tile of the group has the same verse of hope, so it is written once */
   var g = MATCH.SIGN[k], key = READY[k][0], from = g && g[0].join() !== key.join() ? (lang === "zh" ? "，" : ", ") + refName(g[0][0], g[0][1], g[0][2]) : "";
-  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + seen(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + hopeBox(k);
+  return "<div>" + rowTo("v-" + k, "<b>" + esc(t.v[k]) + "</b>" + seen(t.vd[k] + from) + ' <span class="kv">' + esc(fill(t.keyVerse, { r: refName(key[0], key[1], key[2]) })) + "</span>") + "</div>" + (more ? "" : hopeBox(k));
 }
 /* what one sees in a tile: a line for each part, starting with the part itself */
 function seen(s) {
@@ -480,17 +481,33 @@ $("#creed").onclick = function (e) {
 $("#creedBack").onclick = function () { var i = fromCreed, k = wayOf(i); if (at && STEPS[at - 1] && STEPS[at - 1].p === k) { goBack(); return; } if (k === "find") { findOpen(FIND.id); return; } turn(k); var x = $("#" + k + ' [data-line="' + (k === "creed" ? i : i.split("-")[1]) + '"]'); if (x) x.scrollIntoView({ block: "center" }); };
 /* ---------- the Lord's Prayer, "Gather round this verse" and the good news (src/pages.js, src/news.js) ----------
    Each is a page with an address of its own, opened from Make like the Creed. */
-var SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 };     /* none of the four screens of the bar */
+var SIDE = { creed: 1, prayer: 1, gather: 1, news: 1 }, themeNow = {}; Object.keys(THEMES).forEach(function (k) { SIDE[k] = 1; });     /* none of the four screens of the bar */
+/* verses side by side, joined: their words, where they stand, and the Bible they come from */
+function joined(list) {
+  var xs = list.map(function (r) { return verseText(r[0], r[1], r[2]); }), a = list[0], z = list[list.length - 1], bad = xs.filter(function (x) { return x.state !== "ok"; })[0];
+  return { ref: refName(a[0], a[1], a[2]) + (list.length > 1 ? "-" + z[2] : ""), avb: xs[0].avb, lang: vLang(xs[0]), text: bad ? bad.state === "failed" ? t.textFail : t.loading : xs.map(function (x) { return x.text; }).join(lang === "zh" ? "" : " ") };
+}
+/* a page of src/themes.js: a line has its tile, its name, one line on it, and its verses in full */
+function drawTheme(k) {
+  var o = THEMES[k], w = words(k), quote = function (l) { var x = joined(l); return '<blockquote class="aloud"><p lang="' + x.lang + '">' + esc(x.text) + '</p><p class="at">' + esc(x.ref) + (x.avb ? " · AVB" : "") + "</p></blockquote>"; };
+  var h = (o.open ? quote(o.open) : "") + o.parts.map(function (from, p) { var to = o.parts[p + 1] || o.AT.length;
+    return "<h3>" + esc(w.parts[p]) + '</h3><ul class="creed">' + o.AT.slice(from, to).map(function (q, n) { var i = from + n, x = joined(q.slice(1));
+      return '<li><button type="button" data-line="' + i + '">' + pic(q[0]) + '<span class="by"><b lang="' + t.html + '">' + (o.count ? i + 1 + ". " : "") + esc(soft(t.v[q[0].slice(2)])) + "</b><span>" + esc(w.say[i]) + '</span></span><span class="under"><span class="at">' + esc(x.ref) + (x.avb ? " · AVB" : "") + '</span><span lang="' + x.lang + '">' + esc(x.text) + "</span></span></button>" + passages(o.REST[i]) + "</li>"; }).join("") + "</ul>"; }).join("") +
+    "<h3>" + esc(w.endT) + "</h3>" + quote(o.end) + "<div><p>" + esc(w.after) + "</p>" + passages(o.after) + '</div><button type="button" class="go" data-news="1">' + esc(w.news) + "</button><p>" + esc(w.note) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
+  if (h !== themeNow[k]) $("#" + k).innerHTML = themeNow[k] = h;
+}
 var FORM = "home", prayerNow = "", newsNow = "", gatherNow = "";     /* FORM: the steps for home or for a group */
-function words(k) { return (k === "news" ? NEWS : PAGES[k.toUpperCase()])[lang || "en"]; }
+function words(k) { return (THEMES[k] || (k === "news" ? NEWS : PAGES[k.toUpperCase()]))[lang || "en"]; }
 /* the passages that a step or a line rests on; a tap opens one */
 function passages(list) { return list && list.length ? '<div class="pass">' + list.map(function (r) { return '<button type="button" data-rest="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div>" : ""; }
 function buildPages() {
   var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i aria-hidden="true">›</i></button>'; };
-  $("#prayerGo").textContent = $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
+  $("#prayerGo").textContent = p.title; $("#newsGo").textContent = words("news").title;
+  Object.keys(THEMES).forEach(function (k) { var w = words(k); $("#" + k + "Go").textContent = $("#" + k + "T").textContent = w.title; $("#" + k + "Goal").textContent = w.goal; });
+  $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;
   $("#gatherT").textContent = g.title; $("#gatherGoal").textContent = g.goal; $("#gatherPrint").textContent = g.print; $("#gatherSend").textContent = g.send;
   $("#gatherCard").innerHTML = row("gather", "v-unity", g);
-  $("#newsGo").textContent = $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send;
+  $("#newsT").textContent = words("news").title; $("#newsGoal").textContent = words("news").goal; $("#newsSend").textContent = words("news").send;
 }
 /* a line with its tile, its words, one line on it and its verse */
 function lineRow(i, q, head, own, say) {
@@ -499,6 +516,7 @@ function lineRow(i, q, head, own, say) {
 }
 function drawPages() {
   var P = PAGES.PRAYER, w, h, x, q, hard, G2;
+  if (THEMES[page]) drawTheme(page);
   if (page === "prayer") { w = words("prayer");
     h = '<ul class="creed">' + w.L.map(function (s, i) { return "<li>" + lineRow(i, P.AT[i], s, true, w.how[i]) + (w.notes[i] ? "<p>" + esc(w.notes[i]) + "</p>" : "") + passages(P.REST[i]) + "</li>"; }).join("") + "</ul><p>" + esc(w.from) + "</p>" + (lang === "ms" ? "<p>" + esc(t.srcAvb) + "</p>" : "");
     if (h !== prayerNow) $("#prayer").innerHTML = prayerNow = h; }
@@ -530,14 +548,14 @@ function gatherCaption() {
 function gatherHash() { return FORM + "-" + hash(current().value); }
 function gatherAsked() { var m = /^#(home|group)-([vm]-.+)$/.exec(location.hash); if (!m || !fromHash(m[2])) return false; FORM = m[1]; return true; }
 /* the screen that the address asks for, other than a verse; null: none */
-function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
-["prayer", "news", "gather"].forEach(function (k) {
+function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" || THEMES[h] ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
+["prayer", "news", "gather"].concat(Object.keys(THEMES)).forEach(function (k) {
   $("#p-" + k).addEventListener("click", function (e) {
-    var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray]"), d = x && x.dataset, r, i; if (!x) return;
+    var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray],[data-news]"), d = x && x.dataset, r, i; if (!x) return;
     if (d.form) { FORM = d.form; drawPages(); getReady(); mark("replaceState"); return; }
-    if (d.pray) { visit("prayer"); return; }
+    if (d.pray || d.news) { visit(d.pray ? "prayer" : "news"); return; }
     if (d.rest) { r = d.rest.split("-"); i = x.closest("li") && x.closest("li").querySelector("[data-line]"); visit("make"); go(+r[0], +r[1], +r[2]); wayBack(k + (k === "gather" ? "" : "-" + (i ? i.dataset.line : 0))); return; }
-    r = (k === "news" ? NEWS : PAGES.PRAYER).AT[+d.line]; visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
+    r = (THEMES[k] || (k === "news" ? NEWS : PAGES.PRAYER)).AT[+d.line]; if (THEMES[k]) r = [r[0]].concat(r[1]); visit("make"); go(r[1], r[2], r[3]); layTile(r[0]); wayBack(k + "-" + d.line);
   });
 });
 $("#gatherPic").addEventListener("click", function (e) { var i = e.target.closest("img"); if (i) knowTile(tileAt(i, e.clientX, e.clientY), null); });
@@ -1194,7 +1212,7 @@ function tileAsked(f) { var m = /^#tile-([dvq]-[a-z]+)$/.exec(location.hash); if
 /* ---------- start ---------- */
 if (T[lang] === undefined) lang = null;
 WHOLE.keep(document.body, function () { return names; }, soft);
-LINES.keep($$(".sheet-card,.once,.change,#news,#gather,#creed,#prayer"), function () { return !!lang; });
+LINES.keep($$(".sheet-card,.once,.change,#news,#gather,#creed,#prayer,#ten"), function () { return !!lang; });
 setSize();
 if (!fromHash(location.hash) && !gatherAsked()) fromHash(store.get("last"));
 try { history.scrollRestoration = "manual"; } catch (e) { }

@@ -44,6 +44,7 @@ var ALSO = {
    Mary's perfume keeps to Bethany (not Luke 7). No verse is here to promise a return; Malachi 3:10 and Proverbs 19:17 speak for themselves.
    Freedom and blessing: no verse is here to say that faith makes anyone wealthy (1 Timothy 6:9 warns of it); Set free keeps the verses for addiction.
    A disciple: nothing on one person ruling another (not Hebrews 13:17), and no verse that threatens (not Matthew 12:36, Luke 12:47-48).
+   The ten commandments: Exodus 20 and Deuteronomy 5, and passages that say the same; no punishment, and nothing that mocks what others worship.
    For Christians who suffer: no verse that lays blame on a people or asks for revenge, and none that promises a return for a gift (2 Corinthians 9:6 and
    9:8, Proverbs 19:17).
    In LIFE the tile comes first; in LATE another tile keeps the first place and this one can be chosen beside it. */
@@ -86,7 +87,17 @@ var LIFE = {
   supplied: "50.4.19 40.6.32 19.34.10 42.12.30 40.6.8 42.22.35 11.17.16 2.16.18 5.2.7 16.9.21",
   teach: "20.9.9 19.25.4 20.25.12 19.25.5 19.25.9 19.86.11 19.143.10 19.27.11 19.119.66 20.1.5 20.1.8 20.4.13 20.8.33 20.15.31 23.50.4 23.50.5 42.10.39 44.17.11 59.1.21",
   account: "20.27.17 59.5.16 48.6.1 20.27.6 20.27.5 20.27.9 40.18.15 45.15.14 49.5.21",
-  answer: "45.14.12 58.4.13 19.139.23 19.139.24 45.14.11 24.17.10 20.24.12 46.4.5"
+  answer: "45.14.12 58.4.13 19.139.23 19.139.24 45.14.11 24.17.10 20.24.12 46.4.5",
+  nogods: "2.20.3 5.5.7 40.4.10 46.8.6 23.45.22 5.6.4 23.45.5 5.6.13",
+  noidol: "2.20.4 2.20.5 62.5.21 44.17.29 5.5.8 5.5.9 52.1.9 23.40.18 3.26.1",
+  holyname: "2.20.7 3.22.32 19.111.9 2.28.36 5.5.11 3.19.12 19.99.3",
+  keepday: "2.20.8 2.20.9 2.20.10 2.20.11 41.2.27 23.58.13 5.5.12 5.5.13 5.5.14 5.5.15 2.31.16 2.31.17 2.23.12",
+  parents: "2.20.12 49.6.2 20.23.22 5.5.16 49.6.1 51.3.20 20.6.20 3.19.3 20.23.25 42.2.51",
+  nokill: "2.20.13 40.5.21 3.19.17 40.5.24 5.5.17 59.1.20 45.13.9",
+  noadult: "2.20.14 58.13.4 39.2.15 40.5.27 5.5.18 40.5.28 39.2.14 20.6.32",
+  nosteal: "2.20.15 49.4.28 3.19.11 20.11.1 5.5.19 3.19.13 3.19.35 56.2.10",
+  nolie: "2.20.16 49.4.25 20.25.18 51.3.9 5.5.20 2.23.1 20.14.5 20.12.17 20.14.25",
+  nocovet: "2.20.17 42.12.15 45.7.7 58.13.5 5.5.21 21.4.6 20.14.30"
 };
 var LATE = {
   christ: "43.15.13 43.15.9 43.13.34 43.10.11 45.5.8 45.8.37 45.8.39 49.5.2 62.3.16 54.1.14 62.4.9 62.4.10",
@@ -143,6 +154,7 @@ var GREAT = { christmas: ["v-christmas", "42.2.7 42.2.11 23.7.14"], baptism: ["v
   friday: ["v-sacrifice", "43.19.18 43.19.30 23.53.6"], easter: ["d-tomb", "40.28.6 42.24.6 46.15.20"], ascension: ["v-ascension", "44.1.9 42.24.51 41.16.19"], pentecost: ["v-pentecost", "44.2.3 44.2.4 29.2.28"], again: ["q-again", "44.1.11 43.14.3 66.22.20"] };
 /* Sin, Death and Judgment never stand alone, and neither does Accountable to God: each names a verse of hope beside it */
 var HOPE = { sin: [45, 6, 23], death: [46, 15, 57], judgment: [43, 5, 24], answer: [62, 2, 1] };
+["nogods", "noidol", "holyname", "nokill", "noadult", "nosteal", "nolie", "nocovet"].forEach(function (k) { HOPE[k] = [62, 1, 9]; });     /* what the law forbids, and the forgiveness that follows a confession */
 var MORE = {
   sin: "43.8.7 43.16.9 45.2.12 45.7.7 45.7.9 45.7.14 45.4.15 49.2.1 48.3.19 59.2.11 58.12.4 58.11.25 20.20.9 19.130.3 19.66.18 20.21.4 20.24.9 19.19.13 24.2.22 24.5.25 24.17.1 45.5.19 24.17.9 23.59.2 21.7.29 62.1.10", death: "19.90.10 19.103.15 60.1.24 21.12.7 46.15.26", repentance: "40.3.6 41.1.5 59.5.20 44.3.26 55.2.19 42.15.7 42.15.10 42.13.3 41.1.15 20.28.13 26.18.30 47.7.10", redemption: "45.6.7 45.6.11 62.3.8 45.8.2 45.6.18 45.6.22 43.8.36 19.107.14 2.6.6 41.10.45 40.20.28", atonement: "58.1.3 58.10.12 58.10.3 58.5.1 58.9.28 45.8.3 45.11.27 2.12.7 2.12.23 60.3.18 60.2.24 58.9.22 43.1.29", judgment: "60.4.18 40.13.41 61.2.4 58.2.2 45.2.16 45.14.10 45.14.12 40.12.36 65.1.14 66.20.13 66.20.15 66.20.14",
   trinity: "41.1.10 42.3.22 43.15.26 45.15.30 48.4.6 49.2.18 60.1.2",
@@ -290,7 +302,7 @@ function read(s) {
    so a verse that fails here would fail there too. The list of all verses for one tile needs this to be fast on an old phone */
 function may(s, k) { return (WORDS[k] || []).some(function (p) { return s.search(p[0]) >= 0; }) || WAY.some(function (w) { return w[0] === k && s.search(w[2]) >= 0; }); }
 /* where each sign comes from, when it is not in the key verse; the hearts, the cross, the lily, the bowed flowers and the rings are church signs, not verses */
-var SIGN = { spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
+var SIGN = { nogods: "2.20.3", noidol: "2.20.4", holyname: "2.28.36", keepday: "2.20.10", parents: "2.20.12", nokill: "2.20.13", noadult: "2.20.14", nosteal: "2.20.15", nolie: "20.25.18", nocovet: "2.20.17", spiritual: "28.14.5", supplied: "54.6.8", teach: "20.25.12", answer: "45.14.11", tithe: "3.27.30", secret: "40.6.4", pity: "3.19.9", firm: "2.3.2", enemies: "40.5.45", gather: "14.24.10", marriage: "43.2.11", dedicate: "9.2.19", baptism: "45.6.4", fellowship: "44.2.46", together: "60.2.5", christ: "49.3.18", encourage: "52.5.11", bold: "24.23.29", journey: "2.13.21", meal: "43.6.11", gospel: "47.4.7", born: "43.3.8", setfree: "19.124.7", joy: "23.35.1", peace: "1.8.11", kindness: "42.10.34", faithful: "1.9.16", gentle: "23.42.3", control: "19.141.3", grace: "66.21.6", mercy: "25.3.23", forgive: "23.1.18", patience: "41.4.28", light: "40.5.15", truth: "54.3.15", service: "43.13.4", sacrifice: "43.19.2", obey: "40.7.24", courage: "19.28.7", wisdom: "20.3.15", prayer: "19.141.2", worship: "66.4.10", thanks: "5.26.2", caring: "19.91.4", giving: "42.6.38", unity: "51.2.2", mission: "44.1.8", death: "23.40.7", atonement: "2.12.13", repentance: "42.15.20", redemption: "19.107.14", christmas: "40.2.9", palms: "40.21.8", ascension: "44.1.12", pentecost: "44.2.2" };
 function refs(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].trim().split(" ").map(function (x) { return x.split(".").map(Number); }); }); return r; }
 /* does the verse name the Holy Spirit? The King James text writes the Spirit of God with a capital, and the Holy Ghost. Left alone:
    the few verses where he is resisted, blasphemed or taken away, and other spirits, which are written small */

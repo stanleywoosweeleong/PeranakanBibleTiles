@@ -22,7 +22,8 @@ var GROUPS = [["trinity"],
   ["remember", "intercede", "firm", "enemies", "relief", "gather"],     /* the life of a church; Christians who suffer for their faith */
   ["cheer", "tithe", "mites", "secret", "pity", "cost", "perfume", "yourself"],     /* giving and offering */
   ["free", "bonds", "spiritual", "rich", "supplied"],     /* freedom and blessing in Christ */
-  ["teach", "account", "answer"]];     /* growing as a disciple, beside Obedience */
+  ["teach", "account", "answer"],     /* growing as a disciple, beside Obedience */
+  ["nogods", "noidol", "holyname", "keepday", "parents", "nokill", "noadult", "nosteal", "nolie", "nocovet"]];     /* the ten commandments, in their order */
 var VALUES = [].concat.apply([], GROUPS);
 
 /* The promises of God (src/promises.js). A promise tile takes the place of the value tile in the verses that hold the promise. */

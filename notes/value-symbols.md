@@ -156,6 +156,21 @@ Chosen for this app, not by the church. Made by `tools/make_value_notes.js` from
 | Accountable to one another | 彼此负责 | Saling menegur dan mendoakan | Hoes set edge to edge: iron sharpeneth iron; Young shoots: friends who help each other grow | Proverbs 27:17 | Proverbs 27:17 | James 5:16, Galatians 6:1, Proverbs 27:6 |
 | Accountable to God | 向神交账 | Menjawab kepada Tuhan | Open scrolls: every one of us shall give account of himself to God; Rice bowed low: every knee shall bow; Light in the middle: all things are open before him | Romans 14:11 | Romans 14:12 | Hebrews 4:13, Psalm 139:23, Psalm 139:24 |
 
+## The Ten Commandments
+
+| Tile | 中文 | Malay | Sign | Sign from | Key verse | Other verses to start from |
+|---|---|---|---|---|---|---|
+| No other gods before me | 不可有别的神 | Jangan ada tuhan lain | Two tables of stone: one of the ten lines in gold, the first commandment; Empty stands: no other god; Light above them: the LORD alone | Exodus 20:3 | Exodus 20:3 | Deuteronomy 5:7, Matthew 4:10, 1 Corinthians 8:6 |
+| No graven image | 不可雕刻偶像 | Jangan buat patung ukiran | Two tables of stone: two of the ten lines in gold, the second commandment; Broken pillars: images thrown down | Exodus 20:4 | Exodus 20:4 | Exodus 20:5, 1 John 5:21, Acts 17:29 |
+| Take not his name in vain | 不可妄称神的名 | Jangan sebut nama Tuhan sembarangan | Two tables of stone: three of the ten lines in gold, the third commandment; Barred doors: keep the door of my lips; Gold plates with rays: his holy name, not written here | Exodus 28:36 | Exodus 20:7 | Leviticus 22:32, Psalm 111:9, Exodus 28:36 |
+| Remember the sabbath day | 当守安息日 | Ingatlah hari Sabat | Two tables of stone: four of the ten lines in gold, the fourth commandment; Six beads and a light: six days of work, and the seventh for God; Hoe laid down: rest from work | Exodus 20:10 | Exodus 20:8 | Exodus 20:9, Exodus 20:10, Exodus 20:11 |
+| Honour thy father and thy mother | 当孝敬父母 | Hormatilah ibu bapamu | Two tables of stone: five of the ten lines in gold, the fifth commandment; Cups of tea on a tray: served to father and mother, as in a Peranakan home | Exodus 20:12 | Exodus 20:12 | Ephesians 6:2, Proverbs 23:22, Deuteronomy 5:16 |
+| Thou shalt not kill | 不可杀人 | Jangan membunuh | Two tables of stone: six of the ten lines in gold, the sixth commandment; Swords behind a bar: thou shalt not kill; Green shoots: life is God’s gift | Exodus 20:13 | Exodus 20:13 | Matthew 5:21, Leviticus 19:17, Matthew 5:24 |
+| Thou shalt not commit adultery | 不可奸淫 | Jangan berzina | Two tables of stone: seven of the ten lines in gold, the seventh commandment; Rings broken in two, behind a bar: a marriage is not to be broken | Exodus 20:14 | Exodus 20:14 | Hebrews 13:4, Malachi 2:15, Matthew 5:27 |
+| Thou shalt not steal | 不可偷盗 | Jangan mencuri | Two tables of stone: eight of the ten lines in gold, the eighth commandment; Locks forced open, behind a bar: thou shalt not steal | Exodus 20:15 | Exodus 20:15 | Ephesians 4:28, Leviticus 19:11, Proverbs 11:1 |
+| Thou shalt not bear false witness | 不可作假见证 | Jangan memberi kesaksian palsu | Two tables of stone: nine of the ten lines in gold, the ninth commandment; Papers torn through, behind a bar: a false witness; Arrows: such words wound | Proverbs 25:18 | Exodus 20:16 | Ephesians 4:25, Proverbs 25:18, Colossians 3:9 |
+| Thou shalt not covet | 不可贪恋 | Jangan ingini milik sesamamu | Two tables of stone: ten of the ten lines in gold, the tenth commandment; Houses behind a bar: thy neighbour’s house is his own | Exodus 20:17 | Exodus 20:17 | Luke 12:15, Romans 7:7, Hebrews 13:5 |
+
 ## A verse of hope beside a hard one
 
-Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24; Accountable to God, 1 John 2:1.
+Sin, Death and Judgment always name one, shown in full in the app: Sin, Romans 6:23; Death, 1 Corinthians 15:57; Judgment, John 5:24; Accountable to God, 1 John 2:1; No other gods before me, 1 John 1:9; No graven image, 1 John 1:9; Take not his name in vain, 1 John 1:9; Thou shalt not kill, 1 John 1:9; Thou shalt not commit adultery, 1 John 1:9; Thou shalt not steal, 1 John 1:9; Thou shalt not bear false witness, 1 John 1:9; Thou shalt not covet, 1 John 1:9.

@@ -168,6 +168,50 @@ V.teach=()=>f('greenL','red','Q')+n(KERABU(),22,.88)+d(at(heart(.98,'white')+at(
 V.account=()=>f('honey','iron','A')+n(HOES(),27,.97)+d(N.wheat(),30,.98)+hoop(circ(22),'iron',4.400,'silver')+O(0,0,17.500,'white')+even(8,a=>at(P(pet(16,5),a%90?'greenL':'gold',W(.9)),0,0,a))+O(0,0,4,'red',W(.8));
 /* Romans 14:11 and 12: every knee shall bow, and every one of us shall give account of himself to God */
 V.answer=()=>f('navy','gold','E')+n(ACCOUNT(),31,.98)+d(MX(at(BOWED(),1,0,2,.92)),33)+hoop(circ(26),'gold',4.600,'yelL')+O(0,0,21,'navy',W(1))+even(16,a=>at(P(pet(a%45?14:19.500,3.200),a%45?'gold':'yel',W(.7)),0,0,a))+O(0,0,6,'yelL',W(.9));
+/* ==== the ten commandments ==== every one has the two tables of stone in the middle, with ten lines cut in them: the lines up to this
+   commandment are gold. What is forbidden lies broken or behind a bar; no person, no blood, and no image of any faith. */
+(()=>{
+/* Exodus 31:18, two tables of testimony, tables of stone: five lines on each */
+const TABLES=n=>{const one=(x,k)=>P(`M${x} 19V-9C${x} -20 ${x+20} -20 ${x+20} -9V19Z`,'silver',W(1.300))+S(`M${x+2.400} 16.600V-9C${x+2.400} -17 ${x+17.600} -17 ${x+17.600} -9V16.600Z`,'white',1)+[0,1,2,3,4].map(i=>S(`M${x+5} ${-8+i*5.500}H${x+15}`,k+i<n?'#8A5A12':'iron',k+i<n?4.200:1.500)+(k+i<n?S(`M${x+5} ${-8+i*5.500}H${x+15}`,'yel',2.600):'')).join('');return hoop(circ(33),'gold',4.600,'yelL')+O(0,0,28.500,n<5?'navy':'marD',W(1))+one(-21,0)+one(1,5)};
+/* the bar laid across what is forbidden: Exodus 20 says "Thou shalt not" */
+const BAR=(y,w=27)=>P(`M${-w} ${y-4}H${w}L${w+4} ${y}L${w} ${y+4}H${-w}L${-w-4} ${y}Z`,'red',W(1.500))+S(`M${-w+2} ${y}H${w-2}`,'gold',1.600)+MX(O(w-3,y,2.500,'yel',W(.8)));
+/* an empty stand, with nothing on it, under one light: Exodus 20:3 */
+const STAND=()=>R(-20,-8,40,8,'silver',W(1.300))+R(-14,-14,28,6,'cream',W(1.200))+P('M-9 -14V-29H9V-14Z','silver',W(1.300))+S('M-4 -16V-27M0 -16V-27M4 -16V-27','iron',1.100)+R(-15,-35,30,6,'silver',W(1.300));
+const ONE=()=>even(12,a=>at(P(pet(a%90?11:14,2.600),a%90?'gold':'yel',W(.7)),0,0,a))+O(0,0,5.400,'yelL',W(.9));
+/* a pillar thrown down and broken in two: Exodus 23:24, quite break down their images */
+const FALLEN=()=>at(P('M-6 0L-7 -14L-2 -18L2 -13L7 -17V0Z','silver',W(1.300))+S('M-3 -2V-12M3 -2V-12','iron',1.200)+R(-12,-1,24,6,'cream',W(1.200)),0,-6)+at(P('M-7 0L-2 4L2 -1L7 3V26H-7Z','silver',W(1.300))+S('M-3 6V24M3 6V24','iron',1.200)+R(-11,25,22,6,'cream',W(1.200)),-13,-37,-62)+MX('')+P('M16 -24L22 -27L25 -21L19 -18Z','silver',W(1))+P('M22 -12L26 -15L29 -10L25 -7Z','silver',W(1));
+/* a plate of pure gold for the holy name, nothing written on it here: Exodus 28:36 */
+const PLATE=()=>[-64,-48,-32,-16,0,16,32,48,64].map((a,i)=>at(P(pet(i%2?17:22,2.900),i%2?'gold':'yel',W(.7)),0,-20,a)).join('')+P('M-24 -28C-12 -34 12 -34 24 -28V-8C12 -13 -12 -13 -24 -8Z','gold',W(1.500))+S('M-20 -25C-10 -29.500 10 -29.500 20 -25V-13C10 -17 -10 -17 -20 -13Z','yelL',1.500)+MX(O(-18.500,-17,2.200,'navy'));
+/* a door kept shut with a bar: Psalm 141:3, keep the door of my lips */
+const DOOR=()=>P('M-16 0V-21C-16 -39 16 -39 16 -21V0Z','gold',W(1.400))+P('M-11.500 -1V-20C-11.500 -32 -1 -34 -1 -34V-1Z','greenL','')+P('M11.500 -1V-20C11.500 -32 1 -34 1 -34V-1Z','greenL','')+MX(S('M4 -4V-9H8.500V-4ZM4 -20V-27L8.500 -23V-20Z','yelL',1.100))+BAR(-14.500,14)+R(-19,-1,38,5,'silver',W(1.100));
+/* six days with their work, and the seventh set in light over a hoe laid down: Exodus 20:9 and 10 */
+const WEEK=()=>[-92,-64,-36,36,64,92].map(a=>at(O(0,-29,5,'earth',W(1.100))+O(0,-29,2,'honey'),0,-18,a)).join('')+at(ONE(),0,-46,0,1.120)+S('M-24 -7H22','#F3E6CC',7)+S('M-24 -7H22','earth',4.600)+P('M15 -9L13 -23C18 -25 24 -25 29 -22L25 -9Z','iron',W(1.400))+S('M17 -20C20 -21 24 -21 26 -19.500','silver',1.800)+O(-24,-7,3,'gold',W(1));
+/* two cups of tea carried on a tray, as Peranakan children serve their father and mother: Exodus 20:12 */
+const CUP=()=>P('M-10 -14H10C10 -5 6 0 0 0C-6 0 -10 -5 -10 -14Z','white',W(1.300))+S('M-9 -9C-4 -7 4 -7 9 -9','rose',2)+P('M-10 -14C-10 -17 10 -17 10 -14C10 -11 -10 -11 -10 -14Z','honey',W(1.100))+R(-5,0,10,3,'gold',W(.9));
+const TRAY=()=>MX(at(CUP(),14,-14))+P('M-31 -11H31L25 -2H-25Z','red',W(1.500))+S('M-26 -7.500H26','gold',1.800)+R(-13,-2,26,5,'gold',W(1.100))+at(heart(.46,'rose'),0,-36)+MX(at(leaf(12,4),2,-29,60));
+/* a sword behind the bar, and a shoot of life: Exodus 20:13 */
+const BARRED=()=>P('M-6 -12V-42L0 -54L6 -42V-12Z','silver',W(1.400))+S('M0 -14V-46','iron',1.600)+P('M-15 -13C-7 -9 7 -9 15 -13L14 -7C7 -4 -7 -4 -14 -7Z','iron',W(1.200))+R(-3,-6,6,8,'earth',W(1))+BAR(-29,21);
+/* a wedding ring broken in two: Matthew 19:6, let not man put asunder */
+const RING=()=>MX(S('M5 -48C17 -46 24 -37 24 -26C24 -15 17 -7 7 -4','#3a1c1a',9.500)+S('M5 -48C17 -46 24 -37 24 -26C24 -15 17 -7 7 -4','gold',7.500)+S('M8 -46.500C17 -44 22 -36 22 -26','yelL',1.800))+P('M-5 -52L1 -47L-3 -43L2 -39','none','stroke="#3a1c1a" stroke-width="1.200"')+BAR(-26,25);
+/* a lock forced open: Exodus 20:15 */
+const LOCK=()=>S('M-9 -26V-38C-9 -51 11 -51 13 -40','#3a1c1a',7.500)+S('M-9 -26V-38C-9 -51 11 -51 13 -40','iron',5.400)+P('M-16 -29H16V-2H-16Z','gold',W(1.500))+S('M-12 -25H12V-6H-12Z','yelL',1.200)+O(0,-19,3.600,'marD')+P('M-2 -18H2L3.400 -9H-3.400Z','marD','')+BAR(-15,24);
+/* a written witness torn through: Proverbs 25:18; Exodus 20:16 */
+const WITNESS=()=>MX(P('M2 -46L5 -40L1 -34L6 -27L2 -20L6 -13L2 -6H22V-46Z','cream',W(1.300))+S('M10 -39H18M11 -32H18M11 -20H18M10 -13H18','mar',1.700)+R(0,-52,25,7,'honey',W(1.200))+R(2,-7,23,7,'honey',W(1.200)))+BAR(-26,26);
+const ARROW=()=>at(S('M0 0V-19','earth',3)+P('M-5 -17L0 -28L5 -17Z','iron',W(1))+S('M-2.500 0L0 -5L2.500 0','earth',2),-6,-6,-26)+at(S('M0 0V-16','earth',3)+MX(P('M0 0L6 5V12L0 7Z','rose',W(.9))),7,-22,154);
+/* the neighbour's house, whole and safe behind its fence: Exodus 20:17 */
+const HOUSE=()=>P('M-19 -5V-32H19V-5Z','cream',W(1.400))+P('M-25 -31L-17 -46H17L25 -31Z','red',W(1.500))+S('M-17 -35H17M-15 -40H15','honey',1.300)+R(-5,-26,10,21,'greenL',W(1.200))+S('M0 -25V-6','gold',1.200)+MX(R(9,-26,7,10,'sky',W(1)))+BAR(-10,28);
+const TEN=(k,g,l,fr,side,y,ks,dia,yd,kd)=>V[k]=()=>f(g,l,fr)+n(side(),y,ks)+d(dia(),yd,kd)+TABLES(TENS.indexOf(k)+1),TENS=['nogods','noidol','holyname','keepday','parents','nokill','noadult','nosteal','nolie','nocovet'],SP=()=>MX(at(leaf(22,7),0,0,38)+at(leaf(17,5,'greenL'),0,-4,72))+at(N.sprout(),0,0,0,.72),JAS=()=>MX(at(leaf(19,6),0,-2,46))+at(mel(.62),0,-20);
+TEN('nogods','navy','gold','B',()=>STAND()+at(ONE(),0,-47,0,.9),35,.94,()=>MX(at(leaf(15,5,'greenL'),0,0,62))+O(0,0,3,'gold',W(.8)),46,1.1);
+TEN('noidol','navy','silver','A',FALLEN,37,1.14,JAS,42,.95);
+TEN('holyname','navy','gold','E',PLATE,37,1,DOOR,45,.88);
+TEN('keepday','navy','gold','Q',WEEK,37,.94,()=>MX(at(leaf(17,5.500),0,-4,52))+at(mel(.6),0,-20),42,.95);
+TEN('parents','mar','gold','B',TRAY,39,.95,()=>at(hibF(.7),0,-20)+MX(at(leaf(17,5.500),0,-4,58)),36,1);
+TEN('nokill','mar','iron','A',BARRED,39,.88,SP,38,1);
+TEN('noadult','mar','gold','Q',RING,36,.86,JAS,38,1);
+TEN('nosteal','mar','gold','E',LOCK,37,.94,JAS,40,.95);
+TEN('nolie','mar','honey','A',WITNESS,36,.9,ARROW,42,1);
+TEN('nocovet','mar','gold','B',HOUSE,37,.92,()=>at(N.sprout(),0,-2,0,.8),40,1);
+})();
 /* ==== end church life ==== */
 Object.keys(V).forEach(k=>T['v-'+k]=V[k]);
 /* ---- praise and worship: word tiles, on jade like the other word tiles ---- */
