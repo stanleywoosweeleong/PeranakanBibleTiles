@@ -295,10 +295,10 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 /* 44 high for a thumb; the line stays close under the words */
 .pass{display:flex;flex-wrap:wrap;gap:0 22px}.pass button{border:0;background:none;color:var(--ink);font-weight:700;padding:0;min-height:44px;text-align:left}.pass button>*{border-bottom:2px solid var(--gold);line-height:1.35}.doing .b{margin:4px 0 8px;color:var(--maroon);border-color:var(--maroon);width:100%}
 .words2>div+div{border-top:1.5px solid var(--line);padding-top:10px}.creed>li>.pass{margin:0;padding:4px 4px 0}
-#gatherCard{padding-top:4px;padding-bottom:4px}#gatherCard button{padding:9px 0}#gatherCard button:first-child{border-top:0}#gatherPrint{grid-column:1/-1}#gatherCard span{display:block}#gatherCard b{display:block;color:var(--maroon);font-size:1.08rem}
+#gatherCard,#scanCard{padding-top:4px;padding-bottom:4px}#gatherCard button,#scanCard a{padding:9px 0}#gatherCard button:first-child,#scanCard a{border-top:0}#scanCard a{text-decoration:none}#scanCard svg{display:block;width:48px;height:48px;border-radius:4px;background:var(--maroon)}#gatherPrint{grid-column:1/-1}#gatherCard span,#scanCard span{display:block}#gatherCard b,#scanCard b{display:block;color:var(--maroon);font-size:1.08rem}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
 /* the tiles of the verse that lead to more verses: rows like those of "Need a verse?" */
-.leads{display:grid}.leads button{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
+.leads{display:grid}.leads button,.leads a{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
 .leads img{display:block;width:48px;height:48px;border-radius:4px}.leads span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;overflow-wrap:anywhere}.leads i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;color:var(--maroon);margin:-4px 4px 0 0}
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
@@ -421,6 +421,8 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   </section>
 
   <section class="page" id="p-read" hidden>
+    <!-- the scan is a page of its own, scan/: one tile, any tile. Below it the taps, for a whole set. Its Back leads to #read -->
+    <div class="card leads" id="scanCard"><a href="scan/" id="scanGo"><svg viewBox="0 0 48 48" fill="none" stroke="#FFFDF6" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 16.500h7.500l3-4.500h9l3 4.500H39V36H9z"/><circle cx="24" cy="25.500" r="6.300"/></svg><span><b data-t="scanT"></b><span id="scanSay" role="status" data-t="scanSay"></span></span><i aria-hidden="true">›</i></a></div>
     <h2 data-t="readTitle"></h2>
     <p class="lead" id="readHow" data-t="readHow"></p>
     <div class="found" id="slots"></div>
@@ -642,7 +644,8 @@ en: {
   pYes: "Yes, {n}!", pNo: "Not quite. Count {n}, then tap {d}.", pNo0: "Not quite. The ring is empty, so tap 0.", pNo1: "Not quite. There is one petal, so tap 1.", pBook: "Book {n} of the Bible is {name}", pNext: "Next: the chapter",
   pWon: "You found it!", pMore: "Find another", pHard: "A harder one", pEasy: "An easier one", pTally: "Verses found: {n}", pWhich: "Game: which verse is hidden here?",
   pNotB: "The gold tiles say {a}, not {b}. Try again.", pNotC: "The red tiles say {a}, not {b}. Try again.", pNotE: "The blue tiles say {a}, not {b}. Try again.", pBookNo: "Book number", pJoin: "{a} and {b} side by side make {n}.", pBk: "book {n}", pMatch: "Count the petals on the bright tiles, then tap the verse that matches.", pFrame: "Count only the red petals of the flower in the middle. Tap a tile to see it bigger.", pCount: "Count the petals.", pBack: "Tap the tile to go back.", pDeco: "This tile is not a number.", gTile: "Tile {n}",
-  readTitle: "Found tiles? Look up the verse", readHow: "On a wall, on a card or in a photo: tap what you see.", lineRule: "If all your tiles are in one line, read them from left to right.", yours: "Your tiles", undo: "Undo", clear: "Start again",
+  scanT: "Scan a tile", scanSay: "Photograph one tile, any tile, and receive a Bible verse.", scanNet: "The scan needs the internet the first time. Connect, then tap again.",
+  readTitle: "Found a set of tiles? Look up its verse", readHow: "On a wall, on a card or in a photo: tap what you see.", lineRule: "If all your tiles are in one line, read them from left to right.", yours: "Your tiles", undo: "Undo", clear: "Start again",
   askB1: "Which gold tile do you see on the left?", askB2: "Which gold tile do you see on the right?", askC1: "Which red tile do you see first, from the left?", askC2: "Is there another red tile? Tap it.", askE1: "Which blue tile do you see first, from the left?", askE2: "Is there another blue tile? Tap it.",
   oneCh: "{name} has only one chapter.", endC: "No more red tiles", endE: "No more blue tiles",
   tapRule: "Tap only the tiles with beads and bars along their edges.", wearNote: "Clothing only decorates. It has no number.", notNum: "Tiles that aren’t numbers", notNumWhy: "They have no beads and bars along their edges. The tile between the two gold ones is the book’s own sign.", kinds: { v: ["The heart of the verse", "What the verse is about: a Christian value, the way of salvation, a great day such as Christmas, or the Trinity."], d: ["Words of the verse", "Things the verse names, such as water or bread. They have a jade green frame."], q: ["Promises of God", "A promise that the verse holds. A rainbow stands in the corners."], w: ["Clothing and plain tiles", "Decoration, to fill the empty places."] },
@@ -680,6 +683,7 @@ zh: {
   pYes: "对，是{n}！", pNo: "不对。数一数：{n}，再点{d}。", pNo0: "不对。圆圈是空的，请点0。", pNo1: "不对。只有一片花瓣，请点1。", pBook: "圣经第{n}卷是{name}", pNext: "接着找第几章",
   pWon: "找到了！", pMore: "再找一节", pHard: "难一点的", pEasy: "容易一点的", pTally: "已经找到{n}节", pWhich: "游戏：这里藏着哪一节经文？",
   pNotB: "金色花砖是{a}，不是{b}。再选一次。", pNotC: "红色花砖是{a}，不是{b}。再选一次。", pNotE: "蓝色花砖是{a}，不是{b}。再选一次。", pBookNo: "第几卷", pJoin: "{a}和{b}排在一起，就是{n}。", pBk: "第{n}卷", pMatch: "数一数清楚的那几块花砖有几片花瓣，再点对得上的经文。", pFrame: "只数中间那朵红花的花瓣。点花砖可以放大。", pCount: "数一数花瓣。", pBack: "点花砖返回。", pDeco: "这块不是数字。", gTile: "第{n}块",
+  scanT: "扫花砖", scanSay: "拍下任何一块花砖，得到一句经文。", scanNet: "第一次扫花砖需要网络。请连上网络，再点一次。",
   readTitle: "看到一组花砖？来查是哪节经文", readHow: "在墙上、卡片上或照片里，看到什么就点什么。", lineRule: "如果您的花砖排成一行，就从左到右读。", yours: "您的花砖", undo: "退一步", clear: "重新开始",
   askB1: "您看到左边是哪一块金色花砖？", askB2: "您看到右边是哪一块金色花砖？", askC1: "从左边起，您先看到哪一块红色花砖？", askC2: "还有红色花砖吗？有就点。", askE1: "从左边起，您先看到哪一块蓝色花砖？", askE2: "还有蓝色花砖吗？有就点。",
   oneCh: "{name}只有一章。", endC: "没有红色花砖了", endE: "没有蓝色花砖了",
@@ -718,7 +722,8 @@ ms: {
   pYes: "Ya, {n}!", pNo: "Belum tepat. Kira {n}, kemudian ketik {d}.", pNo0: "Belum tepat. Gelang ini kosong, jadi ketik 0.", pNo1: "Belum tepat. Hanya ada satu kelopak, jadi ketik 1.", pBook: "Kitab ke-{n} dalam Alkitab ialah {name}", pNext: "Seterusnya: bab",
   pWon: "Anda sudah menemuinya!", pMore: "Cari satu lagi", pHard: "Lebih sukar", pEasy: "Lebih mudah", pTally: "Ayat yang ditemui: {n}", pWhich: "Permainan: ayat mana tersembunyi di sini?",
   pNotB: "Jubin emas menunjukkan {a}, bukan {b}. Cuba lagi.", pNotC: "Jubin merah menunjukkan {a}, bukan {b}. Cuba lagi.", pNotE: "Jubin biru menunjukkan {a}, bukan {b}. Cuba lagi.", pBookNo: "Nombor kitab", pJoin: "{a} dan {b} bersebelahan menjadi {n}.", pBk: "kitab {n}", pMatch: "Kira kelopak pada jubin yang terang, kemudian ketik ayat yang sepadan.", pFrame: "Kira hanya kelopak merah pada bunga di tengah. Ketik jubin untuk membesarkannya.", pCount: "Kira kelopaknya.", pBack: "Ketik jubin untuk kembali.", pDeco: "Jubin ini bukan nombor.", gTile: "Jubin {n}",
-  readTitle: "Jumpa jubin ayat? Cari ayatnya", readHow: "Di dinding, pada kad atau dalam gambar: ketik apa yang anda nampak.", lineRule: "Jika semua jubin anda dalam satu baris, baca dari kiri ke kanan.", yours: "Jubin anda", undo: "Undur", clear: "Mula semula",
+  scanT: "Imbas jubin", scanSay: "Ambil gambar mana-mana satu jubin, dan terima satu ayat Alkitab.", scanNet: "Imbasan memerlukan internet pada kali pertama. Sambungkan internet, kemudian ketik sekali lagi.",
+  readTitle: "Jumpa satu set jubin? Cari ayatnya", readHow: "Di dinding, pada kad atau dalam gambar: ketik apa yang anda nampak.", lineRule: "Jika semua jubin anda dalam satu baris, baca dari kiri ke kanan.", yours: "Jubin anda", undo: "Undur", clear: "Mula semula",
   askB1: "Jubin emas yang mana anda nampak di kiri?", askB2: "Jubin emas yang mana anda nampak di kanan?", askC1: "Dari kiri, jubin merah yang mana anda nampak dahulu?", askC2: "Ada jubin merah lagi? Ketik jubin itu.", askE1: "Dari kiri, jubin biru yang mana anda nampak dahulu?", askE2: "Ada jubin biru lagi? Ketik jubin itu.",
   oneCh: "{name} hanya ada satu bab.", endC: "Tiada jubin merah lagi", endE: "Tiada jubin biru lagi",
   tapRule: "Ketik hanya jubin yang ada manik dan bar di tepinya.", wearNote: "Pakaian hanya hiasan. Ia tiada nombor.", notNum: "Jubin yang bukan nombor", notNumWhy: "Jubin ini tiada manik dan bar di tepinya. Jubin di antara dua jubin emas ialah lambang kitab itu.", kinds: { v: ["Inti ayat", "Perkara utama dalam ayat: satu nilai Kristian, jalan keselamatan, hari besar seperti Krismas, atau Tritunggal."], d: ["Perkataan dalam ayat", "Benda yang disebut dalam ayat, seperti air atau roti. Bingkainya hijau jed."], q: ["Janji Tuhan", "Janji yang ada dalam ayat itu. Ada pelangi di setiap penjuru."], w: ["Pakaian dan jubin kosong", "Hiasan, untuk mengisi tempat yang kosong."] },
@@ -5056,7 +5061,7 @@ function gatherCaption() {
 }
 function gatherHash() { return FORM + "-" + hash(current().value); }
 function gatherAsked() { var m = /^#(home|group)-([vm]-.+)$/.exec(location.hash); if (!m || !fromHash(m[2])) return false; FORM = m[1]; return true; }
-function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" || THEMES[h] ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
+function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" || h === "read" || THEMES[h] ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
 ["prayer", "news", "gather"].concat(Object.keys(THEMES)).forEach(function (k) {
   $("#p-" + k).addEventListener("click", function (e) {
     var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray],[data-news]"), d = x && x.dataset, r, i; if (!x) return;
@@ -5260,7 +5265,7 @@ function drawRead() {
     val = p === "b" ? (d.length === 2 ? soft(names[READ.b - 1]) : "") : READ[p];
     return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + '><span class="got">' + s.join("") + '</span><span class="is"><span>' + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + "</span><b>" + esc(val) + "</b></span></button>";
   }).join("");
-  $("#readHow").hidden = some;
+  $("#readHow").hidden = some; $("#scanCard").hidden = some || PREVIEW;
   $("#undo").disabled = !PAST.length; $("#clear").disabled = !some;
   $("#ask").hidden = $("#keys").hidden = $("#kindPick").hidden = !part; $("#answer").hidden = !!part;
   $("#bookPick").hidden = part !== "b"; $("#enough").hidden = !more;
@@ -5280,6 +5285,12 @@ function drawRead() {
   a.children[4].textContent = t.fix;
 }
 function up() { try { scrollTo(0, 0); } catch (e) { } }
+$("#scanGo").onclick = function (e) {
+  $("#scanSay").textContent = t.scanSay;
+  if (navigator.onLine !== false || !window.caches) return;
+  var a = this.href; e.preventDefault();
+  caches.match(a).catch(function () { }).then(function (kept) { if (kept) location.href = a; else $("#scanSay").textContent = t.scanNet; });
+};
 $("#keys").onclick = function (e) {
   var x = e.target.closest("[data-d]"); if (!x || !part) return;
   var s = READ[part] + x.dataset.d;

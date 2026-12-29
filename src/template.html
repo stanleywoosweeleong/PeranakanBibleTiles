@@ -269,10 +269,10 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 /* 44 high for a thumb; the line stays close under the words */
 .pass{display:flex;flex-wrap:wrap;gap:0 22px}.pass button{border:0;background:none;color:var(--ink);font-weight:700;padding:0;min-height:44px;text-align:left}.pass button>*{border-bottom:2px solid var(--gold);line-height:1.35}.doing .b{margin:4px 0 8px;color:var(--maroon);border-color:var(--maroon);width:100%}
 .words2>div+div{border-top:1.5px solid var(--line);padding-top:10px}.creed>li>.pass{margin:0;padding:4px 4px 0}
-#gatherCard{padding-top:4px;padding-bottom:4px}#gatherCard button{padding:9px 0}#gatherCard button:first-child{border-top:0}#gatherPrint{grid-column:1/-1}#gatherCard span{display:block}#gatherCard b{display:block;color:var(--maroon);font-size:1.08rem}
+#gatherCard,#scanCard{padding-top:4px;padding-bottom:4px}#gatherCard button,#scanCard a{padding:9px 0}#gatherCard button:first-child,#scanCard a{border-top:0}#scanCard a{text-decoration:none}#scanCard svg{display:block;width:48px;height:48px;border-radius:4px;background:var(--maroon)}#gatherPrint{grid-column:1/-1}#gatherCard span,#scanCard span{display:block}#gatherCard b,#scanCard b{display:block;color:var(--maroon);font-size:1.08rem}
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
 /* the tiles of the verse that lead to more verses: rows like those of "Need a verse?" */
-.leads{display:grid}.leads button{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
+.leads{display:grid}.leads button,.leads a{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
 .leads img{display:block;width:48px;height:48px;border-radius:4px}.leads span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;overflow-wrap:anywhere}.leads i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;color:var(--maroon);margin:-4px 4px 0 0}
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
@@ -395,6 +395,8 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   </section>
 
   <section class="page" id="p-read" hidden>
+    <!-- the scan is a page of its own, scan/: one tile, any tile. Below it the taps, for a whole set. Its Back leads to #read -->
+    <div class="card leads" id="scanCard"><a href="scan/" id="scanGo"><svg viewBox="0 0 48 48" fill="none" stroke="#FFFDF6" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 16.500h7.500l3-4.500h9l3 4.500H39V36H9z"/><circle cx="24" cy="25.500" r="6.300"/></svg><span><b data-t="scanT"></b><span id="scanSay" role="status" data-t="scanSay"></span></span><i aria-hidden="true">›</i></a></div>
     <h2 data-t="readTitle"></h2>
     <p class="lead" id="readHow" data-t="readHow"></p>
     <div class="found" id="slots"></div>

@@ -41,6 +41,7 @@ const swipe=async p=>{const at=new Promise(r=>p.w.addEventListener('popstate',r,
     x.click('.nav [data-page=read]');for(const [k,d] of [['b',4],['b',3],['c',3],['v',1],['v',6]]){const b=x.q(`#keys [data-d="${d}"]`);if(b)b.click()}
     const open=[...x.w.document.querySelectorAll('#p-read button')].find(b=>b.textContent===X.openSet);if(open){open.click();const found=x.ref();x.click('.nav [data-page=read]');await wait(60);x.click('.nav [data-page=make]');await wait(60);ok(x.ref()===found,l+' the found verse stays: '+x.ref());await home(x,'found verse')}
     ok(!x.errs.length,l+' errors '+x.errs)}
+  {const x=await start('#read');ok(x.on()==='read',l+' the address #read, where the scan leads back to, is Look up');await x.tap('.nav [data-page=make]');await home(x,'opened on Look up')}
   {const x=await start('#creed');await x.tap('.nav [data-page=make]');await home(x,'opened in the Creed, left by the bar')}
   /* sheets: the cross, the space beside, and the back swipe, which leaves the page where it is */
   p.click('[data-page=key]');for(const [b,d] of [['#langBtn','#langDlg'],['#shareBtn','#shareDlg']]){p.click(b);ok(!p.q(d).hidden,l+d+' opens');p.click(d+' [data-close]');ok(p.q(d).hidden,l+d+' cross');p.click(b);p.q(d).click();ok(p.q(d).hidden,l+d+' beside');

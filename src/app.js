@@ -559,7 +559,7 @@ function gatherCaption() {
 function gatherHash() { return FORM + "-" + hash(current().value); }
 function gatherAsked() { var m = /^#(home|group)-([vm]-.+)$/.exec(location.hash); if (!m || !fromHash(m[2])) return false; FORM = m[1]; return true; }
 /* the screen that the address asks for, other than a verse; null: none */
-function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" || THEMES[h] ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
+function asks(f) { var h = location.hash.slice(1); return h === "creed" || h === "prayer" || h === "news" || h === "read" || THEMES[h] ? h : tileAsked(f) ? "find" : gatherAsked() ? "gather" : null; }
 ["prayer", "news", "gather"].concat(Object.keys(THEMES)).forEach(function (k) {
   $("#p-" + k).addEventListener("click", function (e) {
     var x = e.target.closest("[data-line],[data-rest],[data-form],[data-pray],[data-news]"), d = x && x.dataset, r, i; if (!x) return;
@@ -789,7 +789,7 @@ function drawRead() {
     val = p === "b" ? (d.length === 2 ? soft(names[READ.b - 1]) : "") : READ[p];
     return '<button type="button" class="slot s-' + p + '" data-part="' + p + '"' + (on ? ' aria-current="step"' : "") + (READ[p] && !(part && ORDER.indexOf(p) > ORDER.indexOf(part)) ? "" : " disabled") + '><span class="got">' + s.join("") + '</span><span class="is"><span>' + esc(p === "b" ? t.book : p === "c" ? t.chapter : t.verse) + "</span><b>" + esc(val) + "</b></span></button>";
   }).join("");
-  $("#readHow").hidden = some;
+  $("#readHow").hidden = some; $("#scanCard").hidden = some || PREVIEW;
   $("#undo").disabled = !PAST.length; $("#clear").disabled = !some;
   $("#ask").hidden = $("#keys").hidden = $("#kindPick").hidden = !part; $("#answer").hidden = !!part;
   $("#bookPick").hidden = part !== "b"; $("#enough").hidden = !more;
@@ -809,6 +809,14 @@ function drawRead() {
   a.children[4].textContent = t.fix;
 }
 function up() { try { scrollTo(0, 0); } catch (e) { } }
+/* The scan keeps itself for use without internet once it has been opened. Before that, and offline, the phone would show an error
+   page, and the installed app has no way back from one: so the card says what is missing and stays here. */
+$("#scanGo").onclick = function (e) {
+  $("#scanSay").textContent = t.scanSay;
+  if (navigator.onLine !== false || !window.caches) return;
+  var a = this.href; e.preventDefault();
+  caches.match(a).catch(function () { }).then(function (kept) { if (kept) location.href = a; else $("#scanSay").textContent = t.scanNet; });
+};
 $("#keys").onclick = function (e) {
   var x = e.target.closest("[data-d]"); if (!x || !part) return;
   var s = READ[part] + x.dataset.d;
