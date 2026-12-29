@@ -25,6 +25,9 @@
     });
     /* what holds every screen still, whatever stands in it: no part that a finger can move sideways, and nothing that can be brought into sight by moving */
     var loose = Array.from(d.querySelectorAll("body,body *")).filter(function (e) { return w.getComputedStyle(e).touchAction !== "pan-y"; })[0]; if (loose) faults.push(name(loose) + " can be dragged sideways");
+    /* a book's name and a verse's address stand whole on one row (src/whole.js); only one that is wider than its whole place may take two */
+    (card || d.body).querySelectorAll("one-line").forEach(function (e) { if (!card && e.closest(".sheet,.first")) return; if (!e.offsetWidth) return; var r = d.createRange(); r.selectNodeContents(e); var tops = {}; Array.from(r.getClientRects()).forEach(function (x) { tops[Math.round(x.top)] = 1; });
+      if (Object.keys(tops).length > 1) { var p = e.parentElement; while (/inline|contents/.test(w.getComputedStyle(p).display) && !/inline-(block|flex|grid)/.test(w.getComputedStyle(p).display)) p = p.parentElement; var c = w.getComputedStyle(p), room = p.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); e.style.whiteSpace = "nowrap"; e.style.maxWidth = "none"; if (e.offsetWidth <= room + .5) faults.push(e.textContent + " is broken in two in " + name(p)); e.style.cssText = ""; } });
     n++; if (faults.length) { bad++; var k = faults.slice(0, 3).join("; "); if (!seen[k]) { seen[k] = 1; out.textContent += at + ": " + k + "\n"; } }
   }
   try { await wait(1500);
