@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles: every arrow level with its word</title>
+<!-- On every screen, in three languages and three text sizes: the middle of each drawn arrow against the middle of its button, and of the words beside it.   arrows.html?440x863&next -->
+<style>body{margin:8px;font:16px/1.5 system-ui}iframe{border:1px solid #999}pre{white-space:pre-wrap}</style><pre id="out"></pre>
+<script>
+(async function () {
+  var q = location.search, m = /(\d+)x(\d+)/.exec(q) || [0, 440, 863], out = document.getElementById("out"), n = 0, bad = 0, old = {}, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  ["lang", "size", "last"].forEach(function (k) { old[k] = localStorage.getItem("versetiles." + k); });
+  var f = document.createElement("iframe"); f.width = m[1]; f.height = m[2]; document.body.appendChild(f);
+  for (var l of ["en", "zh", "ms"]) for (var z of ["0", "1", "2"]) {
+    localStorage.setItem("versetiles.lang", l); localStorage.setItem("versetiles.size", z); var worst = 0, where = "", count = 0;
+    for (var h of ["", "#creed", "#prayer", "#ten", "#miracles", "#feasts", "#advent", "#gifts", "#news", "#tile-v-love", "#home-v-43-3-16-auto-square", "#read", "scan"]) {
+      f.src = (h === "scan" ? "../scan/" : /next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + (h === "scan" ? "" : h); await new Promise(function (r) { f.onload = r; }); await wait(h === "scan" ? 1200 : 600);
+      var d = f.contentWindow.document; d.querySelectorAll(h === "scan" ? ".bar i" : ".ar").forEach(function (a) {
+        var b = a.closest("button,a"), r = a.getBoundingClientRect(), mid = function (x) { return x.top + x.height / 2; }; if (!r.width) return; count++;
+        var w = b.querySelector("span"), by = Math.max(Math.abs(mid(r) - mid(b.getBoundingClientRect())), w ? Math.abs(mid(r) - mid(w.getBoundingClientRect())) : 0); n++;
+        if (by > worst) { worst = by; where = (h || "make") + " " + b.textContent.trim().slice(0, 30); } if (by > 1) bad++;
+      });
+    }
+    out.textContent += l + " z" + z + ": " + count + " arrows, off by at most " + worst.toFixed(2) + (worst ? " (" + where + ")" : "") + "\n";
+  }
+  for (var k in old) if (old[k] === null) localStorage.removeItem("versetiles." + k); else localStorage.setItem("versetiles." + k, old[k]);
+  out.textContent += bad ? bad + " of " + n + " FAILED" : "PASS " + n + " arrows"; document.title = "done";
+})();
+</script>
+</html>
