@@ -118,13 +118,15 @@ summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px soli
 details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 /* the arrow of a Back button or a row is drawn, like the one above. A letter (‹ ›) sits higher or lower in every font, and looked too low on Windows */
 .ar{flex:none;width:13px;height:13px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}.ar.l{transform:rotate(-135deg)}
+/* beside a word it stands on the line of the letters, its middle at the middle of their height (.37 of the letter size in every font), not at the middle of a line of text, which each font places differently */
+.bar .ar,.sides .ar,#creedBack .ar{position:relative;top:calc(6.5px - .37em)}
 
 /* a book's name, a verse's address: whole (src/whole.js) */
 one-line,one-name{display:inline-block;max-width:100%}
 
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:10px;padding:5px;border:1.5px solid var(--line)}
-#p-make{overflow-anchor:none}#setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+#p-make{overflow-anchor:none}#setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:grid;grid-auto-flow:column;justify-content:center;align-content:center;align-items:baseline;gap:8px;line-height:1.2}
 #says{margin:0;line-height:1.35}
 .setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
@@ -276,14 +278,14 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 /* the Creed: a tile, the words of the line, its verse */
 .creedgo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left;width:100%;padding:4px 12px 4px 4px;line-height:1.2;font-size:min(1rem,5.2vw);color:var(--maroon);font-weight:700}
 /* on a verse opened from the Creed, the way back stands in that place */
-#creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
+#creedBack{display:grid;grid-auto-flow:column;justify-content:start;align-content:center;align-items:baseline;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
 .creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo .ar{margin-right:4px}#creedBack .ar{margin:0 -5px 0 4px}
 .creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
 /* the tile stands large at the left, and the words use the whole card: beside the tile, then under it */
 .creed button{display:flow-root;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
 /* the way back stays in sight under the header, however long the page */
 .bar{position:sticky;top:var(--top);z-index:10;margin:-10px -12px 0;padding:8px 12px;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px}
-.bar .b{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 12px 4px 8px;font-size:clamp(17px,4.6vw,1rem);color:var(--maroon);border-color:var(--maroon)}.bar .ar{margin:0 -3px 0 4px}.bar h2{flex:1;min-width:0;font-size:clamp(17px,5.4vw,1.35rem)}/* the Malay titles are longer */:where(html[lang^=zh]) h2{font-size:clamp(17px,6.1vw,1.5rem)}:where(html[lang=ms]) h2{font-size:clamp(17px,5.8vw,1.5rem)}:where(html[lang=ms]) .bar h2{font-size:clamp(17px,4.7vw,1.35rem)}
+.bar .b{flex:none;display:grid;grid-auto-flow:column;justify-content:center;align-content:center;align-items:baseline;gap:7px;min-height:46px;padding:4px 12px 4px 8px;font-size:clamp(17px,4.6vw,1rem);color:var(--maroon);border-color:var(--maroon)}.bar .ar{margin:0 -3px 0 4px}.bar h2{flex:1;min-width:0;font-size:clamp(17px,5.4vw,1.35rem)}/* the Malay titles are longer */:where(html[lang^=zh]) h2{font-size:clamp(17px,6.1vw,1.5rem)}:where(html[lang=ms]) h2{font-size:clamp(17px,5.8vw,1.5rem)}:where(html[lang=ms]) .bar h2{font-size:clamp(17px,4.7vw,1.35rem)}
 .creed img{float:left;width:clamp(104px,38%,190px);height:auto;aspect-ratio:1;border-radius:4px;margin:0 12px 6px 0}
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 var(--title)}
 .creed span span{display:block;margin-top:5px}.creed .by{display:flow-root}#advent .by b:lang(zh){word-break:keep-all}.creed .under{display:block;clear:left}.creed .at{font-weight:700}

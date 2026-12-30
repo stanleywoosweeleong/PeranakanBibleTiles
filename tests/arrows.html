@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Verse Tiles: every arrow level with its word</title>
-<!-- On every screen, in three languages and three text sizes: the middle of each drawn arrow against the middle of its button, and of the words beside it.   arrows.html?440x863&next -->
+<!-- On every screen, in three languages and three text sizes: the middle of each drawn arrow against the middle of its row; beside a word, against the middle of its first letter as it is drawn.   arrows.html?440x863&next -->
 <style>body{margin:8px;font:16px/1.5 system-ui}iframe{border:1px solid #999}pre{white-space:pre-wrap}</style><pre id="out"></pre>
 <script>
 (async function () {
@@ -13,7 +13,9 @@
       f.src = (h === "scan" ? "../scan/" : /next/.test(q) ? "next.html" : "../index.html") + "?t=" + Date.now() + (h === "scan" ? "" : h); await new Promise(function (r) { f.onload = r; }); await wait(h === "scan" ? 1200 : 600);
       var d = f.contentWindow.document; d.querySelectorAll(h === "scan" ? ".bar i" : ".ar").forEach(function (a) {
         var b = a.closest("button,a"), r = a.getBoundingClientRect(), mid = function (x) { return x.top + x.height / 2; }; if (!r.width) return; count++;
-        var w = b.querySelector("span"), by = Math.max(Math.abs(mid(r) - mid(b.getBoundingClientRect())), w ? Math.abs(mid(r) - mid(w.getBoundingClientRect())) : 0); n++;
+        var by = mid(r) - mid(b.getBoundingClientRect()), w = b.querySelector("span"); n++;
+        if (!b.matches(".leads *, .creedgo")) { var s = d.createElement("span"), c = d.createElement("canvas").getContext("2d"), g; s.style.cssText = "display:inline-block;width:0;height:0"; w.insertBefore(s, w.firstChild); g = s.getBoundingClientRect().bottom; s.remove(); c.font = f.contentWindow.getComputedStyle(w).font; s = c.measureText(w.textContent.trim()[0]); by = mid(r) - (g - (s.actualBoundingBoxAscent - s.actualBoundingBoxDescent) / 2); }
+        by = Math.abs(by);
         if (by > worst) { worst = by; where = (h || "make") + " " + b.textContent.trim().slice(0, 30); } if (by > 1) bad++;
       });
     }
