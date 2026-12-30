@@ -221,7 +221,7 @@ function leads(v) {
 /* the four verses that hold other words in the Chinese Union Version (ZHSENSE) move these counts */
 var ZHMORE = { "d-city": 1, "d-brethren": 1, "d-news": 1, "d-heaven": -1, "d-word": -1, "v-grace": -1, "v-truth": 1, "q-spirit": 1 };
 function manyOf(id) { var k = id.slice(2); return (id[0] === "d" ? WORDLIST.MANY[k] : NMANY[k]) + (lang === "zh" && ZHMORE[id] || 0); }
-function leadRow(id) { var n = manyOf(id); return '<button type="button" data-find="' + id + '">' + pic(id) + "<span><b>" + esc(tileName(id)) + "</b>" + esc(n === 1 ? t.findOne : fill(t.findMany, { n: much(n) })) + '</span><i aria-hidden="true">›</i></button>'; }
+function leadRow(id) { var n = manyOf(id); return '<button type="button" data-find="' + id + '">' + pic(id) + "<span><b>" + esc(tileName(id)) + "</b>" + esc(n === 1 ? t.findOne : fill(t.findMany, { n: much(n) })) + '</span><i class="ar" aria-hidden="true"></i></button>'; }
 function drawMore(v) {
   var a = leads(v), cut = a.length > 5 ? 4 : 5, h = !a.length ? "" : "<h3>" + esc(t.moreT) + '</h3><div class="leads">' + a.slice(0, cut).map(leadRow).join("") + "</div>" +
     (a.length > cut ? "<details><summary>" + esc(fill(t.moreMore, { n: a.length - cut })) + '</summary><div class="leads">' + a.slice(cut).map(leadRow).join("") + "</div></details>" : "");
@@ -276,7 +276,7 @@ function drawKept() {
   var e = $(".sides"), y = topOf(e), on = resting(); if (page !== "make" || y > window.innerHeight || !(on || topOf($("#setpic")) < $(".top").offsetHeight)) { drawMake(); return; }
   hold(e, on ? thumb : y, drawMake);
 }
-function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = learnt(); }
+function drawSides() { [[-1, "#prevV", "prevV"], [1, "#nextV", "nextV"]].forEach(function (q) { var r = beside(q[0]), x = $(q[1]), n = r && refName(r[0], r[1], r[2]); x.style.visibility = r ? "" : "hidden"; if (r) { x.classList.toggle("far", r[0] !== S.b);     /* a name can take several lines: then the arrow stands in the middle of them */ x.querySelector("span").textContent = r[0] === S.b ? r[1] + ":" + r[2] : n;     /* the book is named only when it changes */ x.setAttribute("aria-label", t[q[2]] + ": " + n); } }); $("#swipeNote").hidden = learnt(); }
 /* the line under the picture goes once both its ways have been used: a tap on a tile, and a swipe */
 function learnt() { return store.get("swiped") === "1" && store.get("tapped") === "1"; }
 function go(b, c, v) { $("#creedBack").hidden = true; S.b = b; S.c = c; S.v = v; S.value = null; S.words = null; S.quiet = false; S.wish = null; waiting = false; retry(); openPick(null); drawMake(); }
@@ -529,7 +529,7 @@ function words(k) { return (THEMES[k] || (k === "news" ? NEWS : PAGES[k.toUpperC
 /* the passages that a step or a line rests on; a tap opens one */
 function passages(list) { return list && list.length ? '<div class="pass">' + list.map(function (r) { return '<button type="button" data-rest="' + r.join("-") + '">' + esc(refName(r[0], r[1], r[2])) + "</button>"; }).join("") + "</div>" : ""; }
 function buildPages() {
-  var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i aria-hidden="true">›</i></button>'; };
+  var p = words("prayer"), g = words("gather"), row = function (k, id, w) { return '<button type="button" data-page="' + k + '">' + pic(id) + "<span><b>" + esc(w.title) + "</b>" + esc(w.row) + '</span><i class="ar" aria-hidden="true"></i></button>'; };
   $("#prayerGo").textContent = p.title; $("#newsGo").textContent = words("news").title;
   Object.keys(THEMES).forEach(function (k) { var w = words(k); $("#" + k + "Go").textContent = $("#" + k + "T").textContent = w.title; $("#" + k + "Goal").textContent = w.goal; });
   $("#prayerT").textContent = p.title; $("#prayerGoal").textContent = p.goal;

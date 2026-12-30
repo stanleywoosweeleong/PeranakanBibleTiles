@@ -90,13 +90,17 @@ details[open]>summary,.mini{box-shadow:0 7px 7px -4px var(--card)}
 .pickbar{position:sticky;top:var(--top);z-index:5;padding:4px 0;background:var(--bg);display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.pickbar .b{padding:4px;font-size:clamp(17px,4.5vw,1.1rem)}.pickbar .shut:only-child{grid-column:1/-1}.pickbar .shut{padding:4px 10px;color:var(--maroon);border-color:var(--maroon)}
 summary::after{content:"";width:10px;height:10px;flex:none;border-right:3px solid var(--maroon);border-bottom:3px solid var(--maroon);transform:rotate(45deg);margin:-4px 6px 0}
 details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
+/* the arrow of a Back button or a row is drawn, like the one above. A letter (‹ ›) sits higher or lower in every font, and looked too low on Windows */
+.ar{flex:none;width:13px;height:13px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}.ar.l{transform:rotate(-135deg)}
+/* beside a word it stands on the line of the letters, its middle at the middle of their height (.37 of the letter size in every font), not at the middle of a line of text, which each font places differently */
+.bar .ar,.sides .ar,#creedBack .ar{position:relative;top:calc(6.5px - .37em)}.sides .far{align-items:center!important}.sides .far .ar{top:0}
 
 /* a book's name, a verse's address: whole (src/whole.js) */
 one-line,one-name{display:inline-block;max-width:100%}
 
 /* the set */
 .setpic{margin:0;background:#E9DFCB;border-radius:10px;padding:5px;border:1.5px solid var(--line)}
-#p-make{overflow-anchor:none}#setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2}.sides i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;margin-top:-4px}
+#p-make{overflow-anchor:none}#setpic.back img{transition:transform .18s,opacity .18s}.sides button{display:grid;grid-auto-flow:column;justify-content:center;align-content:center;align-items:baseline;gap:8px;line-height:1.2}
 #says{margin:0;line-height:1.35}
 .setpic img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .vtext{font:500 1.22rem/1.6 Georgia,"Songti SC","Noto Serif SC",serif}
@@ -248,14 +252,14 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 /* the Creed: a tile, the words of the line, its verse */
 .creedgo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left;width:100%;padding:4px 12px 4px 4px;line-height:1.2;font-size:min(1rem,5.2vw);color:var(--maroon);font-weight:700}
 /* on a verse opened from the Creed, the way back stands in that place */
-#creedBack{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
-.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo i,#creedBack i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}
+#creedBack{display:grid;grid-auto-flow:column;justify-content:start;align-content:center;align-items:baseline;gap:10px;min-height:52px;font-weight:700;color:var(--maroon);border-color:var(--maroon)}#creedBack:not([hidden])+.creedgo{display:none}
+.creedgo img{display:block;width:44px;height:44px;border-radius:4px}.creedgo .ar{margin-right:4px}#creedBack .ar{margin:0 -5px 0 4px}
 .creed{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:10px;padding:0;margin:0;list-style:none}
 /* the tile stands large at the left, and the words use the whole card: beside the tile, then under it */
 .creed button{display:flow-root;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;line-height:1.35}
 /* the way back stays in sight under the header, however long the page */
 .bar{position:sticky;top:var(--top);z-index:10;margin:-10px -12px 0;padding:8px 12px;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px}
-.bar .b{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 12px 4px 8px;font-size:clamp(17px,4.6vw,1rem);color:var(--maroon);border-color:var(--maroon)}.bar i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8}.bar h2{flex:1;min-width:0;font-size:clamp(17px,5.4vw,1.35rem)}/* the Malay titles are longer */:where(html[lang^=zh]) h2{font-size:clamp(17px,6.1vw,1.5rem)}:where(html[lang=ms]) h2{font-size:clamp(17px,5.8vw,1.5rem)}:where(html[lang=ms]) .bar h2{font-size:clamp(17px,4.7vw,1.35rem)}
+.bar .b{flex:none;display:grid;grid-auto-flow:column;justify-content:center;align-content:center;align-items:baseline;gap:7px;min-height:46px;padding:4px 12px 4px 8px;font-size:clamp(17px,4.6vw,1rem);color:var(--maroon);border-color:var(--maroon)}.bar .ar{margin:0 -3px 0 4px}.bar h2{flex:1;min-width:0;font-size:clamp(17px,5.4vw,1.35rem)}/* the Malay titles are longer */:where(html[lang^=zh]) h2{font-size:clamp(17px,6.1vw,1.5rem)}:where(html[lang=ms]) h2{font-size:clamp(17px,5.8vw,1.5rem)}:where(html[lang=ms]) .bar h2{font-size:clamp(17px,4.7vw,1.35rem)}
 .creed img{float:left;width:clamp(104px,38%,190px);height:auto;aspect-ratio:1;border-radius:4px;margin:0 12px 6px 0}
 .creed b{display:block;color:var(--maroon);font:700 1.2rem/1.35 var(--title)}
 .creed span span{display:block;margin-top:5px}.creed .by{display:flow-root}#advent .by b:lang(zh){word-break:keep-all}.creed .under{display:block;clear:left}.creed .at{font-weight:700}
@@ -273,7 +277,7 @@ mark{background:#F6DE9A;color:inherit;border-radius:3px;padding:0 2px;font-weigh
 /* the blessing closes what is done with the verse, as a benediction closes a service: its tile, its words in the letters of Scripture, and then where they stand */
 /* the tiles of the verse that lead to more verses: rows like those of "Need a verse?" */
 .leads{display:grid}.leads button,.leads a{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border:0;border-top:1.5px solid var(--line);background:none;color:inherit;text-align:left;line-height:1.3}
-.leads img{display:block;width:48px;height:48px;border-radius:4px}.leads span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;overflow-wrap:anywhere}.leads i{flex:none;font-style:normal;font-size:1.7rem;line-height:.8;color:var(--maroon);margin:-4px 4px 0 0}
+.leads img{display:block;width:48px;height:48px;border-radius:4px}.leads span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;overflow-wrap:anywhere}.leads .ar{color:var(--maroon);margin-right:8px}
 #more>.leads:last-child{margin-bottom:-6px}#more details .leads button:first-child{border-top:0}
 #bless .from{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}#bless .from img{display:block;width:72px;height:72px;border-radius:4px}#bless .from p{margin-top:2px;line-height:1.35}
 #bless blockquote{margin:12px 0 0;padding-top:12px;border-top:1.5px solid var(--line);font-size:1.16rem;line-height:1.5}#bless .at{margin-top:6px;font-weight:700}
@@ -329,8 +333,8 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
 <main>
   <section class="page" id="p-make">
-    <button type="button" class="b" id="creedBack" hidden><i aria-hidden="true">‹</i> <span id="backTo"></span></button>
-    <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i aria-hidden="true">›</i></button>
+    <button type="button" class="b" id="creedBack" hidden><i class="ar l" aria-hidden="true"></i> <span id="backTo"></span></button>
+    <button type="button" class="b creedgo" data-page="creed"><img id="creedPic" alt=""><span data-t="creedName"></span><i class="ar" aria-hidden="true"></i></button>
     <div class="refs">
       <button type="button" data-open="b" aria-expanded="false"><span data-t="book"></span><b id="valB"></b></button>
       <button type="button" data-open="c" aria-expanded="false"><span data-t="chapter"></span><b id="valC"></b></button>
@@ -339,7 +343,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
     <div class="pick" id="picker" hidden></div>
     <p id="says" data-t="says"></p>
     <figure class="setpic" id="setpic"></figure>
-    <div class="grid2 sides"><button type="button" class="b" id="prevV"><i aria-hidden="true">‹</i><span></span></button><button type="button" class="b" id="nextV"><span></span><i aria-hidden="true">›</i></button></div>
+    <div class="grid2 sides"><button type="button" class="b" id="prevV"><i class="ar l" aria-hidden="true"></i><span></span></button><button type="button" class="b" id="nextV"><span></span><i class="ar" aria-hidden="true"></i></button></div>
     <p id="swipeNote" data-t="swipe"></p>
     <div class="verse"><h2 id="ref"></h2>
       <p class="vtext" id="vtext"></p>
@@ -397,7 +401,7 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
 
   <section class="page" id="p-read" hidden>
     <!-- the scan is a page of its own, scan/: one tile, any tile. Below it the taps, for a whole set. Its Back leads to #read -->
-    <div class="card leads" id="scanCard"><a href="scan/" id="scanGo"><svg viewBox="0 0 48 48" fill="none" stroke="#FFFDF6" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 16.500h7.500l3-4.500h9l3 4.500H39V36H9z"/><circle cx="24" cy="25.500" r="6.300"/></svg><span><b data-t="scanT"></b><span id="scanSay" role="status" data-t="scanSay"></span></span><i aria-hidden="true">›</i></a></div>
+    <div class="card leads" id="scanCard"><a href="scan/" id="scanGo"><svg viewBox="0 0 48 48" fill="none" stroke="#FFFDF6" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 16.500h7.500l3-4.500h9l3 4.500H39V36H9z"/><circle cx="24" cy="25.500" r="6.300"/></svg><span><b data-t="scanT"></b><span id="scanSay" role="status" data-t="scanSay"></span></span><i class="ar" aria-hidden="true"></i></a></div>
     <h2 data-t="readTitle"></h2>
     <p class="lead" id="readHow" data-t="readHow"></p>
     <div class="found" id="slots"></div>
@@ -413,51 +417,51 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   <section class="page play" id="p-play" hidden></section>
 
   <section class="page" id="p-creed" hidden>
-    <div class="bar"><button type="button" class="b back" id="goBack"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="creedName"></h2></div>
+    <div class="bar"><button type="button" class="b back" id="goBack"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 data-t="creedName"></h2></div>
     <p class="lead" data-t="creedLead"></p>
     <div class="stack" id="creed"></div>
     <p data-t="creedSrc"></p>
   </section>
 
   <section class="page" id="p-prayer" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="prayerT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="prayerT"></h2></div>
     <p class="lead" id="prayerGoal"></p>
     <div class="stack" id="prayer"></div>
   </section>
 
   <section class="page" id="p-ten" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="tenT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="tenT"></h2></div>
     <p class="lead" id="tenGoal"></p>
     <div class="stack" id="ten"></div>
   </section>
 
   <section class="page" id="p-miracles" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="miraclesT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="miraclesT"></h2></div>
     <p class="lead" id="miraclesGoal"></p>
     <div class="stack" id="miracles"></div>
   </section>
 
   <section class="page" id="p-feasts" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="feastsT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="feastsT"></h2></div>
     <p class="lead" id="feastsGoal"></p>
     <div class="stack" id="feasts"></div>
   </section>
 
   <section class="page" id="p-advent" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="adventT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="adventT"></h2></div>
     <p class="lead" id="adventGoal"></p>
     <div class="stack" id="advent"></div>
   </section>
 
   <section class="page" id="p-gifts" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="giftsT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="giftsT"></h2></div>
     <p class="lead" id="giftsGoal"></p>
     <div class="stack" id="gifts"></div>
   </section>
 
   <!-- the verse that is open, to read together: its tiles, its words, then the steps -->
   <section class="page" id="p-gather" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="gatherT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="gatherT"></h2></div>
     <p class="lead" id="gatherGoal"></p>
     <div class="grid2" id="gatherForm" role="group" aria-labelledby="gatherT"></div>
     <div class="stack" id="gatherHard" hidden></div>
@@ -473,14 +477,14 @@ html[data-z="2"] .tl{grid-template-columns:repeat(3,1fr)}html[data-z="2"]:not([l
   </section>
 
   <section class="page" id="p-news" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 id="newsT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 id="newsT"></h2></div>
     <p class="lead" id="newsGoal"></p>
     <div class="stack" id="news"></div>
     <div class="act"><a class="go wa" id="newsSend" href="https://wa.me/" target="_blank" rel="noopener"></a><p class="sendnote" role="status" hidden></p></div>
   </section>
 
   <section class="page" id="p-find" hidden>
-    <div class="bar"><button type="button" class="b back"><i aria-hidden="true">‹</i><span data-t="back"></span></button><h2 data-t="tileT"></h2></div>
+    <div class="bar"><button type="button" class="b back"><i class="ar l" aria-hidden="true"></i><span data-t="back"></span></button><h2 data-t="tileT"></h2></div>
     <div class="card stack" id="findTile"></div>
     <div class="stack" id="find"></div>
   </section>
